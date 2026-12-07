@@ -58,6 +58,8 @@ type WhatsAppJarvisRuntime = ProposedReplyJarvisRuntime &
 export interface QuickFurnoWhatsAppSpecialistRuntimeConfig {
   readonly runtimeId: string;
   readonly jarvisRuntime: WhatsAppJarvisRuntime;
+  /** Owner knowledge v1 requires Core-owned journey and live availability on every Riya turn. */
+  readonly requireRiyaJourneyContext?: boolean;
   /** Optional CI-05 registry. Absence preserves the current no-opportunity production behavior. */
   readonly serviceBlueprintRegistry?: ServiceBlueprintRegistry;
   /**
@@ -325,6 +327,8 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
       conversationContext?: QuickFurnoWhatsAppConversationContextV1,
     ) {
       if (isQualificationMaterial(material)) {
+        // The natural Riya lane must never re-enter Core's legacy numbered qualification path.
+        if (config.requireRiyaJourneyContext === true) return null;
         const envelope = createInboundEnvelope({
           runtimeId: config.runtimeId,
           conversationId: material.conversationId,
@@ -364,6 +368,15 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
 
       if (expectedSubjectByActor[material.assignedActor] !== material.subjectType) return null;
       if (material.dataClass !== 'HOSTED_ALLOWED' || material.normalizedText === undefined)
+        return null;
+
+      // Do not fall back to a stateless model draft when the new knowledge revision expects
+      // live Core facts. The Core-owned response slot handles any authorized fallback once.
+      if (
+        config.requireRiyaJourneyContext === true &&
+        material.assignedActor === 'RIYA' &&
+        (material.clientJourney === undefined || material.coreAvailability === undefined)
+      )
         return null;
 
       const recentConversationInput =
