@@ -1,4 +1,5 @@
 import { createHash, generateKeyPairSync, verify } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createQuickFurnoClientMatchRequestWriter,
@@ -88,6 +89,127 @@ function authorityResponse(
 }
 
 describe('QuickFurno WhatsApp signed HTTP clients', () => {
+  it('accepts and emits the exact Riya Core golden wire fixtures', async () => {
+    const dir = new URL('../../../../docs/operations/riya-core-golden-20261207/', import.meta.url);
+    const material = readFileSync(new URL('turn-material-v2.response.json.txt', dir), 'utf8');
+    const reply = readFileSync(new URL('whatsapp-reply-v4.request.json.txt', dir), 'utf8');
+    expect(createHash('sha256').update(material, 'utf8').digest('hex')).toBe(
+      'ba89a82fda9d527a569edfd47d119f9978ac25fa7d5a0fe30a69f0ca90feb920',
+    );
+    expect(createHash('sha256').update(reply, 'utf8').digest('hex')).toBe(
+      '61cbd5d5acc2ffc630a8fe0cf682d5d3ff269969a5cd8f298fe2fff67ebbf986',
+    );
+    const conversationId = '22222222-2222-4222-8222-222222222222';
+    const inboundMessageId = '33333333-3333-4333-8333-333333333333';
+    const profileId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const requirementId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const now = '2026-12-07T16:00:00.000Z';
+    const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+      const path = new URL(url).pathname;
+      const request = JSON.parse(init.body) as Record<string, unknown>;
+      const isMaterial = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH;
+      expect(path).toBe(isMaterial ? QFJ_WHATSAPP_TURN_MATERIAL_PATH : QFJ_WHATSAPP_REPLY_PATH);
+      expect(request['conversationId']).toBe(conversationId);
+      expect(request['expectedRevision']).toBe(7);
+      expect(request['issuedAt']).toBe(now);
+      const signature = init.headers['x-qfj-signature'];
+      if (signature === undefined) throw new Error('signature missing in fixture request');
+      expect(
+        verify(
+          null,
+          Buffer.from(
+            signingInput(
+              isMaterial
+                ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+                : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+              path,
+              String(request['requestId']),
+              now,
+              init.body,
+            ),
+            'utf8',
+          ),
+          keys.publicKey,
+          Buffer.from(signature, 'base64url'),
+        ),
+      ).toBe(true);
+      if (isMaterial) {
+        expect(request['requestId']).toBe(requestIds[0]);
+        expect(request['inboundMessageId']).toBe(inboundMessageId);
+        return Promise.resolve({ status: 200, text: () => Promise.resolve(material) });
+      }
+      expect(request['requestId']).toBe(requestIds[1]);
+      expect(init.body).toBe(reply);
+      return Promise.resolve({
+        status: 202,
+        text: () =>
+          Promise.resolve(
+            JSON.stringify({
+              protocol: 'qfj.whatsapp.reply',
+              version: 4,
+              requestId: request['requestId'],
+              status: 'queued',
+              clientJourney: { profileRevision: 12, requirementRevision: 5 },
+            }),
+          ),
+      });
+    });
+    const c = { ...config(post), clock: () => now };
+    const result = await createQuickFurnoWhatsAppMaterialReader(c).read({
+      conversationId,
+      inboundMessageId,
+      expectedRevision: 7,
+    });
+    expect(result).toMatchObject({
+      clientJourney: {
+        version: 2,
+        profileId,
+        profileRevision: 12,
+        activeRequirement: {
+          requirementId,
+          revision: 4,
+          location: 'PUNE',
+          phase: 'BUDGET_TIMELINE',
+          summaryConfirmed: false,
+        },
+        properties: [{ area: 'Baner' }],
+      },
+      clientMatchDecision: {
+        state: 'REQUIREMENT_INCOMPLETE',
+        assignmentCount: 0,
+        coreReady: false,
+        executionAuthorized: false,
+      },
+      clientVendorJourney: { vendorsReleased: 0 },
+      coreAvailability: { availability: [{ serviceRef: 'PAINTING', cityRefs: ['PUNE'] }] },
+    });
+    const outcome = await createQuickFurnoWhatsAppReplyWriter(c).write({
+      conversationId,
+      expectedRevision: 7,
+      proposal: {
+        actor: 'RIYA',
+        proposalId: 'fixture.riya.budget-timeline.1',
+        boundRevision: 7,
+        body: 'Thanks! That is painting for your 2BHK apartment in Baner, with a budget of 2 lakh and a preferred start next month. Is that right?',
+        clientJourneyProposal: {
+          version: 1,
+          profileId,
+          profileRevision: 12,
+          requirementId,
+          requirementRevision: 4,
+          nextPhase: 'SUMMARY',
+          summaryConfirmed: false,
+          sets: [
+            { field: 'budget', value: '2 lakh', provenance: 'user_stated' },
+            { field: 'timeline', value: 'next month', provenance: 'user_stated' },
+          ],
+          clears: [],
+        },
+      },
+    });
+    expect(outcome).toBe('queued');
+    expect(post).toHaveBeenCalledTimes(2);
+  });
   it('material reader signs the exact bytes and accepts only the bound response identity', async () => {
     const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
       const request = JSON.parse(init.body) as Record<string, unknown>;
