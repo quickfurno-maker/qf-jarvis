@@ -1,17 +1,25 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { prepareKnowledgeBatch } from '@qf-jarvis/knowledge-ingestion';
 import { describe, expect, it } from 'vitest';
 
 import {
   createRiyaOwnerKnowledgeV1,
   RIYA_OWNER_KNOWLEDGE_V1_REVISION,
-} from '../quickfurno-whatsapp/riya-owner-knowledge-v1.js';
+} from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 
 const approvedAt = '2026-12-07T13:41:00.000Z'; // synthetic fixture, not release acceptance
 
+const artifact: unknown = JSON.parse(
+  readFileSync(
+    new URL('../../../../docs/operations/riya-owner-knowledge-v1.json', import.meta.url),
+    'utf8',
+  ),
+);
+
 describe('Riya owner-approved knowledge v1, offline only', () => {
   it('contains exactly five owner records and six exact website FAQs', () => {
-    const inputs = createRiyaOwnerKnowledgeV1(approvedAt);
+    const inputs = createRiyaOwnerKnowledgeV1(approvedAt, artifact);
     expect(inputs).toHaveLength(11);
     expect(inputs.filter((record) => record.sourceType === 'FAQ')).toHaveLength(6);
     expect(inputs.filter((record) => record.sourceType === 'POLICY')).toHaveLength(5);
@@ -58,7 +66,7 @@ describe('Riya owner-approved knowledge v1, offline only', () => {
   });
 
   it('uses the real ingestion pipeline with one intact chunk per record', () => {
-    const inputs = createRiyaOwnerKnowledgeV1(approvedAt);
+    const inputs = createRiyaOwnerKnowledgeV1(approvedAt, artifact);
     const batch = prepareKnowledgeBatch(inputs);
     expect(batch.documents).toHaveLength(11);
     expect(batch.chunks).toHaveLength(11);
@@ -84,6 +92,22 @@ describe('Riya owner-approved knowledge v1, offline only', () => {
     }
   });
 
+  it('rejects a changed or missing approved source record', () => {
+    const changed = createRiyaOwnerKnowledgeV1(approvedAt, artifact).map((record) => ({
+      id: record.knowledgeId,
+      text: record.payload.kind === 'TEXT' ? record.payload.text : '',
+    }));
+    const first = changed[0];
+    if (first === undefined) throw new Error('missing record');
+    changed[0] = { id: first.id, text: 'changed' };
+    expect(() => createRiyaOwnerKnowledgeV1(approvedAt, changed)).toThrow(
+      'riya-owner-knowledge-v1-content-invalid',
+    );
+    expect(() => createRiyaOwnerKnowledgeV1(approvedAt, [])).toThrow(
+      'riya-owner-knowledge-v1-content-invalid',
+    );
+  });
+
   it('refuses missing, malformed or wrong-day approval timestamps', () => {
     for (const invalid of [
       '',
@@ -92,7 +116,7 @@ describe('Riya owner-approved knowledge v1, offline only', () => {
       '2026-12-08T13:41:00.000Z',
       'not a date',
     ]) {
-      expect(() => createRiyaOwnerKnowledgeV1(invalid)).toThrow(
+      expect(() => createRiyaOwnerKnowledgeV1(invalid, artifact)).toThrow(
         'riya-owner-knowledge-v1-approval-time-invalid',
       );
     }

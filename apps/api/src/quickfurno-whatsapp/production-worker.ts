@@ -111,7 +111,7 @@ import type {
   QuickFurnoWhatsAppWorkerMaterial,
 } from './contracts.js';
 import { bindOpenAIV1SealForProduction } from './openai-production-seal-binding.js';
-import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from './riya-owner-knowledge-v1.js';
+import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { bindJf5cSealForProduction } from './production-seal-binding.js';
 import type { QuickFurnoWhatsAppProductionWorkerConfig } from './production-worker-config.js';
 import { createAgentFlowTraceObservationWriter } from './agent-flow-trace-observation.js';
