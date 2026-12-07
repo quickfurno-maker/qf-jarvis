@@ -71,6 +71,8 @@ export interface QuickFurnoWhatsAppTurnProcessorConfig {
   readonly clientMatchRequestWriter?: QuickFurnoClientMatchRequestWriter;
   readonly aarohiProjectionWriter?: QuickFurnoAarohiProjectionWriter;
   readonly replyWriter: QuickFurnoWhatsAppReplyWriter;
+  /** Candidate-only: Core owns any authorized fallback via the same durable response slot. */
+  readonly coreOwnsRiyaFallback?: boolean;
   /** Optional content-free observer. It grants no action authority and must never affect a turn. */
   readonly traceSink?: AgentFlowTraceSink;
   readonly traceClock?: () => string;
@@ -453,6 +455,24 @@ export function createQuickFurnoWhatsAppTurnProcessor(
     }
     if (proposal === null) {
       if (
+        config.coreOwnsRiyaFallback === true &&
+        ref.assignedActor === 'RIYA' &&
+        !('purpose' in material) &&
+        material.subjectType === 'client' &&
+        material.conversationState === 'OPEN' &&
+        material.jarvisAllowed &&
+        material.dataClass === 'HOSTED_ALLOWED' &&
+        material.subjectStatus === 'clear' &&
+        !material.humanTakeover &&
+        !material.aiPaused &&
+        !material.cancelled &&
+        material.clientJourney !== undefined &&
+        material.coreAvailability !== undefined
+      ) {
+        // Observation only, NOT a request to send. Core independently owns timeout fallback.
+        observeNode('riya.action.write-reply', 'core-fallback-required');
+      }
+      if (
         config.aarohiProjectionWriter !== undefined &&
         !('purpose' in material) &&
         material.assignedActor === 'AAROHI'
@@ -484,10 +504,42 @@ export function createQuickFurnoWhatsAppTurnProcessor(
             expectedRevision: ref.conversationRevision,
             proposal,
           }),
-        (value) => value,
+        (value) => (typeof value === 'string' ? value : 'stale-revision'),
       );
+      if (outcome === 'conflict') {
+        await config.queue.fail(ref.inboundMessageId);
+        return finish('failed-indeterminate');
+      }
+      if (typeof outcome === 'object') {
+        // Confirm current material once; never reuse the old draft or invent a new reservation.
+        // Core may arrange a new eligible turn, or atomically claim the fallback slot.
+        const refreshedRef = { ...ref, conversationRevision: outcome.currentRevision };
+        try {
+          const refreshed = await traceNode(
+            traceNodeId('context.turn-material'),
+            () =>
+              config.materialReader.read({
+                conversationId: ref.conversationId,
+                inboundMessageId: ref.inboundMessageId,
+                expectedRevision: outcome.currentRevision,
+              }),
+            () => 'stale-refresh',
+          );
+          if (!materialMatches(refreshedRef, refreshed)) {
+            await config.queue.fail(ref.inboundMessageId);
+            return finish('failed-indeterminate');
+          }
+        } catch (error) {
+          if (!(error instanceof QuickFurnoWhatsAppHttpError && error.code === 'stale-revision')) {
+            await config.queue.fail(ref.inboundMessageId);
+            return finish('failed-indeterminate');
+          }
+        }
+        await completeTurn();
+        return finish('completed-stale');
+      }
       await completeTurn();
-      return finish(outcome === 'stale' ? 'completed-stale' : 'completed-queued');
+      return finish(outcome === 'queued' ? 'completed-queued' : 'completed-stale');
     } catch {
       // An agent/Core run has already occurred. Do not auto-rerun it after callback uncertainty.
       await config.queue.fail(ref.inboundMessageId);

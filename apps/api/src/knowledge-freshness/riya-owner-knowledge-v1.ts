@@ -79,7 +79,7 @@ export function createRiyaOwnerKnowledgeV1(
         authorityTier: faq
           ? ('APPROVED_WEBSITE_CONTENT' as const)
           : ('APPROVED_BUSINESS_RULE' as const),
-        sourceRef: faq ? 'https://quickfurno.in/' : 'owner.quickfurno.20261207.riya-knowledge-v1',
+        sourceRef: faq ? 'https://quickfurno.in/' : 'owner.quickfurno.20261207.riya-content-v1',
         payload: Object.freeze({ kind: 'TEXT' as const, text }),
       });
     }),

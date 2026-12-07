@@ -210,6 +210,71 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
     expect(outcome).toBe('queued');
     expect(post).toHaveBeenCalledTimes(2);
   });
+  it.each([
+    { file: 'reply-v4-queued.response.json.txt', status: 202, expected: 'queued' },
+    { file: 'reply-v4-replay.response.json.txt', status: 202, expected: 'queued' },
+    {
+      file: 'reply-v4-stale.response.json.txt',
+      status: 409,
+      expected: { kind: 'stale', currentRevision: 8 },
+    },
+    { file: 'reply-v4-slot-taken.response.json.txt', status: 409, expected: 'slot-taken' },
+    { file: 'reply-v4-journey-mismatch.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-unbound-conflict.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-invalid.response.json.txt', status: 422, expected: 'rejected' },
+    { file: 'reply-v4-forbidden.response.json.txt', status: 403, expected: 'rejected' },
+  ])(
+    'handles the proposed v4 outcome $file without retransmission',
+    async ({ file, status, expected }) => {
+      const dir = new URL(
+        '../../../../docs/operations/riya-core-golden-20261207/',
+        import.meta.url,
+      );
+      const reply = readFileSync(new URL('whatsapp-reply-v4.request.json.txt', dir), 'utf8');
+      const response = readFileSync(new URL(file, dir), 'utf8');
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+        expect(new URL(url).pathname).toBe(QFJ_WHATSAPP_REPLY_PATH);
+        expect(init.body).toBe(reply);
+        return Promise.resolve({ status, text: () => Promise.resolve(response) });
+      });
+      const writer = createQuickFurnoWhatsAppReplyWriter(
+        {
+          ...config(post),
+          clock: () => '2026-12-07T16:00:00.000Z',
+          requestId: () => '55555555-5555-4555-8555-555555555555',
+        },
+        { distinguishRiyaV4Conflicts: true },
+      );
+      const call = writer.write({
+        conversationId: '22222222-2222-4222-8222-222222222222',
+        expectedRevision: 7,
+        proposal: {
+          actor: 'RIYA',
+          proposalId: 'fixture.riya.budget-timeline.1',
+          boundRevision: 7,
+          body: 'Thanks! That is painting for your 2BHK apartment in Baner, with a budget of 2 lakh and a preferred start next month. Is that right?',
+          clientJourneyProposal: {
+            version: 1,
+            profileId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+            profileRevision: 12,
+            requirementId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+            requirementRevision: 4,
+            nextPhase: 'SUMMARY',
+            summaryConfirmed: false,
+            sets: [
+              { field: 'budget', value: '2 lakh', provenance: 'user_stated' },
+              { field: 'timeline', value: 'next month', provenance: 'user_stated' },
+            ],
+            clears: [],
+          },
+        },
+      });
+      if (expected === 'rejected')
+        await expect(call).rejects.toMatchObject({ code: 'request-failed' });
+      else expect(await call).toEqual(expected);
+      expect(post).toHaveBeenCalledOnce();
+    },
+  );
   it('material reader signs the exact bytes and accepts only the bound response identity', async () => {
     const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
       const request = JSON.parse(init.body) as Record<string, unknown>;

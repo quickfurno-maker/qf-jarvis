@@ -946,7 +946,10 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       clientVendorFeedbackWriter: createQuickFurnoClientVendorFeedbackWriter(httpConfig),
       clientMatchRequestWriter: createQuickFurnoClientMatchRequestWriter(httpConfig),
       aarohiProjectionWriter: createQuickFurnoAarohiProjectionWriter(httpConfig),
-      replyWriter: createQuickFurnoWhatsAppReplyWriter(httpConfig),
+      replyWriter: createQuickFurnoWhatsAppReplyWriter(httpConfig, {
+        distinguishRiyaV4Conflicts: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      }),
+      coreOwnsRiyaFallback: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       ...(traceObservation === undefined ? {} : { traceSink: traceObservation }),
     });
 

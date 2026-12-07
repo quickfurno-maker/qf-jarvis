@@ -1,0 +1,1 @@
+{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"55555555-5555-4555-8555-555555555555","status":"rejected","code":"not_sendable"}

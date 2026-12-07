@@ -2221,12 +2221,54 @@ export function createQuickFurnoClientMatchRequestWriter(
   });
 }
 
+export type QuickFurnoWhatsAppReplyOutcome =
+  | 'queued'
+  | 'stale'
+  | 'slot-taken'
+  | 'conflict'
+  | Readonly<{ kind: 'stale'; currentRevision: number }>;
+
+// Proposed Core v4 outcome contract. Unknown conflicts must never grant retry authority.
+async function readRiyaReplyConflict(
+  response: QuickFurnoWhatsAppHttpResponse,
+  requestId: string,
+  expectedRevision: number,
+): Promise<QuickFurnoWhatsAppReplyOutcome> {
+  try {
+    const text = await response.text();
+    if (Buffer.byteLength(text, 'utf8') > MAX_RESPONSE_BYTES) return 'conflict';
+    const body: unknown = JSON.parse(text);
+    if (
+      !isRecord(body) ||
+      !onlyKeys(body, ['protocol', 'version', 'requestId', 'status', 'code', 'currentRevision']) ||
+      body['protocol'] !== QFJ_WHATSAPP_REPLY_PROTOCOL ||
+      body['version'] !== 4 ||
+      body['requestId'] !== requestId ||
+      body['status'] !== 'conflict'
+    )
+      return 'conflict';
+    if (body['code'] === 'slot_taken' && body['currentRevision'] === undefined) return 'slot-taken';
+    const currentRevision = body['currentRevision'];
+    if (
+      body['code'] === 'stale' &&
+      typeof currentRevision === 'number' &&
+      Number.isSafeInteger(currentRevision) &&
+      currentRevision >= expectedRevision
+    ) {
+      return Object.freeze({ kind: 'stale', currentRevision });
+    }
+  } catch {
+    // Unknown or malformed conflict is terminal and cannot authorize another proposal.
+  }
+  return 'conflict';
+}
+
 export interface QuickFurnoWhatsAppReplyWriter {
   write(input: {
     readonly conversationId: string;
     readonly expectedRevision: number;
     readonly proposal: QuickFurnoWhatsAppWorkerProposal;
-  }): Promise<'queued' | 'stale'>;
+  }): Promise<QuickFurnoWhatsAppReplyOutcome>;
 }
 
 function actorHeading(actor: QuickFurnoWhatsAppReplyProposal['actor']): string {
@@ -2281,6 +2323,7 @@ function validClientJourneyProposal(proposal: QuickFurnoClientJourneyProposalV1)
 
 export function createQuickFurnoWhatsAppReplyWriter(
   config: QuickFurnoWhatsAppHttpConfig,
+  options: Readonly<{ distinguishRiyaV4Conflicts?: boolean }> = {},
 ): QuickFurnoWhatsAppReplyWriter {
   const { key, timeoutMs } = parsePrivateKey(config);
   return Object.freeze({
@@ -2446,7 +2489,11 @@ export function createQuickFurnoWhatsAppReplyWriter(
           issuedAt,
           body,
         });
-        if (response.status === 409) return 'stale';
+        if (response.status === 409) {
+          return options.distinguishRiyaV4Conflicts === true
+            ? readRiyaReplyConflict(response, requestId, input.expectedRevision)
+            : 'stale';
+        }
         if (response.status !== 202 && response.status !== 200) {
           throw new QuickFurnoWhatsAppHttpError('request-failed');
         }
