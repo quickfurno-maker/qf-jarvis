@@ -219,12 +219,34 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
       expected: { kind: 'stale', currentRevision: 8 },
     },
     { file: 'reply-v4-slot-taken.response.json.txt', status: 409, expected: 'slot-taken' },
-    { file: 'reply-v4-journey-mismatch.response.json.txt', status: 409, expected: 'conflict' },
+    {
+      file: 'reply-v4-journey-mismatch.response.json.txt',
+      status: 409,
+      expected: { kind: 'stale', currentRevision: 7 },
+    },
+    {
+      file: 'reply-v4-stale-missing-revision.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
+    {
+      file: 'reply-v4-stale-backwards-revision.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
+    { file: 'reply-v4-stale-unsafe-revision.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-slot-with-revision.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-unknown-conflict.response.json.txt', status: 409, expected: 'conflict' },
+    {
+      file: 'reply-v4-legacy-lowercase-conflict.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
     { file: 'reply-v4-unbound-conflict.response.json.txt', status: 409, expected: 'conflict' },
     { file: 'reply-v4-invalid.response.json.txt', status: 422, expected: 'rejected' },
     { file: 'reply-v4-forbidden.response.json.txt', status: 403, expected: 'rejected' },
   ])(
-    'handles the proposed v4 outcome $file without retransmission',
+    'handles the confirmed v4 outcome $file without retransmission',
     async ({ file, status, expected }) => {
       const dir = new URL(
         '../../../../docs/operations/riya-core-golden-20261207/',

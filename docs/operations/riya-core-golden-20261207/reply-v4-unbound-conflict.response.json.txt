@@ -1,1 +1,1 @@
-{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"99999999-9999-4999-8999-999999999999","status":"conflict","code":"stale","currentRevision":8}
+{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"99999999-9999-4999-8999-999999999999","status":"conflict","code":"STALE_REVISION","currentRevision":8}

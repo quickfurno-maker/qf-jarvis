@@ -1,1 +1,1 @@
-{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"55555555-5555-4555-8555-555555555555","status":"conflict","code":"journey_mismatch"}
+{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"55555555-5555-4555-8555-555555555555","status":"conflict","code":"STALE_REVISION","currentRevision":7}

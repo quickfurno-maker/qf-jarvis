@@ -2228,7 +2228,7 @@ export type QuickFurnoWhatsAppReplyOutcome =
   | 'conflict'
   | Readonly<{ kind: 'stale'; currentRevision: number }>;
 
-// Proposed Core v4 outcome contract. Unknown conflicts must never grant retry authority.
+// Core PR #700 confirmed v4 outcome contract. Unknown conflicts never grant retry authority.
 async function readRiyaReplyConflict(
   response: QuickFurnoWhatsAppHttpResponse,
   requestId: string,
@@ -2247,10 +2247,11 @@ async function readRiyaReplyConflict(
       body['status'] !== 'conflict'
     )
       return 'conflict';
-    if (body['code'] === 'slot_taken' && body['currentRevision'] === undefined) return 'slot-taken';
+    if (body['code'] === 'RESPONSE_SLOT_TAKEN' && body['currentRevision'] === undefined)
+      return 'slot-taken';
     const currentRevision = body['currentRevision'];
     if (
-      body['code'] === 'stale' &&
+      body['code'] === 'STALE_REVISION' &&
       typeof currentRevision === 'number' &&
       Number.isSafeInteger(currentRevision) &&
       currentRevision >= expectedRevision

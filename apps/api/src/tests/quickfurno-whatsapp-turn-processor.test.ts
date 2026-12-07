@@ -455,6 +455,20 @@ describe('QuickFurno WhatsApp turn processor', () => {
     expect(f.complete).toHaveBeenCalledOnce();
     expect(f.release).not.toHaveBeenCalled();
   });
+  it('refreshes a moved-on journey once even when the conversation revision is unchanged', async () => {
+    const f = fixture({ write: () => Promise.resolve({ kind: 'stale', currentRevision: 7 }) });
+    expect(await f.processor.processOne()).toBe('completed-stale');
+    expect(f.read).toHaveBeenCalledTimes(2);
+    expect(f.read).toHaveBeenLastCalledWith({
+      conversationId: ref.conversationId,
+      inboundMessageId: ref.inboundMessageId,
+      expectedRevision: 7,
+    });
+    expect(f.process).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
   it('stops on a taken response slot, without another read or send', async () => {
     const f = fixture({ write: () => Promise.resolve('slot-taken') });
     expect(await f.processor.processOne()).toBe('completed-stale');

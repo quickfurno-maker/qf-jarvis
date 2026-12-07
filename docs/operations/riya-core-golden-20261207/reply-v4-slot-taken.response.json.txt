@@ -1,1 +1,1 @@
-{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"55555555-5555-4555-8555-555555555555","status":"conflict","code":"slot_taken"}
+{"protocol":"qfj.whatsapp.reply","version":4,"requestId":"55555555-5555-4555-8555-555555555555","status":"conflict","code":"RESPONSE_SLOT_TAKEN"}
