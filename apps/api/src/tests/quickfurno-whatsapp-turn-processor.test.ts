@@ -159,6 +159,7 @@ function fixture(
     matchRequest?: QuickFurnoClientMatchRequestWriter['request'];
     write?: () => Promise<QuickFurnoWhatsAppReplyOutcome>;
     coreOwnsRiyaFallback?: boolean;
+    riyaPhase4Consent?: boolean;
     traceRecord?: (event: AgentFlowTraceEvent) => void;
     traceClock?: () => string;
     turnRef?: QuickFurnoWhatsAppTurnReference;
@@ -222,6 +223,7 @@ function fixture(
     ...(over.coreOwnsRiyaFallback === undefined
       ? {}
       : { coreOwnsRiyaFallback: over.coreOwnsRiyaFallback }),
+    ...(over.riyaPhase4Consent === undefined ? {} : { riyaPhase4Consent: over.riyaPhase4Consent }),
     traceSink: { record: traceRecord },
     traceClock: over.traceClock ?? (() => '2026-09-30T10:00:00.000Z'),
   });
@@ -243,6 +245,17 @@ function fixture(
   };
 }
 describe('QuickFurno WhatsApp turn processor', () => {
+  it('keeps the phase 5 match endpoint unused even if READY material arrives', async () => {
+    const matchRequest = vi.fn<QuickFurnoClientMatchRequestWriter['request']>();
+    const f = fixture({
+      materialRead: () => Promise.resolve(readyMaterial),
+      matchRequest,
+      riyaPhase4Consent: true,
+    });
+    expect(await f.processor.processOne()).toBe('completed-queued');
+    expect(matchRequest).not.toHaveBeenCalled();
+    expect(f.matchRequest).not.toHaveBeenCalled();
+  });
   it('queues an authorized reply then terminalizes the turn', async () => {
     const f = fixture();
     expect(await f.processor.processOne()).toBe('completed-queued');

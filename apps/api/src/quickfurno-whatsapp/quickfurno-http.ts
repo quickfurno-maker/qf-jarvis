@@ -30,6 +30,7 @@ import {
   QFJ_WHATSAPP_TURN_MATERIAL_PROTOCOL,
   QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN,
   type QuickFurnoClientJourneyField,
+  type QuickFurnoClientJourneyProposalField,
   type QuickFurnoClientJourneyProposalV1,
   type QuickFurnoClientJourneySnapshot,
   type QuickFurnoClientJourneySnapshotV1,
@@ -528,6 +529,7 @@ const CLIENT_JOURNEY_FIELDS = [
   'timeline',
   'consultationPreference',
 ] as const satisfies readonly QuickFurnoClientJourneyField[];
+const CLIENT_JOURNEY_PROPOSAL_FIELDS = [...CLIENT_JOURNEY_FIELDS, 'area'] as const;
 const CLIENT_JOURNEY_PHASES = [
   'INTRO',
   'NEED',
@@ -710,7 +712,7 @@ function parseClientLifetimeProperty(
   const parsed: Record<string, string> = {};
   for (const field of ['area', 'propertyType', 'bhk', 'projectStage'] as const) {
     if (value[field] === undefined) continue;
-    const bounded = boundedString(value[field], 128);
+    const bounded = boundedString(value[field], 128, field === 'area' ? 2 : 1);
     if (bounded === null) return null;
     parsed[field] = bounded;
   }
@@ -2286,6 +2288,10 @@ function isQualificationProposal(
   return 'qualificationRequestId' in proposal;
 }
 
+function isUserStated(value: unknown): boolean {
+  return value === 'user_stated';
+}
+
 function validClientJourneyProposal(proposal: QuickFurnoClientJourneyProposalV1): boolean {
   if (
     !UUID.test(proposal.profileId) ||
@@ -2294,18 +2300,32 @@ function validClientJourneyProposal(proposal: QuickFurnoClientJourneyProposalV1)
     !UUID.test(proposal.requirementId) ||
     !Number.isSafeInteger(proposal.requirementRevision) ||
     proposal.requirementRevision < 0 ||
-    proposal.sets.length > CLIENT_JOURNEY_FIELDS.length ||
-    proposal.clears.length > CLIENT_JOURNEY_FIELDS.length
+    proposal.sets.length > CLIENT_JOURNEY_PROPOSAL_FIELDS.length ||
+    proposal.clears.length > CLIENT_JOURNEY_PROPOSAL_FIELDS.length ||
+    !(CLIENT_JOURNEY_PHASES as readonly string[]).includes(proposal.nextPhase) ||
+    typeof proposal.summaryConfirmed !== 'boolean'
   )
     return false;
   if (
     proposal.name !== undefined &&
-    (proposal.name.value.trim().length < 1 || proposal.name.value.trim().length > 120)
+    (!isUserStated(proposal.name.provenance) ||
+      proposal.name.value.trim().length < 1 ||
+      proposal.name.value.trim().length > 120)
   )
     return false;
-  const seen = new Set<QuickFurnoClientJourneyField>();
+  const seen = new Set<QuickFurnoClientJourneyProposalField>();
   for (const item of proposal.sets) {
-    if (seen.has(item.field)) return false;
+    if (
+      !(CLIENT_JOURNEY_PROPOSAL_FIELDS as readonly string[]).includes(item.field) ||
+      seen.has(item.field) ||
+      !['user_stated', 'model_inferred'].includes(item.provenance)
+    )
+      return false;
+    if (
+      item.field === 'area' &&
+      (item.provenance !== 'user_stated' || item.value.trim().length < 2 || item.value.length > 128)
+    )
+      return false;
     const max =
       item.field === 'scope'
         ? 2048
@@ -2316,7 +2336,12 @@ function validClientJourneyProposal(proposal: QuickFurnoClientJourneyProposalV1)
     seen.add(item.field);
   }
   for (const item of proposal.clears) {
-    if (seen.has(item.field)) return false;
+    if (
+      !(CLIENT_JOURNEY_PROPOSAL_FIELDS as readonly string[]).includes(item.field) ||
+      !isUserStated(item.provenance) ||
+      seen.has(item.field)
+    )
+      return false;
     seen.add(item.field);
   }
   return true;
@@ -2452,6 +2477,18 @@ export function createQuickFurnoWhatsAppReplyWriter(
       if (journeyProposal !== undefined) {
         if (proposal.actor !== 'RIYA' || !validClientJourneyProposal(journeyProposal)) {
           throw new QuickFurnoWhatsAppHttpError('invalid-input');
+        }
+        // Phase 4 consent carries only the confirmed summary; converted acknowledgments cannot edit.
+        if (journeyProposal.nextPhase === 'CONSENT' || journeyProposal.nextPhase === 'COMPLETE') {
+          if (
+            journeyProposal.name !== undefined ||
+            journeyProposal.sets.length !== 0 ||
+            journeyProposal.clears.length !== 0 ||
+            (journeyProposal.nextPhase === 'CONSENT' &&
+              (!journeyProposal.summaryConfirmed || proposal.body.length > 725))
+          ) {
+            throw new QuickFurnoWhatsAppHttpError('invalid-input');
+          }
         }
         const journeyJson = JSON.stringify(journeyProposal);
         const idempotencyKey = digestHex(

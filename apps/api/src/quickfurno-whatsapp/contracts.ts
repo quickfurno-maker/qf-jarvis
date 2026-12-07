@@ -135,6 +135,9 @@ export type QuickFurnoClientJourneyField =
   | 'timeline'
   | 'consultationPreference';
 
+/** Locality is a proposal-only field; the authoritative read remains properties[].area. */
+export type QuickFurnoClientJourneyProposalField = QuickFurnoClientJourneyField | 'area';
+
 export type QuickFurnoClientJourneyPhase =
   | 'INTRO'
   | 'NEED'
@@ -364,12 +367,12 @@ export interface QuickFurnoClientJourneyProposalV1 {
     readonly provenance: 'user_stated';
   };
   readonly sets: readonly {
-    readonly field: QuickFurnoClientJourneyField;
+    readonly field: QuickFurnoClientJourneyProposalField;
     readonly value: string;
     readonly provenance: 'user_stated' | 'model_inferred';
   }[];
   readonly clears: readonly {
-    readonly field: QuickFurnoClientJourneyField;
+    readonly field: QuickFurnoClientJourneyProposalField;
     readonly provenance: 'user_stated';
   }[];
 }

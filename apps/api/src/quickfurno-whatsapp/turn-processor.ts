@@ -73,6 +73,7 @@ export interface QuickFurnoWhatsAppTurnProcessorConfig {
   readonly replyWriter: QuickFurnoWhatsAppReplyWriter;
   /** Candidate-only: Core owns any authorized fallback via the same durable response slot. */
   readonly coreOwnsRiyaFallback?: boolean;
+  readonly riyaPhase4Consent?: boolean;
   /** Optional content-free observer. It grants no action authority and must never affect a turn. */
   readonly traceSink?: AgentFlowTraceSink;
   readonly traceClock?: () => string;
@@ -352,6 +353,7 @@ export function createQuickFurnoWhatsAppTurnProcessor(
     if (
       ref.turnPurpose !== 'lead_qualification' &&
       matchRequestWriter !== undefined &&
+      config.riyaPhase4Consent !== true &&
       'subjectType' in material &&
       material.assignedActor === 'RIYA' &&
       material.subjectType === 'client'

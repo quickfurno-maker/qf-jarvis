@@ -60,6 +60,8 @@ export interface QuickFurnoWhatsAppSpecialistRuntimeConfig {
   readonly jarvisRuntime: WhatsAppJarvisRuntime;
   /** Owner knowledge v1 requires Core-owned journey and live availability on every Riya turn. */
   readonly requireRiyaJourneyContext?: boolean;
+  /** Phase 4 is bound only to the unactivated owner-approved knowledge revision. */
+  readonly riyaPhase4Consent?: boolean;
   /** Optional CI-05 registry. Absence preserves the current no-opportunity production behavior. */
   readonly serviceBlueprintRegistry?: ServiceBlueprintRegistry;
   /**
@@ -251,6 +253,306 @@ function riyaConversationProposal(
   });
 }
 
+const AREA_QUESTION = 'Which locality is the property in? You can reply with just the locality.';
+const SUMMARY_CONFIRMATION =
+  /^(?:yes|yes,? (?:that(?:'|\u2019)s (?:right|correct)|correct)|correct|that(?:'|\u2019)s (?:right|correct)|all correct|confirmed|haan|ha|sahi hai|bilkul sahi)[.!]?$/iu;
+const DECLINE_LABEL = 'no, not now';
+const AGREE_LABEL = 'yes, i agree';
+
+function phase4BoundProposal(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  body: string,
+  nextPhase: NonNullable<QuickFurnoWhatsAppReplyProposal['clientJourneyProposal']>['nextPhase'],
+  summaryConfirmed: boolean,
+  area?: string,
+): QuickFurnoWhatsAppReplyProposal | null {
+  const journey = material.clientJourney;
+  if (journey === undefined) return null;
+  return Object.freeze({
+    actor: 'RIYA' as const,
+    proposalId:
+      'riya.phase4:' +
+      material.inboundMessageId +
+      ':' +
+      String(material.revision) +
+      ':' +
+      nextPhase,
+    boundRevision: material.revision,
+    body,
+    clientJourneyProposal: Object.freeze({
+      version: 1 as const,
+      profileId: journey.profileId,
+      profileRevision: journey.profileRevision,
+      requirementId: journey.activeRequirement.requirementId,
+      requirementRevision: journey.activeRequirement.revision,
+      nextPhase,
+      summaryConfirmed,
+      sets: Object.freeze(
+        area === undefined
+          ? []
+          : [{ field: 'area' as const, value: area, provenance: 'user_stated' as const }],
+      ),
+      clears: Object.freeze([]),
+    }),
+  });
+}
+
+function currentArea(material: QuickFurnoWhatsAppTurnMaterialV2): string | undefined {
+  const journey = material.clientJourney;
+  if (journey?.version !== 2) return undefined;
+  const properties = journey.properties.filter((p) => p.relation === 'current');
+  return properties.length === 1 ? properties[0]?.area : undefined;
+}
+
+// Do not introduce a locality catalogue or infer a locality from a sentence fragment.
+// Core validates the user's exact stated value against its own catalogue.
+function statedArea(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  context?: QuickFurnoWhatsAppConversationContextV1,
+): string | undefined {
+  if (
+    material.inbound.messageType !== 'text' ||
+    material.inbound.forwarded ||
+    material.inbound.frequentlyForwarded
+  )
+    return undefined;
+  const text = material.normalizedText?.trim() ?? '';
+  const explicit =
+    /^(?:(?:my )?(?:area|locality)\s*(?::|is)\s*|(?:my )?(?:property|home|flat|apartment) is in\s+)(.+?)[.]?$/iu.exec(
+      text,
+    )?.[1];
+  const lines = context?.text.trim().split('\n') ?? [];
+  const lastAssistant = [...lines].reverse().find((line) => line.startsWith('ASSISTANT: '));
+  const direct =
+    lastAssistant === 'ASSISTANT: ' + AREA_QUESTION &&
+    (lines.at(-1) === lastAssistant || lines.at(-1) === 'USER: ' + text)
+      ? text
+      : undefined;
+  const area = (explicit ?? direct)?.trim();
+  if (
+    area === undefined ||
+    area.length < 2 ||
+    area.length > 128 ||
+    !/^[\p{L}\p{M}][\p{L}\p{M}\p{N} .'-]*$/u.test(area) ||
+    /\b(?:yes|no|not|now|later|thanks|thank you|hello|hi|help|what|why|how|and|or|but|budget|timeline|lakh|month|week|please|agree|correct|same|there|unknown)\b/iu.test(
+      area,
+    )
+  )
+    return undefined;
+  return area;
+}
+
+function hasSummaryControlCharacter(value: string): boolean {
+  return Array.from(value).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127);
+}
+
+function phase4Summary(material: QuickFurnoWhatsAppTurnMaterialV2): string | null {
+  const j = material.clientJourney;
+  const a = material.coreAvailability;
+  if (j === undefined || a === undefined) return null;
+  const r = j.activeRequirement;
+  const area = currentArea(material);
+  const service = a.services.find((s) => s.ref === r.serviceInterest);
+  const city = a.cities.find((c) => c.ref === r.location);
+  const mapping = a.availability.find((row) => row.serviceRef === service?.ref);
+  if (
+    j.name === undefined ||
+    service === undefined ||
+    city === undefined ||
+    mapping === undefined ||
+    !(mapping.cityRefs === 'ALL' || mapping.cityRefs.includes(city.ref)) ||
+    area === undefined ||
+    area.length < 2 ||
+    r.propertyType === undefined ||
+    r.budget === undefined ||
+    r.timeline === undefined
+  )
+    return null;
+  const bhk = j.version === 2 ? j.properties.find((p) => p.relation === 'current')?.bhk : undefined;
+  const values = [
+    j.name,
+    service.displayName,
+    city.displayName,
+    area,
+    r.propertyType,
+    r.budget,
+    r.timeline,
+    ...(bhk === undefined ? [] : [bhk]),
+  ];
+  if (values.some((value) => value.trim().length === 0 || hasSummaryControlCharacter(value)))
+    return null;
+  const lines = [
+    'Your requirement:',
+    'Name: ' + j.name,
+    'Service: ' + service.displayName,
+    'Location: ' + area + ', ' + city.displayName,
+    'Property: ' +
+      r.propertyType +
+      (bhk === undefined || r.propertyType.includes(bhk) ? '' : ', ' + bhk),
+    'Budget: ' + r.budget,
+    'Preferred timeline: ' + r.timeline,
+  ];
+  if (r.scope !== undefined) {
+    if (hasSummaryControlCharacter(r.scope)) return null;
+    lines.push('Scope: ' + r.scope);
+  }
+  const body = lines.join('\n');
+  return body.length <= 725 ? body : null;
+}
+
+// undefined means the existing governed model may draft an ordinary discovery/FAQ reply.
+// null is an intentional refusal. Deterministic consent/held-lead turns never call the model.
+function phase4RiyaTurn(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  context?: QuickFurnoWhatsAppConversationContextV1,
+): QuickFurnoWhatsAppReplyProposal | null | undefined {
+  const j = material.clientJourney;
+  const m = material.clientMatchDecision;
+  if (
+    j?.version !== 2 ||
+    material.coreAvailability === undefined ||
+    m?.requirementId !== j.activeRequirement.requirementId ||
+    m.requirementRevision !== j.activeRequirement.revision ||
+    material.conversationState !== 'OPEN' ||
+    !material.jarvisAllowed ||
+    material.humanTakeover ||
+    material.aiPaused ||
+    material.cancelled ||
+    material.subjectStatus !== 'clear' ||
+    material.dataClass !== 'HOSTED_ALLOWED'
+  )
+    return null;
+  const r = j.activeRequirement;
+  const selection =
+    material.inbound.messageType === 'button_reply'
+      ? material.inbound.selection?.title?.trim().toLowerCase()
+      : undefined;
+  const text = material.normalizedText?.trim() ?? '';
+  if (r.status === 'converted') {
+    if (
+      r.phase !== 'COMPLETE' ||
+      m.state !== 'BLOCKED' ||
+      m.reasonCode !== 'LEAD_HELD_FOR_TESTING' ||
+      m.leadId === undefined ||
+      m.assignmentCount !== 0 ||
+      m.coreReady
+    )
+      return null;
+    return phase4BoundProposal(
+      material,
+      selection === AGREE_LABEL
+        ? 'Your request is registered. It is on hold for testing, so no professionals have been assigned.'
+        : 'Your registered request is on hold for testing. No professionals have been assigned.',
+      'COMPLETE',
+      r.summaryConfirmed,
+    );
+  }
+  if (r.status !== 'discovering' && r.status !== 'ready_for_lead') return null;
+  if (
+    (selection === DECLINE_LABEL || text.toLowerCase() === DECLINE_LABEL) &&
+    r.phase === 'SUMMARY' &&
+    m.state === 'LEAD_REQUIRED'
+  ) {
+    return phase4BoundProposal(
+      material,
+      'No problem. We can leave it here for now.',
+      'SUMMARY',
+      r.summaryConfirmed,
+    );
+  }
+  if (
+    r.phase === 'CONSENT' ||
+    selection === AGREE_LABEL ||
+    selection === DECLINE_LABEL ||
+    text.toLowerCase() === AGREE_LABEL
+  ) {
+    // Only Core can apply a consent button. Never treat its title, or typed agreement, as consent.
+    return Object.freeze({
+      actor: 'RIYA' as const,
+      proposalId: 'riya.phase4.wait:' + material.inboundMessageId,
+      boundRevision: material.revision,
+      body:
+        r.phase === 'CONSENT'
+          ? 'The choice is yours. Please use the consent buttons when you are ready.'
+          : 'I cannot confirm registration yet.',
+    });
+  }
+  if (
+    m.state === 'LEAD_REQUIRED' &&
+    r.phase === 'SUMMARY' &&
+    material.inbound.messageType === 'text' &&
+    !material.inbound.forwarded &&
+    !material.inbound.frequentlyForwarded &&
+    SUMMARY_CONFIRMATION.test(text)
+  ) {
+    const summary = phase4Summary(material);
+    return summary === null ? null : phase4BoundProposal(material, summary, 'CONSENT', true);
+  }
+  if (m.state === 'READY') return null; // Phase 5 is not enabled.
+  if (m.state === 'REQUIREMENT_INCOMPLETE' || m.state === 'LEAD_REQUIRED') {
+    const area = statedArea(material, context);
+    if (area !== undefined && area !== currentArea(material)) {
+      return phase4BoundProposal(
+        material,
+        m.missingFields.includes('propertyType')
+          ? 'Thanks. What type of property is it?'
+          : 'Thanks for sharing the locality.',
+        'LOCATION',
+        false,
+        area,
+      );
+    }
+    if (
+      m.state === 'REQUIREMENT_INCOMPLETE' &&
+      (r.phase === 'LOCATION' || r.phase === 'SUMMARY') &&
+      material.inbound.messageType === 'text' &&
+      !material.inbound.forwarded &&
+      !material.inbound.frequentlyForwarded &&
+      SUMMARY_CONFIRMATION.test(text)
+    ) {
+      const field = m.missingFields[0];
+      if (field === 'area') return phase4BoundProposal(material, AREA_QUESTION, 'LOCATION', false);
+      if (field === 'propertyType')
+        return phase4BoundProposal(
+          material,
+          'What type of property is it?',
+          'PROJECT_DETAILS',
+          false,
+        );
+      if (field === 'name')
+        return phase4BoundProposal(
+          material,
+          'May I have your name for the enquiry?',
+          'INTRO',
+          false,
+        );
+      if (field === 'serviceInterest')
+        return phase4BoundProposal(
+          material,
+          'What kind of home service do you need?',
+          'NEED',
+          false,
+        );
+      if (field === 'location')
+        return phase4BoundProposal(material, 'Which city is the property in?', 'LOCATION', false);
+      if (field === 'budget')
+        return phase4BoundProposal(
+          material,
+          'What budget are you comfortable with?',
+          'BUDGET_TIMELINE',
+          false,
+        );
+      if (field === 'timeline')
+        return phase4BoundProposal(
+          material,
+          'When would you like the work to start?',
+          'BUDGET_TIMELINE',
+          false,
+        );
+    }
+  }
+  return undefined;
+}
 function conversationProposal(
   material: QuickFurnoWhatsAppTurnMaterialV2,
   proposal:
@@ -367,8 +669,7 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         return null;
 
       if (expectedSubjectByActor[material.assignedActor] !== material.subjectType) return null;
-      if (material.dataClass !== 'HOSTED_ALLOWED' || material.normalizedText === undefined)
-        return null;
+      if (material.dataClass !== 'HOSTED_ALLOWED') return null;
 
       // Do not fall back to a stateless model draft when the new knowledge revision expects
       // live Core facts. The Core-owned response slot handles any authorized fallback once.
@@ -379,6 +680,12 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
       )
         return null;
 
+      if (config.riyaPhase4Consent === true && material.assignedActor === 'RIYA') {
+        const phase4 = phase4RiyaTurn(material, conversationContext);
+        if (phase4 !== undefined) return phase4;
+      }
+
+      if (material.normalizedText === undefined) return null;
       const recentConversationInput =
         material.assignedActor === 'RIYA' && material.clientJourney !== undefined
           ? material.normalizedText
@@ -466,7 +773,17 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
           'WHATSAPP',
           {},
         );
-        return riyaConversationProposal(material, continuity, result);
+        const draft = riyaConversationProposal(material, continuity, result);
+        if (config.riyaPhase4Consent !== true || draft === null) return draft;
+        // Ordinary governed drafts cannot authorize the button or modify a converted requirement.
+        const edit = draft.clientJourneyProposal;
+        if (
+          edit?.nextPhase === 'CONSENT' ||
+          edit?.nextPhase === 'COMPLETE' ||
+          (edit?.summaryConfirmed === true && !profile.activeRequirement.summaryConfirmed)
+        )
+          return null;
+        return draft;
       }
 
       const result = await runCustomerTurnWorkflow(

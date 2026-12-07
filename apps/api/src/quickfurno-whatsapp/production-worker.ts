@@ -867,6 +867,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         requireRiyaJourneyContext:
           config.knowledge.mode === 'HYBRID' &&
           config.knowledge.revision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+        riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       });
       const runtime: QuickFurnoWhatsAppSpecialistRuntime = Object.freeze({
         process(
@@ -950,6 +951,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         distinguishRiyaV4Conflicts: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       }),
       coreOwnsRiyaFallback: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       ...(traceObservation === undefined ? {} : { traceSink: traceObservation }),
     });
 
