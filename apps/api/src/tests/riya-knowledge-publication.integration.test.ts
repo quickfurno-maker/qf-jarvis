@@ -11,7 +11,11 @@ import { prepareAcceptedVendorFaq, findExactVendorFaq } from '../anisha-release/
  * Only test setup migrates/provisions; the production command runner never does.
  * Vectors and model evaluation are deterministic fixtures: no provider or Core calls.
  */
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { generateKeyPairSync } from 'node:crypto';
+import { createQuickFurnoWhatsAppProductionWorker } from '../quickfurno-whatsapp/production-worker.js';
+import type { QuickFurnoWhatsAppProductionWorkerConfig } from '../quickfurno-whatsapp/production-worker-config.js';
+import { createRiyaHybridWorkerPatch } from '../riya-release/worker-config.js';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -19,6 +23,8 @@ import {
   closeDatabasePool,
   createDatabaseConfig,
   createDatabasePool,
+  defaultMigrationsDirectory,
+  migrateWithPreflight,
   type DatabasePool,
 } from '@qf-jarvis/event-backbone';
 import { createHybridKnowledgeSearchRequest } from '@qf-jarvis/knowledge-index';
@@ -561,4 +567,152 @@ describe('Independent Anisha knowledge lifecycle (disposable DB, synthetic sourc
     },
     60_000,
   );
+});
+
+describe('Release B held-to-armed production worker regression', () => {
+  it('runs actual production composition with Riya HYBRID, no vendor support and only migrations through 0020', async () => {
+    // This suite is guarded before any connection by requireTestDatabaseUrl. All
+    // credential values, provider evidence and review records here are test-only.
+    await admin.query('DROP SCHEMA IF EXISTS qf_jarvis CASCADE');
+    const adminConfig = createDatabaseConfig({
+      connectionString: databaseUrl,
+      maxConnections: 1,
+      applicationName: 'qf-armed-worker-test-admin',
+      tls: { mode: 'disabled' },
+    });
+    await migrateWithPreflight(admin, adminConfig, defaultMigrationsDirectory(), {
+      throughVersion: 20,
+    });
+    expect(
+      (
+        await admin.query<{ version: number }>(
+          'SELECT version FROM qf_jarvis.schema_migration ORDER BY version DESC LIMIT 1',
+        )
+      ).rows,
+    ).toEqual([{ version: 20 }]);
+    expect(
+      (
+        await admin.query(
+          "SELECT attname FROM pg_catalog.pg_attribute WHERE attrelid='qf_jarvis.quickfurno_turn_spool'::regclass AND attname IN ('support_vendor_id','support_channel','support_deadline_at') AND NOT attisdropped",
+        )
+      ).rows,
+    ).toEqual([]);
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const writer = ports(ingestor);
+    const request = {
+      sourceHeadSha: fixture.acceptance.sourceHeadSha,
+      schemaChecksum,
+      artifact: fixture.corpus,
+      acceptance: fixture.acceptance,
+    };
+    await runRiyaKnowledgeCommand({ ...request, command: 'publish' }, writer);
+    await runRiyaKnowledgeCommand(
+      { ...request, command: 'activate', modelSeal: fixture.seal, expectedActiveRevision: 'NONE' },
+      writer,
+    );
+    const root = mkdtempSync(join(tmpdir(), 'qf-armed-worker-'));
+    const marker = join(root, 'DISABLE_MODEL');
+    const snapshotFile = join(root, 'worker.json');
+    const credential = join(root, 'fixture.key');
+    writeFileSync(marker, '');
+    writeFileSync(credential, 'synthetic-openai-test-credential-not-real');
+    const roleUrl = new URL(databaseUrl);
+    roleUrl.username = 'qf_jarvis_runtime';
+    roleUrl.password = testRolePassword;
+    const { privateKey } = generateKeyPairSync('ed25519');
+    const patch = createRiyaHybridWorkerPatch(fixture.acceptance.sourceHeadSha, fixture.corpus);
+    const config: QuickFurnoWhatsAppProductionWorkerConfig = {
+      schemaVersion: 1,
+      environment: 'production',
+      serviceId: 'qf-jarvis.whatsapp-worker',
+      revision: fixture.acceptance.sourceHeadSha,
+      deploymentMode: 'MULTI_REPLICA',
+      agentLanes: ['RIYA', 'ANISHA'],
+      anishaCoreContextMode: 'DISABLED',
+      anishaMemoryPurgeMode: 'DISABLED',
+      anishaMemory: { mode: 'DISABLED' },
+      modelProvider: {
+        mode: 'OPENAI_LUNA_SOL',
+        seal: fixture.seal,
+        credentialReference: 'fixture.openai',
+        credentialFile: credential,
+      },
+      database: createDatabaseConfig({
+        connectionString: roleUrl.toString(),
+        maxConnections: 2,
+        applicationName: 'qf-armed-worker-test-runtime',
+        tls: { mode: 'disabled' },
+      }),
+      quickfurno: {
+        baseUrl: 'https://core.example.invalid/',
+        keyId: 'fixture-signing',
+        privateKeyPem: privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(),
+        timeoutMs: 1000,
+      },
+      aosShadow: { mode: 'DISABLED' },
+      decisionIntelligence: { mode: 'DISABLED' },
+      knowledge: {
+        ...patch.knowledge,
+        embedding: {
+          ...patch.knowledge.embedding,
+          bearerToken: 'synthetic-embedding-test-not-real',
+        },
+      },
+      concurrency: {
+        globalMaxConcurrentTurns: 2,
+        maxConcurrentByAgent: { RIYA: 1, ANISHA: 1, AAROHI: 1 },
+        modelGateway: { maxConcurrent: 2, maxQueue: 2 },
+      },
+      turnStore: { mode: 'POSTGRES' },
+      killSwitchFile: marker,
+      operationalSnapshotFile: snapshotFile,
+      runtimeId: 'qfj.whatsapp.production.test',
+      policyRevision: 'policy.quickfurno.production.v1',
+      idlePollMs: 50,
+      staleProcessingMs: 300000,
+    };
+    const controller = new AbortController();
+    let worker: Awaited<ReturnType<typeof createQuickFurnoWhatsAppProductionWorker>> | undefined;
+    let run: Promise<void> | undefined;
+    try {
+      worker = await createQuickFurnoWhatsAppProductionWorker(config);
+      expect(worker.verifiedApprovalCount).toBe(6);
+      expect(JSON.parse(readFileSync(snapshotFile, 'utf8'))).toMatchObject({
+        state: 'DISABLED',
+        spool: { pending: 0, failed: 0 },
+      });
+      let settled = false;
+      let refusal: unknown;
+      run = worker.run(controller.signal).then(
+        () => {
+          settled = true;
+        },
+        (error: unknown) => {
+          settled = true;
+          refusal = error;
+        },
+      );
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      expect(settled).toBe(false);
+      unlinkSync(marker);
+      // Repeated actual scheduler polls, not just a held startup or a mocked claim.
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      if (refusal !== undefined)
+        throw refusal instanceof Error ? refusal : new Error('armed-worker-refused');
+      expect(settled).toBe(false);
+      expect(await worker.processOne()).toBe('idle');
+      expect(
+        (
+          await runtime.query<{ n: number }>(
+            'SELECT count(*)::int AS n FROM qf_jarvis.quickfurno_turn_spool',
+          )
+        ).rows,
+      ).toEqual([{ n: 0 }]);
+    } finally {
+      controller.abort();
+      await run;
+      await worker?.close();
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 });

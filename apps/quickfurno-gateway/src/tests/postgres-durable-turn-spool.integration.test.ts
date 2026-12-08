@@ -130,8 +130,89 @@ function runtime(): DatabasePool {
 }
 
 describe('Postgres durable turn spool', () => {
+  it('keeps migration 0020 legacy admissions and claims usable, and refuses premature vendor enablement', async () => {
+    await adminPool.query('DROP SCHEMA IF EXISTS qf_jarvis CASCADE');
+    try {
+      await migrateWithPreflight(adminPool, adminConfig, defaultMigrationsDirectory(), {
+        throughVersion: 20,
+      });
+      const spool = await createPostgresDurableTurnSpool(runtime());
+      expect(await spool.claimNext()).toBeNull();
+      const item = turn();
+      const acceptedAt = '2026-09-18T12:00:01.000Z';
+      expect((await spool.accept(item, acceptedAt)).outcome).toBe('accepted');
+      expect((await spool.accept(item, acceptedAt)).outcome).toBe('replay');
+      expect(await spool.claimNext()).toMatchObject({
+        inboundMessageId: item.inboundMessageId,
+        assignedActor: 'RIYA',
+      });
+      await spool.complete(item.inboundMessageId);
+      expect(await spool.claimNext()).toBeNull();
+      await expect(
+        createPostgresDurableTurnSpool(runtime(), { vendorSupportEnabled: true }),
+      ).rejects.toThrow('turn_spool_support_migration_required');
+      await adminPool.query(
+        'ALTER TABLE qf_jarvis.quickfurno_turn_spool ADD COLUMN support_vendor_id uuid',
+      );
+      await expect(createPostgresDurableTurnSpool(runtime())).rejects.toThrow(
+        'turn_spool_support_schema_invalid',
+      );
+      await adminPool.query(
+        'ALTER TABLE qf_jarvis.quickfurno_turn_spool DROP COLUMN support_vendor_id',
+      );
+    } finally {
+      await adminPool.query('DROP SCHEMA IF EXISTS qf_jarvis CASCADE');
+      await migrateWithPreflight(adminPool, adminConfig, defaultMigrationsDirectory());
+    }
+  });
+  it('with migration 0021 present but support off, does not admit, claim, recover or finalize support rows', async () => {
+    const enabled = await createPostgresDurableTurnSpool(runtime(), { vendorSupportEnabled: true });
+    const disabled = await createPostgresDurableTurnSpool(runtime());
+    const item = turn({
+      requestId: randomUUID(),
+      conversationId: randomUUID(),
+      inboundMessageId: randomUUID(),
+      assignedActor: 'ANISHA',
+      subjectType: 'vendor',
+      vendorSupport: {
+        vendorId: randomUUID(),
+        channel: 'VENDOR_DASHBOARD',
+        deadlineAt: '2026-09-18T12:00:20.000Z',
+      },
+    });
+    const acceptedAt = '2026-09-18T12:00:01.000Z';
+    expect((await disabled.accept(item, acceptedAt)).outcome).toBe('conflict');
+    expect((await enabled.accept(item, acceptedAt)).outcome).toBe('accepted');
+    const { vendorSupport: _discard, ...legacy } = item;
+    expect((await disabled.accept(legacy, acceptedAt)).outcome).toBe('conflict');
+    expect(await disabled.claimNext()).toBeNull();
+    const other = turn({
+      requestId: randomUUID(),
+      inboundMessageId: randomUUID(),
+      conversationId: randomUUID(),
+    });
+    expect((await disabled.accept(other, acceptedAt)).outcome).toBe('accepted');
+    expect(await disabled.claimNext()).toMatchObject({ inboundMessageId: other.inboundMessageId });
+    await disabled.complete(other.inboundMessageId);
+    expect(await enabled.claimNext()).toMatchObject({
+      inboundMessageId: item.inboundMessageId,
+      vendorSupport: item.vendorSupport,
+    });
+    await expect(disabled.complete(item.inboundMessageId)).rejects.toThrow(
+      'turn_spool_transition_invalid',
+    );
+    await expect(disabled.fail(item.inboundMessageId)).rejects.toThrow(
+      'turn_spool_transition_invalid',
+    );
+    await expect(disabled.release(item.inboundMessageId)).rejects.toThrow(
+      'turn_spool_transition_invalid',
+    );
+    expect(await disabled.recoverStale(1000, Date.now() + 60_000)).toBe(0);
+    await enabled.complete(item.inboundMessageId);
+  });
+
   it('persists support vendor and channel binding and serializes cross-channel turns', async () => {
-    const spool = createPostgresDurableTurnSpool(runtime());
+    const spool = await createPostgresDurableTurnSpool(runtime(), { vendorSupportEnabled: true });
     const a = turn({
       requestId: randomUUID(),
       inboundMessageId: randomUUID(),
@@ -172,7 +253,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('stores only opaque routing identity and converges replay/duplicate/conflict', async () => {
-    const spool = createPostgresDurableTurnSpool(runtime());
+    const spool = await createPostgresDurableTurnSpool(runtime());
     const accepted = await spool.accept(turn(), '2026-09-18T12:00:01.000Z');
     expect(accepted.outcome).toBe('accepted');
     expect((await spool.accept(turn(), '2026-09-18T12:00:02.000Z')).outcome).toBe('replay');
@@ -202,7 +283,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('lets exactly one concurrent worker claim one durable turn', async () => {
-    const spool = createPostgresDurableTurnSpool(runtime());
+    const spool = await createPostgresDurableTurnSpool(runtime());
     const item = turn({
       requestId: randomUUID(),
       inboundMessageId: randomUUID(),
@@ -218,7 +299,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('claims distinct pending turns atomically through separate runtime pools', async () => {
-    const producer = createPostgresDurableTurnSpool(runtime());
+    const producer = await createPostgresDurableTurnSpool(runtime());
     const poolA = createDatabasePool(
       createDatabaseConfig({
         connectionString: runtimeConnectionString(),
@@ -233,8 +314,8 @@ describe('Postgres durable turn spool', () => {
         applicationName: 'qf-turn-spool-worker-b',
       }),
     );
-    const spoolA = createPostgresDurableTurnSpool(poolA);
-    const spoolB = createPostgresDurableTurnSpool(poolB);
+    const spoolA = await createPostgresDurableTurnSpool(poolA);
+    const spoolB = await createPostgresDurableTurnSpool(poolB);
     try {
       const a = turn({
         requestId: randomUUID(),
@@ -266,7 +347,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('serializes one conversation across separate worker pools while unrelated replicas remain free', async () => {
-    const producer = createPostgresDurableTurnSpool(runtime());
+    const producer = await createPostgresDurableTurnSpool(runtime());
     const poolA = createDatabasePool(
       createDatabaseConfig({
         connectionString: runtimeConnectionString(),
@@ -281,8 +362,8 @@ describe('Postgres durable turn spool', () => {
         applicationName: 'qf-turn-spool-order-worker-b',
       }),
     );
-    const spoolA = createPostgresDurableTurnSpool(poolA);
-    const spoolB = createPostgresDurableTurnSpool(poolB);
+    const spoolA = await createPostgresDurableTurnSpool(poolA);
+    const spoolB = await createPostgresDurableTurnSpool(poolB);
     const conversationId = randomUUID();
     try {
       const first = turn({
@@ -321,7 +402,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('does not let a dedicated agent lane overtake an earlier turn for the same conversation', async () => {
-    const spool = createPostgresDurableTurnSpool(runtime());
+    const spool = await createPostgresDurableTurnSpool(runtime());
     const conversationId = randomUUID();
     const earlier = turn({
       requestId: randomUUID(),
@@ -367,7 +448,7 @@ describe('Postgres durable turn spool', () => {
       conversationId: randomUUID(),
     });
     try {
-      const beforeRestart = createPostgresDurableTurnSpool(firstPool);
+      const beforeRestart = await createPostgresDurableTurnSpool(firstPool);
       expect((await beforeRestart.accept(item, '2026-09-18T12:01:30.000Z')).outcome).toBe(
         'accepted',
       );
@@ -383,7 +464,7 @@ describe('Postgres durable turn spool', () => {
       }),
     );
     try {
-      const afterRestart = createPostgresDurableTurnSpool(secondPool);
+      const afterRestart = await createPostgresDurableTurnSpool(secondPool);
       expect((await afterRestart.claimNext())?.inboundMessageId).toBe(item.inboundMessageId);
       await afterRestart.complete(item.inboundMessageId);
     } finally {
@@ -392,7 +473,7 @@ describe('Postgres durable turn spool', () => {
   });
 
   it('releases and recovers stale claims without losing a turn', async () => {
-    const spool = createPostgresDurableTurnSpool(runtime());
+    const spool = await createPostgresDurableTurnSpool(runtime());
     const item = turn({
       requestId: randomUUID(),
       inboundMessageId: randomUUID(),

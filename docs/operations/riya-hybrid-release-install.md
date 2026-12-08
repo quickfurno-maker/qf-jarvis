@@ -25,6 +25,16 @@ The owner-review source is docs/operations/riya-owner-knowledge-v1.json. Review 
 
 This packet is ready for owner review and operator installation preparation. It does not contain fabricated owner ACCEPT, model review, a pre-approved live model seal or a live-test pass.
 
+## Mandatory spool compatibility check (Release B activation correction)
+
+**Migration 0021 is NOT required for Riya-only HYBRID activation** when the worker has no `vendorSupport` block and the gateway's `vendorSupportEnabled` is absent or false. The existing JARVIS event-backbone schema through 0020 must be intact. The corrected gateway and worker inspect the spool column shape before READY; they use the 0020-compatible query path when the three vendor-support columns are absent. A partially present or wrongly typed vendor-support shape refuses startup. No automatic migration or grants.
+
+**Migration 0021 IS required before starting either component with vendor support enabled**, including the worker's TICKET_ONLY mode. Follow the companion Anisha vendor-support guide, with the Core dashboard switch OFF, gateway admission OFF, worker held/stopped and outstanding support turns reconciled. Apply the existing signed 0021 migration with the authorized JARVIS migration procedure; verify the ledger/checksum, then restart both corrected components under hold so both detect the same schema. Do not apply it while the spool is serving. Separate vendor knowledge migration/activation is needed only for the vendor knowledge lane. No Core database migration is performed here.
+
+On schema 0021 with support OFF, the corrected spool refuses support admissions and excludes existing support turns from claims/recovery/finalization. Never run an earlier binary against pending support turns; drain or reconcile before rollback.
+
+After the explicit activation step, check for a new HEALTHY observation emitted after marker removal and stable worker liveness over at least two observation intervals (20 seconds), not just READY or Docker Running. A REFUSED line now includes only fixed stage/errorClass/errorCode fields; fatal cleanup has a five-second hard exit deadline and returns exit code 1. Re-establish the hold and use the existing rollback procedure if REFUSED appears, the process exits/restarts or observation freshness fails. Retain bounded diagnostics, not raw provider or database errors.
+
 ## 1. Verify the signed download before running packaged code
 
 Obtain the artifact named jarvis-published-<exact-merged-source-sha> from the successful Scale Container Supply Chain main-branch run. Use the exact run and SHA supplied in the release handover. On qf-jarvis only (200.141.10.108), as Claude's authorized operator:
@@ -389,4 +399,4 @@ sudo -n /usr/local/sbin/qfj-phase15-release restore-current-held DISABLED
 
 Reverify actual image refs, source/config/seal hashes, knowledge-disabled runtime posture, retained database pointer/corpus, mounts, READY and hold. Retain the new held-capable controller. Re-enabling the restored worker is a separate Claude decision with actual test/admission state reconciled.
 
-No database schema migrations, Docker pruning, historical certification deletion, AGNI changes, VOX/staging dependency removal, retired-server actions or Core code deployment are part of this release.
+No database schema migration is required for the Riya-only reuse/activation path with vendor support OFF. Migration 0021 and the separate vendor knowledge migration are explicit opt-in Anisha prerequisites as described in the companion guides. No Docker pruning, historical certification deletion, AGNI changes, VOX/staging dependency removal, retired-server actions or Core code deployment are part of this release.

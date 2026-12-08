@@ -38,6 +38,7 @@ if (configPath === undefined || !isAbsolute(configPath)) {
   throw new Error('gateway_config_missing');
 }
 
+const config = loadGatewayConfig(configPath);
 const turnStoreMode = process.env[TURN_STORE_ENV] ?? 'FILE';
 let databasePool: DatabasePool | undefined;
 let turnSpool: DurableTurnSpool;
@@ -49,7 +50,14 @@ if (turnStoreMode === 'POSTGRES') {
   }
   const databaseConfig = loadGatewayDatabaseConfig(databaseConfigPath);
   databasePool = createDatabasePool(databaseConfig);
-  turnSpool = createPostgresDurableTurnSpool(databasePool);
+  try {
+    turnSpool = await createPostgresDurableTurnSpool(databasePool, {
+      vendorSupportEnabled: config.vendorSupportEnabled === true,
+    });
+  } catch (error) {
+    await closeDatabasePool(databasePool);
+    throw error;
+  }
 } else if (turnStoreMode === 'FILE') {
   const spoolPath = process.env[TURN_SPOOL_ENV];
   if (spoolPath === undefined || !isAbsolute(spoolPath)) {
@@ -60,7 +68,6 @@ if (turnStoreMode === 'POSTGRES') {
   throw new Error('gateway_turn_store_invalid');
 }
 
-const config = loadGatewayConfig(configPath);
 if (config.vendorSupportEnabled === true && turnStoreMode !== 'POSTGRES') {
   throw new Error('vendor_support_postgres_required');
 }

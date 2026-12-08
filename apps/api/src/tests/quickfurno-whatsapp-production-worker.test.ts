@@ -691,7 +691,7 @@ describe('QuickFurno WhatsApp production worker containment', () => {
     const seal = worker.indexOf('bindJf5cSealForProduction');
     const credential = worker.indexOf('credentialBinding.resolver.resolve');
     const database = worker.indexOf('createDatabasePool(config.database)');
-    const postgresSpool = worker.indexOf('createPostgresDurableTurnSpool(pool)');
+    const postgresSpool = worker.indexOf('createPostgresDurableTurnSpool(pool,');
     const fileSpool = worker.indexOf('createFileDurableTurnSpool(config.turnStore.directory)');
     expect(seal).toBeGreaterThanOrEqual(0);
     expect(seal).toBeLessThan(credential);
@@ -708,7 +708,9 @@ describe('QuickFurno WhatsApp production worker containment', () => {
     expect(bin).not.toContain('console.error');
     expect(bin).not.toContain('String(error)');
     expect(bin).not.toContain('error.message');
-    expect(bin).toContain('qfj-whatsapp-worker REFUSED');
+    expect(bin).toContain('workerRefusalLine(stage, failure)');
+    expect(bin).toContain('finishRefusedWorker');
+    expect(bin).toContain('process.exit(1)');
     expect(bin).toContain("argv[2] === '--enable-aos-shadow'");
     expect(bin).toContain('enableCanonicalAosShadow');
     expect(bin).toContain('aosShadow=${config.aosShadow.mode}');
