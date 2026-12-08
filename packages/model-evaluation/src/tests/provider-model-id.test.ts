@@ -423,6 +423,8 @@ describe('public API and repository invariants', () => {
       '89354da09dc79313556b4b673f97444bac86b248184b045bb9b36cec9d60a6ad',
     '0020_scale_phase14_trace_context.sql':
       'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
+    '0021_vendor_support_turn_binding.sql':
+      '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
   };
 
   it('(11, 12) migrations 0001-0012 are byte-identical and 0013 is absent', () => {
@@ -441,7 +443,7 @@ describe('public API and repository invariants', () => {
       ).toBe(hash);
     }
     // SCALE-P09 authorizes exactly 0018; exact-set equality and byte hashes remain the lock.
-    expect(sql.at(-1)).toBe('0020_scale_phase14_trace_context.sql');
+    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
   });
 
   it('(13) the event-backbone root API lock remains 39', () => {

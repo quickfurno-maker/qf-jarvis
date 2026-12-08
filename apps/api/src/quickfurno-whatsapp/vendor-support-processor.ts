@@ -1,0 +1,331 @@
+import {
+  NO_REPLY_CODES,
+  SUPPORT_TOPICS,
+  type NoReplyCode,
+  type SupportAction,
+  type SupportMaterial,
+  type SupportRead,
+  type SupportReply,
+  type TurnBinding,
+} from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import {
+  closedCoreNoReply,
+  supportStableId,
+  vendorSupportTurnKey,
+  type VendorSupportCore,
+} from './vendor-support-core.js';
+
+type Topic = (typeof SUPPORT_TOPICS)[number];
+type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
+type ApprovedAnswer = { readonly text: string; readonly citations: readonly string[] };
+/** Must serve only verified VENDOR/VENDOR_RESPONSE records for this exact sealed revision.
+ * A miss or uncertain relevance is null, not an ungrounded model answer.
+ */
+export interface VendorSupportKnowledge {
+  answer(material: SupportMaterial, signal: AbortSignal): Promise<ApprovedAnswer | null>;
+}
+export interface SupportTurnRef {
+  readonly binding: TurnBinding;
+  readonly deadlineAt: string;
+}
+export interface SupportNoReplyDiagnostic {
+  readonly actor: 'ANISHA';
+  readonly channel: TurnBinding['channel'];
+  readonly reasonCode: NoReplyCode;
+}
+export type SupportTurnOutcome =
+  'completed-queued' | 'completed-no-reply' | 'failed-indeterminate' | 'retryable';
+export interface SupportProcessorConfig {
+  readonly core: VendorSupportCore;
+  readonly clock: () => number;
+  readonly knowledge?: VendorSupportKnowledge;
+  readonly onCompletedNoReply?: (diagnostic: SupportNoReplyDiagnostic) => void;
+}
+function report(config: SupportProcessorConfig, binding: TurnBinding, reason: NoReplyCode): void {
+  if (!NO_REPLY_CODES.includes(reason)) return;
+  try {
+    config.onCompletedNoReply?.({ actor: 'ANISHA', channel: binding.channel, reasonCode: reason });
+  } catch {
+    /* powerless */
+  }
+}
+function authorityRefusal(material: SupportMaterial): NoReplyCode | null {
+  const a = material.authority;
+  if (a.humanTakeover || a.conversationState === 'HUMAN') return 'HUMAN_TAKEOVER';
+  if (a.aiPaused || a.conversationState === 'PAUSED') return 'AI_PAUSED';
+  if (a.subjectStatus !== 'clear') return 'SUBJECT_BLOCKED';
+  if (!a.vendorEligible) return 'VENDOR_INELIGIBLE';
+  if (!a.channelDeliveryEligible) return 'DELIVERY_INELIGIBLE';
+  if (!a.jarvisAllowed || a.conversationState !== 'OPEN') return 'CHANNEL_DISABLED';
+  if (a.dataClass !== 'HOSTED_ALLOWED') return 'DATA_CLASS_REFUSED';
+  return null;
+}
+const topicSignals: readonly [Topic, RegExp][] = [
+  [
+    'PAYMENT_CREDITS',
+    /\b(?:pay(?:ment|ments|ing|id)?|paid|credit(?:s)?|refund(?:s|ed)?|recharge|wallet|balance|money|package|pack|paisa|paise|rupay[ae]?)\b|पेमेंट|क्रेडिट|रिफंड|पैसे|पैसा|रिचार्ज|बैलेंस/iu,
+  ],
+  [
+    'BAD_LEAD',
+    /\b(?:lead(?:s)?|assignment(?:s)?|fake|wrong number|not responding|bad lead|bekar lead|farzi)\b|लीड|गलत नंबर|फर्जी/iu,
+  ],
+  [
+    'PROFILE_VERIFICATION',
+    /\b(?:profile|verify|verification|verified|kyc|aadhaar|aadhar|document(?:s)?|approval|approved|registration|register|pending|location verification)\b|प्रोफाइल|वेरिफिकेशन|आधार|दस्तावेज|रजिस्ट्रेशन/iu,
+  ],
+  [
+    'TECHNICAL_PROBLEM',
+    /\b(?:error|bug|technical|not working|login|crash|loading|otp|password|dashboard|app|website)\b|लॉगिन|तकनीकी|ओटीपी|पासवर्ड/iu,
+  ],
+];
+const complaint =
+  /\b(?:complaint|complain|unhappy|fraud|scam|cheat(?:ed)?|issue|problem|angry|unfair|help me|shikayat)\b|शिकायत|परेशानी|धोखा/iu;
+const human =
+  /\b(?:human|real person|staff|agent|manager|talk to someone|call me|insaan|aadmi)\b|इंसान|व्यक्ति|स्टाफ/iu;
+function topicFor(text: string): Topic | null {
+  return (
+    topicSignals.find(([, re]) => re.test(text))?.[0] ?? (complaint.test(text) ? 'OTHER' : null)
+  );
+}
+const topicDescription: Readonly<Record<Topic, string>> = {
+  PAYMENT_CREDITS: 'payments or credits',
+  BAD_LEAD: 'a lead assignment',
+  PROFILE_VERIFICATION: 'profile or verification',
+  TECHNICAL_PROBLEM: 'a technical problem',
+  OTHER: 'a support question',
+};
+function vendorReadableSummary(topic: Topic, text: string): string {
+  // This is displayed to the vendor, not an internal agent note. Redact likely contact/credential
+  // strings. Never include history, raw Core data, prompt, or account identifiers from another party.
+  const safe = text
+    .replace(/\b(?:https?:\/\/|www\.)\S+/giu, '[link removed]')
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/giu, '[email removed]')
+    .replace(
+      /\b(?:password|passcode|otp|token|secret|api.?key)\s*[:=]?\s*\S+/giu,
+      '[credential removed]',
+    )
+    .replace(/(?:\+?\d[\d .()-]{7,}\d)/gu, '[number removed]')
+    .replace(/[\u0000-\u001f\u007f]+/gu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+    .slice(0, 800);
+  const prefix = 'You asked for help with ' + topicDescription[topic] + '.';
+  return safe ? prefix + ' Your message: ' + safe : prefix;
+}
+function exactLinkedRecord(text: string, read: SupportRead | null): TicketAction['link'] {
+  if (read === null) return undefined;
+  if (read.data.readType === 'READ_RECENT_LEADS') {
+    const found = read.data.items.filter((item) =>
+      text.toLowerCase().includes(item.assignmentId.toLowerCase()),
+    );
+    return found.length === 1 && found[0] !== undefined
+      ? { kind: 'LEAD', id: found[0].assignmentId }
+      : undefined;
+  }
+  if (read.data.readType === 'READ_RECENT_PAYMENTS') {
+    const found = read.data.items.filter((item) =>
+      text.toLowerCase().includes(item.orderId.toLowerCase()),
+    );
+    return found.length === 1 && found[0] !== undefined
+      ? { kind: 'PAYMENT', id: found[0].orderId }
+      : undefined;
+  }
+  return undefined;
+}
+async function plan(
+  config: SupportProcessorConfig,
+  material: SupportMaterial,
+  binding: TurnBinding,
+  deadline: number,
+  key: string,
+): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
+  const text = material.inbound.normalizedText;
+  const selectedTopic = topicFor(text);
+  const asksHuman = human.test(text);
+  // An unambiguous informational lookup uses a fresh, signed vendor-specific Core receipt.
+  if (
+    !asksHuman &&
+    !complaint.test(text) &&
+    /^(?:please )?(?:(?:show|list|view|check)(?: me)? (?:my )?(?:recent|latest|assigned) leads|(?:my )?(?:recent|latest|assigned) leads)[.!?]?$/iu.test(
+      text.trim(),
+    )
+  ) {
+    try {
+      const read = await config.core.read(binding, deadline - 3500, 'READ_RECENT_LEADS');
+      if (read.data.readType === 'READ_RECENT_LEADS') {
+        const lines = read.data.items
+          .slice(0, 10)
+          .map((item) =>
+            [
+              item.service,
+              item.area,
+              item.assignedAt.slice(0, 10),
+              item.vendorStage,
+              item.reported ? 'reported' : undefined,
+            ]
+              .filter((v) => v !== null && v !== undefined)
+              .join(' | '),
+          );
+        const answer =
+          lines.length === 0
+            ? 'No recent lead assignments were returned by QuickFurno.'
+            : 'Your recent lead assignments:\n' + lines.join('\n');
+        if (answer.length <= 3072)
+          return {
+            actions: [],
+            reply: {
+              kind: 'TEXT',
+              text: answer,
+              citations: [],
+              readReceiptIds: [read.readReceiptId],
+            },
+          };
+      }
+    } catch {
+      /* No unsupported claim; continue to support ticket. */
+    }
+  }
+  if (selectedTopic === null && !asksHuman && config.knowledge !== undefined) {
+    const remaining = deadline - config.clock() - 3500;
+    if (remaining > 0) {
+      let answer: ApprovedAnswer | null = null;
+      try {
+        answer = await config.knowledge.answer(material, AbortSignal.timeout(remaining));
+      } catch {
+        /* no unverified answer */
+      }
+      if (
+        answer !== null &&
+        answer.text.trim().length > 0 &&
+        answer.text.length <= 3072 &&
+        answer.citations.length > 0 &&
+        answer.citations.length <= 8
+      ) {
+        return {
+          actions: [],
+          reply: {
+            kind: 'TEXT',
+            text: answer.text,
+            citations: [...answer.citations],
+            readReceiptIds: [],
+          },
+        };
+      }
+    }
+  }
+  // Money, leads, verification, complaints and uncertainty take the ticket path, never model speculation.
+  const topic = selectedTopic ?? 'OTHER';
+  let read: SupportRead | null = null;
+  const linkCandidate = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/iu.test(text);
+  const readDeadline = deadline - 3500;
+  if (config.clock() < readDeadline) {
+    try {
+      if (topic === 'BAD_LEAD' && linkCandidate)
+        read = await config.core.read(binding, readDeadline, 'READ_RECENT_LEADS', { limit: 25 });
+      else if (topic === 'PAYMENT_CREDITS' && linkCandidate)
+        read = await config.core.read(binding, readDeadline, 'READ_RECENT_PAYMENTS', { limit: 25 });
+      else if (
+        topic === 'PAYMENT_CREDITS' &&
+        /\b(?:credit|credits|balance|wallet)\b|क्रेडिट|बैलेंस/iu.test(text)
+      )
+        read = await config.core.read(binding, readDeadline, 'READ_VENDOR_CREDITS');
+    } catch {
+      /* ticket without unverified link or facts */
+    }
+  }
+  const link = exactLinkedRecord(text, read);
+  const actions: SupportAction[] = [
+    {
+      kind: 'OPEN_SUPPORT_TICKET',
+      actionId: supportStableId(key, 'ticket'),
+      topic,
+      summary: vendorReadableSummary(topic, text),
+      ...(link === undefined ? {} : { link }),
+    },
+  ];
+  if (asksHuman)
+    actions.push({
+      kind: 'HANDOVER_TO_HUMAN',
+      actionId: supportStableId(key, 'handover'),
+      reason: 'VENDOR_REQUEST',
+    });
+  return { actions, reply: { kind: 'SUPPORT_TICKET_RECEIPT' } };
+}
+export function createVendorSupportProcessor(config: SupportProcessorConfig) {
+  return Object.freeze({
+    async process(
+      ref: SupportTurnRef,
+      observe?: (diagnostic: SupportNoReplyDiagnostic) => void,
+    ): Promise<SupportTurnOutcome> {
+      const { binding } = ref;
+      const deadline = Date.parse(ref.deadlineAt);
+      const key = vendorSupportTurnKey(binding);
+      // First reconcile Core's durable slot on every claim, including crash recovery. A PENDING
+      // result never causes another inference or action proposal.
+      let previous: Awaited<ReturnType<VendorSupportCore['result']>>;
+      try {
+        previous = await config.core.result(binding, config.clock() + 2500, key);
+      } catch {
+        return 'retryable';
+      }
+      const complete = (
+        delivery: Awaited<ReturnType<VendorSupportCore['commit']>>['delivery'],
+      ): SupportTurnOutcome => {
+        if (delivery.kind === 'NO_REPLY') {
+          report(config, binding, delivery.reasonCode);
+          try {
+            observe?.({
+              actor: 'ANISHA',
+              channel: binding.channel,
+              reasonCode: delivery.reasonCode,
+            });
+          } catch {
+            /* diagnostics are non-authoritative */
+          }
+          return 'completed-no-reply';
+        }
+        return 'completed-queued';
+      };
+      if (previous.outcome === 'COMMITTED') return complete(previous.result.delivery);
+      if (previous.outcome === 'PENDING') return 'retryable';
+      if (previous.outcome === 'REJECTED') return 'failed-indeterminate';
+      let prepared: { actions: SupportAction[]; reply: SupportReply };
+      if (!Number.isFinite(deadline) || config.clock() >= deadline - 2500) {
+        prepared = { actions: [], reply: { kind: 'NONE', reasonCode: 'DEADLINE_EXCEEDED' } };
+      } else {
+        try {
+          const material = await config.core.material(binding, deadline - 2500);
+          const refused = authorityRefusal(material);
+          prepared =
+            refused === null
+              ? await plan(config, material, binding, deadline, key)
+              : { actions: [], reply: { kind: 'NONE', reasonCode: refused } };
+        } catch (error) {
+          prepared = { actions: [], reply: { kind: 'NONE', reasonCode: closedCoreNoReply(error) } };
+        }
+      }
+      if (config.clock() >= deadline - 250 && prepared.reply.kind !== 'NONE') {
+        prepared = { actions: [], reply: { kind: 'NONE', reasonCode: 'DEADLINE_EXCEEDED' } };
+      }
+      const proposal = {
+        proposalId: supportStableId(key, 'proposal'),
+        idempotencyKey: key,
+        ...prepared,
+      };
+      const commitDeadline = prepared.reply.kind === 'NONE' ? config.clock() + 2500 : deadline;
+      try {
+        return complete((await config.core.commit(binding, commitDeadline, proposal)).delivery);
+      } catch {
+        // A commit might have succeeded despite the lost/invalid response. Do not regenerate or
+        // resubmit different content. Reconcile once; the scheduler can explicitly fail unresolved.
+        try {
+          const resolved = await config.core.result(binding, config.clock() + 2500, key);
+          if (resolved.outcome === 'COMMITTED') return complete(resolved.result.delivery);
+        } catch {
+          /* no success claim */
+        }
+        return 'failed-indeterminate';
+      }
+    },
+  });
+}

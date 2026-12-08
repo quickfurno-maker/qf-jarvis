@@ -1,0 +1,260 @@
+import { describe, expect, it, vi } from 'vitest';
+import type {
+  SupportMaterial,
+  SupportCommitResult,
+  SupportRead,
+  TurnBinding,
+} from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import { createVendorSupportProcessor } from '../quickfurno-whatsapp/vendor-support-processor.js';
+import {
+  VendorSupportCoreError,
+  vendorSupportTurnKey,
+  type VendorSupportCore,
+} from '../quickfurno-whatsapp/vendor-support-core.js';
+
+const now = Date.parse('2026-12-08T10:00:00.000Z');
+const vendor = '11111111-1111-4111-8111-111111111111';
+const conversation = '22222222-2222-4222-8222-222222222222';
+const inbound = '33333333-3333-4333-8333-333333333333';
+const assignment = '44444444-4444-4444-8444-444444444444';
+const receipt = '55555555-5555-4555-8555-555555555555';
+const issuedAt = new Date(now).toISOString();
+function fixture(channel: TurnBinding['channel'], text = 'Hello') {
+  const binding: TurnBinding = {
+    tenantId: 'quickfurno',
+    actor: 'ANISHA',
+    vendorId: vendor,
+    conversationId: conversation,
+    inboundMessageId: inbound,
+    channel,
+    expectedRevision: 4,
+  };
+  const material: SupportMaterial = {
+    ...binding,
+    protocol: 'qfj.vendor-support',
+    version: 1,
+    requestId: receipt,
+    issuedAt,
+    caller: 'quickfurno-core',
+    audience: 'qf-jarvis',
+    outcome: 'OK',
+    revision: 4,
+    authority: {
+      humanTakeover: false,
+      jarvisAllowed: true,
+      aiPaused: false,
+      conversationState: 'OPEN',
+      subjectStatus: 'clear',
+      dataClass: 'HOSTED_ALLOWED',
+      channelDeliveryEligible: true,
+      vendorEligible: true,
+    },
+    inbound: { messageType: 'TEXT', normalizedText: text, receivedAt: issuedAt },
+    history: [
+      {
+        role: 'VENDOR',
+        channel: channel === 'WHATSAPP' ? 'VENDOR_DASHBOARD' : 'WHATSAPP',
+        text: 'Earlier question',
+        occurredAt: issuedAt,
+      },
+    ],
+  };
+  const read: SupportRead = {
+    ...binding,
+    protocol: 'qfj.vendor-support',
+    version: 1,
+    requestId: receipt,
+    issuedAt,
+    caller: 'quickfurno-core',
+    audience: 'qf-jarvis',
+    outcome: 'OK',
+    revision: 4,
+    readReceiptId: receipt,
+    observedAt: issuedAt,
+    data: {
+      readType: 'READ_RECENT_LEADS',
+      items: [
+        {
+          assignmentId: assignment,
+          service: 'Kitchen',
+          area: 'Baner',
+          assignedAt: issuedAt,
+          vendorStage: 'assigned',
+          reported: false,
+        },
+      ],
+      nextCursor: null,
+    },
+  };
+  const readFn = vi.fn<VendorSupportCore['read']>().mockResolvedValue(read);
+  const materialFn = vi.fn<VendorSupportCore['material']>().mockResolvedValue(material);
+  const resultFn = vi.fn<VendorSupportCore['result']>().mockResolvedValue({ outcome: 'NOT_FOUND' });
+  const commitFn = vi
+    .fn<VendorSupportCore['commit']>()
+    .mockImplementation(async (_binding, _deadline, proposal) => {
+      const result: SupportCommitResult = {
+        idempotencyKey: proposal.idempotencyKey,
+        resultingRevision: 5,
+        actionReceipts: [],
+        delivery:
+          proposal.reply.kind === 'NONE'
+            ? { kind: 'NO_REPLY', reasonCode: proposal.reply.reasonCode }
+            : { kind: 'QUEUED', channel, replyId: receipt },
+      };
+      return result;
+    });
+  const core: VendorSupportCore = {
+    read: readFn,
+    material: materialFn,
+    result: resultFn,
+    commit: commitFn,
+  };
+  const answer = vi
+    .fn()
+    .mockResolvedValue({ text: 'Approved Help Centre answer.', citations: ['anisha.faq.test'] });
+  const noReply = vi.fn();
+  const processor = createVendorSupportProcessor({
+    core,
+    clock: () => now,
+    knowledge: { answer },
+    onCompletedNoReply: noReply,
+  });
+  return {
+    binding,
+    material,
+    readFn,
+    materialFn,
+    resultFn,
+    commitFn,
+    answer,
+    noReply,
+    processor,
+    ref: { binding, deadlineAt: new Date(now + 20_000).toISOString() },
+  };
+}
+describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)('vendor support %s', (channel) => {
+  it('returns grounded text on the original channel with no action', async () => {
+    const f = fixture(channel);
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.answer).toHaveBeenCalledOnce();
+    expect(f.commitFn.mock.calls[0]?.[0]).toEqual(f.binding);
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
+      idempotencyKey: vendorSupportTurnKey(f.binding),
+      actions: [],
+      reply: { kind: 'TEXT', citations: ['anisha.faq.test'] },
+    });
+  });
+  it('does not infer or execute actions during human takeover', async () => {
+    const f = fixture(channel, 'Refund my money');
+    f.material.authority.humanTakeover = true;
+    expect(await f.processor.process(f.ref)).toBe('completed-no-reply');
+    expect(f.answer).not.toHaveBeenCalled();
+    expect(f.readFn).not.toHaveBeenCalled();
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
+      actions: [],
+      reply: { kind: 'NONE', reasonCode: 'HUMAN_TAKEOVER' },
+    });
+    expect(f.noReply).toHaveBeenCalledWith({
+      actor: 'ANISHA',
+      channel,
+      reasonCode: 'HUMAN_TAKEOVER',
+    });
+  });
+  it('sends no reply when channel delivery is disabled', async () => {
+    const f = fixture(channel);
+    f.material.authority.channelDeliveryEligible = false;
+    expect(await f.processor.process(f.ref)).toBe('completed-no-reply');
+    expect(f.answer).not.toHaveBeenCalled();
+    expect(f.commitFn.mock.calls[0]?.[2].reply).toEqual({
+      kind: 'NONE',
+      reasonCode: 'DELIVERY_INELIGIBLE',
+    });
+  });
+  it('opens ticket for refunds without using model knowledge', async () => {
+    const f = fixture(channel, 'Refund my payment');
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.answer).not.toHaveBeenCalled();
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
+      actions: [{ kind: 'OPEN_SUPPORT_TICKET', topic: 'PAYMENT_CREDITS' }],
+      reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
+    });
+  });
+  it('links only a returned assignment id, not a raw lead id', async () => {
+    const f = fixture(channel, 'Bad lead ' + assignment);
+    await f.processor.process(f.ref);
+    expect(f.readFn).toHaveBeenCalledWith(f.binding, expect.any(Number), 'READ_RECENT_LEADS', {
+      limit: 25,
+    });
+    expect(f.commitFn.mock.calls[0]?.[2].actions[0]).toMatchObject({
+      link: { kind: 'LEAD', id: assignment },
+    });
+  });
+  it('does not attach an unowned link', async () => {
+    const f = fixture(channel, 'Bad lead aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+    await f.processor.process(f.ref);
+    expect(f.commitFn.mock.calls[0]?.[2].actions[0]).not.toHaveProperty('link');
+  });
+  it('ticket and takeover are distinct proposals', async () => {
+    const f = fixture(channel, 'I need a human to help me');
+    await f.processor.process(f.ref);
+    expect(f.commitFn.mock.calls[0]?.[2].actions.map((a) => a.kind)).toEqual([
+      'OPEN_SUPPORT_TICKET',
+      'HANDOVER_TO_HUMAN',
+    ]);
+  });
+  it('uncertain knowledge becomes a ticket', async () => {
+    const f = fixture(channel);
+    f.answer.mockResolvedValue(null);
+    await f.processor.process(f.ref);
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
+      actions: [{ kind: 'OPEN_SUPPORT_TICKET', topic: 'OTHER' }],
+      reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
+    });
+  });
+  it('reconciles an uncertain commit without generating or committing twice', async () => {
+    const f = fixture(channel, 'Refund my money');
+    f.commitFn.mockRejectedValue(new Error('lost response'));
+    f.resultFn.mockResolvedValueOnce({ outcome: 'NOT_FOUND' }).mockResolvedValueOnce({
+      outcome: 'COMMITTED',
+      result: {
+        idempotencyKey: vendorSupportTurnKey(f.binding),
+        resultingRevision: 5,
+        actionReceipts: [],
+        delivery: { kind: 'QUEUED', channel, replyId: receipt },
+      },
+    });
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.commitFn).toHaveBeenCalledOnce();
+    expect(f.resultFn).toHaveBeenCalledTimes(2);
+  });
+  it('rate limited material is terminal before inference', async () => {
+    const f = fixture(channel);
+    f.materialFn.mockRejectedValue(new VendorSupportCoreError('RATE_LIMITED', true));
+    expect(await f.processor.process(f.ref)).toBe('completed-no-reply');
+    expect(f.answer).not.toHaveBeenCalled();
+    expect(f.noReply).toHaveBeenCalledWith({
+      actor: 'ANISHA',
+      channel,
+      reasonCode: 'RATE_LIMITED',
+    });
+  });
+  it('an already-pending Core commit does not run inference or another commit', async () => {
+    const f = fixture(channel);
+    f.resultFn.mockResolvedValue({ outcome: 'PENDING' });
+    expect(await f.processor.process(f.ref)).toBe('retryable');
+    expect(f.answer).not.toHaveBeenCalled();
+    expect(f.commitFn).not.toHaveBeenCalled();
+  });
+  it('expired turn records a no-reply rather than calling the model', async () => {
+    const f = fixture(channel);
+    expect(await f.processor.process({ ...f.ref, deadlineAt: issuedAt })).toBe(
+      'completed-no-reply',
+    );
+    expect(f.materialFn).not.toHaveBeenCalled();
+    expect(f.noReply).toHaveBeenCalledWith({
+      actor: 'ANISHA',
+      channel,
+      reasonCode: 'DEADLINE_EXCEEDED',
+    });
+  });
+});

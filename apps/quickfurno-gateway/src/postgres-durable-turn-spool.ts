@@ -9,6 +9,7 @@ import type {
   TurnAcceptResult,
 } from './durable-turn-spool.js';
 import type { WhatsAppTurnV1 } from './whatsapp-turn-protocol.js';
+import { supportAdmissionSchema } from './vendor-support-contract.js';
 
 interface TurnRow {
   readonly request_id: string | null;
@@ -23,6 +24,9 @@ interface TurnRow {
   readonly turn_purpose: 'lead_qualification' | null;
   readonly qualification_request_id: string | null;
   readonly accepted_at: Date | string;
+  readonly support_vendor_id: string | null;
+  readonly support_channel: string | null;
+  readonly support_deadline_at: Date | string | null;
 }
 
 const TABLE = 'qf_jarvis.quickfurno_turn_spool';
@@ -39,7 +43,7 @@ const RETURNING = `
   subject_type,
   turn_purpose,
   qualification_request_id,
-  accepted_at
+  accepted_at, support_vendor_id, support_channel, support_deadline_at
 `;
 
 const RETURNING_TURN = `
@@ -54,7 +58,7 @@ const RETURNING_TURN = `
   turn.subject_type,
   turn.turn_purpose,
   turn.qualification_request_id,
-  turn.accepted_at
+  turn.accepted_at, turn.support_vendor_id, turn.support_channel, turn.support_deadline_at
 `;
 
 function instant(value: Date | string): string {
@@ -67,6 +71,14 @@ function record(row: TurnRow): DurableTurnRecordV1 {
       ? row.conversation_revision
       : Number.parseInt(row.conversation_revision, 10);
   if (!Number.isSafeInteger(revision) || revision < 0) throw new Error('turn_spool_corrupt');
+  const support =
+    row.support_vendor_id === null
+      ? undefined
+      : supportAdmissionSchema.parse({
+          vendorId: row.support_vendor_id,
+          channel: row.support_channel,
+          deadlineAt: row.support_deadline_at === null ? null : instant(row.support_deadline_at),
+        });
 
   return Object.freeze({
     version: 1,
@@ -86,6 +98,7 @@ function record(row: TurnRow): DurableTurnRecordV1 {
         }
       : {}),
     acceptedAt: instant(row.accepted_at),
+    ...(support === undefined ? {} : { vendorSupport: support }),
   });
 }
 
@@ -98,7 +111,10 @@ function sameIdentity(a: DurableTurnRecordV1, b: DurableTurnRecordV1): boolean {
     a.assignedActor === b.assignedActor &&
     a.subjectType === b.subjectType &&
     a.turnPurpose === b.turnPurpose &&
-    a.qualificationRequestId === b.qualificationRequestId
+    a.qualificationRequestId === b.qualificationRequestId &&
+    a.vendorSupport?.vendorId === b.vendorSupport?.vendorId &&
+    a.vendorSupport?.channel === b.vendorSupport?.channel &&
+    a.vendorSupport?.deadlineAt === b.vendorSupport?.deadlineAt
   );
 }
 
@@ -129,6 +145,7 @@ function candidateRecord(
         }
       : {}),
     acceptedAt,
+    ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
   });
 }
 
@@ -154,9 +171,9 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
         `INSERT INTO ${TABLE}
           (request_id, traceparent, tracestate, conversation_id, conversation_revision,
            inbound_message_id, received_at, assigned_actor, subject_type, turn_purpose,
-           qualification_request_id, accepted_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
-         ON CONFLICT (inbound_message_id) DO NOTHING
+           qualification_request_id, accepted_at, support_vendor_id, support_channel, support_deadline_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+         ON CONFLICT DO NOTHING
          RETURNING ${RETURNING}`,
         [
           turn.requestId,
@@ -171,6 +188,9 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
           turn.turnPurpose ?? null,
           turn.qualificationRequestId ?? null,
           acceptedAt,
+          turn.vendorSupport?.vendorId ?? null,
+          turn.vendorSupport?.channel ?? null,
+          turn.vendorSupport?.deadlineAt ?? null,
         ],
       );
       if (inserted.rowCount === 1 && inserted.rows[0] !== undefined) {

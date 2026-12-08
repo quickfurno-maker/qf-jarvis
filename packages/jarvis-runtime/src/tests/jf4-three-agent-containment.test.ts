@@ -307,8 +307,8 @@ describe('JF-4B/C/D repository boundaries', () => {
     const sql = readdirSync(dir)
       .filter((n) => n.endsWith('.sql'))
       .sort();
-    expect(sql).toHaveLength(20);
-    expect(sql.at(-1)).toBe('0020_scale_phase14_trace_context.sql');
+    expect(sql).toHaveLength(21);
+    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
   });
 
   it('(J91,J92) D5 is neither activated nor granted new permissions by this lane', () => {
@@ -575,6 +575,7 @@ describe('JF-4 correction: there is ONE governed RAG, not three', () => {
       '0018',
       '0019',
       '0020',
+      '0021',
     ]);
     expect(sql[13]).toBe('0014_conversation_prospect_party_type.sql');
     expect(sql[14]).toBe('0015_correlation_timeline_projection.sql');

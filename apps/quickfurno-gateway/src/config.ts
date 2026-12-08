@@ -19,6 +19,7 @@ export interface GatewayConfig {
   readonly maxClockSkewMs: number;
   readonly replayTtlMs: number;
   readonly replayMaxEntries: number;
+  readonly vendorSupportEnabled?: boolean;
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -41,7 +42,10 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
   const root = record(parsed);
   if (
     root === null ||
-    Object.keys(root).sort().join(',') !==
+    Object.keys(root)
+      .filter((key) => key !== 'vendorSupportEnabled')
+      .sort()
+      .join(',') !==
       [
         'environment',
         'jarvisSigningKey',
@@ -58,6 +62,9 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     throw new Error('gateway_config_invalid');
   }
 
+  const vendorSupportEnabled = root['vendorSupportEnabled'];
+  if (vendorSupportEnabled !== undefined && typeof vendorSupportEnabled !== 'boolean')
+    throw new Error('gateway_config_invalid');
   const schemaVersion = root['schemaVersion'];
   const environment = root['environment'];
   const serviceId = root['serviceId'];
@@ -133,5 +140,6 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     maxClockSkewMs,
     replayTtlMs,
     replayMaxEntries,
+    ...(vendorSupportEnabled === undefined ? {} : { vendorSupportEnabled }),
   });
 }

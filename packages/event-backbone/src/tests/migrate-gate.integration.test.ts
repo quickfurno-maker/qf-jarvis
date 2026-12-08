@@ -135,6 +135,7 @@ describe('db:migrate runs the preflight automatically', () => {
       '0018_scale_phase09_data_lifecycle.sql',
       '0019_scale_phase12_horizontal_worker_ordering.sql',
       '0020_scale_phase14_trace_context.sql',
+      '0021_vendor_support_turn_binding.sql',
     ]);
     expect(await tableExists(MIGRATION_SCHEMA, 'event')).toBe(true);
   });

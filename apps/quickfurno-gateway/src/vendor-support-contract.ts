@@ -47,6 +47,12 @@ export const bindingSchema = z.strictObject({
   expectedRevision: revision,
 });
 export type TurnBinding = z.infer<typeof bindingSchema>;
+export const supportAdmissionSchema = z.strictObject({
+  vendorId: uuid,
+  channel,
+  deadlineAt: instant,
+});
+export type SupportAdmission = z.infer<typeof supportAdmissionSchema>;
 const service = z.enum(['quickfurno-core', 'qf-jarvis']);
 const common = {
   protocol: z.literal(VENDOR_SUPPORT_PROTOCOL),

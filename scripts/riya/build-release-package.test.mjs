@@ -57,6 +57,17 @@ test('packet binds exact corpus, every controller file and source-aligned images
     assert.ok(installNote.includes(sourceHeadSha));
     for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
     assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
+    assert.ok(installNote.includes('Anisha vendor support v1'));
+    assert.ok(
+      manifest.files.some(
+        (file) => file.path === 'docs/contracts/vendor-support-v1/signed-fixtures.json',
+      ),
+    );
+    assert.ok(
+      manifest.files.some(
+        (file) => file.path === 'docs/operations/anisha-vendor-support-install.md',
+      ),
+    );
     const acceptance = JSON.parse(
       readFileSync(join(ctx.options.outputDir, 'owner-acceptance.REVIEW_REQUIRED.json'), 'utf8'),
     );

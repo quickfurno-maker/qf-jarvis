@@ -333,8 +333,8 @@ describe('the operator cannot serve, activate or persist', () => {
     const migrations = readdirSync(
       join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations'),
     ).filter((name) => name.endsWith('.sql'));
-    expect(migrations).toHaveLength(20);
-    expect(migrations.at(-1)).toBe('0020_scale_phase14_trace_context.sql');
+    expect(migrations).toHaveLength(21);
+    expect(migrations.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
   });
 });
 

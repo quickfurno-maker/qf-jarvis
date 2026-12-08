@@ -1,5 +1,6 @@
 import { boundedNodeHttpPost } from '@qf-jarvis/cross-system-scale-contract';
 
+import type { CoreWirePost } from './vendor-support-core.js';
 import type { AgniCaseHttpPost } from './agni-case-escalation.js';
 import type { QuickFurnoWhatsAppHttpPost } from './quickfurno-http.js';
 
@@ -26,3 +27,8 @@ export const quickFurnoWorkerAgniCaseHttpPost: AgniCaseHttpPost = boundedNodeHtt
 
 export const quickFurnoWorkerAvailabilityHttpPost: QuickFurnoWorkerAvailabilityHttpPost =
   boundedNodeHttpPost;
+
+export const vendorSupportWorkerPost: CoreWirePost = async (url, init) => {
+  const result = await boundedNodeHttpPost(url, init);
+  return { status: result.status, raw: await result.text(), headers: result.headers ?? {} };
+};

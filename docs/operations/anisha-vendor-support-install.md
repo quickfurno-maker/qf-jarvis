@@ -1,0 +1,52 @@
+# Anisha vendor support v1 — installation handoff (candidate)
+
+Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. The real vendor Help Centre corpus, its independent publication/activation binding, and model-backed FAQ acceptance are not supplied by this candidate. Do not use the Riya active knowledge pointer for vendor content.
+
+## Prerequisites and preservation
+
+- Preserve the current Riya image/config/seal/corpus pair and original knowledge approval; do not republish or reactivate it.
+- Capture current JARVIS gateway/worker revisions, configuration, image references and DB migration receipts. Keep the Core dashboard switch OFF; keep vendor business WhatsApp and Aarohi OFF. No new templates, marketing or provider credentials.
+- Verify the exact release artifact, signature, immutable images, SHA256SUMS and the Phase15 controller checksum list using the existing held-install procedure. This source document is not itself a signed release.
+- Apply the additive JARVIS event-backbone migration 0021_vendor_support_turn_binding.sql with the existing migration preflight/admin workflow, only after backup and review. Confirm existing 0001–0020 checksums unchanged, new migration receipt present, and existing Riya turns remain healthy. Never run this migration against Core tables.
+
+## Signing and configuration
+
+No deployment keys are in the repository. Preserve existing signing identities; Claude enrols keys and verifies fingerprints out of band. Core request signing key and Core response signing key must be separate. Fixture public keys are for tests only.
+
+- Gateway Core request verification key ID: REPLACE_CORE_REQUEST_KEY_ID.
+- Gateway JARVIS response signing key ID: REPLACE_JARVIS_GATEWAY_RESPONSE_KEY_ID.
+- Worker JARVIS request signing key ID: REPLACE_JARVIS_WORKER_REQUEST_KEY_ID.
+- Worker Core response verification key ID: REPLACE_CORE_RESPONSE_KEY_ID.
+
+Gateway config: keep `vendorSupportEnabled: false` until the approved test; this is supported only with POSTGRES turn spool. Preserve all existing gateway keys and ingress restrictions.
+Worker config: omit `vendorSupport` until a held install is verified. For the isolated test, add the following to the exact private worker config; retain RIYA and ANISHA lanes only and all Riya knowledge/model-seal settings unchanged.
+
+```json
+{
+  "vendorSupport": {
+    "mode": "TICKET_ONLY",
+    "coreResponseKeys": [
+      {
+        "keyId": "REPLACE_CORE_RESPONSE_KEY_ID",
+        "publicKeyFile": "/run/secrets/core-vendor-support-response-public.pem"
+      }
+    ]
+  }
+}
+```
+
+Mount the Core response **public** key read-only with the existing secret-file mechanism; no private Core key on JARVIS. Preserve the existing worker request signing key and gateway admission keys. Match actual image revision and existing model seal before held start.
+
+## Contract tests before live enable
+
+Use docs/contracts/vendor-support-v1/signed-fixtures.json and README.md from the exact artifact. Run the fixture verification against pinned times, not wall time. Core should verify both sides of the raw signed exchanges and reject unknown fields, mismatched bindings, wrong keys, tampering and unsigned application responses. Test both WHATSAPP and VENDOR_DASHBOARD against isolated test identities; no marketing or real vendor traffic.
+
+Under the held/test-recipient posture, test authenticated pending dashboard vendor, 20-per-10-min rate limit, switch OFF, 20-second terminal target, one shared conversation ID across channels, last 12 messages/6000 chars, no client PII in scoped reads, exact assignment/order links, duplicate nonclosed ticket append, actual ticket receipt and IST Sunday-excluding deadline, takeover silence and staff release, stale revision, transport timeout, lost commit reconciliation, duplicate inbound and conflicting channel. Confirm actual Core delivery on the incoming channel (QUEUED is not delivery evidence). Do not enable broader traffic from fixture tests alone.
+
+## Vendor corpus pending owner content
+
+An offline source-bound ACCEPT validator and VENDOR/VENDOR_RESPONSE ingestion inputs are prepared. Use exact approved records with IDs anisha.quickfurno.v1.faq.*, canonical SHA256 and separate knowledge.quickfurno.anisha.owner.v1.YYYYMMDD revision. No placeholder ACCEPT, publication, seal, activation or model inference from the absent corpus. The independent active vendor retrieval binding must be completed and verified before a knowledge-enabled mode is offered.
+
+## Rollback
+
+First disable Core dashboard admissions and gateway vendor-support admission. Drain or terminally reconcile all support turns on the candidate; never leave support queue rows pending for an older worker that does not understand their metadata. Preserve Core tickets and action receipts. Restore current/previous exact image/config/seal through held controller commands; leave additive migration in place. Verify Riya baseline and vendor business WhatsApp/Aarohi OFF. No automatic activation.

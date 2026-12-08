@@ -211,6 +211,15 @@ const schema = z
     agentLanes: agentLanesSchema,
     // AN-A3: staged Core vendor facts are never production-enabled by default.
     anishaCoreContextMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
+    vendorSupport: z
+      .strictObject({
+        mode: z.literal('TICKET_ONLY'),
+        coreResponseKeys: z
+          .array(z.strictObject({ keyId: z.string().regex(KEY_ID), publicKeyFile: absolutePath }))
+          .min(1)
+          .max(4),
+      })
+      .optional(),
     // Delete processing can run even when preference reads are OFF.
     anishaMemoryPurgeMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
     anishaMemory: z
@@ -272,6 +281,20 @@ const schema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (
+      value.vendorSupport !== undefined &&
+      (value.turnStore?.mode !== 'POSTGRES' ||
+        !value.agentLanes.includes('ANISHA') ||
+        value.agentLanes.includes('AAROHI') ||
+        new Set(value.vendorSupport.coreResponseKeys.map((k) => k.keyId)).size !==
+          value.vendorSupport.coreResponseKeys.length)
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['vendorSupport'],
+        message:
+          'Vendor support requires PostgreSQL, ANISHA lane, Aarohi OFF and distinct response keys',
+      });
     if (
       value.anishaMemoryPurgeMode === 'STAGING_ONLY' &&
       (value.environment !== 'staging' ||
@@ -440,6 +463,10 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly deploymentMode: 'SINGLE_OWNER' | 'MULTI_REPLICA';
   readonly agentLanes: readonly ('RIYA' | 'ANISHA' | 'AAROHI')[];
   readonly anishaCoreContextMode: 'DISABLED' | 'STAGING_ONLY';
+  readonly vendorSupport?: Readonly<{
+    mode: 'TICKET_ONLY';
+    coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
+  }>;
   readonly anishaMemoryPurgeMode: 'DISABLED' | 'STAGING_ONLY';
   readonly anishaMemory:
     Readonly<{ mode: 'DISABLED' }> | Readonly<{ mode: 'STAGING_ONLY'; ownerApprovalRef: string }>;
@@ -731,6 +758,23 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
     deploymentMode: input.deploymentMode,
     agentLanes: Object.freeze([...input.agentLanes]),
     anishaCoreContextMode: input.anishaCoreContextMode,
+    ...(input.vendorSupport === undefined
+      ? {}
+      : {
+          vendorSupport: Object.freeze({
+            mode: input.vendorSupport.mode,
+            coreResponseKeys: Object.freeze(
+              input.vendorSupport.coreResponseKeys.map((k) =>
+                Object.freeze({
+                  keyId: k.keyId,
+                  publicKeyPem: boundedFile(k.publicKeyFile, MAX_PRIVATE_KEY_BYTES).toString(
+                    'utf8',
+                  ),
+                }),
+              ),
+            ),
+          }),
+        }),
     anishaMemoryPurgeMode: input.anishaMemoryPurgeMode,
     anishaMemory: input.anishaMemory,
 

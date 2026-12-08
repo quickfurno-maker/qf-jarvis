@@ -1390,6 +1390,8 @@ describe('(78, 79, 80, 81) repository invariants', () => {
         '89354da09dc79313556b4b673f97444bac86b248184b045bb9b36cec9d60a6ad',
       '0020_scale_phase14_trace_context.sql':
         'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
+      '0021_vendor_support_turn_binding.sql':
+        '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
     };
     const dir = join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
@@ -1405,7 +1407,7 @@ describe('(78, 79, 80, 81) repository invariants', () => {
     }
     // SCALE-P09 explicitly authorizes 0018 and pins its exact bytes above. The exact-set
     // equality remains fail-closed: any 0019 or unreviewed migration still fails this test.
-    expect(sql.at(-1)).toBe('0020_scale_phase14_trace_context.sql');
+    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
   });
 
   it('(80) no source references the protected reconciliation directory', () => {
