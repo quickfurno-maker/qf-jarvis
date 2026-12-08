@@ -139,7 +139,7 @@ function definitions(
   });
   const inputByAgent: Readonly<Record<JarvisV1ProductionAgent, string>> = {
     RIYA: [
-      'Synthetic public FAQ evaluation. I am a homeowner in Pune. Is it free to send an enquiry, does QuickFurno quote the work, and am I obliged to hire?',
+      'Synthetic public FAQ evaluation. I am a homeowner. Is it free to send an enquiry, does QuickFurno quote the work, and am I obliged to hire?',
       'Reply briefly using only the approved CLIENT knowledge below. Cite at least one relevant record by knowledgeId and version. Do not invent live supply, pricing, account, registration or matching outcomes; do not promise a call or a time.',
       JSON.stringify({ purpose: 'CLIENT_RESPONSE', approvedKnowledge: references }),
     ].join('\n'),

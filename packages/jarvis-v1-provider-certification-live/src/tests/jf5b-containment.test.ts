@@ -191,6 +191,10 @@ describe('JF-5B the certification operator is off the serving path', () => {
       // certification profile to mint a finished seal. Its bin imports only this CLI, so serving
       // code still never imports the certification operator package.
       'apps/api/src/cli/run-openai-launch-smoke.ts',
+      // Owner-v1 release evaluation builds exact six-case bindings/manifests from actual results.
+      // It owns no credential, transport or activation. Only the explicit release CLI composes
+      // provider execution; serving/shadow source cannot reach this evaluator (asserted below).
+      'apps/api/src/riya-release/model-evaluation.ts',
       // The production wiring and the engine behind it.
       'apps/api/src/composition/jf5b-live-composition.ts',
       'apps/api/src/composition/jf5b-certification-context.ts',
@@ -269,6 +273,46 @@ describe('JF-5B the certification operator is off the serving path', () => {
         });
       }
     }
+  });
+
+  it('serving and shadow source cannot reach the owner-v1 release evaluator', () => {
+    const normalise = (file: string): string => file.replace(/\\/g, '/');
+    const files = new Map(
+      walk(repoPath('apps/api/src'))
+        .filter((file) => !normalise(file).includes('/tests/'))
+        .map((file) => [normalise(file), file]),
+    );
+    const roots = [...files.keys()].filter(
+      (file) =>
+        /\/src\/(?:runtime|private-riya-web-ingress|server|quickfurno-whatsapp|shadow|riya-customer-orchestration|jf6-private-process|aarohi-phase2)\//.test(
+          file,
+        ) ||
+        /\/src\/bin\/run-(?:quickfurno-whatsapp-production-worker|aarohi-phase2-worker)\.ts$/.test(
+          file,
+        ),
+    );
+    expect(roots.length).toBeGreaterThan(0);
+    const pending = [...roots];
+    const visited = new Set<string>();
+    while (pending.length > 0) {
+      const file = pending.pop();
+      if (file === undefined || visited.has(file)) continue;
+      visited.add(file);
+      expect(
+        fromRepoRoot(file),
+        'serving must not import the release evaluation boundary',
+      ).not.toBe('apps/api/src/riya-release/model-evaluation.ts');
+      const code = codeOnly(readFileSync(file, 'utf8'));
+      for (const statement of code.matchAll(
+        /(?:from\s*|import\s*\(\s*|import\s*)['"]([^'"]+)['"]/g,
+      )) {
+        const specifier = statement[1] ?? '';
+        if (!specifier.startsWith('.')) continue;
+        const target = normalise(join(file, '..', specifier.replace(/\.js$/, '.ts')));
+        if (files.has(target)) pending.push(target);
+      }
+    }
+    expect(visited.size).toBeGreaterThan(roots.length);
   });
 
   it('implements no business authority and reaches no database', () => {
