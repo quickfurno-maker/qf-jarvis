@@ -169,6 +169,8 @@ describe('db:migrate runs the preflight automatically', () => {
       19,
       // Phase 14: durable W3C trace context on the QuickFurno turn spool. LOCAL/CI certification only.
       20,
+      // Vendor support: channel and vendor binding on the existing JARVIS spool.
+      21,
     ]);
   });
 
