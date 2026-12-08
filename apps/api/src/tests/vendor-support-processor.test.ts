@@ -179,6 +179,43 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)('vendor support %s', (c
       reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
     });
   });
+
+  it.each([
+    ['Refund my payment', 'PAYMENT_CREDITS', 'QuickFurno does not offer refunds.'],
+    [
+      'This is a bad lead, replace it',
+      'BAD_LEAD',
+      'A replacement is not guaranteed before review.',
+    ],
+    ['Pause my leads after buying the pack', 'PAYMENT_CREDITS', 'leads cannot be paused'],
+    [
+      'When does my pack expire?',
+      'PAYMENT_CREDITS',
+      'Packs do not expire. Lead delivery times are estimates only.',
+    ],
+    [
+      'My login code is 123456 and my password is abcdef',
+      'TECHNICAL_PROBLEM',
+      'Please do not share login codes, passwords or card details.',
+    ],
+  ] as const)('enforces the binding owner policy: %s', async (text, topic, notice) => {
+    const f = fixture(channel, text);
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.answer).not.toHaveBeenCalled();
+    const action = f.commitFn.mock.calls[0]?.[2].actions[0];
+    expect(action).toMatchObject({
+      kind: 'OPEN_SUPPORT_TICKET',
+      topic,
+    });
+    if (action?.kind === 'OPEN_SUPPORT_TICKET') {
+      expect(action.summary).toContain(notice);
+      expect(action.summary).not.toContain('123456');
+      expect(action.summary).not.toContain('abcdef');
+      expect(action.summary.length).toBeLessThanOrEqual(1000);
+    }
+    expect(f.commitFn.mock.calls[0]?.[2].reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+  });
+
   it('links only a returned assignment id, not a raw lead id', async () => {
     const f = fixture(channel, 'Bad lead ' + assignment);
     await f.processor.process(f.ref);

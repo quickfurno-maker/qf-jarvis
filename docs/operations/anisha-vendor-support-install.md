@@ -1,6 +1,6 @@
 # Anisha vendor support v1 — installation handoff (candidate)
 
-Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. The real vendor Help Centre corpus, its independent publication/activation binding, and model-backed FAQ acceptance are not supplied by this candidate. Do not use the Riya active knowledge pointer for vendor content.
+Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The binding owner policy dated 8 December 2026 is enforced in ticket summaries: no refunds, only reviewed replacement enquiry for approved bad leads, no pausing after pack purchase, no expiry or guaranteed delivery dates, and no request for login codes, passwords or card details. Core renders the fixed ticket receipt without adding financial or delivery promises. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. The real vendor Help Centre corpus, its independent publication/activation binding, and model-backed FAQ acceptance are not supplied by this candidate. Do not use the Riya active knowledge pointer for vendor content.
 
 ## Prerequisites and preservation
 
@@ -19,7 +19,7 @@ No deployment keys are in the repository. Preserve existing signing identities; 
 - Worker Core response verification key ID: REPLACE_CORE_RESPONSE_KEY_ID.
 
 Gateway config: keep `vendorSupportEnabled: false` until the approved test; this is supported only with POSTGRES turn spool. Preserve all existing gateway keys and ingress restrictions.
-Worker config: omit `vendorSupport` until a held install is verified. For the isolated test, add the following to the exact private worker config; retain RIYA and ANISHA lanes only and all Riya knowledge/model-seal settings unchanged.
+Worker config: omit `vendorSupport` until a held install is verified. For the isolated test, add the following to the exact private worker config; retain RIYA and ANISHA lanes only and the existing active Riya owner-v1 knowledge revision unchanged. Generate and verify the actual new-source model seal as required by the source-bound Riya procedure; do not reuse the previous source's seal.
 
 ```json
 {

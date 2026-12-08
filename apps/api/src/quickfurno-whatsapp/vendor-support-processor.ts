@@ -15,6 +15,8 @@ import {
   type VendorSupportCore,
 } from './vendor-support-core.js';
 
+import { vendorPolicyKeys, vendorPolicyNotice } from './vendor-support-owner-policy.js';
+
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
 interface ApprovedAnswer {
@@ -100,7 +102,10 @@ const topicDescription: Readonly<Record<Topic, string>> = {
 function vendorReadableSummary(topic: Topic, text: string): string {
   // This is displayed to the vendor, not an internal agent note. Redact likely contact/credential
   // strings. Never include history, raw Core data, prompt, or account identifiers from another party.
-  const safe = text
+  const rules = vendorPolicyKeys(text);
+  const notice = vendorPolicyNotice(text);
+  // Do not echo a message containing credentials, even if the vendor typed them voluntarily.
+  const safe = (rules.includes('NO_SECRETS') ? '' : text)
     .replace(/\b(?:https?:\/\/|www\.)\S+/giu, '[link removed]')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/giu, '[email removed]')
     .replace(
@@ -111,9 +116,12 @@ function vendorReadableSummary(topic: Topic, text: string): string {
     .replace(/\p{Cc}+/gu, ' ')
     .replace(/\s+/gu, ' ')
     .trim()
-    .slice(0, 800);
+    .slice(0, Math.max(0, 850 - notice.length));
   const prefix = 'You asked for help with ' + topicDescription[topic] + '.';
-  return safe ? prefix + ' Your message: ' + safe : prefix;
+  return [prefix, notice, safe ? 'Your message (redacted): ' + safe : '']
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, 1000);
 }
 function exactLinkedRecord(text: string, read: SupportRead | null): TicketAction['link'] {
   if (read === null) return undefined;
@@ -143,11 +151,19 @@ async function plan(
   key: string,
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
   const text = material.inbound.normalizedText;
-  const selectedTopic = topicFor(text);
+  const rules = vendorPolicyKeys(text);
+  const selectedTopic: Topic | null = rules.includes('BAD_LEAD')
+    ? 'BAD_LEAD'
+    : rules.includes('NO_REFUNDS') || rules.includes('NO_PAUSE') || rules.includes('NO_EXPIRY')
+      ? 'PAYMENT_CREDITS'
+      : rules.includes('NO_SECRETS')
+        ? 'TECHNICAL_PROBLEM'
+        : topicFor(text);
   const asksHuman = human.test(text);
   // An unambiguous informational lookup uses a fresh, signed vendor-specific Core receipt.
   if (
     !asksHuman &&
+    rules.length === 0 &&
     !complaint.test(text) &&
     /^(?:please )?(?:(?:show|list|view|check)(?: me)? (?:my )?(?:recent|latest|assigned) leads|(?:my )?(?:recent|latest|assigned) leads)[.!?]?$/iu.test(
       text.trim(),
@@ -188,7 +204,12 @@ async function plan(
       /* No unsupported claim; continue to support ticket. */
     }
   }
-  if (selectedTopic === null && !asksHuman && config.knowledge !== undefined) {
+  if (
+    selectedTopic === null &&
+    rules.length === 0 &&
+    !asksHuman &&
+    config.knowledge !== undefined
+  ) {
     const remaining = deadline - config.clock() - 3500;
     if (remaining > 0) {
       let answer: ApprovedAnswer | null = null;
@@ -221,7 +242,7 @@ async function plan(
   let read: SupportRead | null = null;
   const linkCandidate = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/iu.test(text);
   const readDeadline = deadline - 3500;
-  if (config.clock() < readDeadline) {
+  if (!rules.includes('NO_SECRETS') && config.clock() < readDeadline) {
     try {
       if (topic === 'BAD_LEAD' && linkCandidate)
         read = await config.core.read(binding, readDeadline, 'READ_RECENT_LEADS', { limit: 25 });
@@ -237,12 +258,21 @@ async function plan(
     }
   }
   const link = exactLinkedRecord(text, read);
+  const balanceNotice =
+    read?.data.readType === 'READ_VENDOR_CREDITS'
+      ? ' QuickFurno reports ' +
+        String(read.data.balance) +
+        ' available credits as of ' +
+        read.observedAt +
+        '.'
+      : '';
+  const summary = vendorReadableSummary(topic, text);
   const actions: SupportAction[] = [
     {
       kind: 'OPEN_SUPPORT_TICKET',
       actionId: supportStableId(key, 'ticket'),
       topic,
-      summary: vendorReadableSummary(topic, text),
+      summary: summary.slice(0, 1000 - balanceNotice.length) + balanceNotice,
       ...(link === undefined ? {} : { link }),
     },
   ];

@@ -42,10 +42,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
   const root = record(parsed);
   if (
     root === null ||
-    Object.keys(root)
-      .filter((key) => key !== 'vendorSupportEnabled')
-      .sort()
-      .join(',') !==
+    Object.keys(root).sort().join(',') !==
       [
         'environment',
         'jarvisSigningKey',
@@ -55,6 +52,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         'replayTtlMs',
         'schemaVersion',
         'serviceId',
+        ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
       ]
         .sort()
         .join(',')
