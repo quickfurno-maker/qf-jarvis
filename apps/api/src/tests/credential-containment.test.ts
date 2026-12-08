@@ -1487,8 +1487,9 @@ describe('(78, 79, 80, 81) repository invariants', () => {
         ) {
           // Explicit disposable-database suite only. The shared harness must reject nonlocal and
           // nontest targets before pool construction, roles or migration setup; no provider calls.
+          // The candidate store proves actual restricted-role lexical/vector retrieval after publish.
           expect(statement).toMatch(
-            /import \{\s*applyKnowledgeIndexMigration,\s*assertPostgresKnowledgeReleaseReady,?\s*\} from/,
+            /import \{\s*applyKnowledgeIndexMigration,\s*assertPostgresKnowledgeReleaseReady,\s*createPostgresHybridCandidateStore,?\s*\} from/,
           );
           expect(text).toContain("from './durable-database-harness.js'");
           expect(text.indexOf('const databaseUrl = requireTestDatabaseUrl()')).toBeGreaterThan(-1);
