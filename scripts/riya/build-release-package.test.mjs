@@ -67,7 +67,17 @@ test('packet binds exact corpus, every controller file and source-aligned images
     );
     assert.equal(vendorPlaceholder.decision, 'REVIEW_REQUIRED');
     assert.equal(vendorPlaceholder.corpusSha256, null);
-    assert.equal(vendorPlaceholder.pendingCount, 2);
+    assert.equal(vendorPlaceholder.pendingCount, 1);
+    assert.equal(
+      vendorPlaceholder.candidate.knowledgeRevision,
+      'knowledge.quickfurno.anisha.owner.v1.20261208',
+    );
+    assert.equal(
+      vendorPlaceholder.candidate.reportedCanonicalSha256,
+      '156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af',
+    );
+    assert.equal(vendorPlaceholder.candidate.contentVerified, false);
+    assert.equal(vendorPlaceholder.candidate.correctionConfirmation, 'PENDING');
     assert.ok(
       manifest.files.some(
         (file) =>
