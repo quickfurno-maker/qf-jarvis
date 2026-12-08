@@ -213,7 +213,15 @@ const schema = z
     anishaCoreContextMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
     vendorSupport: z
       .strictObject({
-        mode: z.literal('TICKET_ONLY'),
+        mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ']).default('TICKET_ONLY'),
+        knowledge: z
+          .strictObject({
+            revision: z.string().regex(/^knowledge\.quickfurno\.anisha\.owner\.v1\.[0-9]{8}$/u),
+            corpusSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+            storedSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+            sealSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+          })
+          .optional(),
         coreResponseKeys: z
           .array(z.strictObject({ keyId: z.string().regex(KEY_ID), publicKeyFile: absolutePath }))
           .min(1)
@@ -283,7 +291,9 @@ const schema = z
   .superRefine((value, ctx) => {
     if (
       value.vendorSupport !== undefined &&
-      (value.turnStore?.mode !== 'POSTGRES' ||
+      ((value.vendorSupport.mode === 'SEALED_FAQ') !==
+        (value.vendorSupport.knowledge !== undefined) ||
+        value.turnStore?.mode !== 'POSTGRES' ||
         !value.agentLanes.includes('ANISHA') ||
         value.agentLanes.includes('AAROHI') ||
         new Set(value.vendorSupport.coreResponseKeys.map((k) => k.keyId)).size !==
@@ -464,7 +474,13 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly agentLanes: readonly ('RIYA' | 'ANISHA' | 'AAROHI')[];
   readonly anishaCoreContextMode: 'DISABLED' | 'STAGING_ONLY';
   readonly vendorSupport?: Readonly<{
-    mode: 'TICKET_ONLY';
+    mode: 'TICKET_ONLY' | 'SEALED_FAQ';
+    knowledge?: Readonly<{
+      revision: string;
+      corpusSha256: string;
+      storedSha256: string;
+      sealSha256: string;
+    }>;
     coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
   }>;
   readonly anishaMemoryPurgeMode: 'DISABLED' | 'STAGING_ONLY';
@@ -763,6 +779,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       : {
           vendorSupport: Object.freeze({
             mode: input.vendorSupport.mode,
+            ...(input.vendorSupport.knowledge === undefined
+              ? {}
+              : { knowledge: Object.freeze({ ...input.vendorSupport.knowledge }) }),
             coreResponseKeys: Object.freeze(
               input.vendorSupport.coreResponseKeys.map((k) =>
                 Object.freeze({

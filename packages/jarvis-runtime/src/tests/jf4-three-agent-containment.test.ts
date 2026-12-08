@@ -52,16 +52,23 @@ function codeOnly(text: string): string {
 const adapterCode = (): string => codeOnly(readFileSync(ADAPTER, 'utf8'));
 
 const ownerKnowledgeLabel = ['riya', 'knowledge'].join('-');
+const vendorKnowledgeOperatorLabel = ['anisha', 'knowledge'].join('-');
 // These exact fragments name the reviewed owner publication operator, its evidence files and its
 // test/credential inventories. They are metadata, not a separate retrieval package or namespace.
 // Keep every other byte of these files in the repository-wide scan: no directory/file exemption.
 const reviewedKnowledgeOperatorMetadata: Readonly<Record<string, readonly string[]>> = {
+  ['apps/api/src/bin/run-' + vendorKnowledgeOperatorLabel + '.ts']: [
+    "'" + vendorKnowledgeOperatorLabel + "-command REFUSED\\n'",
+  ],
   'apps/api/src/riya-release/knowledge-cli.ts': [
     "join(outputDir, '" + ownerKnowledgeLabel + "-' + args.command + '.json')",
     "applicationName: 'qf-" + ownerKnowledgeLabel + "-publisher'",
+    "join(dir, '" + vendorKnowledgeOperatorLabel + "-' + command + '.json')",
+    "applicationName: 'qf-" + vendorKnowledgeOperatorLabel + "-operator'",
   ],
   'apps/api/src/tests/credential-containment.test.ts': [
     "'src/bin/run-" + ownerKnowledgeLabel + ".ts'",
+    "'src/bin/run-" + vendorKnowledgeOperatorLabel + ".ts'",
     "'" + ownerKnowledgeLabel + "-publication.integration.test.ts'",
   ],
   ['apps/api/src/tests/' + ownerKnowledgeLabel + '-cli.test.ts']: [

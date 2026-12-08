@@ -28,6 +28,9 @@ describe('QuickFurno worker production observation', () => {
     writer.recordEmbeddingUsage(['first query', 'second']);
     writer.recordKnowledgeRetrieval('hybrid-served', 37, '2026-09-23T00:00:00.000Z');
     writer.recordKnowledgeRetrieval('hybrid-governance-refused', 11, '2026-09-23T00:00:00.500Z');
+    writer.recordCompletedNoReply('RIYA_PHASE4_CONTEXT_MISSING');
+    writer.recordCompletedNoReply('RIYA_PHASE4_CONTEXT_MISSING');
+    writer.recordCompletedNoReply('RIYA_AI_PAUSED');
     writer.recordOutcome('completed-queued');
     writer.recordOutcome('failed-indeterminate');
 
@@ -43,6 +46,20 @@ describe('QuickFurno worker production observation', () => {
       '2026-09-23T00:00:01.000Z',
     );
 
+    const sidecar: unknown = JSON.parse(readFileSync(filePath + '.no-reply.json', 'utf8'));
+    expect(sidecar).toMatchObject({
+      protocol: 'qfj.whatsapp.completed-no-reply-counts.v1',
+      revision: 'a'.repeat(40),
+      emittedAt: '2026-09-23T00:00:01.000Z',
+      counts: { RIYA_PHASE4_CONTEXT_MISSING: 2, RIYA_AI_PAUSED: 1, RIYA_HUMAN_TAKEOVER: 0 },
+    });
+    expect(Object.keys(sidecar as object).sort()).toEqual([
+      'counts',
+      'emittedAt',
+      'protocol',
+      'revision',
+      'startedAt',
+    ]);
     const raw = readFileSync(filePath, 'utf8');
     const parsed = parseQuickFurnoWorkerObservation(JSON.parse(raw));
     expect(parsed.protocol).toBe('qfj.quickfurno-worker-observation.v3');

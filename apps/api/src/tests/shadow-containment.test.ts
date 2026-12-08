@@ -255,6 +255,7 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
   // Owner-v1 publication runs only as an explicit install operator. These capabilities do not
   // belong to the SHADOW runner or serving composition; the import-graph check below proves that.
   const RIYA_RELEASE_DATABASE_FILES: readonly string[] = Object.freeze([
+    'src/anisha-release/knowledge-runner.ts',
     'src/riya-release/knowledge-cli.ts',
     'src/riya-release/knowledge-runner.ts',
     'src/riya-release/knowledge-state.ts',
@@ -530,8 +531,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     );
     // Four pre-existing serving compositions plus three separate publication operator files.
     // The shared harness and two publication specs remain excluded from the production build.
-    expect(naming.filter((f) => !normalise(f).includes('/tests/'))).toHaveLength(7);
+    expect(naming.filter((f) => !normalise(f).includes('/tests/'))).toHaveLength(8);
     for (const relative of [
+      'src/anisha-release/knowledge-runner.ts',
       'src/riya-release/knowledge-runner.ts',
       RIYA_KNOWLEDGE_STATE,
       'src/tests/riya-knowledge-publication.test.ts',

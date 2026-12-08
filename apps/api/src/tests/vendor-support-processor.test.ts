@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { createSealedVendorKnowledge } from '../quickfurno-whatsapp/vendor-support-knowledge.js';
+import type { VendorSupportKnowledge } from '../quickfurno-whatsapp/vendor-support-processor.js';
 import { describe, expect, it, vi } from 'vitest';
 import type {
   SupportMaterial,
@@ -19,7 +22,11 @@ const inbound = '33333333-3333-4333-8333-333333333333';
 const assignment = '44444444-4444-4444-8444-444444444444';
 const receipt = '55555555-5555-4555-8555-555555555555';
 const issuedAt = new Date(now).toISOString();
-function fixture(channel: TurnBinding['channel'], text = 'Hello') {
+function fixture(
+  channel: TurnBinding['channel'],
+  text = 'Hello',
+  knowledge?: VendorSupportKnowledge,
+) {
   const binding: TurnBinding = {
     tenantId: 'quickfurno',
     actor: 'ANISHA',
@@ -116,7 +123,7 @@ function fixture(channel: TurnBinding['channel'], text = 'Hello') {
   const processor = createVendorSupportProcessor({
     core,
     clock: () => now,
-    knowledge: { answer },
+    knowledge: knowledge ?? { answer },
     onCompletedNoReply: noReply,
   });
   return {
@@ -295,3 +302,92 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)('vendor support %s', (c
     });
   });
 });
+
+// Exact approved corpus used in synthetic runtime tests only; the fake pointer is not live evidence.
+const ownerFile = JSON.parse(
+  readFileSync(
+    new URL('../../../../docs/operations/anisha-vendor-knowledge-v1.json', import.meta.url),
+    'utf8',
+  ),
+) as { records: { id: string; text: string }[] };
+const approvedRecords = ownerFile.records.map(({ id, text }) => ({ id, text }));
+const ticketIds = new Map<string, string>([
+  ['anisha.quickfurno.v1.faq.why-haven-t-i-received-leads-this-week', 'OTHER'],
+  ['anisha.quickfurno.v1.faq.i-can-t-reach-the-client-or-the-number-is-wrong', 'BAD_LEAD'],
+  ['anisha.quickfurno.v1.faq.i-paid-but-my-credits-aren-t-showing', 'PAYMENT_CREDITS'],
+  ['anisha.quickfurno.v1.faq.can-i-get-a-refund', 'PAYMENT_CREDITS'],
+]);
+const vendorPin = {
+  revision: 'knowledge.quickfurno.anisha.owner.v1.20261208',
+  sourceHeadSha: 'a'.repeat(40),
+  corpusSha256: '156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af',
+  storedSha256: '18c72e278813ecdd4f45f3697859a9e4d7df09220a2020fc28a19480ecb88fdf',
+  sealSha256: 'b'.repeat(64),
+};
+function realCorpusKnowledge(wrongPin = false) {
+  return createSealedVendorKnowledge(vendorPin, () =>
+    Promise.resolve({
+      role: 'qf_jarvis_runtime',
+      schemaChecksum: 'c'.repeat(64),
+      riyaActiveRevision: 'knowledge.quickfurno.riya.owner.v1.20261207',
+      active: {
+        ...vendorPin,
+        sealSha256: wrongPin ? 'd'.repeat(64) : vendorPin.sealSha256,
+        approvedAt: '2026-12-08T13:58:00.000Z',
+      },
+      releaseState: 'SEALED',
+      documentCount: 20,
+      approvedAt: '2026-12-08T13:58:00.000Z',
+      records: approvedRecords,
+    }),
+  );
+}
+describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)(
+  'exact accepted FAQ routing on %s',
+  (channel) => {
+    it.each(approvedRecords)(
+      'routes $id without rewriting the answer or granting action authority',
+      async (record) => {
+        const split = record.text.indexOf('\n');
+        const f = fixture(channel, record.text.slice(0, split), realCorpusKnowledge());
+        expect(await f.processor.process(f.ref)).toBe('completed-queued');
+        const result = f.commitFn.mock.calls[0]?.[2];
+        const topic = ticketIds.get(record.id);
+        if (topic !== undefined) {
+          expect(result).toMatchObject({
+            actions: [{ kind: 'OPEN_SUPPORT_TICKET', topic }],
+            reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
+          });
+        } else {
+          expect(result).toMatchObject({
+            actions: [],
+            reply: {
+              kind: 'TEXT',
+              text: record.text.slice(split + 1),
+              citations: [record.id],
+              readReceiptIds: [],
+            },
+          });
+        }
+        expect(f.commitFn.mock.calls[0]?.[0].channel).toBe(channel);
+        expect(f.commitFn).toHaveBeenCalledOnce();
+      },
+    );
+    it('refuses mismatched seal, unknown questions and requests containing credentials', async () => {
+      const a = fixture(channel, 'Which packs can I buy?', realCorpusKnowledge(true));
+      await a.processor.process(a.ref);
+      expect(a.commitFn.mock.calls[0]?.[2].reply.kind).toBe('SUPPORT_TICKET_RECEIPT');
+      for (const text of [
+        'Refund my payment now',
+        'Which packs can I buy? My login code is 123456',
+        'How do I get alerts for new leads? Please guarantee delivery by tomorrow',
+      ]) {
+        const f = fixture(channel, text, realCorpusKnowledge());
+        await f.processor.process(f.ref);
+        expect(f.commitFn.mock.calls[0]?.[2].reply.kind).toBe('SUPPORT_TICKET_RECEIPT');
+        const action = f.commitFn.mock.calls[0]?.[2].actions[0];
+        if (action?.kind === 'OPEN_SUPPORT_TICKET') expect(action.summary).not.toContain('123456');
+      }
+    });
+  },
+);

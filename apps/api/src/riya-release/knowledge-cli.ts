@@ -1,3 +1,7 @@
+import {
+  runAnishaKnowledgeCommand,
+  type AnishaKnowledgeCommand,
+} from '../anisha-release/knowledge-runner.js';
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -241,6 +245,147 @@ export async function runRiyaKnowledgeCli(argv: readonly string[]): Promise<Riya
     throw new RiyaKnowledgeError(safeRiyaKnowledgeErrorCode(error));
   } finally {
     closeSync(descriptor);
+    if (pool !== undefined) await closeDatabasePool(pool);
+  }
+}
+
+/** Anisha uses the same mounted credential boundary, but a separate corpus and activation pointer. */
+export async function runAnishaKnowledgeCli(argv: readonly string[]): Promise<unknown> {
+  const allowedCommands = ['preflight', 'publish', 'verify', 'evaluate', 'seal', 'activate'];
+  const command = argv[0];
+  if (
+    command === undefined ||
+    !allowedCommands.includes(command) ||
+    argv.length % 2 !== 1 ||
+    argv.length > 25
+  )
+    throw new Error('vendor-knowledge-cli-invalid');
+  const flags = new Map<string, string>();
+  const allowed = new Set([
+    '--config',
+    '--head-sha',
+    '--output-dir',
+    '--corpus-file',
+    '--acceptance-file',
+    '--hold-file',
+    '--evaluation-file',
+    '--review-file',
+    '--seal-file',
+    '--expected-prior',
+  ]);
+  for (let i = 1; i < argv.length; i += 2) {
+    const k = argv[i],
+      v = argv[i + 1];
+    if (
+      k === undefined ||
+      v === undefined ||
+      !allowed.has(k) ||
+      flags.has(k) ||
+      v.length < 1 ||
+      v.length > 4096 ||
+      v.startsWith('--') ||
+      /\p{Cc}/u.test(v)
+    )
+      throw new Error('vendor-knowledge-cli-invalid');
+    flags.set(k, v);
+  }
+  const required = (key: string): string => {
+    const value = flags.get(key);
+    if (value === undefined) throw new Error('vendor-knowledge-cli-invalid');
+    return value;
+  };
+  const head = required('--head-sha');
+  const config = parseRiyaKnowledgeConfig(jsonFile(required('--config'), 32_000), head);
+  const writes = command === 'publish' || command === 'activate';
+  const corpus = command === 'preflight' ? undefined : jsonFile(required('--corpus-file'), 128_000);
+  const acceptance =
+    command === 'preflight' ? undefined : jsonFile(required('--acceptance-file'), 16_000);
+  const evaluation = ['seal', 'activate'].includes(command)
+    ? jsonFile(required('--evaluation-file'), 128_000)
+    : undefined;
+  const review = ['seal', 'activate'].includes(command)
+    ? jsonFile(required('--review-file'), 16_000)
+    : undefined;
+  const seal = command === 'activate' ? jsonFile(required('--seal-file'), 32_000) : undefined;
+  const prior = command === 'activate' ? required('--expected-prior') : undefined;
+  const hold = () => {
+    assertRiyaWorkerHoldFile(required('--hold-file'));
+  };
+  if (writes) {
+    if (
+      !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
+        decodeURIComponent(new URL(config.database.connectionString).username),
+      )
+    )
+      throw new Error('vendor-knowledge-role-refused');
+    hold();
+  }
+  const dir = resolve(required('--output-dir'));
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  if (!lstatSync(dir).isDirectory() || lstatSync(dir).isSymbolicLink())
+    throw new Error('vendor-knowledge-output-invalid');
+  const fd = openSync(join(dir, 'anisha-knowledge-' + command + '.json'), 'wx', 0o600);
+  let pool: DatabasePool | undefined;
+  try {
+    pool = createDatabasePool(
+      createDatabaseConfig({
+        connectionString: config.database.connectionString,
+        maxConnections: 1,
+        applicationName: 'qf-anisha-knowledge-operator',
+        connectionTimeoutMillis: 10000,
+        statementTimeoutMillis: 30000,
+        tls: {
+          mode: 'verify-full',
+          caCertificatePem: boundedRegularText(config.database.tls.caFile, 256000),
+        },
+      }),
+    );
+    const receipt = await runAnishaKnowledgeCommand(
+      {
+        command: command as AnishaKnowledgeCommand,
+        sourceHeadSha: head,
+        ...(corpus === undefined ? {} : { artifact: corpus }),
+        ...(acceptance === undefined ? {} : { acceptance }),
+        ...(evaluation === undefined ? {} : { evidence: evaluation }),
+        ...(review === undefined ? {} : { review }),
+        ...(seal === undefined ? {} : { seal }),
+        ...(prior === undefined ? {} : { expectedPrior: prior === 'NONE' ? null : prior }),
+      },
+      {
+        pool,
+        assertHold: hold,
+        createEmbedding: () => {
+          const token = boundedRegularText(config.embedding.credentialFile, 8192).trim();
+          if (!token || /[\r\n]/u.test(token))
+            throw new Error('vendor-knowledge-credential-invalid');
+          return createOpenAICompatibleEmbeddingPort({
+            endpoint: config.embedding.endpoint,
+            modelRef: config.embedding.modelRef,
+            executionClass: 'HOSTED',
+            bearerToken: token,
+            timeoutMs: 30000,
+            maxBatchItems: 20,
+            maxInputChars: 128000,
+          });
+        },
+      },
+    );
+    writeFileSync(fd, JSON.stringify(receipt, null, 2) + '\n', 'utf8');
+    return receipt;
+  } catch {
+    writeFileSync(
+      fd,
+      JSON.stringify({
+        protocol: 'qfj.anisha.knowledge-receipt.v1',
+        command,
+        result: 'FAILED',
+        code: 'vendor-knowledge-command-refused',
+      }) + '\n',
+      'utf8',
+    );
+    throw new Error('vendor-knowledge-command-refused');
+  } finally {
+    closeSync(fd);
     if (pool !== undefined) await closeDatabasePool(pool);
   }
 }

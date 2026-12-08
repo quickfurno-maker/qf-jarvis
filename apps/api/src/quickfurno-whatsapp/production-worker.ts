@@ -1,4 +1,6 @@
 import { createPrivateKey, createPublicKey, randomUUID } from 'node:crypto';
+import { readVendorLane } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import { createSealedVendorKnowledge } from './vendor-support-knowledge.js';
 import { createVendorSupportCore } from './vendor-support-core.js';
 import {
   createVendorSupportProcessor,
@@ -961,6 +963,18 @@ export async function createQuickFurnoWhatsAppProductionWorker(
           })()
         : await createFileDurableTurnSpool(config.turnStore.directory);
     await spool.recoverStale(config.staleProcessingMs, Date.now());
+    const vendorPin =
+      config.vendorSupport?.mode === 'SEALED_FAQ' ? config.vendorSupport.knowledge : undefined;
+    const vendorKnowledge =
+      vendorPin === undefined
+        ? undefined
+        : (() => {
+            if (pool === undefined) throw new Error('vendor-knowledge-postgres-required');
+            return createSealedVendorKnowledge(
+              { ...vendorPin, sourceHeadSha: config.revision },
+              () => readVendorLane(pool),
+            );
+          })();
     const vendorSupportProcessor =
       config.vendorSupport === undefined
         ? undefined
@@ -980,6 +994,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               timeoutMs: Math.min(2500, config.quickfurno.timeoutMs),
             }),
             clock: Date.now,
+            ...(vendorKnowledge === undefined ? {} : { knowledge: vendorKnowledge }),
           });
     const processor = createQuickFurnoWhatsAppTurnProcessor({
       ...(vendorSupportProcessor === undefined ? {} : { vendorSupportProcessor }),
@@ -1012,23 +1027,24 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       coreOwnsRiyaFallback: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       ...(traceObservation === undefined ? {} : { traceSink: traceObservation }),
-      onCompletedNoReply(observation): void {
+      onCompletedNoReply(event): void {
+        observation.recordCompletedNoReply(event.reasonCode);
         try {
           emitStructuredLog('INFO', 'whatsapp.turn.completed_no_reply', {
-            'worker.actor': observation.actor,
-            'worker.reason_code': observation.reasonCode,
-            ...(observation.runtimeOutcome === undefined
+            'worker.actor': event.actor,
+            'worker.reason_code': event.reasonCode,
+            ...(event.runtimeOutcome === undefined
               ? {}
-              : { 'runtime.outcome': observation.runtimeOutcome }),
-            ...(observation.refusalReason === undefined
+              : { 'runtime.outcome': event.runtimeOutcome }),
+            ...(event.refusalReason === undefined
               ? {}
-              : { 'runtime.refusal_reason': observation.refusalReason }),
+              : { 'runtime.refusal_reason': event.refusalReason }),
           });
         } catch {
           // The process-level diagnostic remains available if the telemetry sink fails.
         }
         try {
-          hooks.onCompletedNoReply?.(observation);
+          hooks.onCompletedNoReply?.(event);
         } catch {
           // A broken process log sink cannot affect the completed customer turn.
         }

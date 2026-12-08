@@ -3,7 +3,7 @@
 export const ANISHA_OWNER_POLICY = Object.freeze({
   NO_REFUNDS: 'QuickFurno does not offer refunds.',
   BAD_LEAD:
-    'You can report a bad lead from its lead card or in this ticket. Staff will review it; if approved, the only remedy is a replacement enquiry. A replacement is not guaranteed before review.',
+    'You can report a bad lead from its lead card or in this ticket. Staff will review it; if approved, the only remedy is one lead credit back for a replacement enquiry. A replacement is not guaranteed before review. No money refund is offered.',
   NO_PAUSE:
     'Once a pack is purchased, leads cannot be paused. Leads keep arriving until its credits are used.',
   NO_EXPIRY: 'Packs do not expire. Lead delivery times are estimates only.',

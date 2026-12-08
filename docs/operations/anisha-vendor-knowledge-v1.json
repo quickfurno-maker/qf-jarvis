@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "knowledgeRevision": "knowledge.quickfurno.anisha.owner.v1.20261208",
+  "audience": "VENDOR",
+  "purpose": "VENDOR_RESPONSE",
+  "ownerDecision": {
+    "decision": "ACCEPT",
+    "acceptedAt": "2026-12-08T13:44:00.000Z",
+    "reviewRef": "owner-chat:claude.ai/code/session_01UB381DndEwhpAHkbSdDf6X#2026-12-08T19:14+05:30 \"Approved all\" for the 20 Help Centre answers shown in the 'Help Centre Draft' page (refund, pause, approval-time and never-share decisions given 18:22-19:14 IST)",
+    "note": "Record anisha.quickfurno.v1.faq.how-do-i-get-alerts-for-new-leads was factually corrected after approval (removed an unshipped WhatsApp-backup promise); owner confirmed the corrected text 2026-12-08T13:58:00.000Z (\"Yes to all\", 19:28 IST).",
+    "confirmedAt": "2026-12-08T13:58:00.000Z"
+  },
+  "canonicalDigestRule": "SHA256 over UTF-8 JSON.stringify(records.map(({id,text})=>({id,text}))) in this order",
+  "canonicalSha256": "156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af",
+  "notes": [
+    "The pack-prices record reflects live prices on 8 Dec 2026; a price change needs a new revision and owner ACCEPT.",
+    "Policy: no money refunds ever; approved bad-lead report returns 1 lead credit (replacement enquiry); leads cannot be paused after purchase; packs never expire; staff never ask for login codes, passwords or card details."
+  ],
+  "records": [
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-leads-reach-me",
+      "group": "Leads",
+      "text": "How do leads reach me?\nWhen a homeowner in Pune sends an enquiry for a service you offer, we match it to suitable professionals, nearest areas first. The lead appears in Matching and you get an alert."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-many-professionals-get-the-same-lead",
+      "group": "Leads",
+      "text": "How many professionals get the same lead?\nAt most 3. You won't be competing with a long list."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.why-haven-t-i-received-leads-this-week",
+      "group": "Leads",
+      "text": "Why haven't I received leads this week?\nLeads depend on enquiries for your services in your areas. You also need an approved profile and credits left. Ask Anisha to check your account, or raise a ticket."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-quickly-should-i-contact-a-client",
+      "group": "Leads",
+      "text": "How quickly should I contact a client?\nAs soon as you can. Clients often go with whoever calls first. Call or WhatsApp straight from the lead."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-update-a-lead",
+      "group": "Leads",
+      "text": "How do I update a lead?\nOpen the lead and tap its stage: New, Contacted, Site visit, Quote sent, Won or Lost. It helps you keep track, and it helps us match you better."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.i-can-t-reach-the-client-or-the-number-is-wrong",
+      "group": "Leads",
+      "text": "I can't reach the client, or the number is wrong\nOpen the lead and tap \"Client not reachable\" or \"Report another problem\". Our team reviews every report. If it's approved, 1 lead credit goes back to your balance, so you get a replacement enquiry. We notify you as soon as it's done."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.what-is-a-credit",
+      "group": "Credits & payments",
+      "text": "What is a credit?\nOne credit is one lead. A credit is used only when a lead is delivered to you."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.which-packs-can-i-buy",
+      "group": "Credits & payments",
+      "text": "Which packs can I buy?\nStarter 20: ₹6,980 (₹349 per lead). Growth 40: ₹13,560 (₹339 per lead). Pro 60: ₹19,740 (₹329 per lead). GST is included. Estimated delivery is 5–10, 10–20 and 15–30 days respectively."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.do-packs-expire",
+      "group": "Credits & payments",
+      "text": "Do packs expire?\nNo. Leads keep arriving until all your credits are used, even after the estimated delivery time."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.is-there-a-free-trial",
+      "group": "Credits & payments",
+      "text": "Is there a free trial?\nYes. Once your profile is approved, you can claim a free trial pack of 5 credits, one time."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.i-paid-but-my-credits-aren-t-showing",
+      "group": "Credits & payments",
+      "text": "I paid but my credits aren't showing\nOpen Credits and check Payment history. If the payment is there, raise a ticket under \"Payment & credits\" and pick that payment. Our team will fix it."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.can-i-get-a-refund",
+      "group": "Credits & payments",
+      "text": "Can I get a refund?\nNo. Payments for lead packs are not refunded. If a lead is genuinely bad and our team approves your report, you get a replacement enquiry instead."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-change-my-services-or-areas",
+      "group": "Your profile",
+      "text": "How do I change my services or areas?\nGo to Profile and request the change. Our team reviews it before it affects your matching."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-long-does-approval-take",
+      "group": "Your profile",
+      "text": "How long does approval take?\nWe review as quickly as we can and notify you in the app as soon as it's done."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-change-my-phone-number",
+      "group": "Your profile",
+      "text": "How do I change my phone number?\nGo to Profile and tap \"Request contact verification\". For your safety, QuickFurno verifies the new number before it changes."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.can-i-pause-leads-for-example-during-a-holiday",
+      "group": "Your profile",
+      "text": "Can I pause leads, for example during a holiday?\nNo. Once you buy a pack, leads keep arriving until all your credits are used. Choose a pack size that suits your workload."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-log-in",
+      "group": "Using the app",
+      "text": "How do I log in?\nUse your registered WhatsApp number. We send a one-time code on WhatsApp. Never share that code with anyone."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-get-alerts-for-new-leads",
+      "group": "Using the app",
+      "text": "How do I get alerts for new leads?\nOpen the Inbox and tap \"Never miss a new client\", then turn on alerts for your phone. They're free. On iPhone, add QuickFurno to your Home Screen first."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.how-do-i-contact-quickfurno",
+      "group": "Using the app",
+      "text": "How do I contact QuickFurno?\nChat with Anisha on WhatsApp for instant answers. For anything that needs our team, raise a ticket in the Inbox. We reply within 24 hours, Monday to Saturday."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.what-should-i-never-share",
+      "group": "Using the app",
+      "text": "What should I never share?\nNever share your login code, passwords or card details. QuickFurno staff will never ask for them."
+    }
+  ]
+}

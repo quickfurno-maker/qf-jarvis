@@ -10,6 +10,10 @@ import {
   CORPUS_SHA256,
   expectedWorkerPatch,
   validateCorpus,
+  validateVendorCorpus,
+  VENDOR_CORPUS_SHA256,
+  VENDOR_FILE_SHA256,
+  VENDOR_REVISION,
 } from './build-release-package.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -58,6 +62,44 @@ test('packet binds exact corpus, every controller file and source-aligned images
     for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
     assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
     assert.ok(installNote.includes('Anisha vendor support v1'));
+    assert.ok(installNote.includes('Anisha vendor knowledge: held installation only'));
+    const original = readFileSync(
+      join(ctx.options.outputDir, 'docs/operations/anisha-vendor-knowledge-v1.json'),
+    );
+    const projection = JSON.parse(
+      readFileSync(join(ctx.options.outputDir, 'anisha-owner-v1.records.json'), 'utf8'),
+    );
+    const accepted = JSON.parse(
+      readFileSync(join(ctx.options.outputDir, 'anisha-owner-acceptance.ACCEPT.json'), 'utf8'),
+    );
+    assert.deepEqual(projection, validateVendorCorpus(original));
+    assert.equal(createHash('sha256').update(original).digest('hex'), VENDOR_FILE_SHA256);
+    assert.equal(
+      createHash('sha256').update(JSON.stringify(projection)).digest('hex'),
+      VENDOR_CORPUS_SHA256,
+    );
+    assert.equal(projection.length, 20);
+    assert.equal(accepted.sourceHeadSha, sourceHeadSha);
+    assert.equal(accepted.decision, 'ACCEPT');
+    assert.equal(accepted.knowledgeRevision, VENDOR_REVISION);
+    assert.equal(accepted.corpusSha256, VENDOR_CORPUS_SHA256);
+    assert.equal(accepted.acceptedAt, '2026-12-08T13:58:00.000Z');
+    assert.equal(manifest.vendorKnowledge.corpusSha256, VENDOR_CORPUS_SHA256);
+    assert.equal(manifest.vendorKnowledge.corpusFileSha256, VENDOR_FILE_SHA256);
+    assert.equal(manifest.vendorKnowledge.recordCount, 20);
+    assert.deepEqual(manifest.vendorKnowledge.allowedAgentScopes, ['VENDOR']);
+    assert.deepEqual(manifest.vendorKnowledge.allowedPurposes, ['VENDOR_RESPONSE']);
+    assert.throws(
+      () => validateVendorCorpus(Buffer.concat([original, Buffer.from('\n')])),
+      /vendor-corpus-file-digest-mismatch/u,
+    );
+    assert.ok(
+      manifest.files.some(
+        (file) =>
+          file.path ===
+          'packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql',
+      ),
+    );
     assert.ok(
       manifest.files.some(
         (file) => file.path === 'docs/contracts/vendor-support-v1/signed-fixtures.json',

@@ -718,7 +718,7 @@ describe('QuickFurno WhatsApp production worker containment', () => {
   });
 
   it('emits bounded no-reply diagnostics to independent telemetry and process sinks', () => {
-    const hookStart = worker.indexOf('onCompletedNoReply(observation): void {');
+    const hookStart = worker.indexOf('onCompletedNoReply(event): void {');
     const binHookStart = bin.indexOf('onCompletedNoReply(observation): void {');
     expect(hookStart).toBeGreaterThanOrEqual(0);
     expect(binHookStart).toBeGreaterThanOrEqual(0);
@@ -728,12 +728,20 @@ describe('QuickFurno WhatsApp production worker containment', () => {
       bin.indexOf('\n    process.stdout.write(', binHookStart),
     );
     expect(hook).toContain("'whatsapp.turn.completed_no_reply'");
-    expect(hook).toContain('hooks.onCompletedNoReply?.(observation)');
+    expect(hook).toContain('hooks.onCompletedNoReply?.(event)');
+    expect(hook).toContain('observation.recordCompletedNoReply(event.reasonCode)');
+    expect(hook.match(/observation\.recordCompletedNoReply\(/gu)).toHaveLength(1);
     expect(hook.match(/\bcatch\s*\{/gu)).toHaveLength(2);
     expect(hook).not.toContain('traceObservation');
     expect(processHook).toContain('process.stdout.write(');
     expect(processHook).toContain("event: 'qfj.whatsapp.completed_no_reply'");
-    for (const sink of [hook, processHook]) {
+    for (const sink of [
+      hook
+        .replace('observation.recordCompletedNoReply(event.reasonCode)', 'event.reasonCode')
+        .replace(/\bevent\./gu, 'observation.')
+        .replace('hooks.onCompletedNoReply?.(event)', 'hooks.onCompletedNoReply?.(observation)'),
+      processHook,
+    ]) {
       const fields = [
         ...new Set([...sink.matchAll(/\bobservation\.(\w+)/gu)].map((match) => match[1])),
       ];

@@ -1,6 +1,6 @@
 # Anisha vendor support v1 — installation handoff (candidate)
 
-Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The binding owner policy dated 8 December 2026 is enforced in ticket summaries: no refunds, only reviewed replacement enquiry for approved bad leads, no pausing after pack purchase, no expiry or guaranteed delivery dates, and no request for login codes, passwords or card details. Core renders the fixed ticket receipt without adding financial or delivery promises. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. The real vendor Help Centre corpus, its independent publication/activation binding, and model-backed FAQ acceptance are not supplied by this candidate. Do not use the Riya active knowledge pointer for vendor content.
+Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The binding owner policy dated 8 December 2026 is enforced in ticket summaries: no refunds, only reviewed replacement enquiry for approved bad leads, no pausing after pack purchase, no expiry or guaranteed delivery dates, and no request for login codes, passwords or card details. Core renders the fixed ticket receipt without adding financial or delivery promises. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. Release B additionally supplies the exact accepted vendor Help Centre corpus and independent publication/activation binding; see the companion Anisha knowledge lane installation instructions. Keep TICKET_ONLY until the real stored FAQ evaluation, independent review and activation are complete. Do not use the Riya active knowledge pointer for vendor content.
 
 ## Prerequisites and preservation
 
@@ -43,9 +43,9 @@ Use docs/contracts/vendor-support-v1/signed-fixtures.json and README.md from the
 
 Under the held/test-recipient posture, test authenticated pending dashboard vendor, 20-per-10-min rate limit, switch OFF, 20-second terminal target, one shared conversation ID across channels, last 12 messages/6000 chars, no client PII in scoped reads, exact assignment/order links, duplicate nonclosed ticket append, actual ticket receipt and IST Sunday-excluding deadline, takeover silence and staff release, stale revision, transport timeout, lost commit reconciliation, duplicate inbound and conflicting channel. Confirm actual Core delivery on the incoming channel (QUEUED is not delivery evidence). Do not enable broader traffic from fixture tests alone.
 
-## Vendor corpus pending owner content
+## Vendor corpus ? accepted release B companion
 
-An offline source-bound ACCEPT validator and VENDOR/VENDOR_RESPONSE ingestion inputs are prepared. Use exact approved records with IDs anisha.quickfurno.v1.faq.*, canonical SHA256 and separate knowledge.quickfurno.anisha.owner.v1.YYYYMMDD revision. No placeholder ACCEPT, publication, seal, activation or model inference from the absent corpus. The independent active vendor retrieval binding must be completed and verified before a knowledge-enabled mode is offered.
+The signed release B packet supplies the original exact accepted file, unchanged records projection and source-bound acceptance. Follow the companion knowledge installation guide for separate vendor migration, preflight, publish, verify, evaluate, seal and CAS activation. Until the actual evidence passes, stay TICKET_ONLY. Never change Riya?s active pointer.
 
 ## Rollback
 

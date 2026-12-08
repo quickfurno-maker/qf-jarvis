@@ -132,11 +132,15 @@ const RIYA_RELEASE_FILES: readonly string[] = Object.freeze([
 ]);
 const RIYA_RELEASE_BINS: readonly string[] = Object.freeze([
   'src/bin/run-riya-knowledge.ts',
+  'src/bin/run-anisha-knowledge.ts',
   'src/bin/run-riya-model-evaluate.ts',
   'src/bin/run-riya-model-seal.ts',
   'src/bin/run-riya-worker-config.ts',
 ]);
 const RIYA_RELEASE_DATABASE_FILES: readonly string[] = Object.freeze([
+  'src/anisha-release/knowledge-runner.ts',
+  'src/anisha-release/faq-contract.ts',
+  'src/quickfurno-whatsapp/vendor-support-knowledge.ts',
   RIYA_KNOWLEDGE_CLI,
   RIYA_KNOWLEDGE_CONTRACT,
   RIYA_KNOWLEDGE_RUNNER,
@@ -224,6 +228,12 @@ const PROCESS_ALLOWLIST: Readonly<Record<string, readonly string[]>> = Object.fr
     'process.exitCode',
   ],
   // Four explicit release bins: no environment, input stream, signal handlers or process spawning.
+  'src/bin/run-anisha-knowledge.ts': [
+    'process.argv',
+    'process.stdout',
+    'process.stderr',
+    'process.exitCode',
+  ],
   'src/bin/run-riya-knowledge.ts': [
     'process.argv',
     'process.stdout',
@@ -1484,6 +1494,19 @@ describe('(78, 79, 80, 81) repository invariants', () => {
           // forbidden here -- a driver type would mean the spec was reasoning about rows.
           expect(statement, name).not.toMatch(/from ['"]pg['"]/);
           expect(statement, name).not.toMatch(/\b(supabase|dockerode|groq-sdk|openai)\b/);
+          continue;
+        }
+        if (
+          name === 'riya-knowledge-publication.integration.test.ts' &&
+          statement.includes("from '@qf-jarvis/postgres-knowledge-index/vendor-release'")
+        ) {
+          expect(statement).toMatch(
+            /import \{\s*applyVendorLaneMigration,\s*readVendorLane,\s*vendorSha,?\s*\} from/,
+          );
+          expect(text).toContain("from './durable-database-harness.js'");
+          expect(text.indexOf('const databaseUrl = requireTestDatabaseUrl()')).toBeLessThan(
+            text.indexOf('createDatabasePool('),
+          );
           continue;
         }
         if (
