@@ -1,0 +1,28 @@
+# Anisha vendor knowledge: held installation only
+
+The ticket-only release is independent. This lane shares the governed index and embedding adapter but has its own migration ledger and active pointer. Never change Riya's `qf_jarvis_knowledge.active_release`. Do not install or activate anything from a PR artifact; verify the signed main release first.
+
+## Gate 0: owner decision pending
+
+All 20 Help Centre answers must be received and explicitly ACCEPTed as one exact source-bound corpus. Eighteen approvals and two pending entries are not sufficient. The packaged REVIEW_REQUIRED record is not an approval, corpus, or seal. Retain TICKET_ONLY until the steps below are complete. Corpus format: ordered JSON array of exactly 20 unique `{id,text}` records with IDs beginning `anisha.quickfurno.v1.faq.`; text is the canonical question on its first line and the exact approved answer on the remaining lines (no rewriting or synthetic content). Record the SHA-256 of UTF-8 JSON.stringify of the ordered array, preserving id then text key order. The owner acceptance is schemaVersion 1, decision ACCEPT, ownerRef owner.quickfurno, reviewRef, sourceHeadSha, knowledgeRevision (knowledge.quickfurno.anisha.owner.v1.YYYYMMDD), corpusSha256, recordCount 20 and acceptedAt (UTC ISO milliseconds).
+
+## Held migration and evidence
+
+Claude alone installs. Follow the existing signed package held-controller process, keep the dashboard switch off, keep Aarohi off, and retain the existing Riya data and source-bound model-seal procedure. The additive SQL file is packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql. Apply once with the authorized JARVIS knowledge-schema administrator, after verifying package checksums and database identity, with the worker held. Use the exported applyVendorLaneMigration(pool) in the exact signed worker image with the existing administrator connection configuration (no credentials on command line). It validates the original migration checksum, uses an advisory transaction lock, and records the vendor migration checksum in its separate ledger. It does not apply the original migration or start workers. The schema restricts the vendor pointer to exact sealed, owner-approved VENDOR/VENDOR_RESPONSE releases; runtime has SELECT only. No Core migration.
+
+Use the existing role-specific Riya knowledge operator config format and TLS verification, with the correct new source SHA. From the exact signed worker image invoke `node apps/api/dist/bin/run-anisha-knowledge.js <command> --config <role-config> --head-sha <exact-source-sha> --output-dir <fresh-evidence-dir>`. Additional flags:
+
+- preflight: run as both runtime and ingestor; no corpus or provider calls.
+- publish: ingestor, --corpus-file and --acceptance-file and --hold-file. Publishes exactly 20 inactive; never activates.
+- verify: runtime, --corpus-file and --acceptance-file. Verify membership, canonical text, role/scope, approval and both pointers.
+- evaluate: runtime, same corpus/acceptance flags. Evaluates the exact FAQ matcher against all 20 stored answers and verifies unknown question refusal. Save the receipt's output object as the evaluation file.
+- seal: runtime, same corpus/acceptance flags plus --evaluation-file and --review-file. Review must be genuine and independent, with schemaVersion 1, decision ACCEPT, reviewerRef, reviewRef, sourceHeadSha, knowledgeRevision, corpusSha256, evaluationSha256 (SHA-256 of JSON.stringify of the evaluation output), reviewedAt. Save the receipt output as the seal file.
+- activate: ingestor, same corpus/acceptance flags plus --hold-file, --evaluation-file, --review-file, --seal-file and --expected-prior NONE (or exact previous vendor revision). CAS checks the vendor pointer, stored membership and digest, reviewed seal and approval; the original Riya pointer is read-only. Run verify again as runtime.
+
+All commands reserve unique receipt files and fail closed. Do not use a synthetic fixture as real evidence. Evidence is exact deterministic FAQ evaluation, not a model-provider certification. This version serves only verbatim answers to normalized exact questions. Unmatched/ambiguous requests and policy-sensitive requests remain on the ticket path. It introduces no new paid service. The publication uses the existing approved embedding adapter, not a new provider.
+
+After real acceptance, activation and evidence validation, the worker's vendorSupport config may be explicitly changed from TICKET_ONLY to SEALED_FAQ with knowledge {revision,corpusSha256,storedSha256,sealSha256}; sourceHeadSha is the installed worker revision. Verify those values against the activated pointer and actual receipt. No activation follows merely from package installation. If any lookup or pin fails, the worker falls back to ticket handling, never an ungrounded answer. To roll back, restore TICKET_ONLY and retain the immutable releases; no Riya pointer modification, automatic pruning, or deletion. A referenced vendor release cannot be pruned through the old maintenance function because of its foreign key. Claude handles live dashboard and WhatsApp tests separately.
+
+## Read-only monitoring companion
+
+This worker also writes an atomic no-reply-count sidecar next to its existing observation file, with suffix .no-reply.json. Its closed reasonCode vocabulary, revision, start time, emitted time and bounded integer counts contain no turn content or user identifiers. Existing v3 observation JSON stays unchanged. A companion AGNI release can accept the intentional DISABLED state and export these counters when the fresh sidecar matches the main snapshot. Counts reset on a worker process restart. No production monitoring reload or notifications are automatic.

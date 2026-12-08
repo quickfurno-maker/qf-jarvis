@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "decision": "REVIEW_REQUIRED",
+  "ownerRef": "owner.quickfurno",
+  "recordCount": 20,
+  "approvedCount": 18,
+  "pendingCount": 2,
+  "corpusSha256": null,
+  "sourceHeadSha": null,
+  "acceptedAt": null,
+  "reviewRef": null,
+  "notes": "No corpus or acceptance evidence included; remain TICKET_ONLY."
+}

@@ -1,3 +1,10 @@
+import {
+  applyVendorLaneMigration,
+  readVendorLane,
+  vendorSha,
+} from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import { runAnishaKnowledgeCommand } from '../anisha-release/knowledge-runner.js';
+import { prepareAcceptedVendorFaq, findExactVendorFaq } from '../anisha-release/faq-contract.js';
 /**
  * Real disposable PostgreSQL contract test. The shared harness refuses every nonloopback,
  * non-test-shaped or managed target before any pool, role or schema operation exists.
@@ -380,5 +387,148 @@ describe('Riya knowledge publication on real PostgreSQL and real restricted role
       'SELECT count(*)::integer AS count FROM qf_jarvis_knowledge.knowledge_release',
     );
     expect(releases.rows).toEqual([{ count: 0 }]);
+  }, 60_000);
+});
+
+describe('Independent Anisha knowledge lifecycle (synthetic fixtures only)', () => {
+  it('requires complete ACCEPT, publishes inactive, reviews and CAS-activates without changing Riya', async () => {
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const writer = ports(ingestor);
+    const reader = ports(runtime);
+    const common = {
+      sourceHeadSha: fixture.acceptance.sourceHeadSha,
+      schemaChecksum,
+      artifact: fixture.corpus,
+      acceptance: fixture.acceptance,
+    };
+    await runRiyaKnowledgeCommand({ ...common, command: 'publish' }, writer);
+    await runRiyaKnowledgeCommand(
+      { ...common, command: 'activate', modelSeal: fixture.seal, expectedActiveRevision: 'NONE' },
+      writer,
+    );
+    expect(await applyVendorLaneMigration(admin)).toMatchObject({ applied: true });
+    expect(await applyVendorLaneMigration(admin)).toMatchObject({ applied: false });
+    const corpus = Array.from({ length: 20 }, (_, i) => ({
+      id: 'anisha.quickfurno.v1.faq.fixture-' + String(i + 1).padStart(2, '0'),
+      text: 'Synthetic question ' + String(i + 1) + '?\nSynthetic answer ' + String(i + 1) + '.',
+    }));
+    const a = {
+      schemaVersion: 1,
+      decision: 'ACCEPT',
+      ownerRef: 'owner.quickfurno',
+      reviewRef: 'fixture://synthetic-only',
+      sourceHeadSha: common.sourceHeadSha,
+      knowledgeRevision: 'knowledge.quickfurno.anisha.owner.v1.20261208',
+      corpusSha256: vendorSha(JSON.stringify(corpus)),
+      recordCount: 20,
+      acceptedAt: '2026-12-08T08:00:00.000Z',
+    };
+    const req = { sourceHeadSha: common.sourceHeadSha, artifact: corpus, acceptance: a };
+    const writerPorts = {
+      pool: ingestor,
+      assertHold: writer.assertWorkerHold,
+      createEmbedding: writer.createEmbedding,
+      now: writer.now,
+    };
+    const readerPorts = {
+      pool: runtime,
+      assertHold: reader.assertWorkerHold,
+      createEmbedding: reader.createEmbedding,
+      now: reader.now,
+    };
+    expect(
+      await runAnishaKnowledgeCommand(
+        { sourceHeadSha: req.sourceHeadSha, command: 'preflight' },
+        readerPorts,
+      ),
+    ).toMatchObject({
+      result: 'PREFLIGHT_OK',
+      vendorActiveRevisionAfter: null,
+      riyaActiveRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+    });
+    const priorCalls = writer.createEmbedding.mock.calls.length;
+    await expect(
+      runAnishaKnowledgeCommand(
+        { ...req, acceptance: { ...a, decision: 'REVIEW_REQUIRED' }, command: 'publish' },
+        writerPorts,
+      ),
+    ).rejects.toThrow();
+    expect(writer.createEmbedding).toHaveBeenCalledTimes(priorCalls);
+    await expect(
+      runAnishaKnowledgeCommand(
+        { ...req, artifact: corpus.slice(0, 18), command: 'publish' },
+        writerPorts,
+      ),
+    ).rejects.toThrow();
+    expect(
+      await runAnishaKnowledgeCommand({ ...req, command: 'publish' }, writerPorts),
+    ).toMatchObject({
+      result: 'PUBLISHED_INACTIVE',
+      documents: 20,
+      vendorActiveRevisionAfter: null,
+      riyaActiveRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+    });
+    expect(
+      await runAnishaKnowledgeCommand({ ...req, command: 'verify' }, readerPorts),
+    ).toMatchObject({ result: 'VERIFIED', documents: 20 });
+    const evaluation = await runAnishaKnowledgeCommand(
+      { ...req, command: 'evaluate' },
+      readerPorts,
+    );
+    const evidence = evaluation.output;
+    const review = {
+      schemaVersion: 1,
+      decision: 'ACCEPT',
+      reviewerRef: 'fixture://reviewer',
+      reviewRef: 'fixture://synthetic-review',
+      sourceHeadSha: req.sourceHeadSha,
+      knowledgeRevision: a.knowledgeRevision,
+      corpusSha256: a.corpusSha256,
+      evaluationSha256: vendorSha(JSON.stringify(evidence)),
+      reviewedAt: writer.now(),
+    };
+    const sealed = await runAnishaKnowledgeCommand(
+      { ...req, command: 'seal', evidence, review },
+      readerPorts,
+    );
+    const request = {
+      ...req,
+      command: 'activate' as const,
+      evidence,
+      review,
+      seal: sealed.output,
+      expectedPrior: null,
+    };
+    await expect(runAnishaKnowledgeCommand({ ...request, seal: {} }, writerPorts)).rejects.toThrow(
+      'vendor-knowledge-seal-refused',
+    );
+    await expect(runAnishaKnowledgeCommand(request, readerPorts)).rejects.toThrow(
+      'vendor-knowledge-role-refused',
+    );
+    expect(await runAnishaKnowledgeCommand(request, writerPorts)).toMatchObject({
+      result: 'ACTIVATED',
+      vendorActiveRevisionAfter: a.knowledgeRevision,
+      riyaActiveRevisionBefore: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      riyaActiveRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      workerStarted: false,
+    });
+    await expect(runAnishaKnowledgeCommand(request, writerPorts)).rejects.toThrow(
+      'vendor-knowledge-activation-precondition-refused',
+    );
+    const snapshot = await readVendorLane(runtime);
+    expect(snapshot.records).toHaveLength(20);
+    expect(findExactVendorFaq(snapshot.records, 'Synthetic question 1?')).toEqual({
+      text: 'Synthetic answer 1.',
+      citations: [corpus[0]?.id],
+    });
+    expect(findExactVendorFaq(snapshot.records, 'unapproved text')).toBeNull();
+    expect(prepareAcceptedVendorFaq(corpus, a, req.sourceHeadSha, writer.now()).records).toEqual(
+      snapshot.records,
+    );
+    expect(await runRiyaKnowledgeCommand({ ...common, command: 'verify' }, reader)).toMatchObject({
+      activeRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      documents: 11,
+    });
+    expect(reader.createEmbedding).not.toHaveBeenCalled();
   }, 60_000);
 });

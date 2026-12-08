@@ -9,6 +9,10 @@ import {
 
 import type { HybridRetrievalReason } from '@qf-jarvis/knowledge-index';
 
+import {
+  SPECIALIST_NO_REPLY_REASONS,
+  type SpecialistNoReplyReason,
+} from './no-reply-diagnostics.js';
 import type { QuickFurnoWhatsAppProcessorOutcome } from './turn-processor.js';
 
 const MAX_COUNTER = 1_000_000_000;
@@ -30,6 +34,7 @@ export interface QuickFurnoWorkerObservationWriter {
   recordEmbeddingUsage(texts: readonly string[]): void;
   recordKnowledgeRetrieval(reason: HybridRetrievalReason, latencyMs: number, at: string): void;
   recordOutcome(outcome: QuickFurnoWhatsAppProcessorOutcome): void;
+  recordCompletedNoReply(reason: SpecialistNoReplyReason): void;
   write(
     state: 'HEALTHY' | 'DEGRADED' | 'DISABLED',
     spool: ProductionSpoolObservation,
@@ -61,6 +66,10 @@ function addUsage(value: number, delta: number | undefined): number {
 export function createQuickFurnoWorkerObservationWriter(
   config: QuickFurnoWorkerObservationWriterConfig,
 ): QuickFurnoWorkerObservationWriter {
+  const startedAt = new Date().toISOString();
+  const completedNoReplyByReason = new Map<SpecialistNoReplyReason, number>(
+    SPECIALIST_NO_REPLY_REASONS.map((reason) => [reason, 0]),
+  );
   const latencies: { at: string; latencyMs: number }[] = [];
   const knowledgeLatencies: { at: string; latencyMs: number }[] = [];
   const knowledgeRetrieval = {
@@ -159,6 +168,11 @@ export function createQuickFurnoWorkerObservationWriter(
       }
     },
 
+    recordCompletedNoReply(reason: SpecialistNoReplyReason): void {
+      const count = completedNoReplyByReason.get(reason);
+      if (count !== undefined) completedNoReplyByReason.set(reason, increment(count));
+    },
+
     recordOutcome(outcome: QuickFurnoWhatsAppProcessorOutcome): void {
       if (outcome === 'completed-no-reply')
         outcomes.completedNoReply = increment(outcomes.completedNoReply);
@@ -202,6 +216,21 @@ export function createQuickFurnoWorkerObservationWriter(
       const temporary = config.filePath + '.tmp';
       await writeFile(temporary, JSON.stringify(observation), { encoding: 'utf8', mode: 0o600 });
       await rename(temporary, config.filePath);
+      // Independent sidecar keeps existing v3 readers backward-compatible. Only closed reasons and counts.
+      const sidecarPath = config.filePath + '.no-reply.json';
+      const sidecarTemporary = sidecarPath + '.tmp';
+      await writeFile(
+        sidecarTemporary,
+        JSON.stringify({
+          protocol: 'qfj.whatsapp.completed-no-reply-counts.v1',
+          revision: config.revision,
+          startedAt,
+          emittedAt,
+          counts: Object.fromEntries(completedNoReplyByReason),
+        }),
+        { encoding: 'utf8', mode: 0o600 },
+      );
+      await rename(sidecarTemporary, sidecarPath);
     },
   });
 }

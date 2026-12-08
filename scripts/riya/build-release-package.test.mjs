@@ -58,6 +58,23 @@ test('packet binds exact corpus, every controller file and source-aligned images
     for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
     assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
     assert.ok(installNote.includes('Anisha vendor support v1'));
+    assert.ok(installNote.includes('Anisha vendor knowledge: held installation only'));
+    const vendorPlaceholder = JSON.parse(
+      readFileSync(
+        join(ctx.options.outputDir, 'docs/operations/anisha-owner-acceptance.REVIEW_REQUIRED.json'),
+        'utf8',
+      ),
+    );
+    assert.equal(vendorPlaceholder.decision, 'REVIEW_REQUIRED');
+    assert.equal(vendorPlaceholder.corpusSha256, null);
+    assert.equal(vendorPlaceholder.pendingCount, 2);
+    assert.ok(
+      manifest.files.some(
+        (file) =>
+          file.path ===
+          'packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql',
+      ),
+    );
     assert.ok(
       manifest.files.some(
         (file) => file.path === 'docs/contracts/vendor-support-v1/signed-fixtures.json',

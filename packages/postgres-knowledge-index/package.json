@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./vendor-release": {
+      "types": "./dist/vendor-release.d.ts",
+      "default": "./dist/vendor-release.js"
     }
   },
   "scripts": {

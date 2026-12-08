@@ -15,6 +15,9 @@ const SOURCE_FILES = [
   'packages/postgres-knowledge-index/src/migrations/0001_hybrid_knowledge_index.sql',
   'docs/operations/phase15-held-worker-install.md',
   'docs/operations/anisha-vendor-support-install.md',
+  'docs/operations/anisha-knowledge-lane-install.md',
+  'docs/operations/anisha-owner-acceptance.REVIEW_REQUIRED.json',
+  'packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql',
   'docs/contracts/vendor-support-v1/README.md',
   'docs/contracts/vendor-support-v1/signed-fixtures.json',
   'apps/quickfurno-gateway/src/vendor-support-contract.ts',
@@ -238,6 +241,10 @@ export function buildReleasePackage({
       '---',
       '',
       readFileSync(join(sourceDir, 'docs/operations/anisha-vendor-support-install.md'), 'utf8'),
+      '',
+      '---',
+      '',
+      readFileSync(join(sourceDir, 'docs/operations/anisha-knowledge-lane-install.md'), 'utf8'),
     ].join('\n'),
   );
   const files = [...written]
