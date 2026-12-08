@@ -7,6 +7,7 @@ import { createRiyaConversationContinuityState } from '@qf-jarvis/riya-conversat
 import { evolveRiyaConversation } from '@qf-jarvis/riya-conversation-evolution';
 import { composeConversationAwareInput } from '@qf-jarvis/semantic-context-engine';
 import { runCustomerTurnWorkflow } from '../riya-customer-orchestration/mastra-customer-turn-runner.js';
+import { QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS } from './contracts.js';
 import type {
   QuickFurnoLeadQualificationMaterialV1,
   QuickFurnoQualificationProposal,
@@ -305,7 +306,9 @@ function currentArea(material: QuickFurnoWhatsAppTurnMaterialV2): string | undef
 }
 
 // Do not introduce a locality catalogue or infer a locality from a sentence fragment.
-// Core validates the user's exact stated value against its own catalogue.
+// Core checks length and provenance, not locality names. Only an explicit current user statement
+// can supply the proposal; the non-authoritative context can disambiguate a direct answer but
+// must never supply the area value itself.
 function statedArea(
   material: QuickFurnoWhatsAppTurnMaterialV2,
   context?: QuickFurnoWhatsAppConversationContextV1,
@@ -317,15 +320,18 @@ function statedArea(
   )
     return undefined;
   const text = material.normalizedText?.trim() ?? '';
-  const explicit =
-    /^(?:(?:my )?(?:area|locality)\s*(?::|is)\s*|(?:my )?(?:property|home|flat|apartment) is in\s+)(.+?)[.]?$/iu.exec(
-      text,
-    )?.[1];
+  if (material.inbound.normalizedText?.trim() !== text) return undefined;
+  const withoutLabel = text.replace(
+    /^(?:(?:my )?(?:area|locality)(?:\s*:\s*|\s+is\s+)|(?:my )?(?:property|home|flat|apartment) is in\s+)/iu,
+    '',
+  );
+  const explicit = withoutLabel === text ? undefined : withoutLabel.replace(/[.]$/u, '');
   const lines = context?.text.trim().split('\n') ?? [];
-  const lastAssistant = [...lines].reverse().find((line) => line.startsWith('ASSISTANT: '));
+  const previousQuestion = lines.at(-1) === 'USER: ' + text ? lines.at(-2) : lines.at(-1);
   const direct =
-    lastAssistant === 'ASSISTANT: ' + AREA_QUESTION &&
-    (lines.at(-1) === lastAssistant || lines.at(-1) === 'USER: ' + text)
+    material.clientJourney?.activeRequirement.phase === 'LOCATION' &&
+    material.clientMatchDecision?.missingFields.includes('area') === true &&
+    previousQuestion === 'ASSISTANT: ' + AREA_QUESTION
       ? text
       : undefined;
   const area = (explicit ?? direct)?.trim();
@@ -334,7 +340,7 @@ function statedArea(
     area.length < 2 ||
     area.length > 128 ||
     !/^[\p{L}\p{M}][\p{L}\p{M}\p{N} .'-]*$/u.test(area) ||
-    /\b(?:yes|no|not|now|later|thanks|thank you|hello|hi|help|what|why|how|and|or|but|budget|timeline|lakh|month|week|please|agree|correct|same|there|unknown)\b/iu.test(
+    /\b(?:yes|no|not|now|later|thanks|thank you|hello|hi|help|what|why|how|and|or|but|budget|timeline|lakh|month|week|please|agree|correct|same|there|unknown|maybe|probably|think|unsure|either|need|want|change)\b/iu.test(
       area,
     )
   )
@@ -397,7 +403,7 @@ function phase4Summary(material: QuickFurnoWhatsAppTurnMaterialV2): string | nul
     lines.push('Scope: ' + r.scope);
   }
   const body = lines.join('\n');
-  return body.length <= 725 ? body : null;
+  return body.length <= QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS ? body : null;
 }
 
 // undefined means the existing governed model may draft an ordinary discovery/FAQ reply.
@@ -780,6 +786,8 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         if (
           edit?.nextPhase === 'CONSENT' ||
           edit?.nextPhase === 'COMPLETE' ||
+          edit?.sets.some((item) => item.field === 'area') === true ||
+          edit?.clears.some((item) => item.field === 'area') === true ||
           (edit?.summaryConfirmed === true && !profile.activeRequirement.summaryConfirmed)
         )
           return null;

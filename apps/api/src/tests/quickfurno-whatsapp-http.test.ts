@@ -224,7 +224,7 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
           name === 'locality' ? [{ field: 'area', value: 'Baner', provenance: 'user_stated' }] : [],
         );
         if (name === 'consent') {
-          expect(proposal.body.length).toBeLessThanOrEqual(725);
+          expect(proposal.body.length).toBeLessThanOrEqual(670);
           expect(proposal.clientJourneyProposal.summaryConfirmed).toBe(true);
           expect(proposal.body).not.toMatch(/\b(?:consent|agree|reply yes)\b/iu);
         }
@@ -239,6 +239,153 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
         expect(post).toHaveBeenCalledTimes(2);
       },
     );
+    it('enforces the exact 670/671 consent-summary boundary in the builder and signed writer', async () => {
+      const m = materialFixture('consent');
+      const j = m.clientJourney;
+      if (j?.version !== 2) throw new Error('fixture journey');
+      const { specialist, model } = runtime();
+      const original = await specialist.process(m);
+      if (original === null || 'qualificationRequestId' in original)
+        throw new Error('fixture proposal');
+      const padding = 670 - original.body.length - '\nScope: '.length;
+      const withScope = (length: number) => ({
+        ...m,
+        clientJourney: {
+          ...j,
+          activeRequirement: { ...j.activeRequirement, scope: 'x'.repeat(length) },
+        },
+      });
+      const boundary = await specialist.process(withScope(padding));
+      if (boundary === null || 'qualificationRequestId' in boundary)
+        throw new Error('boundary proposal');
+      expect(boundary.body.length).toBe(670);
+      expect(boundary.clientJourneyProposal?.nextPhase).toBe('CONSENT');
+      expect(await specialist.process(withScope(padding + 1))).toBeNull();
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
+        const req = JSON.parse(init.body) as Record<string, unknown>;
+        return Promise.resolve({
+          status: 202,
+          text: () =>
+            Promise.resolve(
+              JSON.stringify({
+                protocol: 'qfj.whatsapp.reply',
+                version: 4,
+                requestId: req['requestId'],
+                status: 'queued',
+                clientJourney: { profileRevision: 12, requirementRevision: 7 },
+              }),
+            ),
+        });
+      });
+      const writer = createQuickFurnoWhatsAppReplyWriter({ ...config(post), clock: () => now });
+      expect(
+        await writer.write({ conversationId, expectedRevision: m.revision, proposal: boundary }),
+      ).toBe('queued');
+      await expect(
+        writer.write({
+          conversationId,
+          expectedRevision: m.revision,
+          proposal: { ...boundary, body: boundary.body + 'x' },
+        }),
+      ).rejects.toMatchObject({ code: 'invalid-input' });
+      expect(post).toHaveBeenCalledOnce();
+      expect(model).not.toHaveBeenCalled();
+    });
+    it('accepts explicit locality without a catalogue and preserves the stated value', async () => {
+      const m = materialFixture('locality');
+      const { specialist, model } = runtime();
+      for (const area of ['North Test Enclave', 'AB', 'A'.repeat(128)]) {
+        const text = 'My locality is ' + area + '.';
+        const result = await specialist.process({
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        });
+        expect(result).toMatchObject({
+          clientJourneyProposal: {
+            sets: [{ field: 'area', value: area, provenance: 'user_stated' }],
+          },
+        });
+      }
+      const text = 'West Test Enclave';
+      const result = await specialist.process(
+        {
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        },
+        {
+          version: 1,
+          authority: 'NON_AUTHORITATIVE_CONVERSATION_CONTEXT',
+          text: 'ASSISTANT: Which locality is the property in? You can reply with just the locality.',
+          includedTurns: 1,
+          truncated: false,
+        },
+      );
+      expect(result).toMatchObject({
+        clientJourneyProposal: {
+          sets: [{ field: 'area', value: text, provenance: 'user_stated' }],
+        },
+      });
+      expect(model).not.toHaveBeenCalled();
+    });
+    it.each([
+      'My locality is maybe Baner.',
+      'My area is Baner or Wakad.',
+      'My area is A.',
+      'My area is ' + 'A'.repeat(129),
+      'My area is Baner. I need painting.',
+      'My area island',
+      'Unknown',
+      'Budget is 2 lakh',
+    ])('does not manufacture a locality from ambiguous current text: %s', async (text) => {
+      const m = materialFixture('locality');
+      const { specialist, model } = runtime();
+      // The ordinary governed draft is intentionally unavailable in this harness; the locality
+      // shortcut must not create an area proposal before that draft is reached.
+      await expect(
+        specialist.process({
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        }),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(model).toHaveBeenCalledOnce();
+    });
+    it('does not take an area from forwarded text or an old locality question', async () => {
+      const m = materialFixture('locality');
+      const text = 'North Test Enclave';
+      const first = runtime();
+      const labelled = 'My area is ' + text;
+      await expect(
+        first.specialist.process({
+          ...m,
+          normalizedText: labelled,
+          inbound: { version: 1, messageType: 'text', normalizedText: labelled, forwarded: true },
+        }),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(first.model).toHaveBeenCalledOnce();
+      const second = runtime();
+      await expect(
+        second.specialist.process(
+          {
+            ...m,
+            normalizedText: text,
+            inbound: { version: 1, messageType: 'text', normalizedText: text },
+          },
+          {
+            version: 1,
+            authority: 'NON_AUTHORITATIVE_CONVERSATION_CONTEXT',
+            text:
+              'ASSISTANT: Which locality is the property in? You can reply with just the locality.\nUSER: I do not know.\nUSER: ' +
+              text,
+            includedTurns: 3,
+            truncated: false,
+          },
+        ),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(second.model).toHaveBeenCalledOnce();
+    });
     it('does not advance when a summary is too long or its locality is absent', async () => {
       const m = materialFixture('consent');
       const j = m.clientJourney;
@@ -249,7 +396,7 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
           ...m,
           clientJourney: {
             ...j,
-            activeRequirement: { ...j.activeRequirement, scope: 'x'.repeat(725) },
+            activeRequirement: { ...j.activeRequirement, scope: 'x'.repeat(670) },
           },
         }),
       ).toBeNull();
@@ -346,7 +493,7 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
             sets: [{ ...edit, value: 'A'.repeat(129) }],
           },
         },
-        { ...consent, body: 'x'.repeat(726) },
+        { ...consent, body: 'x'.repeat(671) },
         {
           ...consent,
           clientJourneyProposal: { ...consent.clientJourneyProposal, summaryConfirmed: false },

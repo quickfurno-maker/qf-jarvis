@@ -25,6 +25,7 @@ import {
   QFJ_WHATSAPP_REPLY_PROTOCOL,
   QFJ_WHATSAPP_REPLY_QUALIFICATION_SIGNING_DOMAIN,
   QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+  QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS,
   QFJ_WHATSAPP_REPLY_SIGNING_DOMAIN,
   QFJ_WHATSAPP_TURN_MATERIAL_PATH,
   QFJ_WHATSAPP_TURN_MATERIAL_PROTOCOL,
@@ -2485,7 +2486,8 @@ export function createQuickFurnoWhatsAppReplyWriter(
             journeyProposal.sets.length !== 0 ||
             journeyProposal.clears.length !== 0 ||
             (journeyProposal.nextPhase === 'CONSENT' &&
-              (!journeyProposal.summaryConfirmed || proposal.body.length > 725))
+              (!journeyProposal.summaryConfirmed ||
+                proposal.body.length > QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS))
           ) {
             throw new QuickFurnoWhatsAppHttpError('invalid-input');
           }

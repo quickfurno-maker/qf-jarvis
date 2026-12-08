@@ -28,6 +28,8 @@ export const QFJ_WHATSAPP_REPLY_PROTOCOL = 'qfj.whatsapp.reply' as const;
 export const QFJ_WHATSAPP_REPLY_VERSION = 2 as const;
 export const QFJ_WHATSAPP_REPLY_QUALIFICATION_VERSION = 3 as const;
 export const QFJ_WHATSAPP_REPLY_JOURNEY_VERSION = 4 as const;
+/** Core PR #702 final consent wording reserves the remaining button message space. */
+export const QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS = 670;
 export const QFJ_WHATSAPP_REPLY_PATH = '/api/internal/jarvis/whatsapp-reply' as const;
 export const QFJ_WHATSAPP_REPLY_SIGNING_DOMAIN = 'qfj.whatsapp.reply.http.sig.v2' as const;
 export const QFJ_WHATSAPP_REPLY_QUALIFICATION_SIGNING_DOMAIN =
