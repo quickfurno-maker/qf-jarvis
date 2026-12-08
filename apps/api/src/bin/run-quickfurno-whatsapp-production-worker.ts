@@ -43,7 +43,23 @@ async function main(): Promise<void> {
       migrationHead: PHASE14_MIGRATION_HEAD,
       configSchemaVersion: String(config.schemaVersion),
     });
-    worker = await createQuickFurnoWhatsAppProductionWorker(config);
+    worker = await createQuickFurnoWhatsAppProductionWorker(config, {
+      onCompletedNoReply(observation): void {
+        process.stdout.write(
+          JSON.stringify({
+            event: 'qfj.whatsapp.completed_no_reply',
+            actor: observation.actor,
+            reasonCode: observation.reasonCode,
+            ...(observation.runtimeOutcome === undefined
+              ? {}
+              : { runtimeOutcome: observation.runtimeOutcome }),
+            ...(observation.refusalReason === undefined
+              ? {}
+              : { refusalReason: observation.refusalReason }),
+          }) + '\n',
+        );
+      },
+    });
 
     process.stdout.write(
       `qfj-whatsapp-worker READY revision=${worker.revision} providerMode=${worker.providerMode} aosShadow=${config.aosShadow.mode} approvals=${String(worker.verifiedApprovalCount)} maxConcurrentTurns=${String(worker.maxConcurrentTurns)} riya=${String(worker.maxConcurrentByAgent.RIYA)} anisha=${String(worker.maxConcurrentByAgent.ANISHA)} aarohi=${String(worker.maxConcurrentByAgent.AAROHI)}\n`,

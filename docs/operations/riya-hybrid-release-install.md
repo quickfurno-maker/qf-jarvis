@@ -71,7 +71,7 @@ A verified Cosign v3 container is suitable when no host binary is installed. Use
 
 Before mutations, capture current/previous release state, actual image references, config/seal bytes and hashes, ownership/modes, mounts, current knowledge pointer and schema/model metadata in a fresh root-only backup. See docs/operations/phase15-held-worker-install.md for exact authority paths and recovery distinctions. Never substitute the earlier audit's image references for a fresh baseline.
 
-This is the first owner-v1 HYBRID installation. The audited baseline had knowledge DISABLED and no active knowledge release. Confirm that with read-only preflight. If another revision is active, stop before publication and obtain its specific reviewed rollback procedure. The new CLI cannot activate arbitrary historic revisions. For a retry of this same source, if owner-v1 is already SEALED or active from an interrupted install, reuse the original acceptance file and follow the verified resume path. An acceptance for a different source SHA cannot be relabeled for this release.
+Select the installation path from fresh read-only observations. A first publication has no owner-v1 release and no active pointer. The reuse path requires this unchanged owner-v1 revision to be SEALED and already active. A worker with knowledge DISABLED does not prove that the database pointer is absent. If another revision is active, stop and obtain its specific reviewed rollback procedure; this CLI cannot activate arbitrary historic revisions. An interrupted same-source STAGING or SEALED-but-inactive publication must retain its original acceptance and approval timestamp. An acceptance for a different source SHA cannot be relabeled for this release.
 
 The owner must review the exact corpus and this source SHA. Copy owner-acceptance.REVIEW_REQUIRED.json to a private working file and record Keshav's actual decision. Only after actual approval, set decision to ACCEPT, acceptedAt to the actual canonical UTC ISO timestamp including milliseconds, and reviewRef to the real owner-decision locator. Keep all source/revision/digest fields unchanged. Do not backdate or convert deployment authority into corpus acceptance.
 
@@ -111,7 +111,15 @@ This correction preserves all 11 corpus texts and the canonical digest in the re
 1. Preserve the original source-bound owner acceptance, failed evaluation outputs and all prior receipts unchanged. Verify the new packet and image identities, then use a new WORK directory for its SOURCE_SHA.
 2. Create a separate acceptance record from the new packet's worksheet. When the existing corpus review and current owner authorization for the correction actually cover this unchanged corpus and corrected release, the new source-bound record may reference that evidence without repeating the corpus review. Record the genuine decision time and locator; do not invent acceptance, backdate it, change the old record or treat deployment permission alone as corpus approval.
 3. Preserve the prepared embedding key, reviewed role grants, extensions-schema USAGE and affected role search_path. Prepare and review the operator configs with the new sourceHeadSha while preserving their existing credentials, TLS and embedding settings. Open fresh pooled sessions and rerun both role preflights using the new signed worker image and fresh output directories. A source change does not require rerunning the migration or reapplying grants.
-4. Run all six provider cases again, review their actual outputs and create a new matching review and seal through section 5. Prior PASS fields, reviews and seals cannot be copied or relabeled to the new source. Continue through publication and held installation only after those gates pass. Confirm the reported absence of publication and activation; do not perform a rollback for a state change that never occurred.
+4. Run all six provider cases again, review their actual outputs and create a new matching review and seal through section 5. Prior PASS fields, reviews and seals cannot be copied or relabeled to the new source. Continue through the applicable knowledge path in section 6 and held installation only after those gates pass. Earlier reports of absent publication or activation do not establish the current database state.
+
+### Resume with an already SEALED and active owner-v1 corpus
+
+For source 3fafa8cb9720df54da91bceb1813ed7095026423, the operator subsequently reported 18/18 actual model checks passed, owner-v1 SEALED and active, and a rollback to worker 492fc99e with knowledge DISABLED after the runtime failure. Preserve those source-bound results, original corpus approval, publication/activation receipts and rollback evidence unchanged. Confirm the present image, config, seal and database pointer afresh; the reported rollback is not proof of the current state.
+
+The successor includes Riya runtime handling corrections and changes the gateway ingress allowlist to 91.108.105.192/32. These source changes do not establish a successful runtime or live acceptance result. The eleven corpus texts and canonical digest remain unchanged.
+
+Keep the original sealed knowledge approval separate from the new release acceptance. The new source requires its own truthful acceptance, six-case evaluation, review, seal and worker candidate; the earlier 18/18 evidence cannot be relabeled. Existing corpus review and current owner authorization may be referenced as described above without inventing a new review. Run both role preflights with the new signed image and source-bound configs, then use section 6's read-only reuse path. Do not publish, reseal, re-embed or activate an already verified active corpus.
 
 ## 3. Exact config, secret, role and mount changes
 
@@ -125,7 +133,7 @@ This correction preserves all 11 corpus texts and the canonical digest in the re
 | Existing openai-production.key, quickfurno-signing.key, postgres-ca.pem                                  | Preserve values and runtime paths. No provider-key rotation, Core signer rotation or CA replacement is part of this release.                                                                                            |
 | /srv/qf-jarvis/state/quickfurno-worker-control/DISABLE_MODEL                                             | Present throughout installation; separate explicit Claude activation only. Directory remains a read-only runtime bind.                                                                                                  |
 | /srv/qf-jarvis/release-control, /usr/local/sbin/qfj-phase15-release, /etc/sudoers.d/qfj-phase15-deployer | Install held-capable reviewed controller closure/wrapper/limited sudoers. It never auto-activates the worker.                                                                                                           |
-| qf_jarvis_knowledge index data                                                                           | Publish exactly11 approved records/chunks, seal their release and explicitly activate it after checks. No schema migration, record deletion or pruning.                                                                 |
+| qf_jarvis_knowledge index data                                                                           | First publication: publish exactly11 approved records/chunks, seal and activate after checks. Existing SEALED/active owner-v1: verify and reuse without writes. No schema migration, record deletion or pruning.        |
 
 Worker config generation preserves all unrelated fields, including runtime DB credentials, TLS, Core signer, concurrency, AOS shadow settings, observation paths and existing policy revisions. It fails if the current configuration is invalid or narrowing lanes would make its concurrency budget invalid. Resolve any such discrepancy explicitly; do not silently alter unrelated settings.
 
@@ -176,7 +184,11 @@ knowledge_cli "$INGESTOR_CONFIG" preflight --output-dir /work/preflight-ingestor
 knowledge_cli "$RUNTIME_READ_CONFIG" preflight --output-dir /work/preflight-runtime
 ```
 
-Read both receipts. Initial expected result PREFLIGHT_OK, exact roles, schema checksum equal signed image asset, dimension1536, releaseState ABSENT, documents/chunks0, activeRevisionBefore/After null. The embedding metadata may be absent before first publication; if present it must be text-embedding-3-small/1536. Record the exact baseline pointer for activation. Read commands do not read the embedding credential or call its API.
+Run both preflights using this release's WORKER_REF and configs whose sourceHeadSha equals SOURCE_SHA, with fresh pooled sessions and output directories. Require PREFLIGHT_OK, the exact roles, the new source SHA, schema checksum equal to the signed image asset and dimension1536.
+
+For first publication, expect releaseState ABSENT, documents/chunks0 and activeRevisionBefore/After null. For the already-active reuse path, require releaseState SEALED and both pointer fields equal knowledge.quickfurno.riya.owner.v1.20261207. Preflight reports membership but does not load corpus rows: an existing release can show documents11, chunks0 and acceptedAt null. Section 6's verification must establish the full eleven-document/eleven-chunk content and governance checks.
+
+Embedding metadata may be absent before first publication; if present it must be text-embedding-3-small/1536. Record the actual pointer and choose the corresponding section 6 path. Read commands do not read the embedding credential or call its API.
 
 Use a fresh output subdirectory on every retry; receipts are never overwritten. Preserve the original acceptance timestamp across any STAGING resume.
 
@@ -221,9 +233,13 @@ Retain both seal and receipt. receipt.sealSha256 hashes JSON.stringify(validated
 
 Do not use launch-openai.sh or legacy --approve-production smoke commands for this revision. The new pipeline requires actual review and refuses evidence substitution.
 
-## 6. Publish inactive, verify exact corpus, prepare candidate, activate knowledge
+## 6. Verify existing or publish new knowledge, then prepare the candidate
 
-Require one exclusive operator: no concurrent knowledge publisher/activator or image promotion. Existing active-pointer writes do not provide compare-and-swap across competing tools. Keep the worker stopped and the real hold present.
+Require one exclusive operator: no concurrent knowledge publisher/activator or image promotion. Existing active-pointer writes do not provide compare-and-swap across competing tools. Keep the worker stopped and the real hold present. Choose exactly one knowledge path from the fresh baseline; both paths still require section 5's new-source model evidence.
+
+### First publication or verified same-source inactive resume
+
+Use this path only while the baseline pointer is absent: either owner-v1 is absent, or this same source's verified STAGING/SEALED-but-inactive publication is resuming with its original acceptance and approval timestamp.
 
 ```bash
 knowledge_cli "$INGESTOR_CONFIG" publish \
@@ -236,7 +252,32 @@ knowledge_cli "$INGESTOR_CONFIG" verify \
 knowledge_cli "$RUNTIME_READ_CONFIG" verify \
   --corpus-file /release/docs/operations/riya-owner-knowledge-v1.json \
   --acceptance-file /work/owner-acceptance.json --output-dir /work/verify-runtime-1
+```
 
+Publication expected PUBLISHED_INACTIVE (or ALREADY_SEALED after exact verification on same-source retry), SEALED, documents11/chunks11 and unchanged absent pointer. Both verify receipts must prove exact content/governance/chunk membership, CLIENT-only permissions, embedding model/dimension and the same acceptedAt. No model generation happens in these checks.
+
+### Reuse already SEALED and active owner-v1
+
+Use this path only after both new-image role preflights show owner-v1 SEALED and already active. Verify with both roles, deliberately omitting --acceptance-file:
+
+```bash
+knowledge_cli "$INGESTOR_CONFIG" verify \
+  --corpus-file /release/docs/operations/riya-owner-knowledge-v1.json \
+  --output-dir /work/verify-existing-ingestor
+knowledge_cli "$RUNTIME_READ_CONFIG" verify \
+  --corpus-file /release/docs/operations/riya-owner-knowledge-v1.json \
+  --output-dir /work/verify-existing-runtime
+```
+
+Require both receipts to report VERIFIED, this SOURCE_SHA, the exact respective roles, SEALED, documents11/chunks11, the signed corpus digest, text-embedding-3-small/1536, and activeRevisionBefore/After both equal knowledge.quickfurno.riya.owner.v1.20261207. The verifier checks all content, governance, CLIENT-only permissions and chunk membership. Compare each receipt's acceptedAt, derived from the persisted approved_at, with the retained original owner approval and publication evidence; require exact agreement.
+
+The expected acceptanceSha256 is null because these read-only checks consume no new acceptance file. The sealed rows retain their original approval time and governance. Passing the new release's later acceptance time would mismatch those rows; do not rewrite the old approval or stored corpus to make it pass. Preserve the original evidence separately from the new-source acceptance used for model evaluation, review, seal and worker config.
+
+Skip publish and activate entirely for this path. Do not reseal, re-embed or rewrite the active pointer. An absent or different pointer, incomplete corpus or mismatched approval requires reviewed recovery before installation.
+
+### Prepare the worker candidate for either path
+
+```bash
 qfj_tool none \
   --mount "type=bind,src=/srv/qf-jarvis/secrets/qf-jarvis-whatsapp-worker.json,dst=/run/secrets/base-worker.json,readonly" \
   "$WORKER_REF" apps/api/dist/bin/run-riya-worker-config.js \
@@ -247,12 +288,13 @@ qfj_tool none \
   --output-dir /work/worker-config
 ```
 
-Publication expected PUBLISHED_INACTIVE (or ALREADY_SEALED after exact verification on retry), SEALED, documents11/chunks11 and unchanged pointer. Both verify receipts must prove exact content/governance/chunk membership, CLIENT-only permissions, embedding model/dimension and the same acceptedAt. No model generation happens in these checks.
-
 Review the private config candidate and its receipt; only revision, agentLanes, openai.sealFile and knowledge may differ. The generator requires matching source/corpus/owner decision/model seal and preserves unrelated private settings. It writes files only.
 
+### Activate knowledge only after first publication or inactive resume
+
+The already-active reuse path skips this entire block and continues to section 7. For first publication or same-source inactive resume, the freshly verified pointer must still be absent:
+
 ```bash
-# Set to NONE only when the fresh baseline pointer was absent.
 EXPECTED_ACTIVE_REVISION='NONE'
 knowledge_cli "$INGESTOR_CONFIG" activate \
   --corpus-file /release/docs/operations/riya-owner-knowledge-v1.json \
@@ -265,7 +307,7 @@ knowledge_cli "$RUNTIME_READ_CONFIG" verify \
   --acceptance-file /work/owner-acceptance.json --output-dir /work/verify-runtime-active
 ```
 
-If already active after a previously confirmed attempt, use the exact current owner-v1 revision as expected pointer. Do not replace an unexpected pointer to make the command pass. Require activeRevisionAfter equal owner-v1 and all exact11 checks before replacing serving configuration.
+Do not replace an unexpected pointer to make the command pass. If a previously confirmed attempt already activated owner-v1, use the read-only reuse path instead. Both paths require activeRevisionAfter equal owner-v1 and all exact11 checks before replacing serving configuration.
 
 ## 7. Install reviewed files, controller and images while held
 
@@ -309,13 +351,29 @@ Core must retain the owner-approved test-phone scope, held leads and matching-of
 
 Claude should report one evidence matrix with exact source/image/config/seal/corpus hashes, knowledge receipts, all ten Riya runs, actual safe held wording, FAQ grounding, consent and summary correctness, replay/idempotency, provider/Core acknowledgements and fresh observations. Confirm no Aarohi lane, unintended assignment or message to a non-test number.
 
+Within that approved recipient scope, verify the FAQ “What is QuickFurno? Do you manufacture kitchens?” with journey projections absent and with the empty v2 discovering/INTRO revision-0 context. The absent-context path must retrieve approved CLIENT knowledge and submit an ordinary reply without a journey edit. The context-present path must preserve the existing evolution and Core authority checks. Verify the active gateway allowlist contains the approved Core source 91.108.105.192/32.
+
+After successful queue completion, the production worker attempts one bounded process-log event for a completed-no-reply turn, independently of optional flow tracing and OTEL. Logging failures remain nonfatal:
+
+```json
+{
+  "event": "qfj.whatsapp.completed_no_reply",
+  "actor": "RIYA",
+  "reasonCode": "RUNTIME_NO_PROPOSAL",
+  "runtimeOutcome": "REFUSED",
+  "refusalReason": "orchestration-invariant"
+}
+```
+
+This is an example diagnostic, not a claim about the earlier live turn. Preserve its exact reasonCode and optional runtimeOutcome/refusalReason when reporting any no-reply. RIYA_EVOLUTION_UNAVAILABLE and RIYA_CONTINUITY_INVALID identify the two application exits before calling the evolution runtime. RUNTIME_NO_PROPOSAL identifies a returned runtime result without a proposal; its refusalReason distinguishes the existing governance/model/knowledge failure families. A fresh Core authority-read failure can return orchestration-invariant even after valid full turn material. Operational retrieval/model counters record returned adapter results, so zero counts alone do not rule out a rejected adapter attempt. Do not log message bodies, phones, full Core material or credentials to diagnose these paths. Unexpected runtime refusal remains a refusal; it never triggers an ungrounded or repeated model call.
+
 This packet does not make Anisha production-ready. Claude's Core dependencies remain production conversational sender, an eligible consented test vendor and template-quality sync. JARVIS production vendor-context support and the subsequent Riya UX/monitoring improvements are separate follow-up work. Do not call vendor acceptance complete from an OTP/template check or a synthetic model regression.
 
 ## 9. Rollback and interrupted-install recovery
 
 Restore the fresh baseline config and model seal as a pair, with original permissions, while admission is paused, the hold is visible and the worker is drained/stopped. Retain all candidate evidence and images. Never rewrite an old seal's source or knowledge labels.
 
-For this baseline (knowledge DISABLED, no active release), leave the new SEALED corpus/pointer stored but unused when restoring DISABLED runtime configuration. Do not grant DELETE privileges or claim a pointer reset happened. If a different old active knowledge revision was discovered, its reviewed restoration procedure was required before this installation began.
+When the freshly observed rollback baseline has knowledge DISABLED, leave the SEALED owner-v1 corpus and active pointer stored but unused when restoring that runtime configuration, whether they predated this attempt or were created during first publication. The reported 492fc99e rollback must still be checked against fresh release-state/config evidence. Do not infer an absent pointer from a disabled worker, grant DELETE privileges or claim a pointer reset happened. The DISABLED recovery commands below apply only to that confirmed runtime baseline; any different baseline or old active knowledge revision needs its reviewed restoration procedure before installation.
 
 After a completed promotion, state.previous is the baseline:
 
@@ -329,6 +387,6 @@ After a failed promotion, state.current remains the baseline; restore its config
 sudo -n /usr/local/sbin/qfj-phase15-release restore-current-held DISABLED
 ```
 
-Reverify actual image refs, source/config/seal hashes, knowledge-disabled posture, mounts, READY and hold. Retain the new held-capable controller. Re-enabling the restored worker is a separate Claude decision with actual test/admission state reconciled.
+Reverify actual image refs, source/config/seal hashes, knowledge-disabled runtime posture, retained database pointer/corpus, mounts, READY and hold. Retain the new held-capable controller. Re-enabling the restored worker is a separate Claude decision with actual test/admission state reconciled.
 
 No database schema migrations, Docker pruning, historical certification deletion, AGNI changes, VOX/staging dependency removal, retired-server actions or Core code deployment are part of this release.

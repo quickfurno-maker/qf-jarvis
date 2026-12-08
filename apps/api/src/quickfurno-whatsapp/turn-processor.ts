@@ -17,6 +17,11 @@ import type {
 } from './quickfurno-http.js';
 import { QuickFurnoWhatsAppHttpError } from './quickfurno-http.js';
 import type { QuickFurnoWhatsAppSpecialistRuntime } from './specialist-runtime.js';
+import {
+  normalizeSpecialistNoReplyObservation,
+  type QuickFurnoWhatsAppCompletedNoReplyObservation,
+  type SpecialistNoReplyObservation,
+} from './no-reply-diagnostics.js';
 import { shouldRequestCoreMatch } from './client-intelligence-adapter.js';
 import { feedbackForMaterial } from './client-vendor-feedback-adapter.js';
 import { extractRemoteContext, SpanKind, withSpan } from '@qf-jarvis/observability';
@@ -77,6 +82,10 @@ export interface QuickFurnoWhatsAppTurnProcessorConfig {
   /** Optional content-free observer. It grants no action authority and must never affect a turn. */
   readonly traceSink?: AgentFlowTraceSink;
   readonly traceClock?: () => string;
+  /** One bounded terminal diagnostic, independent of optional flow tracing. */
+  readonly onCompletedNoReply?: (
+    observation: QuickFurnoWhatsAppCompletedNoReplyObservation,
+  ) => void;
 }
 
 function materialMatches(
@@ -115,6 +124,10 @@ export function createQuickFurnoWhatsAppTurnProcessor(
     ref: QuickFurnoWhatsAppTurnReference,
   ): Promise<QuickFurnoWhatsAppProcessorOutcome> => {
     let traceSequence = 0;
+    let noReplyObservation: SpecialistNoReplyObservation = Object.freeze({
+      kind: 'NO_REPLY',
+      reasonCode: 'SPECIALIST_NO_REPLY_UNSPECIFIED',
+    });
     const traceActor = ref.assignedActor;
     const tracePrefix =
       traceActor === 'RIYA' ? 'riya' : traceActor === 'ANISHA' ? 'anisha' : 'aarohi';
@@ -437,18 +450,27 @@ export function createQuickFurnoWhatsAppTurnProcessor(
     let proposal;
     try {
       proposal = await traceNode(
-        'riya.agent.specialist-runtime',
+        traceNodeId('agent.specialist-runtime'),
         () =>
-          config.traceSink === undefined
-            ? config.specialistRuntime.process(material, conversationContext)
-            : config.specialistRuntime.process(material, conversationContext, (observation) => {
+          config.specialistRuntime.process(material, conversationContext, (observation) => {
+            const normalized = normalizeSpecialistNoReplyObservation(observation);
+            if (normalized !== undefined) {
+              noReplyObservation = normalized;
+              return;
+            }
+            try {
+              if (observation.kind === 'MODEL_ROUTE_SELECTED') {
                 emitTrace(
                   'NODE_OBSERVED',
                   'OBSERVED',
                   traceNodeId('agent.specialist-runtime'),
                   `model-route:${observation.complexity}:${observation.releaseId}`,
                 );
-              }),
+              }
+            } catch {
+              // Malformed observations from an injected runtime cannot affect a customer turn.
+            }
+          }),
         (value) => (value === null ? 'no-reply' : 'proposal'),
       );
     } catch {
@@ -484,6 +506,30 @@ export function createQuickFurnoWhatsAppTurnProcessor(
           .catch(() => undefined);
       }
       await completeTurn();
+      const observation: QuickFurnoWhatsAppCompletedNoReplyObservation = Object.freeze({
+        actor: ref.assignedActor,
+        reasonCode: noReplyObservation.reasonCode,
+        ...(noReplyObservation.runtimeOutcome === undefined
+          ? {}
+          : { runtimeOutcome: noReplyObservation.runtimeOutcome }),
+        ...(noReplyObservation.refusalReason === undefined
+          ? {}
+          : { refusalReason: noReplyObservation.refusalReason }),
+      });
+      observeNode(
+        traceNodeId('agent.specialist-runtime'),
+        [
+          'no-reply',
+          observation.reasonCode,
+          ...(observation.runtimeOutcome === undefined ? [] : [observation.runtimeOutcome]),
+          ...(observation.refusalReason === undefined ? [] : [observation.refusalReason]),
+        ].join(':'),
+      );
+      try {
+        config.onCompletedNoReply?.(observation);
+      } catch {
+        // Completion diagnostics cannot change queue state or replay a customer turn.
+      }
       return finish('completed-no-reply');
     }
 

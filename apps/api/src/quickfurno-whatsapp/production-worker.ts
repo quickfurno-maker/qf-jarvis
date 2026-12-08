@@ -106,6 +106,7 @@ import {
   createQuickFurnoWhatsAppTurnProcessor,
   type QuickFurnoWhatsAppProcessorOutcome,
 } from './turn-processor.js';
+import type { QuickFurnoWhatsAppCompletedNoReplyObservation } from './no-reply-diagnostics.js';
 import type {
   QuickFurnoWhatsAppConversationContextV1,
   QuickFurnoWhatsAppWorkerMaterial,
@@ -289,8 +290,15 @@ function adaptiveTextSignals(text: string) {
   });
 }
 
+export interface QuickFurnoWhatsAppProductionWorkerHooks {
+  readonly onCompletedNoReply?: (
+    observation: QuickFurnoWhatsAppCompletedNoReplyObservation,
+  ) => void;
+}
+
 export async function createQuickFurnoWhatsAppProductionWorker(
   config: QuickFurnoWhatsAppProductionWorkerConfig,
+  hooks: QuickFurnoWhatsAppProductionWorkerHooks = {},
 ): Promise<QuickFurnoWhatsAppProductionWorker> {
   // Seal verification happens before credential resolution, database I/O or spool claims.
   // Knowledge is part of the certified binding only when this deployment actually enables it.
@@ -957,6 +965,27 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       coreOwnsRiyaFallback: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       ...(traceObservation === undefined ? {} : { traceSink: traceObservation }),
+      onCompletedNoReply(observation): void {
+        try {
+          emitStructuredLog('INFO', 'whatsapp.turn.completed_no_reply', {
+            'worker.actor': observation.actor,
+            'worker.reason_code': observation.reasonCode,
+            ...(observation.runtimeOutcome === undefined
+              ? {}
+              : { 'runtime.outcome': observation.runtimeOutcome }),
+            ...(observation.refusalReason === undefined
+              ? {}
+              : { 'runtime.refusal_reason': observation.refusalReason }),
+          });
+        } catch {
+          // The process-level diagnostic remains available if the telemetry sink fails.
+        }
+        try {
+          hooks.onCompletedNoReply?.(observation);
+        } catch {
+          // A broken process log sink cannot affect the completed customer turn.
+        }
+      },
     });
 
     let lastObservationMs = 0;

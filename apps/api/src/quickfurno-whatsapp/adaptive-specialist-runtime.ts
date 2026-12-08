@@ -12,6 +12,7 @@ import type {
   QuickFurnoWhatsAppSpecialistObserver,
   QuickFurnoWhatsAppSpecialistRuntime,
 } from './specialist-runtime.js';
+import { reportSpecialistNoReply } from './no-reply-diagnostics.js';
 
 const RELEASE_REF = /^[A-Za-z0-9._:/-]{1,256}$/u;
 
@@ -65,7 +66,7 @@ export function createAdaptiveQuickFurnoWhatsAppSpecialistRuntime(
             conversationContext?.text.length ?? baseSignals.conversationContextChars,
         });
       } catch {
-        return null;
+        return reportSpecialistNoReply(observer, 'ADAPTIVE_SIGNALS_INVALID');
       }
       const route = config.routes[complexity];
       try {

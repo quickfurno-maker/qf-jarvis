@@ -1,4 +1,9 @@
 import type { AgentFlowTraceEvent } from '@qf-jarvis/agent-flow-trace-contract';
+import {
+  reportSpecialistNoReply,
+  type QuickFurnoWhatsAppCompletedNoReplyObservation,
+} from '../quickfurno-whatsapp/no-reply-diagnostics.js';
+import type { QuickFurnoWhatsAppSpecialistRuntime } from '../quickfurno-whatsapp/specialist-runtime.js';
 import { describe, expect, it, vi } from 'vitest';
 import {
   QuickFurnoWhatsAppHttpError,
@@ -153,8 +158,9 @@ const vendorFeedbackRecordedMaterial: QuickFurnoWhatsAppTurnMaterialV2 = Object.
 function fixture(
   over: {
     materialRead?: () => Promise<QuickFurnoWhatsAppTurnMaterialV2>;
+    complete?: QuickFurnoWhatsAppTurnQueue['complete'];
     contextRead?: () => Promise<{ readonly context: QuickFurnoWhatsAppConversationContextV1 }>;
-    specialist?: (...args: unknown[]) => Promise<unknown>;
+    specialist?: QuickFurnoWhatsAppSpecialistRuntime['process'];
     vendorFeedback?: QuickFurnoClientVendorFeedbackWriter['record'];
     matchRequest?: QuickFurnoClientMatchRequestWriter['request'];
     write?: () => Promise<QuickFurnoWhatsAppReplyOutcome>;
@@ -162,12 +168,14 @@ function fixture(
     riyaPhase4Consent?: boolean;
     traceRecord?: (event: AgentFlowTraceEvent) => void;
     traceClock?: () => string;
+    omitTraceSink?: boolean;
+    onCompletedNoReply?: (observation: QuickFurnoWhatsAppCompletedNoReplyObservation) => void;
     turnRef?: QuickFurnoWhatsAppTurnReference;
   } = {},
 ) {
   const claimedRef = over.turnRef ?? ref;
   const claimNext = vi.fn(() => Promise.resolve(claimedRef));
-  const complete = vi.fn((_id: string) => Promise.resolve());
+  const complete = vi.fn(over.complete ?? ((_id: string) => Promise.resolve()));
   const fail = vi.fn((_id: string) => Promise.resolve());
   const release = vi.fn((_id: string) => Promise.resolve());
   const queue: QuickFurnoWhatsAppTurnQueue = { claimNext, complete, fail, release };
@@ -180,29 +188,24 @@ function fixture(
     truncated: false,
   });
   const contextRead = vi.fn(over.contextRead ?? (() => Promise.resolve({ context })));
-  const process = vi.fn(
-    over.specialist ??
-      ((...args: unknown[]) => {
-        const observer = args[2] as
-          | ((value: {
-              readonly kind: 'MODEL_ROUTE_SELECTED';
-              readonly complexity: 'SIMPLE';
-              readonly releaseId: string;
-            }) => void)
-          | undefined;
-        observer?.({
-          kind: 'MODEL_ROUTE_SELECTED',
-          complexity: 'SIMPLE',
-          releaseId: 'release.fast',
-        });
-        return Promise.resolve({
-          actor: 'RIYA',
-          proposalId: 'prop.1',
-          boundRevision: 7,
-          body: 'reply',
-        });
-      }),
-  );
+  const defaultSpecialist: QuickFurnoWhatsAppSpecialistRuntime['process'] = (
+    _material,
+    _context,
+    observer,
+  ) => {
+    observer?.({
+      kind: 'MODEL_ROUTE_SELECTED',
+      complexity: 'SIMPLE',
+      releaseId: 'release.fast',
+    });
+    return Promise.resolve({
+      actor: 'RIYA',
+      proposalId: 'prop.1',
+      boundRevision: 7,
+      body: 'reply',
+    });
+  };
+  const process = vi.fn(over.specialist ?? defaultSpecialist);
   const vendorFeedback = over.vendorFeedback === undefined ? undefined : vi.fn(over.vendorFeedback);
   const matchRequest = over.matchRequest === undefined ? undefined : vi.fn(over.matchRequest);
   const write = vi.fn(over.write ?? (() => Promise.resolve('queued' as const)));
@@ -210,11 +213,17 @@ function fixture(
   const traceRecord = vi.fn(
     over.traceRecord ?? ((event: AgentFlowTraceEvent) => traceEvents.push(event)),
   );
+  const noReplyEvents: QuickFurnoWhatsAppCompletedNoReplyObservation[] = [];
+  const noReplyRecord = vi.fn(
+    over.onCompletedNoReply ??
+      ((observation: QuickFurnoWhatsAppCompletedNoReplyObservation) =>
+        noReplyEvents.push(observation)),
+  );
   const processor = createQuickFurnoWhatsAppTurnProcessor({
     queue,
     materialReader: { read },
     conversationContextReader: { read: contextRead as never },
-    specialistRuntime: { process: process as never },
+    specialistRuntime: { process },
     ...(vendorFeedback === undefined
       ? {}
       : { clientVendorFeedbackWriter: { record: vendorFeedback } }),
@@ -224,8 +233,9 @@ function fixture(
       ? {}
       : { coreOwnsRiyaFallback: over.coreOwnsRiyaFallback }),
     ...(over.riyaPhase4Consent === undefined ? {} : { riyaPhase4Consent: over.riyaPhase4Consent }),
-    traceSink: { record: traceRecord },
+    ...(over.omitTraceSink === true ? {} : { traceSink: { record: traceRecord } }),
     traceClock: over.traceClock ?? (() => '2026-09-30T10:00:00.000Z'),
+    onCompletedNoReply: noReplyRecord,
   });
   return {
     processor,
@@ -242,6 +252,8 @@ function fixture(
     write,
     traceEvents,
     traceRecord,
+    noReplyEvents,
+    noReplyRecord,
   };
 }
 describe('QuickFurno WhatsApp turn processor', () => {
@@ -443,11 +455,261 @@ describe('QuickFurno WhatsApp turn processor', () => {
     expect(f.release).not.toHaveBeenCalled();
   });
 
-  it('completes with no callback when the governed runtime produces no authorized reply', async () => {
+  it('completes with an explicit unknown diagnostic when an injected runtime reports no reason', async () => {
     const f = fixture({ specialist: () => Promise.resolve(null) });
     expect(await f.processor.processOne()).toBe('completed-no-reply');
     expect(f.write).not.toHaveBeenCalled();
     expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.noReplyRecord).toHaveBeenCalledOnce();
+    expect(f.noReplyEvents).toEqual([
+      { actor: 'RIYA', reasonCode: 'SPECIALIST_NO_REPLY_UNSPECIFIED' },
+    ]);
+    expect(f.traceEvents.at(-1)?.resultCode).toBe('completed-no-reply');
+  });
+
+  it('records the exact closed runtime refusal after completion even when flow tracing is disabled', async () => {
+    const f = fixture({
+      omitTraceSink: true,
+      specialist: (_material, _context, observer) =>
+        Promise.resolve(
+          reportSpecialistNoReply(observer, 'RUNTIME_NO_PROPOSAL', {
+            outcome: 'REFUSED',
+            refusalReason: 'orchestration-evaluation-mismatch',
+          }),
+        ),
+    });
+    expect(await f.processor.processOne()).toBe('completed-no-reply');
+    expect(f.noReplyRecord).toHaveBeenCalledOnce();
+    expect(f.noReplyEvents).toEqual([
+      {
+        actor: 'RIYA',
+        reasonCode: 'RUNTIME_NO_PROPOSAL',
+        runtimeOutcome: 'REFUSED',
+        refusalReason: 'orchestration-evaluation-mismatch',
+      },
+    ]);
+    expect(f.traceEvents).toEqual([]);
+    expect(f.process).toHaveBeenCalledWith(material, f.context, expect.any(Function));
+    expect(f.complete.mock.invocationCallOrder[0]).toBeLessThan(
+      f.noReplyRecord.mock.invocationCallOrder[0] ?? 0,
+    );
+    expect(f.write).not.toHaveBeenCalled();
+  });
+
+  it('adds a precise no-reply node diagnostic while preserving the final outcome trace', async () => {
+    const f = fixture({
+      specialist: (_material, _context, observer) =>
+        Promise.resolve(
+          reportSpecialistNoReply(observer, 'RUNTIME_NO_PROPOSAL', {
+            outcome: 'REFUSED',
+            refusalReason: 'orchestration-knowledge-refused',
+          }),
+        ),
+    });
+    expect(await f.processor.processOne()).toBe('completed-no-reply');
+    expect(
+      f.traceEvents.filter(
+        (event) =>
+          event.kind === 'NODE_OBSERVED' &&
+          event.resultCode ===
+            'no-reply:RUNTIME_NO_PROPOSAL:REFUSED:orchestration-knowledge-refused',
+      ),
+    ).toHaveLength(1);
+    expect(f.traceEvents.at(-1)?.resultCode).toBe('completed-no-reply');
+    expect(f.noReplyRecord).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    {
+      label: 'null observation',
+      value: null,
+      expected: { actor: 'RIYA', reasonCode: 'SPECIALIST_NO_REPLY_UNSPECIFIED' },
+    },
+    {
+      label: 'throwing metadata getter',
+      value: {
+        kind: 'NO_REPLY',
+        get reasonCode() {
+          throw new Error('DO_NOT_LOG_PRIVATE_EXCEPTION');
+        },
+      },
+      expected: { actor: 'RIYA', reasonCode: 'SPECIALIST_NO_REPLY_UNSPECIFIED' },
+    },
+    {
+      label: 'unrecognized reason',
+      value: { kind: 'NO_REPLY', reasonCode: 'DO_NOT_LOG_PRIVATE_MESSAGE' },
+      expected: { actor: 'RIYA', reasonCode: 'SPECIALIST_NO_REPLY_UNSPECIFIED' },
+    },
+    {
+      label: 'unrecognized runtime details',
+      value: {
+        kind: 'NO_REPLY',
+        reasonCode: 'RUNTIME_NO_PROPOSAL',
+        runtimeOutcome: 'DO_NOT_LOG_PRIVATE_CORE_STATE',
+        refusalReason: 'DO_NOT_LOG_PRIVATE_EXCEPTION',
+      },
+      expected: { actor: 'RIYA', reasonCode: 'RUNTIME_NO_PROPOSAL' },
+    },
+    {
+      label: 'extra metadata',
+      value: {
+        kind: 'NO_REPLY',
+        reasonCode: 'RUNTIME_NO_PROPOSAL',
+        runtimeOutcome: 'REFUSED',
+        refusalReason: 'orchestration-draft-invalid',
+        normalizedText: 'DO_NOT_LOG_PRIVATE_MESSAGE',
+        coreMaterial: { phone: 'DO_NOT_LOG_PRIVATE_PHONE' },
+        config: { credential: 'DO_NOT_LOG_PRIVATE_SECRET' },
+        error: 'DO_NOT_LOG_PRIVATE_EXCEPTION',
+      },
+      expected: {
+        actor: 'RIYA',
+        reasonCode: 'RUNTIME_NO_PROPOSAL',
+        runtimeOutcome: 'REFUSED',
+        refusalReason: 'orchestration-draft-invalid',
+      },
+    },
+    {
+      label: 'refusal detail on a non-refused outcome',
+      value: {
+        kind: 'NO_REPLY',
+        reasonCode: 'RUNTIME_NO_PROPOSAL',
+        runtimeOutcome: 'NO_ACTION',
+        refusalReason: 'orchestration-model-unavailable',
+      },
+      expected: { actor: 'RIYA', reasonCode: 'RUNTIME_NO_PROPOSAL', runtimeOutcome: 'NO_ACTION' },
+    },
+  ])('filters $label from an injected runtime diagnostic', async (row) => {
+    const f = fixture({
+      specialist: (_material, _context, observer) => {
+        if (observer !== undefined) Reflect.apply(observer, undefined, [row.value]);
+        return Promise.resolve(null);
+      },
+    });
+    expect(await f.processor.processOne()).toBe('completed-no-reply');
+    expect(f.noReplyRecord).toHaveBeenCalledOnce();
+    expect(f.noReplyEvents).toEqual([row.expected]);
+    expect(JSON.stringify(f.noReplyEvents)).not.toContain('DO_NOT_LOG');
+    expect(JSON.stringify(f.traceEvents)).not.toContain('DO_NOT_LOG');
+  });
+
+  it('contains a diagnostic sink failure after completing the turn without replay', async () => {
+    const f = fixture({
+      specialist: (_material, _context, observer) =>
+        Promise.resolve(reportSpecialistNoReply(observer, 'NORMALIZED_TEXT_MISSING')),
+      onCompletedNoReply: () => {
+        throw new Error('DO_NOT_LOG_PRIVATE_EXCEPTION');
+      },
+    });
+    expect(await f.processor.processOne()).toBe('completed-no-reply');
+    expect(f.process).toHaveBeenCalledOnce();
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.noReplyRecord).toHaveBeenCalledOnce();
+    expect(f.fail).not.toHaveBeenCalled();
+    expect(f.release).not.toHaveBeenCalled();
+    expect(f.write).not.toHaveBeenCalled();
+    expect(JSON.stringify(f.traceEvents)).not.toContain('DO_NOT_LOG');
+  });
+
+  it.each(['reply', 'stale', 'failure'] as const)(
+    'does not emit a no-reply completion diagnostic for a %s outcome',
+    async (scenario) => {
+      const f = fixture(
+        scenario === 'stale'
+          ? {
+              materialRead: () => Promise.reject(new QuickFurnoWhatsAppHttpError('stale-revision')),
+            }
+          : scenario === 'failure'
+            ? { specialist: () => Promise.reject(new Error('runtime-uncertainty')) }
+            : {},
+      );
+      expect(await f.processor.processOne()).toBe(
+        scenario === 'reply'
+          ? 'completed-queued'
+          : scenario === 'stale'
+            ? 'completed-stale'
+            : 'failed-indeterminate',
+      );
+      expect(f.noReplyRecord).not.toHaveBeenCalled();
+    },
+  );
+
+  it('does not announce no-reply completion if queue completion fails', async () => {
+    const f = fixture({
+      specialist: (_material, _context, observer) =>
+        Promise.resolve(reportSpecialistNoReply(observer, 'NORMALIZED_TEXT_MISSING')),
+      complete: () => Promise.reject(new Error('queue-completion-unknown')),
+    });
+    await expect(f.processor.processOne()).rejects.toThrow('queue-completion-unknown');
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.noReplyRecord).not.toHaveBeenCalled();
+    expect(f.write).not.toHaveBeenCalled();
+    expect(
+      f.traceEvents.some(
+        (event) => event.kind === 'RUN_COMPLETED' && event.resultCode === 'completed-no-reply',
+      ),
+    ).toBe(false);
+  });
+
+  it('keeps concurrent turns diagnostics separate', async () => {
+    const secondRef = {
+      ...ref,
+      conversationId: '44444444-4444-4444-8444-444444444444',
+      inboundMessageId: '55555555-5555-4555-8555-555555555555',
+    };
+    let releaseFirst: (() => void) | undefined;
+    const secondReported = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+    const diagnostics: QuickFurnoWhatsAppCompletedNoReplyObservation[] = [];
+    const complete = vi.fn(() => Promise.resolve());
+    const fail = vi.fn(() => Promise.resolve());
+    const release = vi.fn(() => Promise.resolve());
+    const write = vi.fn(() => Promise.resolve('queued' as const));
+    const processor = createQuickFurnoWhatsAppTurnProcessor({
+      queue: { claimNext: () => Promise.resolve(null), complete, fail, release },
+      materialReader: {
+        read: ({ conversationId, inboundMessageId, expectedRevision }) =>
+          Promise.resolve({
+            ...material,
+            conversationId,
+            inboundMessageId,
+            revision: expectedRevision,
+          }),
+      },
+      specialistRuntime: {
+        async process(turn, _context, observer) {
+          if (turn.inboundMessageId === ref.inboundMessageId) {
+            reportSpecialistNoReply(observer, 'RUNTIME_NO_PROPOSAL', {
+              outcome: 'REFUSED',
+              refusalReason: 'orchestration-knowledge-refused',
+            });
+            await secondReported;
+          } else {
+            reportSpecialistNoReply(observer, 'ADAPTIVE_SIGNALS_INVALID');
+            releaseFirst?.();
+          }
+          return null;
+        },
+      },
+      replyWriter: { write },
+      onCompletedNoReply: (observation) => diagnostics.push(observation),
+    });
+    expect(
+      await Promise.all([processor.processClaimed(ref), processor.processClaimed(secondRef)]),
+    ).toEqual(['completed-no-reply', 'completed-no-reply']);
+    expect(diagnostics).toHaveLength(2);
+    expect(diagnostics).toContainEqual({
+      actor: 'RIYA',
+      reasonCode: 'RUNTIME_NO_PROPOSAL',
+      runtimeOutcome: 'REFUSED',
+      refusalReason: 'orchestration-knowledge-refused',
+    });
+    expect(diagnostics).toContainEqual({ actor: 'RIYA', reasonCode: 'ADAPTIVE_SIGNALS_INVALID' });
+    expect(complete).toHaveBeenCalledTimes(2);
+    expect(fail).not.toHaveBeenCalled();
+    expect(release).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
   });
 
   it('rereads explicitly stale material once and discards the obsolete proposal', async () => {

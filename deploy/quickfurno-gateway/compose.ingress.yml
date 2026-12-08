@@ -16,7 +16,7 @@ services:
       # QuickFurno production VPS only. Cryptographic signatures remain mandatory;
       # this network allowlist is defense in depth, not authentication. DNS must therefore
       # resolve directly to this VPS rather than proxying through a CDN.
-      traefik.http.middlewares.qf-jarvis-gateway-ip.ipallowlist.sourcerange: '213.210.21.216/32'
+      traefik.http.middlewares.qf-jarvis-gateway-ip.ipallowlist.sourcerange: '91.108.105.192/32'
 
       traefik.http.middlewares.qf-jarvis-gateway-ratelimit.ratelimit.average: '300'
       traefik.http.middlewares.qf-jarvis-gateway-ratelimit.ratelimit.period: '1m'
