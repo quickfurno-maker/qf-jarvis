@@ -150,7 +150,7 @@ export async function runRiyaKnowledgeCli(argv: readonly string[]): Promise<Riya
   const writes = args.command === 'publish' || args.command === 'activate';
   if (writes) {
     if (
-      !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.exec(
+      !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
         decodeURIComponent(new URL(config.database.connectionString).username),
       )
     ) {

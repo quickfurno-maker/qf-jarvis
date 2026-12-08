@@ -112,6 +112,7 @@ import type {
 } from './contracts.js';
 import { bindOpenAIV1SealForProduction } from './openai-production-seal-binding.js';
 import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
+import { selectQuickFurnoReferenceKnowledgePolicies } from './reference-knowledge-policy.js';
 import { bindJf5cSealForProduction } from './production-seal-binding.js';
 import type { QuickFurnoWhatsAppProductionWorkerConfig } from './production-worker-config.js';
 import { createAgentFlowTraceObservationWriter } from './agent-flow-trace-observation.js';
@@ -563,7 +564,10 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       agentHybridKnowledge = Object.freeze({
         knowledgeRevision: hybridConfig.revision,
         retrieval: hybridKnowledge,
-        agents: hybridConfig.agents,
+        agents: selectQuickFurnoReferenceKnowledgePolicies(
+          hybridConfig.revision,
+          hybridConfig.agents,
+        ),
       });
     }
 

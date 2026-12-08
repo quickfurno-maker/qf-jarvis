@@ -1,0 +1,265 @@
+/**
+ * Real disposable PostgreSQL contract test. The shared harness refuses every nonloopback,
+ * non-test-shaped or managed target before any pool, role or schema operation exists.
+ * Only test setup migrates/provisions; the production command runner never does.
+ * Vectors and model evaluation are deterministic fixtures: no provider or Core calls.
+ */
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import {
+  closeDatabasePool,
+  createDatabaseConfig,
+  createDatabasePool,
+  type DatabasePool,
+} from '@qf-jarvis/event-backbone';
+import { createDeterministicTestEmbeddingPort } from '@qf-jarvis/knowledge-index/testing';
+import {
+  applyKnowledgeIndexMigration,
+  assertPostgresKnowledgeReleaseReady,
+} from '@qf-jarvis/postgres-knowledge-index';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
+import {
+  assertRiyaWorkerHoldFile,
+  readRiyaKnowledgeSchemaChecksum,
+} from '../riya-release/knowledge-cli.js';
+import { RIYA_KNOWLEDGE_EMBEDDING_MODEL } from '../riya-release/knowledge-contract.js';
+import { runRiyaKnowledgeCommand } from '../riya-release/knowledge-runner.js';
+import { requireTestDatabaseUrl } from './durable-database-harness.js';
+import { createRiyaModelReleaseTestFixture } from './fixtures/riya-model-release-fixture.js';
+
+// This call fails rather than skips, and occurs before all destructive test setup.
+const databaseUrl = requireTestDatabaseUrl();
+const pools: DatabasePool[] = [];
+let admin: DatabasePool;
+let ingestor: DatabasePool;
+let runtime: DatabasePool;
+let holdDirectory: string;
+let holdFile: string;
+let schemaChecksum: string;
+const testRolePassword = 'qf_riya_knowledge_disposable_test_only';
+
+function poolFor(role?: 'qf_jarvis_knowledge_ingestor' | 'qf_jarvis_runtime'): DatabasePool {
+  const target = new URL(databaseUrl);
+  if (role !== undefined) {
+    target.username = role;
+    target.password = testRolePassword;
+  }
+  const pool = createDatabasePool(
+    createDatabaseConfig({
+      connectionString: target.toString(),
+      maxConnections: 1,
+      applicationName: 'qf-riya-knowledge-integration',
+      tls: { mode: 'disabled' },
+    }),
+  );
+  pools.push(pool);
+  return pool;
+}
+
+beforeAll(async () => {
+  admin = poolFor();
+  await admin.query('SELECT 1');
+  await admin.query('CREATE EXTENSION IF NOT EXISTS vector');
+  await admin.query(
+    [
+      'DO $$ BEGIN',
+      "IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='qf_jarvis_knowledge_ingestor') THEN CREATE ROLE qf_jarvis_knowledge_ingestor; END IF;",
+      "IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='qf_jarvis_runtime') THEN CREATE ROLE qf_jarvis_runtime; END IF;",
+      'END $$;',
+    ].join(' '),
+  );
+  // Fixed synthetic credentials only, on the guarded disposable test database.
+  await admin.query(
+    "ALTER ROLE qf_jarvis_knowledge_ingestor LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD 'qf_riya_knowledge_disposable_test_only'",
+  );
+  await admin.query(
+    "ALTER ROLE qf_jarvis_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD 'qf_riya_knowledge_disposable_test_only'",
+  );
+  ingestor = poolFor('qf_jarvis_knowledge_ingestor');
+  runtime = poolFor('qf_jarvis_runtime');
+  holdDirectory = mkdtempSync(join(tmpdir(), 'qf-riya-knowledge-integration-'));
+  holdFile = join(holdDirectory, 'DISABLE_MODEL');
+  writeFileSync(holdFile, '', { flag: 'wx' });
+}, 60_000);
+
+beforeEach(async () => {
+  await admin.query('DROP SCHEMA IF EXISTS qf_jarvis_knowledge CASCADE');
+  const migration = await applyKnowledgeIndexMigration(admin);
+  schemaChecksum = readRiyaKnowledgeSchemaChecksum();
+  expect(migration).toMatchObject({ applied: true, version: 1, checksum: schemaChecksum });
+}, 60_000);
+
+afterAll(async () => {
+  try {
+    if (pools.length > 0)
+      await pools[0]?.query('DROP SCHEMA IF EXISTS qf_jarvis_knowledge CASCADE');
+  } finally {
+    await Promise.all(pools.map(closeDatabasePool));
+    if (typeof holdDirectory === 'string') rmSync(holdDirectory, { recursive: true, force: true });
+  }
+});
+
+function ports(pool: DatabasePool) {
+  const vectors = createDeterministicTestEmbeddingPort('HOSTED');
+  const embed = vi.fn((texts: readonly string[]) => vectors.embed(texts));
+  const createEmbedding = vi.fn(() => ({
+    ...vectors,
+    modelRef: RIYA_KNOWLEDGE_EMBEDDING_MODEL,
+    embed,
+  }));
+  return {
+    pool,
+    createEmbedding,
+    embed,
+    now: () => '2026-12-08T08:30:00.000Z',
+    assertWorkerHold: () => {
+      assertRiyaWorkerHoldFile(holdFile);
+    },
+  };
+}
+
+describe('Riya knowledge publication on real PostgreSQL and real restricted roles', () => {
+  it('preflights, publishes exact eleven inactive, verifies as runtime and activates only with matching seal', async () => {
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const common = { sourceHeadSha: fixture.acceptance.sourceHeadSha, schemaChecksum };
+    const writerPorts = ports(ingestor);
+    const readerPorts = ports(runtime);
+    const preflight = await runRiyaKnowledgeCommand(
+      { ...common, command: 'preflight' },
+      writerPorts,
+    );
+    expect(preflight).toMatchObject({
+      result: 'PREFLIGHT_OK',
+      databaseRole: 'qf_jarvis_knowledge_ingestor',
+      releaseState: 'ABSENT',
+      activeRevisionAfter: null,
+    });
+    expect(writerPorts.createEmbedding).not.toHaveBeenCalled();
+    expect(
+      await runRiyaKnowledgeCommand({ ...common, command: 'preflight' }, readerPorts),
+    ).toMatchObject({ databaseRole: 'qf_jarvis_runtime', result: 'PREFLIGHT_OK' });
+
+    const request = { ...common, artifact: fixture.corpus, acceptance: fixture.acceptance };
+    const published = await runRiyaKnowledgeCommand(
+      { ...request, command: 'publish' },
+      writerPorts,
+    );
+    expect(published).toMatchObject({
+      result: 'PUBLISHED_INACTIVE',
+      documents: 11,
+      chunks: 11,
+      activeRevisionBefore: null,
+      activeRevisionAfter: null,
+      workerStarted: false,
+    });
+    expect(writerPorts.embed).toHaveBeenCalledOnce();
+    expect(writerPorts.embed.mock.calls[0]?.[0]).toHaveLength(11);
+    const counts = await runtime.query<{
+      documents: number;
+      chunks: number;
+      members: number;
+      active: number;
+    }>(
+      'SELECT (SELECT count(*)::integer FROM qf_jarvis_knowledge.document_version) AS documents, (SELECT count(*)::integer FROM qf_jarvis_knowledge.chunk) AS chunks, (SELECT count(*)::integer FROM qf_jarvis_knowledge.release_document) AS members, (SELECT count(*)::integer FROM qf_jarvis_knowledge.active_release) AS active',
+    );
+    expect(counts.rows).toEqual([{ documents: 11, chunks: 11, members: 11, active: 0 }]);
+    const verified = await runRiyaKnowledgeCommand({ ...request, command: 'verify' }, readerPorts);
+    expect(verified).toMatchObject({
+      result: 'VERIFIED',
+      documents: 11,
+      chunks: 11,
+      databaseRole: 'qf_jarvis_runtime',
+    });
+    expect(readerPorts.createEmbedding).not.toHaveBeenCalled();
+
+    await expect(
+      runRiyaKnowledgeCommand(
+        {
+          ...request,
+          command: 'activate',
+          modelSeal: fixture.seal,
+          expectedActiveRevision: 'knowledge.wrong.previous',
+        },
+        writerPorts,
+      ),
+    ).rejects.toThrow('knowledge-active-revision-precondition-failed');
+    const activated = await runRiyaKnowledgeCommand(
+      { ...request, command: 'activate', modelSeal: fixture.seal, expectedActiveRevision: 'NONE' },
+      writerPorts,
+    );
+    expect(activated).toMatchObject({
+      result: 'ACTIVATED',
+      activeRevisionBefore: null,
+      activeRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      workerStarted: false,
+    });
+    await expect(
+      assertPostgresKnowledgeReleaseReady(
+        runtime,
+        RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+        RIYA_KNOWLEDGE_EMBEDDING_MODEL,
+      ),
+    ).resolves.toBeUndefined();
+    expect(
+      await runRiyaKnowledgeCommand({ ...request, command: 'verify' }, readerPorts),
+    ).toMatchObject({
+      activeRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      documents: 11,
+      chunks: 11,
+    });
+
+    const beforeRepeat = writerPorts.createEmbedding.mock.calls.length;
+    expect(
+      await runRiyaKnowledgeCommand({ ...request, command: 'publish' }, writerPorts),
+    ).toMatchObject({
+      result: 'ALREADY_SEALED',
+      activeRevisionAfter: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+    });
+    expect(writerPorts.createEmbedding).toHaveBeenCalledTimes(beforeRepeat);
+    expect(writerPorts.embed).toHaveBeenCalledOnce();
+  }, 60_000);
+
+  it('refuses real runtime writes, privileged sessions, wrong checksum and missing ingestor grant before embeddings', async () => {
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const common = { sourceHeadSha: fixture.acceptance.sourceHeadSha, schemaChecksum };
+    const readerPorts = ports(runtime);
+    const writerPorts = ports(ingestor);
+    await expect(
+      runRiyaKnowledgeCommand(
+        { ...common, command: 'publish', artifact: fixture.corpus, acceptance: fixture.acceptance },
+        readerPorts,
+      ),
+    ).rejects.toThrow('knowledge-database-role-refused');
+    await expect(
+      runRiyaKnowledgeCommand({ ...common, command: 'preflight' }, ports(admin)),
+    ).rejects.toThrow('knowledge-database-role-refused');
+    await expect(
+      runRiyaKnowledgeCommand(
+        { ...common, command: 'preflight', schemaChecksum: 'f'.repeat(64) },
+        writerPorts,
+      ),
+    ).rejects.toThrow('knowledge-schema-checksum-mismatch');
+    await admin.query(
+      'REVOKE INSERT ON qf_jarvis_knowledge.chunk FROM qf_jarvis_knowledge_ingestor',
+    );
+    try {
+      await expect(
+        runRiyaKnowledgeCommand({ ...common, command: 'preflight' }, writerPorts),
+      ).rejects.toThrow('knowledge-database-privileges-refused');
+    } finally {
+      await admin.query(
+        'GRANT INSERT ON qf_jarvis_knowledge.chunk TO qf_jarvis_knowledge_ingestor',
+      );
+    }
+    expect(readerPorts.createEmbedding).not.toHaveBeenCalled();
+    expect(writerPorts.createEmbedding).not.toHaveBeenCalled();
+    const releases = await runtime.query<{ count: number }>(
+      'SELECT count(*)::integer AS count FROM qf_jarvis_knowledge.knowledge_release',
+    );
+    expect(releases.rows).toEqual([{ count: 0 }]);
+  }, 60_000);
+});

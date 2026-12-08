@@ -53,6 +53,10 @@ test('packet binds exact corpus, every controller file and source-aligned images
     assert.equal(manifest.knowledge.recordCount, 11);
     assert.equal(manifest.knowledge.corpusSha256, CORPUS_SHA256);
     assert.deepEqual(manifest.images, ctx.release.images);
+    const installNote = readFileSync(join(ctx.options.outputDir, 'INSTALL.md'), 'utf8');
+    assert.ok(installNote.includes(sourceHeadSha));
+    for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
+    assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
     const acceptance = JSON.parse(
       readFileSync(join(ctx.options.outputDir, 'owner-acceptance.REVIEW_REQUIRED.json'), 'utf8'),
     );

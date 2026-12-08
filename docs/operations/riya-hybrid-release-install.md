@@ -116,7 +116,7 @@ Keep the actual marker throughout publication, review, configuration, activation
 
 Worker config generation preserves all unrelated fields, including runtime DB credentials, TLS, Core signer, concurrency, AOS shadow settings, observation paths and existing policy revisions. It fails if the current configuration is invalid or narrowing lanes would make its concurrency budget invalid. Resolve any such discrepancy explicitly; do not silently alter unrelated settings.
 
-Knowledge policies are bounded to pool64/results4/content4096. Riya uses the 11 exact topic filters; semantic cache is DISABLED. The schema also requires ANISHA and AAROHI search policies, but the corpus remains CLIENT/CLIENT_RESPONSE only. Reserved nonmatching topic policies do not share Riya's corpus with vendors and do not enable Aarohi.
+Knowledge policies are bounded to pool64/results4/content4096. Riya uses the 11 exact topic filters; semantic cache is DISABLED. The schema also requires ANISHA and AAROHI search policies, but the corpus remains CLIENT/CLIENT_RESPONSE only. For this exact owner-v1 revision, worker composition passes only the RIYA reference policy to the runtime. Anisha keeps its existing generic model/Core checks without attempting an empty vendor reference lookup; no retrieval refusal is swallowed. The reserved schema policies do not share Riya's corpus with vendors and do not enable Aarohi. Other knowledge revisions retain their configured retrieval policies.
 
 All private config/key/seal files must be regular, non-symlink, normally 10003:10002 and mode0400/0600. The one-shot output directory is private. Existing observation directory permissions remain root:10002/0770. Secret credentials are acquired via Claude's approved secret channel; do not place values in shell arguments, logs, Notion or the signed public package.
 
@@ -273,6 +273,8 @@ sudo -n /usr/local/sbin/qfj-phase15-release status
 Require automaticWorkerActivation=false and promote-held/rollback-held/restore-current-held capabilities before staging. The controller derives/validates the actual HYBRID config and exact source revision; it recreates the worker to rebind atomically replaced files. Hold remains present in success, rollback and failure recovery.
 
 Verification before enabling: three actual OCI references/labels equal the signed manifest; OS/gateway healthy; worker newly READY; config source and seal source equal SOURCE_SHA; knowledge HYBRID on owner-v1; RIYA/ANISHA only; exact11 active SEALED index; intended read-only secret/control mounts; no ingestor credential in runtime; fresh worker/AOS observations; no unexpected provider/sender activity during the hold. Operational status DISABLED is expected while held.
+
+Check the actually active canonical AGNI health bridge separately: the current bridge parser may reject a fresh DISABLED snapshot, and a bridge using the worker's PID namespace may need Claude's reviewed recreation after worker replacement. Preserve the distinction between held execution and failed process health; do not fabricate a HEALTHY observation or revive an exited legacy bridge merely by name. Record any bridge/exporter limitation in the acceptance report; the monitoring implementation fix is follow-up scope.
 
 ## 8. Claude-only activation and live acceptance
 

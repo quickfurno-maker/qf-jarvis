@@ -201,6 +201,36 @@ export function buildReleasePackage({
     .map((path) => hash(written.get(path)) + '  ' + path + '\n')
     .join('');
   put('phase15-controller.sha256', controllerChecksums);
+  put(
+    'INSTALL.md',
+    [
+      '# JARVIS Riya owner-v1: exact release handover',
+      '',
+      'Source SHA: ' + sourceHeadSha,
+      '',
+      'Set EXPECTED_SOURCE_SHA to this exact value before following the procedure:',
+      '',
+      '~~~bash',
+      "export EXPECTED_SOURCE_SHA='" + sourceHeadSha + "'",
+      '~~~',
+      '',
+      '| Component | Immutable image reference |',
+      '| --- | --- |',
+      ...release.images.map((entry) => '| ' + entry.role + ' | ' + entry.ref + ' |'),
+      '',
+      '- Canonical eleven-record corpus SHA-256: ' + CORPUS_SHA256,
+      '- Corpus file bytes SHA-256: ' + hash(corpusBytes),
+      '- Phase15 manifest file SHA-256: ' + hash(releaseBytes),
+      '- Controller checksum-list SHA-256: ' + hash(controllerChecksums),
+      '- Worker patch file SHA-256: ' + hash(json(workerPatch)),
+      '',
+      'The archive-byte hash is in the separately signed archive verification material and sibling checksum file; it cannot be embedded in its own contents. Model-seal and private worker-config byte hashes are produced by the reviewed operator steps below.',
+      '',
+      '---',
+      '',
+      readFileSync(join(sourceDir, SOURCE_FILES[0]), 'utf8'),
+    ].join('\n'),
+  );
   const files = [...written]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, bytes]) => ({

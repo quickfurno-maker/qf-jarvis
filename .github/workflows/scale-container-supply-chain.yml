@@ -402,5 +402,6 @@ jobs:
             riya-release-package.sha256
             riya-release-package.sigstore.json
             riya-release-package/package-manifest.json
+            riya-release-package/INSTALL.md
           if-no-files-found: error
           retention-days: 90
