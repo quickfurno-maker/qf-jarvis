@@ -7,7 +7,7 @@ Do not enable either channel before full CI, image signing, and Core/JARVIS end-
 - Preserve the current Riya image/config/seal/corpus pair and original knowledge approval; do not republish or reactivate it.
 - Capture current JARVIS gateway/worker revisions, configuration, image references and DB migration receipts. Keep the Core dashboard switch OFF; keep vendor business WhatsApp and Aarohi OFF. No new templates, marketing or provider credentials.
 - Verify the exact release artifact, signature, immutable images, SHA256SUMS and the Phase15 controller checksum list using the existing held-install procedure. This source document is not itself a signed release.
-- Apply the additive JARVIS event-backbone migration 0021_vendor_support_turn_binding.sql with the existing migration preflight/admin workflow, only after backup and review. Confirm existing 0001–0020 checksums unchanged, new migration receipt present, and existing Riya turns remain healthy. Never run this migration against Core tables.
+- Migration 0021 is NOT required for Riya-only activation with the worker vendorSupport block absent and gateway vendorSupportEnabled false/absent. Before enabling either vendor-support component (including TICKET_ONLY), apply the additive JARVIS event-backbone migration 0021_vendor_support_turn_binding.sql with the existing migration preflight/admin workflow, only after backup and review, both components held/stopped and admission disabled. Confirm existing 0001?0020 checksums unchanged and new migration receipt present, then restart both corrected components while held to detect the new schema. Vendor support refuses startup without 0021; partial schema is refused. Never run this migration against Core tables.
 
 ## Signing and configuration
 

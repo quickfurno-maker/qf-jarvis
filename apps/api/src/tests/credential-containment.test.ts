@@ -267,6 +267,7 @@ const PROCESS_ALLOWLIST: Readonly<Record<string, readonly string[]>> = Object.fr
     'process.once',
     'process.removeListener',
     'process.exitCode',
+    'process.exit',
   ],
   // Aarohi Phase 2 has one reviewed process boundary. It reads only argv, writes fixed status
   // lines, owns signal registration/removal and the exit code, and never reads process.env.
@@ -856,6 +857,8 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
       // AOS marketplace intelligence owns one reviewed abortable cadence delay. The loop is SHADOW-only,
       // arms only after a completed cycle, clears on abort, and grants no execution or business authority.
       'src/quickfurno-whatsapp/production-worker.ts': 1,
+      // Single bounded fatal cleanup deadline; callback is only process exit, never work/retry.
+      'src/quickfurno-whatsapp/production-worker-failure.ts': 1,
       // Offline OpenAI launch smoke owns one hard provider-call deadline and clears it in finally.
       [OPENAI_LAUNCH_SMOKE_CLI]: 1,
       // Owner-v1 evaluation operator: one provider-call deadline, always cleared in finally.
@@ -1454,6 +1457,7 @@ describe('(78, 79, 80, 81) repository invariants', () => {
     const PROCESS_CAPABLE: readonly string[] = Object.freeze([
       'deployment-containment.test.ts',
       'jf5b-pacing-liveness.test.ts',
+      'production-worker-failure.test.ts',
     ]);
 
     /**

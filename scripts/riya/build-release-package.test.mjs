@@ -62,6 +62,15 @@ test('packet binds exact corpus, every controller file and source-aligned images
     for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
     assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
     assert.ok(installNote.includes('Anisha vendor support v1'));
+    assert.ok(
+      installNote.includes('Migration 0021 is NOT required for Riya-only HYBRID activation'),
+    );
+    assert.ok(
+      installNote.includes(
+        'Migration 0021 IS required before starting either component with vendor support enabled',
+      ),
+    );
+    assert.ok(installNote.includes('five-second hard exit deadline'));
     assert.ok(installNote.includes('Anisha vendor knowledge: held installation only'));
     const original = readFileSync(
       join(ctx.options.outputDir, 'docs/operations/anisha-vendor-knowledge-v1.json'),

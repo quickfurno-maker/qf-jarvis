@@ -8,6 +8,11 @@ import {
   loadQuickFurnoWhatsAppProductionWorkerConfig,
 } from '../quickfurno-whatsapp/production-worker-config.js';
 import { createQuickFurnoWhatsAppProductionWorker } from '../quickfurno-whatsapp/production-worker.js';
+import {
+  finishRefusedWorker,
+  workerRefusalLine,
+  type WorkerFailureStage,
+} from '../quickfurno-whatsapp/production-worker-failure.js';
 
 const PHASE14_MIGRATION_HEAD = '0020_scale_phase14_trace_context';
 
@@ -30,10 +35,14 @@ function optionsOf(argv: readonly string[]): CliOptions {
 async function main(): Promise<void> {
   let worker: Awaited<ReturnType<typeof createQuickFurnoWhatsAppProductionWorker>> | undefined;
   let observability: ObservabilityRuntime | undefined;
+  let controller: AbortController | undefined;
+  let stage: WorkerFailureStage = 'CONFIG';
+  let refused = false;
   try {
     const options = optionsOf(process.argv.slice(2));
     const loadedConfig = loadQuickFurnoWhatsAppProductionWorkerConfig(options.configPath);
     const config = options.enableAosShadow ? enableCanonicalAosShadow(loadedConfig) : loadedConfig;
+    stage = 'STARTUP';
     observability = startObservability({
       serviceName: config.serviceId,
       serviceVersion: config.revision,
@@ -79,22 +88,37 @@ async function main(): Promise<void> {
       `qfj-whatsapp-worker READY revision=${worker.revision} providerMode=${worker.providerMode} aosShadow=${config.aosShadow.mode} approvals=${String(worker.verifiedApprovalCount)} maxConcurrentTurns=${String(worker.maxConcurrentTurns)} riya=${String(worker.maxConcurrentByAgent.RIYA)} anisha=${String(worker.maxConcurrentByAgent.ANISHA)} aarohi=${String(worker.maxConcurrentByAgent.AAROHI)}\n`,
     );
 
-    const controller = new AbortController();
+    stage = 'RUN';
+    const runController = new AbortController();
+    controller = runController;
     const stop = (): void => {
-      controller.abort();
+      runController.abort();
     };
     process.once('SIGINT', stop);
     process.once('SIGTERM', stop);
     try {
-      await worker.run(controller.signal);
+      await worker.run(runController.signal);
     } finally {
       process.removeListener('SIGINT', stop);
       process.removeListener('SIGTERM', stop);
     }
-  } catch {
-    process.stderr.write('qfj-whatsapp-worker REFUSED\n');
+  } catch (failure) {
+    refused = true;
     process.exitCode = 1;
+    process.stderr.write(workerRefusalLine(stage, failure));
+    controller?.abort();
   } finally {
+    if (refused) {
+      await finishRefusedWorker(
+        async () => {
+          await Promise.allSettled([
+            Promise.resolve().then(() => worker?.close()),
+            Promise.resolve().then(() => observability?.shutdown()),
+          ]);
+        },
+        () => process.exit(1),
+      );
+    }
     await worker?.close().catch(() => {
       return undefined;
     });

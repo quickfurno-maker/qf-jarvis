@@ -382,6 +382,10 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/quickfurno-whatsapp/production-seal-binding.ts',
     'src/quickfurno-whatsapp/production-worker-config.ts',
     'src/quickfurno-whatsapp/production-worker.ts',
+    // Closed refusal diagnostic and fatal cleanup watchdog only, no send or tool authority.
+    'src/quickfurno-whatsapp/production-worker-failure.ts',
+    'src/tests/production-worker-failure.test.ts',
+    'src/tests/riya-knowledge-publication.integration.test.ts',
     // ADR-0170: bounded single-owner scheduling may name the WhatsApp turn types but gains no
     // send authority, tool surface, database handle or webhook capability.
     'src/quickfurno-whatsapp/parallel-turn-scheduler.ts',

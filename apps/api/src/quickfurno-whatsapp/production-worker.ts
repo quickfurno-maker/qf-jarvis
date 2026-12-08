@@ -957,9 +957,11 @@ export async function createQuickFurnoWhatsAppProductionWorker(
     });
     const spool =
       config.turnStore.mode === 'POSTGRES'
-        ? (() => {
+        ? await (async () => {
             if (pool === undefined) throw new Error('production-worker-config-invalid');
-            return createPostgresDurableTurnSpool(pool);
+            return createPostgresDurableTurnSpool(pool, {
+              vendorSupportEnabled: config.vendorSupport !== undefined,
+            });
           })()
         : await createFileDurableTurnSpool(config.turnStore.directory);
     await spool.recoverStale(config.staleProcessingMs, Date.now());

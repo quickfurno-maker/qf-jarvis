@@ -43,7 +43,7 @@ const RETURNING = `
   subject_type,
   turn_purpose,
   qualification_request_id,
-  accepted_at, support_vendor_id, support_channel, support_deadline_at
+  accepted_at
 `;
 
 const RETURNING_TURN = `
@@ -58,7 +58,7 @@ const RETURNING_TURN = `
   turn.subject_type,
   turn.turn_purpose,
   turn.qualification_request_id,
-  turn.accepted_at, turn.support_vendor_id, turn.support_channel, turn.support_deadline_at
+  turn.accepted_at
 `;
 
 function instant(value: Date | string): string {
@@ -159,22 +159,67 @@ function transitionCount(rowCount: number | null): void {
  * The caller owns the pool lifecycle. This adapter creates no pool, reads no
  * environment and grants no business authority.
  */
-export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnSpool {
+export async function createPostgresDurableTurnSpool(
+  pool: DatabasePool,
+  options: Readonly<{ vendorSupportEnabled?: boolean }> = {},
+): Promise<DurableTurnSpool> {
+  // Detect capability once, before READY/admission, with no DDL and no failed-query retry.
+  // A held deployment must restart both gateway and worker after changing the schema.
+  const shape = await pool.query<{ name: string; type: string }>(
+    'SELECT attname AS name, pg_catalog.format_type(atttypid,atttypmod) AS type FROM pg_catalog.pg_attribute ' +
+      "WHERE attrelid='qf_jarvis.quickfurno_turn_spool'::regclass AND attnum>0 AND NOT attisdropped " +
+      "AND attname IN ('support_vendor_id','support_channel','support_deadline_at') ORDER BY attname",
+  );
+  const columns = shape.rows;
+  const hasSupportColumns =
+    columns.length === 3 &&
+    columns[0]?.name === 'support_channel' &&
+    columns[0].type === 'character varying(32)' &&
+    columns[1]?.name === 'support_deadline_at' &&
+    columns[1].type === 'timestamp with time zone' &&
+    columns[2]?.name === 'support_vendor_id' &&
+    columns[2].type === 'uuid';
+  if (columns.length !== 0 && !hasSupportColumns)
+    throw new Error('turn_spool_support_schema_invalid');
+  const vendorEnabled = options.vendorSupportEnabled === true;
+  if (vendorEnabled && !hasSupportColumns) throw new Error('turn_spool_support_migration_required');
+  // Keep the shape of returned legacy rows identical on both schema heads.
+  const absent =
+    ', NULL::uuid AS support_vendor_id, NULL::varchar AS support_channel, NULL::timestamptz AS support_deadline_at';
+  const returning =
+    RETURNING +
+    (hasSupportColumns ? ', support_vendor_id, support_channel, support_deadline_at' : absent);
+  const returningTurn =
+    RETURNING_TURN +
+    (hasSupportColumns
+      ? ', turn.support_vendor_id, turn.support_channel, turn.support_deadline_at'
+      : absent);
+  const supportInsert = hasSupportColumns
+    ? ', support_vendor_id, support_channel, support_deadline_at'
+    : '';
+  const supportValues = hasSupportColumns ? ',$13,$14,$15' : '';
+  // An OFF worker must not claim/recover/finalize vendor-support turns on a migrated
+  // database. Older pending turns still participate in conversation ordering.
+  const legacyOnly = hasSupportColumns && !vendorEnabled ? ' AND support_vendor_id IS NULL' : '';
+  const legacyClaim =
+    hasSupportColumns && !vendorEnabled ? ' AND turn.support_vendor_id IS NULL' : '';
+  await pool.query('SELECT ' + returning + ' FROM ' + TABLE + ' LIMIT 0');
   return Object.freeze({
     async accept(
       turn: WhatsAppTurnV1,
       acceptedAt: string,
       traceContext?: DurableTraceContextV1,
     ): Promise<TurnAcceptResult> {
+      if (turn.vendorSupport !== undefined && !vendorEnabled) return { outcome: 'conflict' };
       const expected = candidateRecord(turn, acceptedAt, traceContext);
       const inserted = await pool.query<TurnRow>(
         `INSERT INTO ${TABLE}
           (request_id, traceparent, tracestate, conversation_id, conversation_revision,
            inbound_message_id, received_at, assigned_actor, subject_type, turn_purpose,
-           qualification_request_id, accepted_at, support_vendor_id, support_channel, support_deadline_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+           qualification_request_id, accepted_at${supportInsert})
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12${supportValues})
          ON CONFLICT DO NOTHING
-         RETURNING ${RETURNING}`,
+         RETURNING ${returning}`,
         [
           turn.requestId,
           traceContext?.traceparent ?? null,
@@ -188,9 +233,13 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
           turn.turnPurpose ?? null,
           turn.qualificationRequestId ?? null,
           acceptedAt,
-          turn.vendorSupport?.vendorId ?? null,
-          turn.vendorSupport?.channel ?? null,
-          turn.vendorSupport?.deadlineAt ?? null,
+          ...(hasSupportColumns
+            ? [
+                turn.vendorSupport?.vendorId ?? null,
+                turn.vendorSupport?.channel ?? null,
+                turn.vendorSupport?.deadlineAt ?? null,
+              ]
+            : []),
         ],
       );
       if (inserted.rowCount === 1 && inserted.rows[0] !== undefined) {
@@ -198,7 +247,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
       }
 
       const found = await pool.query<TurnRow>(
-        `SELECT ${RETURNING} FROM ${TABLE} WHERE inbound_message_id = $1`,
+        `SELECT ${returning} FROM ${TABLE} WHERE inbound_message_id = $1`,
         [turn.inboundMessageId],
       );
       const row = found.rows[0];
@@ -219,7 +268,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
         `WITH candidate AS (
            SELECT turn.inbound_message_id
              FROM ${TABLE} AS turn
-            WHERE turn.state = 'PENDING'
+            WHERE turn.state = 'PENDING'${legacyClaim}
               AND ($1::text[] IS NULL OR turn.assigned_actor = ANY($1::text[]))
               AND NOT (turn.conversation_id = ANY($2::uuid[]))
               AND NOT EXISTS (
@@ -253,7 +302,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
                 processing_started_at = clock_timestamp()
            FROM candidate
           WHERE turn.inbound_message_id = candidate.inbound_message_id
-         RETURNING ${RETURNING_TURN}`,
+         RETURNING ${returningTurn}`,
         [allowedActors, excludedConversations],
       );
       return claimed.rows[0] === undefined ? null : record(claimed.rows[0]);
@@ -263,7 +312,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
       const result = await pool.query(
         `UPDATE ${TABLE}
             SET state = 'COMPLETED', finalized_at = clock_timestamp()
-          WHERE inbound_message_id = $1 AND state = 'PROCESSING'`,
+          WHERE inbound_message_id = $1 AND state = 'PROCESSING'${legacyOnly}`,
         [inboundMessageId],
       );
       transitionCount(result.rowCount);
@@ -273,7 +322,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
       const result = await pool.query(
         `UPDATE ${TABLE}
             SET state = 'FAILED', finalized_at = clock_timestamp()
-          WHERE inbound_message_id = $1 AND state = 'PROCESSING'`,
+          WHERE inbound_message_id = $1 AND state = 'PROCESSING'${legacyOnly}`,
         [inboundMessageId],
       );
       transitionCount(result.rowCount);
@@ -283,7 +332,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
       const result = await pool.query(
         `UPDATE ${TABLE}
             SET state = 'PENDING', processing_started_at = NULL
-          WHERE inbound_message_id = $1 AND state = 'PROCESSING'`,
+          WHERE inbound_message_id = $1 AND state = 'PROCESSING'${legacyOnly}`,
         [inboundMessageId],
       );
       transitionCount(result.rowCount);
@@ -298,7 +347,7 @@ export function createPostgresDurableTurnSpool(pool: DatabasePool): DurableTurnS
       const result = await pool.query(
         `UPDATE ${TABLE}
             SET state = 'PENDING', processing_started_at = NULL
-          WHERE state = 'PROCESSING' AND processing_started_at < $1::timestamptz`,
+          WHERE state = 'PROCESSING' AND processing_started_at < $1::timestamptz${legacyOnly}`,
         [cutoff],
       );
       return result.rowCount ?? 0;
