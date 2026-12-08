@@ -615,7 +615,7 @@ describe('Release B held-to-armed production worker regression', () => {
     const snapshotFile = join(root, 'worker.json');
     const credential = join(root, 'fixture.key');
     writeFileSync(marker, '');
-    writeFileSync(credential, 'synthetic-openai-test-credential-not-real');
+    writeFileSync(credential, 'synthetic-openai-test-credential-not-real', { mode: 0o600 });
     const roleUrl = new URL(databaseUrl);
     roleUrl.username = 'qf_jarvis_runtime';
     roleUrl.password = testRolePassword;
