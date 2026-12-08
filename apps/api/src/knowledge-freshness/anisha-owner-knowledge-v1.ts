@@ -18,7 +18,7 @@ const acceptanceSchema = z.strictObject({
   knowledgeRevision: revisionSchema,
   corpusSha256: sha,
   recordCount: z.number().int().min(1).max(100),
-  acceptedAt: z.string().datetime({ precision: 3 }),
+  acceptedAt: z.iso.datetime({ precision: 3 }),
 });
 export const ANISHA_VENDOR_TOPIC = 'anisha.vendor.support';
 

@@ -132,21 +132,21 @@ export function boundedNodeHttpPost(
             reject(new QfjIsolationFailure('QFJ_INVALID_RESPONSE', false));
             return;
           }
-          const headers: Record<string, string> = Object.create(null) as Record<string, string>;
+          const headers = new Map<string, string>();
           const duplicates = new Set<string>();
           for (let i = 0; i < response.rawHeaders.length; i += 2) {
             const name = response.rawHeaders[i]?.toLowerCase();
             const value = response.rawHeaders[i + 1];
             if (name === undefined || value === undefined || duplicates.has(name)) continue;
-            if (Object.hasOwn(headers, name)) {
-              delete headers[name];
+            if (headers.has(name)) {
+              headers.delete(name);
               duplicates.add(name);
-            } else headers[name] = value;
+            } else headers.set(name, value);
           }
           resolve(
             Object.freeze({
               status: response.statusCode ?? 503,
-              headers: Object.freeze(headers),
+              headers: Object.freeze(Object.fromEntries(headers)),
               text(): Promise<string> {
                 return Promise.resolve(body);
               },

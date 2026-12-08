@@ -21,14 +21,19 @@ const instant = z
       Number.isFinite(Date.parse(s)) &&
       new Date(s).toISOString() === s,
   );
+function containsOnlyAllowedCharacters(s: string): boolean {
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if (code !== 9 && code !== 10 && code !== 13 && (code < 32 || code === 127)) return false;
+  }
+  return true;
+}
 const text = (n: number) =>
   z
     .string()
     .min(1)
     .max(n)
-    .refine(
-      (s) => s.trim().length > 0 && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(s),
-    );
+    .refine((s) => s.trim().length > 0 && containsOnlyAllowedCharacters(s));
 const opaque = z
   .string()
   .min(1)
@@ -210,7 +215,8 @@ const history = z
     (items) =>
       items.reduce((total, item) => total + item.text.length, 0) <= 6000 &&
       items.every(
-        (item, i) => i === 0 || Date.parse(items[i - 1]!.occurredAt) <= Date.parse(item.occurredAt),
+        (item, i) =>
+          i === 0 || Date.parse(items[i - 1]?.occurredAt ?? '') <= Date.parse(item.occurredAt),
       ),
   );
 const authority = z.strictObject({
@@ -329,7 +335,10 @@ export type SupportRequest<K extends SupportEndpoint> = z.infer<(typeof supportR
 export type SupportResponse<K extends SupportEndpoint> =
   z.infer<(typeof supportResponses)[K]> | z.infer<typeof supportError>;
 export type SignedHeaders = Readonly<Record<string, string>>;
-export type ServiceKey = { readonly keyId: string; readonly key: KeyObject };
+export interface ServiceKey {
+  readonly keyId: string;
+  readonly key: KeyObject;
+}
 const keyIdPattern = /^[A-Za-z0-9._:-]{1,64}$/u;
 function sha(raw: string | Uint8Array): string {
   return createHash('sha256').update(raw).digest('base64url');

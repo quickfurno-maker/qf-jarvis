@@ -41,37 +41,36 @@ const notification: SupportNotification = {
   deadlineAt: '2026-12-08T12:00:20.000Z',
 };
 const makeSpool = () => {
-  const accept = vi
-    .fn<DurableTurnSpool['accept']>()
-    .mockImplementation(async (turn, acceptedAt) => {
-      const record: DurableTurnRecordV1 = {
-        version: 1,
-        requestId: turn.requestId,
-        conversationId: turn.conversationId,
-        conversationRevision: turn.conversationRevision,
-        inboundMessageId: turn.inboundMessageId,
-        receivedAt: turn.receivedAt,
-        assignedActor: turn.assignedActor,
-        subjectType: turn.subjectType,
-        acceptedAt,
-        ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
-      };
-      return { outcome: 'accepted', record };
-    });
+  const accept = vi.fn<DurableTurnSpool['accept']>().mockImplementation((turn, acceptedAt) => {
+    const record: DurableTurnRecordV1 = {
+      version: 1,
+      requestId: turn.requestId,
+      conversationId: turn.conversationId,
+      conversationRevision: turn.conversationRevision,
+      inboundMessageId: turn.inboundMessageId,
+      receivedAt: turn.receivedAt,
+      assignedActor: turn.assignedActor,
+      subjectType: turn.subjectType,
+      acceptedAt,
+      ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
+    };
+    return Promise.resolve({ outcome: 'accepted' as const, record });
+  });
   const spool: DurableTurnSpool = {
     accept,
-    claimNext: async () => null,
-    complete: async () => {},
-    fail: async () => {},
-    release: async () => {},
-    recoverStale: async () => 0,
-    snapshot: async () => ({
-      pending: 0,
-      processing: 0,
-      completed: 0,
-      failed: 0,
-      oldestPendingAgeMs: null,
-    }),
+    claimNext: () => Promise.resolve(null),
+    complete: () => Promise.resolve(),
+    fail: () => Promise.resolve(),
+    release: () => Promise.resolve(),
+    recoverStale: () => Promise.resolve(0),
+    snapshot: () =>
+      Promise.resolve({
+        pending: 0,
+        processing: 0,
+        completed: 0,
+        failed: 0,
+        oldestPendingAgeMs: null,
+      }),
   };
   return { accept, spool };
 };

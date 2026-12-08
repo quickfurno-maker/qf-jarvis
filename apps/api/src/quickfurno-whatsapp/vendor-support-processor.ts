@@ -1,6 +1,6 @@
 import {
   NO_REPLY_CODES,
-  SUPPORT_TOPICS,
+  type SUPPORT_TOPICS,
   type NoReplyCode,
   type SupportAction,
   type SupportMaterial,
@@ -17,7 +17,10 @@ import {
 
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
-type ApprovedAnswer = { readonly text: string; readonly citations: readonly string[] };
+interface ApprovedAnswer {
+  readonly text: string;
+  readonly citations: readonly string[];
+}
 /** Must serve only verified VENDOR/VENDOR_RESPONSE records for this exact sealed revision.
  * A miss or uncertain relevance is null, not an ungrounded model answer.
  */
@@ -105,7 +108,7 @@ function vendorReadableSummary(topic: Topic, text: string): string {
       '[credential removed]',
     )
     .replace(/(?:\+?\d[\d .()-]{7,}\d)/gu, '[number removed]')
-    .replace(/[\u0000-\u001f\u007f]+/gu, ' ')
+    .replace(/\p{Cc}+/gu, ' ')
     .replace(/\s+/gu, ' ')
     .trim()
     .slice(0, 800);

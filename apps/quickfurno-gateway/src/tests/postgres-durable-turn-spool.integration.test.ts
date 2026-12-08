@@ -144,12 +144,13 @@ describe('Postgres durable turn spool', () => {
         deadlineAt: '2026-09-18T12:00:20.000Z',
       },
     });
+    if (a.vendorSupport === undefined) throw new Error('missing support fixture');
     expect((await spool.accept(a, '2026-09-18T12:00:01.000Z')).outcome).toBe('accepted');
     expect((await spool.accept(a, '2026-09-18T12:00:02.000Z')).outcome).toBe('replay');
     expect(
       (
         await spool.accept(
-          { ...a, vendorSupport: { ...a.vendorSupport!, channel: 'WHATSAPP' } },
+          { ...a, vendorSupport: { ...a.vendorSupport, channel: 'WHATSAPP' } },
           '2026-09-18T12:00:02.000Z',
         )
       ).outcome,
@@ -159,7 +160,7 @@ describe('Postgres durable turn spool', () => {
       requestId: randomUUID(),
       inboundMessageId: randomUUID(),
       conversationRevision: 5,
-      vendorSupport: { ...a.vendorSupport!, channel: 'WHATSAPP' as const },
+      vendorSupport: { ...a.vendorSupport, channel: 'WHATSAPP' as const },
     };
     expect((await spool.accept(b, '2026-09-18T12:00:03.000Z')).outcome).toBe('accepted');
     const first = await spool.claimNext();

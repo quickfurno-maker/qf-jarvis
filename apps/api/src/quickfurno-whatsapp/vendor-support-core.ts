@@ -96,8 +96,8 @@ export function supportStableId(key: string, purpose: string): string {
     .update('qfj.vendor-support.id.v1\n' + key + '\n' + purpose)
     .digest()
     .subarray(0, 16);
-  value[6] = (value[6]! & 0x0f) | 0x50;
-  value[8] = (value[8]! & 0x3f) | 0x80;
+  value[6] = ((value[6] ?? 0) & 0x0f) | 0x50;
+  value[8] = ((value[8] ?? 0) & 0x3f) | 0x80;
   const hex = value.toString('hex');
   return [
     hex.slice(0, 8),

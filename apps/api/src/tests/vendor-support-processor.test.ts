@@ -91,7 +91,7 @@ function fixture(channel: TurnBinding['channel'], text = 'Hello') {
   const resultFn = vi.fn<VendorSupportCore['result']>().mockResolvedValue({ outcome: 'NOT_FOUND' });
   const commitFn = vi
     .fn<VendorSupportCore['commit']>()
-    .mockImplementation(async (_binding, _deadline, proposal) => {
+    .mockImplementation((_binding, _deadline, proposal) => {
       const result: SupportCommitResult = {
         idempotencyKey: proposal.idempotencyKey,
         resultingRevision: 5,
@@ -101,7 +101,7 @@ function fixture(channel: TurnBinding['channel'], text = 'Hello') {
             ? { kind: 'NO_REPLY', reasonCode: proposal.reply.reasonCode }
             : { kind: 'QUEUED', channel, replyId: receipt },
       };
-      return result;
+      return Promise.resolve(result);
     });
   const core: VendorSupportCore = {
     read: readFn,
