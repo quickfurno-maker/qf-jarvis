@@ -2,6 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { QuickFurnoWhatsAppTurnMaterialV2 } from '../quickfurno-whatsapp/contracts.js';
 import { createAdaptiveQuickFurnoWhatsAppSpecialistRuntime } from '../quickfurno-whatsapp/adaptive-specialist-runtime.js';
+import { reportSpecialistNoReply } from '../quickfurno-whatsapp/no-reply-diagnostics.js';
+import type {
+  QuickFurnoWhatsAppSpecialistObservation,
+  QuickFurnoWhatsAppSpecialistRuntime,
+} from '../quickfurno-whatsapp/specialist-runtime.js';
 
 function material(text = 'Hello'): QuickFurnoWhatsAppTurnMaterialV2 {
   return {
@@ -122,17 +127,59 @@ describe('QuickFurno adaptive specialist runtime', () => {
     ).toThrow('adaptive-specialist-route-invalid');
   });
 
-  it('fails closed when complexity signals are invalid', async () => {
-    const fast = service('fast');
+  it.each([false, true])(
+    'reports invalid signals with observer failure=%s',
+    async (observerFails) => {
+      const fast = service('fast');
+      const runtime = createAdaptiveQuickFurnoWhatsAppSpecialistRuntime({
+        activeReleaseIds: ['release.fast'],
+        routes: {
+          SIMPLE: { releaseId: 'release.fast', runtime: fast.runtime },
+          STANDARD: { releaseId: 'release.fast', runtime: fast.runtime },
+          COMPLEX: { releaseId: 'release.fast', runtime: fast.runtime },
+        },
+        signals: () => ({
+          normalizedTextChars: 5000,
+          conversationContextChars: 0,
+          knowledgeHitCount: 0,
+          ambiguitySignals: 0,
+          requiresCoreVerification: false,
+          multiStepReasoning: false,
+          highRisk: false,
+        }),
+      });
+      const observations: QuickFurnoWhatsAppSpecialistObservation[] = [];
+      const observer = vi.fn((observation: QuickFurnoWhatsAppSpecialistObservation) => {
+        observations.push(observation);
+        if (observerFails) throw new Error('DO_NOT_LOG_PRIVATE_EXCEPTION');
+      });
+      await expect(runtime.process(material(), undefined, observer)).resolves.toBeNull();
+      expect(fast.process).not.toHaveBeenCalled();
+      expect(observer).toHaveBeenCalledOnce();
+      expect(observations).toEqual([{ kind: 'NO_REPLY', reasonCode: 'ADAPTIVE_SIGNALS_INVALID' }]);
+    },
+  );
+
+  it('forwards the selected runtime no-reply outcome and refusal without changing its result', async () => {
+    const process = vi.fn<QuickFurnoWhatsAppSpecialistRuntime['process']>(
+      (_material, _context, observer) =>
+        Promise.resolve(
+          reportSpecialistNoReply(observer, 'RUNTIME_NO_PROPOSAL', {
+            outcome: 'REFUSED',
+            refusalReason: 'orchestration-evaluation-mismatch',
+          }),
+        ),
+    );
+    const selected = { process };
     const runtime = createAdaptiveQuickFurnoWhatsAppSpecialistRuntime({
       activeReleaseIds: ['release.fast'],
       routes: {
-        SIMPLE: { releaseId: 'release.fast', runtime: fast.runtime },
-        STANDARD: { releaseId: 'release.fast', runtime: fast.runtime },
-        COMPLEX: { releaseId: 'release.fast', runtime: fast.runtime },
+        SIMPLE: { releaseId: 'release.fast', runtime: selected },
+        STANDARD: { releaseId: 'release.fast', runtime: selected },
+        COMPLEX: { releaseId: 'release.fast', runtime: selected },
       },
       signals: () => ({
-        normalizedTextChars: 5000,
+        normalizedTextChars: 5,
         conversationContextChars: 0,
         knowledgeHitCount: 0,
         ambiguitySignals: 0,
@@ -141,7 +188,20 @@ describe('QuickFurno adaptive specialist runtime', () => {
         highRisk: false,
       }),
     });
-    await expect(runtime.process(material())).resolves.toBeNull();
-    expect(fast.process).not.toHaveBeenCalled();
+    const observer = vi.fn();
+    const turn = material();
+    await expect(runtime.process(turn, undefined, observer)).resolves.toBeNull();
+    expect(process).toHaveBeenCalledWith(turn, undefined, observer);
+    expect(observer.mock.calls).toEqual([
+      [{ kind: 'MODEL_ROUTE_SELECTED', complexity: 'SIMPLE', releaseId: 'release.fast' }],
+      [
+        {
+          kind: 'NO_REPLY',
+          reasonCode: 'RUNTIME_NO_PROPOSAL',
+          runtimeOutcome: 'REFUSED',
+          refusalReason: 'orchestration-evaluation-mismatch',
+        },
+      ],
+    ]);
   });
 });

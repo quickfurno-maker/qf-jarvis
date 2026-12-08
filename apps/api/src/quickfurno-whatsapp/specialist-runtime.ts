@@ -33,11 +33,19 @@ import {
   type AnishaVendorMemoryReader,
 } from './anisha-vendor-memory.js';
 
-export interface QuickFurnoWhatsAppSpecialistObservation {
-  readonly kind: 'MODEL_ROUTE_SELECTED';
-  readonly complexity: 'SIMPLE' | 'STANDARD' | 'COMPLEX';
-  readonly releaseId: string;
-}
+import {
+  reportSpecialistNoReply,
+  type NoReplyReporter,
+  type SpecialistNoReplyObservation,
+} from './no-reply-diagnostics.js';
+
+export type QuickFurnoWhatsAppSpecialistObservation =
+  | {
+      readonly kind: 'MODEL_ROUTE_SELECTED';
+      readonly complexity: 'SIMPLE' | 'STANDARD' | 'COMPLEX';
+      readonly releaseId: string;
+    }
+  | SpecialistNoReplyObservation;
 
 export type QuickFurnoWhatsAppSpecialistObserver = (
   observation: QuickFurnoWhatsAppSpecialistObservation,
@@ -59,9 +67,9 @@ type WhatsAppJarvisRuntime = ProposedReplyJarvisRuntime &
 export interface QuickFurnoWhatsAppSpecialistRuntimeConfig {
   readonly runtimeId: string;
   readonly jarvisRuntime: WhatsAppJarvisRuntime;
-  /** Owner knowledge v1 requires Core-owned journey and live availability on every Riya turn. */
+  /** Require Core context for journey actions; ordinary governed replies may proceed without it. */
   readonly requireRiyaJourneyContext?: boolean;
-  /** Phase 4 is bound only to the unactivated owner-approved knowledge revision. */
+  /** Phase 4 is bound only to the owner-approved knowledge revision. */
   readonly riyaPhase4Consent?: boolean;
   /** Optional CI-05 registry. Absence preserves the current no-opportunity production behavior. */
   readonly serviceBlueprintRegistry?: ServiceBlueprintRegistry;
@@ -184,10 +192,13 @@ function riyaConversationProposal(
       >
     >
   >,
+  noReply: NoReplyReporter,
 ): QuickFurnoWhatsAppReplyProposal | null {
   const proposal = result.proposedReply;
-  if (proposal?.boundRevision !== material.revision) return null;
-  if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096) return null;
+  if (proposal === undefined) return noReply('RUNTIME_NO_PROPOSAL', result.runtimeResult);
+  if (proposal.boundRevision !== material.revision) return noReply('PROPOSAL_REVISION_MISMATCH');
+  if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096)
+    return noReply('PROPOSAL_BODY_INVALID');
 
   let journeyProposal: QuickFurnoWhatsAppReplyProposal['clientJourneyProposal'];
   if (result.observationBatch !== undefined || result.clientProfileObservation !== undefined) {
@@ -198,11 +209,11 @@ function riyaConversationProposal(
           ? { state: current }
           : evolveRiyaConversation({ current, batch: result.observationBatch });
     } catch {
-      return null;
+      return noReply('RIYA_JOURNEY_EVOLUTION_INVALID');
     }
     const batch = result.observationBatch;
     const clientJourney = material.clientJourney;
-    if (clientJourney === undefined) return null;
+    if (clientJourney === undefined) return noReply('RIYA_JOURNEY_CONTEXT_MISSING');
     journeyProposal = Object.freeze({
       version: 1 as const,
       profileId: clientJourney.profileId,
@@ -261,6 +272,7 @@ const DECLINE_LABEL = 'no, not now';
 const AGREE_LABEL = 'yes, i agree';
 
 function phase4BoundProposal(
+  noReply: NoReplyReporter,
   material: QuickFurnoWhatsAppTurnMaterialV2,
   body: string,
   nextPhase: NonNullable<QuickFurnoWhatsAppReplyProposal['clientJourneyProposal']>['nextPhase'],
@@ -268,7 +280,7 @@ function phase4BoundProposal(
   area?: string,
 ): QuickFurnoWhatsAppReplyProposal | null {
   const journey = material.clientJourney;
-  if (journey === undefined) return null;
+  if (journey === undefined) return noReply('RIYA_JOURNEY_CONTEXT_MISSING');
   return Object.freeze({
     actor: 'RIYA' as const,
     proposalId:
@@ -467,44 +479,73 @@ function convertedRiyaBody(
 // null is an intentional refusal. Deterministic consent/converted-lead turns never call the model.
 function phase4RiyaTurn(
   material: QuickFurnoWhatsAppTurnMaterialV2,
-  context?: QuickFurnoWhatsAppConversationContextV1,
+  context: QuickFurnoWhatsAppConversationContextV1 | undefined,
+  noReply: NoReplyReporter,
 ): QuickFurnoWhatsAppReplyProposal | null | undefined {
+  if (material.conversationState !== 'OPEN') return noReply('RIYA_CONVERSATION_NOT_OPEN');
+  if (!material.jarvisAllowed) return noReply('RIYA_JARVIS_NOT_ALLOWED');
+  if (material.humanTakeover) return noReply('RIYA_HUMAN_TAKEOVER');
+  if (material.aiPaused) return noReply('RIYA_AI_PAUSED');
+  if (material.cancelled) return noReply('RIYA_CANCELLED');
+  if (material.subjectStatus !== 'clear') return noReply('RIYA_SUBJECT_BLOCKED');
+  if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
+
   const j = material.clientJourney;
   const m = material.clientMatchDecision;
-  if (
-    j?.version !== 2 ||
-    material.coreAvailability === undefined ||
-    m?.requirementId !== j.activeRequirement.requirementId ||
-    m.requirementRevision !== j.activeRequirement.revision ||
-    material.conversationState !== 'OPEN' ||
-    !material.jarvisAllowed ||
-    material.humanTakeover ||
-    material.aiPaused ||
-    material.cancelled ||
-    material.subjectStatus !== 'clear' ||
-    material.dataClass !== 'HOSTED_ALLOWED'
-  )
-    return null;
-  const r = j.activeRequirement;
   const selection =
     material.inbound.messageType === 'button_reply'
       ? material.inbound.selection?.title?.trim().toLowerCase()
       : undefined;
   const text = material.normalizedText?.trim() ?? '';
+  const consentInput =
+    selection === AGREE_LABEL || selection === DECLINE_LABEL || text.toLowerCase() === AGREE_LABEL;
+  const requirement = j?.activeRequirement;
+  if (
+    m !== undefined &&
+    (m.requirementId !== requirement?.requirementId ||
+      m.requirementRevision !== requirement.revision)
+  )
+    return noReply('RIYA_MATCH_DECISION_MISMATCH');
+  if (
+    requirement !== undefined &&
+    requirement.status !== 'converted' &&
+    requirement.status !== 'discovering' &&
+    requirement.status !== 'ready_for_lead'
+  )
+    return noReply('RIYA_REQUIREMENT_STATUS_REFUSED');
+  const authorityRequired =
+    consentInput ||
+    m?.state === 'READY' ||
+    requirement?.status === 'converted' ||
+    requirement?.phase === 'CONTACT' ||
+    requirement?.phase === 'CONSENT' ||
+    requirement?.phase === 'COMPLETE' ||
+    (requirement?.phase === 'SUMMARY' && SUMMARY_CONFIRMATION.test(text));
+
+  // Journey projections are optional outside Core's approved rollout scope. Choose the ordinary
+  // governed reply path before any runtime call; never retry a refused or executed journey turn.
+  // Consent, summary confirmation and matching still require the complete bound Core context.
+  if (j === undefined || material.coreAvailability === undefined)
+    return authorityRequired ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : undefined;
+  if (j.version !== 2)
+    return authorityRequired ? noReply('RIYA_PHASE4_CONTEXT_VERSION_UNSUPPORTED') : undefined;
+  const r = j.activeRequirement;
+  if (m === undefined)
+    return authorityRequired ? noReply('RIYA_MATCH_DECISION_MISSING') : undefined;
   if (r.status === 'converted') {
-    if (r.phase !== 'COMPLETE') return null;
+    if (r.phase !== 'COMPLETE') return noReply('RIYA_CONVERTED_PHASE_INVALID');
     const body = convertedRiyaBody(m, selection === AGREE_LABEL);
     return body === null
-      ? null
-      : phase4BoundProposal(material, body, 'COMPLETE', r.summaryConfirmed);
+      ? noReply('RIYA_CONVERTED_STATE_UNRENDERABLE')
+      : phase4BoundProposal(noReply, material, body, 'COMPLETE', r.summaryConfirmed);
   }
-  if (r.status !== 'discovering' && r.status !== 'ready_for_lead') return null;
   if (
     (selection === DECLINE_LABEL || text.toLowerCase() === DECLINE_LABEL) &&
     r.phase === 'SUMMARY' &&
     m.state === 'LEAD_REQUIRED'
   ) {
     return phase4BoundProposal(
+      noReply,
       material,
       'No problem. We can leave it here for now.',
       'SUMMARY',
@@ -537,13 +578,16 @@ function phase4RiyaTurn(
     SUMMARY_CONFIRMATION.test(text)
   ) {
     const summary = phase4Summary(material);
-    return summary === null ? null : phase4BoundProposal(material, summary, 'CONSENT', true);
+    return summary === null
+      ? noReply('RIYA_CONSENT_SUMMARY_INVALID')
+      : phase4BoundProposal(noReply, material, summary, 'CONSENT', true);
   }
-  if (m.state === 'READY') return null; // Core PR #704 never delegates matching to Riya.
+  if (m.state === 'READY') return noReply('RIYA_MATCHING_OWNED_BY_CORE');
   if (m.state === 'REQUIREMENT_INCOMPLETE' || m.state === 'LEAD_REQUIRED') {
     const area = statedArea(material, context);
     if (area !== undefined && area !== currentArea(material)) {
       return phase4BoundProposal(
+        noReply,
         material,
         m.missingFields.includes('propertyType')
           ? 'Thanks. What type of property is it?'
@@ -562,9 +606,11 @@ function phase4RiyaTurn(
       SUMMARY_CONFIRMATION.test(text)
     ) {
       const field = m.missingFields[0];
-      if (field === 'area') return phase4BoundProposal(material, AREA_QUESTION, 'LOCATION', false);
+      if (field === 'area')
+        return phase4BoundProposal(noReply, material, AREA_QUESTION, 'LOCATION', false);
       if (field === 'propertyType')
         return phase4BoundProposal(
+          noReply,
           material,
           'What type of property is it?',
           'PROJECT_DETAILS',
@@ -572,6 +618,7 @@ function phase4RiyaTurn(
         );
       if (field === 'name')
         return phase4BoundProposal(
+          noReply,
           material,
           'May I have your name for the enquiry?',
           'INTRO',
@@ -579,15 +626,23 @@ function phase4RiyaTurn(
         );
       if (field === 'serviceInterest')
         return phase4BoundProposal(
+          noReply,
           material,
           'What kind of home service do you need?',
           'NEED',
           false,
         );
       if (field === 'location')
-        return phase4BoundProposal(material, 'Which city is the property in?', 'LOCATION', false);
+        return phase4BoundProposal(
+          noReply,
+          material,
+          'Which city is the property in?',
+          'LOCATION',
+          false,
+        );
       if (field === 'budget')
         return phase4BoundProposal(
+          noReply,
           material,
           'What budget are you comfortable with?',
           'BUDGET_TIMELINE',
@@ -595,6 +650,7 @@ function phase4RiyaTurn(
         );
       if (field === 'timeline')
         return phase4BoundProposal(
+          noReply,
           material,
           'When would you like the work to start?',
           'BUDGET_TIMELINE',
@@ -606,17 +662,14 @@ function phase4RiyaTurn(
 }
 function conversationProposal(
   material: QuickFurnoWhatsAppTurnMaterialV2,
-  proposal:
-    | {
-        readonly proposalId: string;
-        readonly boundRevision: number;
-        readonly replyBody: string;
-      }
-    | undefined,
+  result: Awaited<ReturnType<ProposedReplyJarvisRuntime['processInboundForProposedReply']>>,
+  noReply: NoReplyReporter,
 ): QuickFurnoWhatsAppReplyProposal | null {
-  if (proposal === undefined) return null;
-  if (proposal.boundRevision !== material.revision) return null;
-  if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096) return null;
+  const proposal = result.proposedReply;
+  if (proposal === undefined) return noReply('RUNTIME_NO_PROPOSAL', result.runtimeResult);
+  if (proposal.boundRevision !== material.revision) return noReply('PROPOSAL_REVISION_MISMATCH');
+  if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096)
+    return noReply('PROPOSAL_BODY_INVALID');
   return Object.freeze({
     actor: material.assignedActor,
     proposalId: proposal.proposalId,
@@ -678,10 +731,14 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
     async process(
       material: QuickFurnoWhatsAppWorkerMaterial,
       conversationContext?: QuickFurnoWhatsAppConversationContextV1,
+      observer?: QuickFurnoWhatsAppSpecialistObserver,
     ) {
+      const noReply: NoReplyReporter = (reasonCode, runtimeResult) =>
+        reportSpecialistNoReply(observer, reasonCode, runtimeResult);
       if (isQualificationMaterial(material)) {
         // The natural Riya lane must never re-enter Core's legacy numbered qualification path.
-        if (config.requireRiyaJourneyContext === true) return null;
+        if (config.requireRiyaJourneyContext === true)
+          return noReply('RIYA_LEGACY_QUALIFICATION_DISABLED');
         const envelope = createInboundEnvelope({
           runtimeId: config.runtimeId,
           conversationId: material.conversationId,
@@ -717,26 +774,18 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         material.assignedActor === 'ANISHA' &&
         assessAnishaWhatsAppPreflight(material) !== 'ANISHA_TURN_READY'
       )
-        return null;
+        return noReply('ANISHA_PREFLIGHT_REFUSED');
 
-      if (expectedSubjectByActor[material.assignedActor] !== material.subjectType) return null;
-      if (material.dataClass !== 'HOSTED_ALLOWED') return null;
-
-      // Do not fall back to a stateless model draft when the new knowledge revision expects
-      // live Core facts. The Core-owned response slot handles any authorized fallback once.
-      if (
-        config.requireRiyaJourneyContext === true &&
-        material.assignedActor === 'RIYA' &&
-        (material.clientJourney === undefined || material.coreAvailability === undefined)
-      )
-        return null;
+      if (expectedSubjectByActor[material.assignedActor] !== material.subjectType)
+        return noReply('ACTOR_SUBJECT_MISMATCH');
+      if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
 
       if (config.riyaPhase4Consent === true && material.assignedActor === 'RIYA') {
-        const phase4 = phase4RiyaTurn(material, conversationContext);
+        const phase4 = phase4RiyaTurn(material, conversationContext, noReply);
         if (phase4 !== undefined) return phase4;
       }
 
-      if (material.normalizedText === undefined) return null;
+      if (material.normalizedText === undefined) return noReply('NORMALIZED_TEXT_MISSING');
       const recentConversationInput =
         material.assignedActor === 'RIYA' && material.clientJourney !== undefined
           ? material.normalizedText
@@ -793,9 +842,9 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         material.coreAvailability !== undefined
       ) {
         const processRiya = config.jarvisRuntime.processInboundForRiyaConversationEvolution;
-        if (processRiya === undefined) return null;
+        if (processRiya === undefined) return noReply('RIYA_EVOLUTION_UNAVAILABLE');
         const continuity = riyaContinuityFromMaterial(material);
-        if (continuity === null) return null;
+        if (continuity === null) return noReply('RIYA_CONTINUITY_INVALID');
         const profile = material.clientJourney;
         const clientLifetime = riyaLifetimeContextFromMaterial(material);
         const availabilitySnapshot = material.coreAvailability;
@@ -824,7 +873,7 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
           'WHATSAPP',
           {},
         );
-        const draft = riyaConversationProposal(material, continuity, result);
+        const draft = riyaConversationProposal(material, continuity, result, noReply);
         if (config.riyaPhase4Consent !== true || draft === null) return draft;
         // Ordinary governed drafts cannot authorize the button or modify a converted requirement.
         const edit = draft.clientJourneyProposal;
@@ -835,7 +884,7 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
           edit?.clears.some((item) => item.field === 'area') === true ||
           (edit?.summaryConfirmed === true && !profile.activeRequirement.summaryConfirmed)
         )
-          return null;
+          return noReply('RIYA_MODEL_JOURNEY_AUTHORITY_REFUSED');
         return draft;
       }
 
@@ -844,7 +893,7 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         'WHATSAPP',
         {},
       );
-      const proposal = conversationProposal(material, result.proposedReply);
+      const proposal = conversationProposal(material, result, noReply);
       if (
         material.assignedActor === 'ANISHA' &&
         proposal !== null &&

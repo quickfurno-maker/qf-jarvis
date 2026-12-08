@@ -717,6 +717,31 @@ describe('QuickFurno WhatsApp production worker containment', () => {
     );
   });
 
+  it('emits bounded no-reply diagnostics to independent telemetry and process sinks', () => {
+    const hookStart = worker.indexOf('onCompletedNoReply(observation): void {');
+    const binHookStart = bin.indexOf('onCompletedNoReply(observation): void {');
+    expect(hookStart).toBeGreaterThanOrEqual(0);
+    expect(binHookStart).toBeGreaterThanOrEqual(0);
+    const hook = worker.slice(hookStart, worker.indexOf('let lastObservationMs', hookStart));
+    const processHook = bin.slice(
+      binHookStart,
+      bin.indexOf('\n    process.stdout.write(', binHookStart),
+    );
+    expect(hook).toContain("'whatsapp.turn.completed_no_reply'");
+    expect(hook).toContain('hooks.onCompletedNoReply?.(observation)');
+    expect(hook.match(/\bcatch\s*\{/gu)).toHaveLength(2);
+    expect(hook).not.toContain('traceObservation');
+    expect(processHook).toContain('process.stdout.write(');
+    expect(processHook).toContain("event: 'qfj.whatsapp.completed_no_reply'");
+    for (const sink of [hook, processHook]) {
+      const fields = [
+        ...new Set([...sink.matchAll(/\bobservation\.(\w+)/gu)].map((match) => match[1])),
+      ];
+      expect(fields.sort()).toEqual(['actor', 'reasonCode', 'refusalReason', 'runtimeOutcome']);
+      expect(sink).not.toMatch(/\.\.\.observation\b|\bconfig\.|\berror\.|String\(error\)/u);
+    }
+  });
+
   it('emits only bounded AOS SHADOW failure codes and never raw exception text', () => {
     expect(worker).toContain("['aos-market-capacity-request-failed', 'SOURCE_REQUEST_FAILED']");
     expect(worker).toContain("['aos-market-capacity-response-invalid', 'SOURCE_RESPONSE_INVALID']");

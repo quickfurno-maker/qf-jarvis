@@ -62,6 +62,7 @@ function runtime(requireRiyaJourneyContext = false) {
       runtimeId: 'qfj.whatsapp.prod',
       jarvisRuntime,
       requireRiyaJourneyContext,
+      riyaPhase4Consent: requireRiyaJourneyContext,
     }),
     agentCall,
   };
@@ -83,10 +84,19 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
     );
   });
 
-  it('does not use the stateless model for owner knowledge v1 without both Core snapshots', async () => {
+  it('uses the governed CLIENT proposal path when owner-v1 Core snapshots are absent', async () => {
     const r = runtime(true);
-    expect(await r.service.process(material())).toBeNull();
-    expect(r.agentCall).not.toHaveBeenCalled();
+    const reply = await r.service.process(material());
+    expect(reply).toMatchObject({ actor: 'RIYA', proposalId: 'prop.client', body: 'CLIENT reply' });
+    expect(reply).not.toHaveProperty('clientJourneyProposal');
+    expect(r.agentCall).toHaveBeenCalledOnce();
+    expect(r.agentCall).toHaveBeenCalledWith(
+      expect.objectContaining({ partyType: 'CLIENT', normalizedText: 'Hello' }),
+    );
+  });
+
+  it('still excludes legacy lead qualification from the owner-v1 ordinary reply fallback', async () => {
+    const r = runtime(true);
     expect(
       await r.service.process({
         protocol: 'qfj.whatsapp.turn-material',
@@ -110,8 +120,10 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
       }),
     ).toBeNull();
     expect(r.agentCall).not.toHaveBeenCalled();
+  });
 
-    // Scope only the Riya lane: another specialist is not disabled by this requirement.
+  it('keeps the owner-v1 context preference scoped to the Riya lane', async () => {
+    const r = runtime(true);
     const vendor = material({
       assignedActor: 'ANISHA',
       subjectType: 'vendor',
@@ -161,11 +173,13 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
         clientProfileObservation: undefined,
       }),
     );
+    const processReply = runtime(true).agentCall;
     const service = createQuickFurnoWhatsAppSpecialistRuntime({
       runtimeId: 'qfj.whatsapp.prod',
       requireRiyaJourneyContext: true,
+      riyaPhase4Consent: true,
       jarvisRuntime: {
-        processInboundForProposedReply: vi.fn(),
+        processInboundForProposedReply: processReply,
         processInboundForRiyaConversationEvolution: processRiya,
       } as never,
     });
@@ -228,8 +242,17 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
       availability: [{ serviceRef: 'PAINTING', cityRefs: ['PUNE'] as readonly string[] }],
     };
 
-    expect(await service.process(material({ clientJourney: journey }))).toBeNull();
-    expect(await service.process(material({ coreAvailability: availability }))).toBeNull();
+    // Direct specialist callers may supply partial context; the signed Core reader separately
+    // refuses malformed pairs. Neither partial unit fixture may fabricate the missing snapshot.
+    expect(await service.process(material({ clientJourney: journey }))).toMatchObject({
+      actor: 'RIYA',
+      body: 'CLIENT reply',
+    });
+    expect(await service.process(material({ coreAvailability: availability }))).toMatchObject({
+      actor: 'RIYA',
+      body: 'CLIENT reply',
+    });
+    expect(processReply).toHaveBeenCalledTimes(2);
     expect(processRiya).not.toHaveBeenCalled();
 
     const reply = await service.process(

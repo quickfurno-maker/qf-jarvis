@@ -1524,6 +1524,17 @@ describe('(78, 79, 80, 81) repository invariants', () => {
           // Pure artifact verification; its production containment above forbids all I/O.
           continue;
         }
+        if (
+          name === 'quickfurno-whatsapp-riya-hybrid-runtime.test.ts' &&
+          statement.includes("from '@qf-jarvis/jarvis-v1-provider-certification-live/openai-v1'")
+        ) {
+          // This exact constructor only builds reviewed release/evaluation values. The regression
+          // injects its gateway and signed Core transports; no credential or live provider is used.
+          expect(statement).toBe(
+            "import { createOpenAIV1Binding } from '@qf-jarvis/jarvis-v1-provider-certification-live/openai-v1'",
+          );
+          continue;
+        }
         expect(statement).not.toMatch(/\b(pg|postgres|supabase|dockerode|groq-sdk|openai)\b/);
       }
       if (!LOOPBACK_HTTP_CAPABLE.has(name)) {

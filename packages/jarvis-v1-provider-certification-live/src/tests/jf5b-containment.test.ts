@@ -213,6 +213,11 @@ describe('JF-5B the certification operator is off the serving path', () => {
       // certification manifest factory. The production binder beside it imports only the neutral
       // production profile + finished seal; no serving source reaches this operator package.
       'apps/api/src/tests/quickfurno-whatsapp-production-seal-binding.test.ts',
+      // Owner-v1 runtime regression imports only the pure OpenAI evaluation-binding constructor
+      // and injects its provider/transport. The credential guard contains the exact import as a
+      // string assertion; this conservative scanner inventories that literal as well.
+      'apps/api/src/tests/quickfurno-whatsapp-riya-hybrid-runtime.test.ts',
+      'apps/api/src/tests/credential-containment.test.ts',
       // JF-5C (ADR-0155): the pure owner-seal package consumes the frozen six-binding manifest.
       // Its implementation and its own spec are the only new importers; neither serves a turn,
       // acquires a credential, performs I/O or activates a provider.

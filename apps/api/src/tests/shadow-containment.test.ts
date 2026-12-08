@@ -342,6 +342,11 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/quickfurno-whatsapp/media-content-http.ts',
     'src/quickfurno-whatsapp/specialist-runtime.ts',
     'src/quickfurno-whatsapp/turn-processor.ts',
+    // Closed no-reply observations and their regressions name the existing private surface only.
+    // No sender, tool, workflow, raw database or provider capability is granted.
+    'src/quickfurno-whatsapp/no-reply-diagnostics.ts',
+    'src/tests/quickfurno-whatsapp-no-reply-diagnostics.test.ts',
+    'src/tests/quickfurno-whatsapp-riya-hybrid-runtime.test.ts',
 
     // AN-A2 source and contract tests: exactly these named files may
     // *reference* the canonical WhatsApp turn-material TYPE. No outbound
