@@ -423,6 +423,15 @@ const schema = z
     }
   });
 
+/** Validate a candidate without opening any credential, seal, or CA file. */
+export function validateQuickFurnoWhatsAppProductionWorkerConfigInput(
+  input: unknown,
+): asserts input is z.input<typeof schema> {
+  if (!schema.safeParse(input).success) {
+    throw new TypeError('production-worker-config-invalid');
+  }
+}
+
 export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly schemaVersion: 1;
   readonly environment: 'local' | 'staging' | 'production';

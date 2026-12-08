@@ -33,6 +33,7 @@ import {
 import { genericReplyWireSchema } from '@qf-jarvis/model-reply-adapter';
 import { z } from 'zod';
 
+import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { createFileOpenAICredentialBinding } from '../secrets/file-openai-credential-binding.js';
 
 const SHA40 = /^[0-9a-f]{40}$/u;
@@ -204,6 +205,12 @@ export async function runOpenAILaunchSmokeCli(
   io: OpenAILaunchSmokeIo,
 ): Promise<void> {
   const args = parseArgs(argv);
+  // Owner v1 requires actual output review; the legacy blanket-approval path cannot certify it.
+  if (args.knowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION) {
+    io.out('OPENAI_LAUNCH_SMOKE=REFUSED\n');
+    io.out('USE=run-riya-model-evaluate.js THEN actual review THEN run-riya-model-seal.js\n');
+    throw new TypeError('riya-owner-v1-requires-actual-evaluation-and-review');
+  }
   const credentialBinding = createFileOpenAICredentialBinding({
     credentialReference: Object.freeze({ ref: 'openai.qfj.production.v1' }),
     absoluteFilePath: args.credentialFile,

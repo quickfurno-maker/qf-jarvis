@@ -77,14 +77,8 @@ install -o 0 -g 0 -m 0755 "$CONTROL_ROOT/deploy/phase15/qfj-phase15-release.wrap
 install -o 0 -g 0 -m 0755 "$CONTROL_ROOT/deploy/phase15/qfj-phase15-switch" /usr/local/sbin/qfj-phase15-switch
 
 id qfjdeploy >/dev/null 2>&1 || useradd --system --create-home --home-dir /srv/qf-jarvis/runner --shell /bin/bash qfjdeploy
-TMP_SUDO="$(mktemp /tmp/qfj-phase15-sudoers.XXXXXX)"
-cat >"$TMP_SUDO" <<'SUDO'
-qfjdeploy ALL=(root) NOPASSWD: /usr/local/sbin/qfj-phase15-release stage *, /usr/local/sbin/qfj-phase15-release promote, /usr/local/sbin/qfj-phase15-release rollback, /usr/local/sbin/qfj-phase15-release status
-SUDO
-chmod 0440 "$TMP_SUDO"
-visudo -cf "$TMP_SUDO" >/dev/null
-install -o 0 -g 0 -m 0440 "$TMP_SUDO" /etc/sudoers.d/qfj-phase15-deployer
-rm -f "$TMP_SUDO"
+visudo -cf "$CONTROL_ROOT/deploy/phase15/qfj-phase15-deployer.sudoers" >/dev/null
+install -o 0 -g 0 -m 0440 "$CONTROL_ROOT/deploy/phase15/qfj-phase15-deployer.sudoers" /etc/sudoers.d/qfj-phase15-deployer
 
 install -d -o 0 -g 0 -m 0755 "$TRAEFIK_DYNAMIC"
 BEFORE_IMAGE="$(docker inspect "$TRAEFIK_CONTAINER" --format '{{.Image}}')"

@@ -19,8 +19,16 @@ on:
         description: 'Exact worker OCI digest reference'
         required: true
         type: string
+      knowledge_mode:
+        description: 'Must match the installed worker config; worker remains held'
+        required: true
+        default: DISABLED
+        type: choice
+        options:
+          - DISABLED
+          - HYBRID
       apply:
-        description: 'Request production apply after verification and approval'
+        description: 'Claude/operator only: install after verification and approval; worker remains held'
         required: true
         default: false
         type: boolean
@@ -128,7 +136,7 @@ jobs:
           retention-days: 30
 
   apply:
-    name: Human-approved Jarvis blue/green apply
+    name: Operator-approved Jarvis install with worker held
     if: inputs.apply == true && vars.PHASE15_PRODUCTION_CUTOVER_ENABLED == 'true'
     needs: verify
     environment: production
@@ -150,12 +158,17 @@ jobs:
         with:
           name: jarvis-phase15-promotion-${{ inputs.source_sha }}
 
-      - name: Invoke constrained host release controller
+      - name: Invoke constrained host release controller with worker held
+        env:
+          KNOWLEDGE_MODE: ${{ inputs.knowledge_mode }}
         shell: bash
         run: |
           set -euo pipefail
           test -x /usr/local/sbin/qfj-phase15-release
+          case "$KNOWLEDGE_MODE" in DISABLED|HYBRID) ;; *) exit 1 ;; esac
+          sudo -n /usr/local/sbin/qfj-phase15-release capabilities |
+            node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{const c=JSON.parse(s);if(c.protocol!=="qfj.phase15.controller-capabilities.v1"||c.automaticWorkerActivation!==false||!c.heldCommands?.includes("promote-held"))process.exit(1);});'
           sha256sum -c phase15-release.sha256
           sudo -n /usr/local/sbin/qfj-phase15-release stage "$PWD/phase15-release.json"
-          sudo -n /usr/local/sbin/qfj-phase15-release promote
+          sudo -n /usr/local/sbin/qfj-phase15-release promote-held "$KNOWLEDGE_MODE"
           sudo -n /usr/local/sbin/qfj-phase15-release status

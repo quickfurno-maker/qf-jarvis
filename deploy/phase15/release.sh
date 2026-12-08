@@ -19,9 +19,9 @@ LOCK_FILE="$STATE_ROOT/release.lock"
 SWITCH_ADAPTER="${QFJ_PHASE15_SWITCH_ADAPTER:-/usr/local/sbin/qfj-phase15-switch}"
 PUBLIC_SMOKE_URL="${QFJ_PHASE15_PUBLIC_SMOKE_URL:-https://jarvis.quickfurno.in/login}"
 TRAEFIK_DYNAMIC_FILE="${QFJ_PHASE15_TRAEFIK_DYNAMIC_FILE:-/docker/traefik/dynamic/jarvis-phase15.yml}"
-REPO_DIR="${QFJ_REPO_DIR:-/srv/qf-jarvis/repo}"
 WORKER_PROVIDER_MODE="${QFJ_WORKER_PROVIDER_MODE:-OPENAI_LUNA_SOL}"
-WORKER_KNOWLEDGE_MODE="${QFJ_WORKER_KNOWLEDGE_MODE:-DISABLED}"
+WORKER_KNOWLEDGE_MODE=""
+REQUESTED_WORKER_KNOWLEDGE_MODE=""
 WORKER_JEV_MODE="${QFJ_WORKER_JEV_MODE:-DISABLED}"
 
 OS_BASE="$ROOT/deploy/jarvis-os/compose.production.yml"
@@ -43,10 +43,30 @@ WORKER_KNOWLEDGE="$ROOT/deploy/quickfurno-worker/compose.knowledge.yml"
 WORKER_JEV="$ROOT/deploy/quickfurno-worker/compose.jev.yml"
 WORKER_OBSERVABILITY="$ROOT/deploy/quickfurno-worker/compose.observability.yml"
 WORKER_DISABLE="$ROOT/deploy/quickfurno-worker/disable.sh"
-WORKER_ACTIVATE="$ROOT/deploy/quickfurno-worker/activate.sh"
+WORKER_CONFIG="/srv/qf-jarvis/secrets/qf-jarvis-whatsapp-worker.json"
+WORKER_CONTROL_DIR="/srv/qf-jarvis/state/quickfurno-worker-control"
+WORKER_DISABLE_FILE="$WORKER_CONTROL_DIR/DISABLE_MODEL"
 
 die(){ echo "QFJ_PHASE15_REFUSED: $1" >&2; exit 1; }
 [[ "$(id -u)" -eq 0 ]] || die "must run as root on the approved deployment host"
+
+# Explicit held commands make older host controllers fail closed before staging.
+# No command in this controller grants worker model/send activation authority.
+case "$COMMAND" in
+  capabilities)
+    [[ "$#" -eq 1 ]] || die "capabilities takes no arguments"
+    printf '%s\n' '{"protocol":"qfj.phase15.controller-capabilities.v1","workerPosture":"HELD","heldCommands":["promote-held","rollback-held","restore-current-held"],"knowledgeModes":["DISABLED","HYBRID"],"automaticWorkerActivation":false,"configurationRollback":"OPERATOR_MANAGED"}'
+    exit 0
+    ;;
+  stage) [[ "$#" -eq 2 && -n "$MANIFEST" ]] || die "stage requires exactly one manifest" ;;
+  promote|promote-held|rollback|rollback-held|restore-current-held)
+    [[ "$#" -le 2 ]] || die "held transition takes at most one knowledge mode"
+    REQUESTED_WORKER_KNOWLEDGE_MODE="${2:-}"
+    case "$REQUESTED_WORKER_KNOWLEDGE_MODE" in ""|DISABLED|HYBRID) ;; *) die "knowledge mode must be DISABLED or HYBRID" ;; esac
+    ;;
+  reconcile-bootstrap|status) [[ "$#" -eq 1 ]] || die "$COMMAND takes no arguments" ;;
+  *) die "usage: release.sh <capabilities|stage manifest|promote-held [DISABLED|HYBRID]|rollback-held [DISABLED|HYBRID]|restore-current-held [DISABLED|HYBRID]|reconcile-bootstrap|status>" ;;
+esac
 
 install -d -o 0 -g 0 -m 0700 "$STATE_ROOT"
 [[ -d "$STATE_ROOT" && ! -L "$STATE_ROOT" ]] || die "state root invalid"
@@ -274,6 +294,104 @@ roll_gateway(){
   }
 }
 
+preflight_worker_knowledge_mode(){
+  [[ -f "$WORKER_CONFIG" && ! -L "$WORKER_CONFIG" && -s "$WORKER_CONFIG" ]] || {
+    echo "QFJ_PHASE15_CONSUMER_REFUSED: worker config must be a non-empty regular file" >&2
+    return 1
+  }
+  local configured
+  configured="$(node - "$WORKER_CONFIG" <<'NODE'
+const fs = require("node:fs");
+try {
+  const file = process.argv[2];
+  if (fs.statSync(file).size > 1024 * 1024) throw new Error("size");
+  const config = JSON.parse(fs.readFileSync(file, "utf8"));
+  const mode = config.knowledge?.mode ?? "DISABLED";
+  if (mode !== "DISABLED" && mode !== "HYBRID") throw new Error("mode");
+  process.stdout.write(mode);
+} catch {
+  process.stderr.write("QFJ_PHASE15_CONSUMER_REFUSED: worker knowledge config invalid\n");
+  process.exit(1);
+}
+NODE
+)" || return 1
+  if [[ -n "$REQUESTED_WORKER_KNOWLEDGE_MODE" && "$configured" != "$REQUESTED_WORKER_KNOWLEDGE_MODE" ]]; then
+    echo "QFJ_PHASE15_CONSUMER_REFUSED: requested knowledge mode does not match worker config" >&2
+    return 1
+  fi
+  WORKER_KNOWLEDGE_MODE="$configured"
+}
+
+preflight_worker_binding(){
+  local manifest="$1" sha
+  [[ "$WORKER_KNOWLEDGE_MODE" == "HYBRID" ]] || return 0
+  sha="$(manifest_value "$manifest" sha)"
+  node - "$WORKER_CONFIG" "$sha" <<'NODE'
+const fs = require("node:fs");
+try {
+  const config = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+  if (config.revision !== process.argv[3]) throw new Error("revision");
+} catch {
+  process.stderr.write("QFJ_PHASE15_CONSUMER_REFUSED: HYBRID config revision does not match target image source\n");
+  process.exit(1);
+}
+NODE
+}
+
+hold_worker(){
+  [[ ! -L "$WORKER_CONTROL_DIR" && ! -L "$WORKER_DISABLE_FILE" ]] || {
+    echo "QFJ_PHASE15_WORKER_HOLD_FAILED: symlink control path refused" >&2
+    return 1
+  }
+  "$WORKER_DISABLE" >/dev/null || return 1
+  [[ -f "$WORKER_DISABLE_FILE" && ! -L "$WORKER_DISABLE_FILE" ]] || {
+    echo "QFJ_PHASE15_WORKER_HOLD_FAILED: DISABLE_MODEL must be a regular non-symlink file" >&2
+    return 1
+  }
+}
+
+verify_worker_held(){
+  local id="${1:-qf-jarvis-whatsapp-worker}" posture="${2:-RUNNING}" running
+  [[ -f "$WORKER_DISABLE_FILE" && ! -L "$WORKER_DISABLE_FILE" ]] || {
+    echo "QFJ_PHASE15_WORKER_HOLD_FAILED: host DISABLE_MODEL absent" >&2
+    return 1
+  }
+  docker inspect "$id" --format '{{json .Mounts}}' |
+    node -e '
+      let input="";
+      process.stdin.on("data",d=>input+=d);
+      process.stdin.on("end",()=>{
+        try{
+          const mounts=JSON.parse(input);
+          const held=mounts.some(m=>m.Type==="bind"&&m.Source===process.argv[1]&&m.Destination==="/var/run/qfj-control"&&m.RW===false);
+          process.exit(held?0:1);
+        }catch{process.exit(1);}
+      });
+    ' "$WORKER_CONTROL_DIR" || {
+      echo "QFJ_PHASE15_WORKER_HOLD_FAILED: read-only control mount absent" >&2
+      return 1
+    }
+  running="$(docker inspect "$id" --format '{{.State.Running}}' 2>/dev/null)" || return 1
+  if [[ "$running" == "false" && "$posture" == "ALLOW_STOPPED" ]]; then
+    echo "QFJ_PHASE15_WORKER_HELD worker=STOPPED"
+    return 0
+  fi
+  [[ "$running" == "true" ]] || {
+    echo "QFJ_PHASE15_WORKER_HOLD_FAILED: worker is not running for post-install hold proof" >&2
+    return 1
+  }
+  docker exec "$id" node -e '
+    const fs=require("node:fs");
+    const path="/var/run/qfj-control/DISABLE_MODEL";
+    try{const s=fs.lstatSync(path);process.exit(s.isFile()&&!s.isSymbolicLink()?0:1);}
+    catch{process.exit(1);}
+  ' || {
+    echo "QFJ_PHASE15_WORKER_HOLD_FAILED: worker cannot see DISABLE_MODEL" >&2
+    return 1
+  }
+  echo "QFJ_PHASE15_WORKER_HELD knowledge=$WORKER_KNOWLEDGE_MODE"
+}
+
 worker_args(){
   local base
   case "$WORKER_PROVIDER_MODE" in
@@ -298,11 +416,13 @@ roll_worker_disabled(){
   local manifest="$1" sha ref id running
   sha="$(manifest_value "$manifest" sha)"
   ref="$(manifest_value "$manifest" image:jarvis-worker)"
+  hold_worker || return 1
+  preflight_worker_knowledge_mode || return 1
+  preflight_worker_binding "$manifest" || return 1
   verify_image "$ref" "$sha" || return 1
-  "$WORKER_DISABLE" >/dev/null || return 1
   worker_args
   env QFJ_WORKER_IMAGE_TAG="$sha" QFJ_WORKER_IMAGE_REF="$ref" \
-    docker compose "${WORKER_ARGS[@]}" up -d quickfurno-worker || return 1
+    docker compose "${WORKER_ARGS[@]}" up -d --force-recreate quickfurno-worker || return 1
   id="$(env QFJ_WORKER_IMAGE_TAG="$sha" QFJ_WORKER_IMAGE_REF="$ref" docker compose "${WORKER_ARGS[@]}" ps -q quickfurno-worker)"
   [[ -n "$id" ]] || { echo "QFJ_PHASE15_CONSUMER_REFUSED: worker container missing" >&2; return 1; }
   running=false
@@ -341,6 +461,7 @@ roll_worker_disabled(){
       tail -n 1 >&2 || true
     return 1
   fi
+  verify_worker_held "$id" || return 1
   echo "QFJ_PHASE15_AOS_SHADOW_READY source=$sha"
 }
 
@@ -378,21 +499,19 @@ verify_os_aos_observations(){
   echo "QFJ_PHASE15_AOS_OS_READABLE slot=$slot"
 }
 
-activate_worker(){
-  local manifest="$1" sha
-  sha="$(manifest_value "$manifest" sha)"
-  REPO_DIR="$REPO_DIR" "$WORKER_ACTIVATE" "$sha"
-}
-
 restore_runtime(){
   local slot="$1" manifest="$2"
   local failed=0
+  hold_worker || return 1
   switch_traffic "$slot" "$manifest" || failed=1
   public_smoke || failed=1
   roll_gateway "$manifest" || failed=1
   roll_worker_disabled "$manifest" || failed=1
   verify_os_aos_observations "$slot" "$manifest" || failed=1
-  activate_worker "$manifest" || failed=1
+  verify_worker_held || failed=1
+  if [[ "$failed" != "0" ]]; then
+    echo "QFJ_PHASE15_RUNTIME_RESTORE_INCOMPLETE: worker remains held; operator must reconcile images and matching config/seal/knowledge" >&2
+  fi
   return "$failed"
 }
 
@@ -438,8 +557,12 @@ stage(){
 }
 
 promote(){
+  hold_worker || die "cannot establish worker hold"
+  verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
   [[ -f "$STAGED_MANIFEST" ]] || die "no staged release"
   validate_manifest "$STAGED_MANIFEST"
+  preflight_worker_binding "$STAGED_MANIFEST" || die "candidate config binding failed; worker remains held"
   local target active
   target="$(target_slot "$STAGED_MANIFEST")"
   active="$(state_value activeSlot)"
@@ -454,12 +577,12 @@ promote(){
   if ! roll_gateway "$STAGED_MANIFEST" ||
      ! roll_worker_disabled "$STAGED_MANIFEST" ||
      ! verify_os_aos_observations "$target" "$STAGED_MANIFEST" ||
-     ! activate_worker "$STAGED_MANIFEST"; then
+     ! verify_worker_held; then
     echo "QFJ_PHASE15_CONSUMER_PROMOTION_FAILED" >&2
     if [[ -n "$active" && -f "$CURRENT_MANIFEST" ]]; then
       restore_runtime "$active" "$CURRENT_MANIFEST" || true
     fi
-    die "durable consumer promotion failed; previous runtime restored when available"
+    die "durable consumer promotion failed; previous image restore attempted; worker remains held and config/seal/knowledge require operator verification"
   fi
 
   if [[ -f "$CURRENT_MANIFEST" && -n "$active" ]]; then
@@ -470,43 +593,69 @@ promote(){
   cp -f "$STAGED_MANIFEST" "$CURRENT_MANIFEST.tmp"; chmod 0600 "$CURRENT_MANIFEST.tmp"; mv -f "$CURRENT_MANIFEST.tmp" "$CURRENT_MANIFEST"
   write_state "$target" "$CURRENT_MANIFEST" "$active" "$PREVIOUS_MANIFEST"
   rm -f "$STAGED_MANIFEST"
-  echo "QFJ_PHASE15_PROMOTED slot=$target source=$(manifest_value "$CURRENT_MANIFEST" sha)"
+  echo "QFJ_PHASE15_PROMOTED slot=$target source=$(manifest_value "$CURRENT_MANIFEST" sha) worker=HELD knowledge=$WORKER_KNOWLEDGE_MODE"
 }
 
 rollback(){
+  hold_worker || die "cannot establish worker hold"
+  verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
   [[ -f "$CURRENT_MANIFEST" && -f "$PREVIOUS_MANIFEST" && -f "$STATE_FILE" ]] || die "previous signed release unavailable"
   local active previous
   active="$(state_value activeSlot)"; previous="$(state_value previousSlot)"
   [[ -n "$active" && -n "$previous" && "$active" != "$previous" ]] || die "rollback state invalid"
   validate_manifest "$PREVIOUS_MANIFEST"
+  preflight_worker_binding "$PREVIOUS_MANIFEST" || die "rollback config binding failed; restore matching config/seal before retrying; worker remains held"
   wait_os "$previous" "$PREVIOUS_MANIFEST"
   # Durable consumers are rolled back disabled first; V0/V1 rolling compatibility keeps the boundary valid.
-  roll_gateway "$PREVIOUS_MANIFEST"
-  roll_worker_disabled "$PREVIOUS_MANIFEST"
-  verify_os_aos_observations "$previous" "$PREVIOUS_MANIFEST"
-  switch_traffic "$previous" "$PREVIOUS_MANIFEST"
+  if ! roll_gateway "$PREVIOUS_MANIFEST" ||
+     ! roll_worker_disabled "$PREVIOUS_MANIFEST" ||
+     ! verify_os_aos_observations "$previous" "$PREVIOUS_MANIFEST" ||
+     ! switch_traffic "$previous" "$PREVIOUS_MANIFEST"; then
+    echo "QFJ_PHASE15_ROLLBACK_CONSUMER_FAILED" >&2
+    restore_runtime "$active" "$CURRENT_MANIFEST" || true
+    die "rollback consumer transition failed; current image restore attempted; worker remains held"
+  fi
   if ! public_smoke; then
     echo "QFJ_PHASE15_ROLLBACK_SMOKE_FAILED" >&2
     restore_runtime "$active" "$CURRENT_MANIFEST" || true
-    die "rollback public smoke failed; current runtime restored when available"
+    die "rollback public smoke failed; current image restore attempted; worker remains held"
   fi
-  if ! activate_worker "$PREVIOUS_MANIFEST"; then
-    echo "QFJ_PHASE15_ROLLBACK_WORKER_ACTIVATION_FAILED" >&2
+  if ! verify_worker_held; then
+    echo "QFJ_PHASE15_ROLLBACK_WORKER_HOLD_FAILED" >&2
+    hold_worker || true
     restore_runtime "$active" "$CURRENT_MANIFEST" || true
-    die "rollback worker activation failed; current runtime restored when available"
+    die "rollback worker hold proof failed; current image restore attempted; manual hold verification required"
   fi
   mv "$CURRENT_MANIFEST" "$STATE_ROOT/swap.json"
   mv "$PREVIOUS_MANIFEST" "$CURRENT_MANIFEST"
   mv "$STATE_ROOT/swap.json" "$PREVIOUS_MANIFEST"
   write_state "$previous" "$CURRENT_MANIFEST" "$active" "$PREVIOUS_MANIFEST"
-  echo "QFJ_PHASE15_ROLLED_BACK slot=$previous source=$(manifest_value "$CURRENT_MANIFEST" sha)"
+  echo "QFJ_PHASE15_ROLLED_BACK slot=$previous source=$(manifest_value "$CURRENT_MANIFEST" sha) worker=HELD knowledge=$WORKER_KNOWLEDGE_MODE"
+}
+
+restore_current_held(){
+  hold_worker || die "cannot establish worker hold"
+  verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
+  [[ -f "$CURRENT_MANIFEST" && -f "$STATE_FILE" ]] || die "current signed release unavailable"
+  local active
+  active="$(state_value activeSlot)"
+  [[ -n "$active" ]] || die "current release state invalid"
+  validate_manifest "$CURRENT_MANIFEST"
+  preflight_worker_binding "$CURRENT_MANIFEST" || die "current config binding failed; restore matching config/seal before retrying; worker remains held"
+  wait_os "$active" "$CURRENT_MANIFEST"
+  ensure_coordination
+  restore_runtime "$active" "$CURRENT_MANIFEST" || die "current image restore incomplete; worker remains held"
+  echo "QFJ_PHASE15_CURRENT_RESTORED source=$(manifest_value "$CURRENT_MANIFEST" sha) worker=HELD knowledge=$WORKER_KNOWLEDGE_MODE"
 }
 
 case "$COMMAND" in
   stage) stage ;;
-  promote) promote ;;
-  rollback) rollback ;;
+  promote|promote-held) promote ;;
+  rollback|rollback-held) rollback ;;
+  restore-current-held) restore_current_held ;;
   reconcile-bootstrap) reconcile_bootstrap ;;
   status) [[ -f "$STATE_FILE" ]] && cat "$STATE_FILE" || echo '{"protocol":"qf.release.state.v1","activeSlot":null}' ;;
-  *) die "usage: release.sh <stage manifest|promote|rollback|reconcile-bootstrap|status>" ;;
+  *) die "unsupported controller command" ;;
 esac

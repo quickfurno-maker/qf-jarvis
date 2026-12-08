@@ -6,7 +6,8 @@ This is the **scale-roadmap Phase 15** deployment layer. It does not activate th
 
 - **Jarvis OS:** blue/green. The inactive digest is started privately with `traefik.enable=false`, its OCI revision and health are proven, and only a separately installed root-owned switch adapter may change traffic.
 - **QuickFurno↔Jarvis gateway:** immutable **rolling** replacement after the new Jarvis OS public smoke succeeds.
-- **WhatsApp worker:** immutable **disable → replace → READY proof → activate**. Two active generations are intentionally forbidden; durable consumers do not become blue/green merely for symmetry.
+- **WhatsApp worker:** immutable **disable → replace → READY proof → remain held**. Two active generations are intentionally forbidden; durable consumers do not become blue/green merely for symmetry.
+- Worker activation is a separate Claude/operator action after the release-specific owner acceptance, model/knowledge seal, configuration and live-test gates. Promotion, rollback and failure recovery never remove `DISABLE_MODEL`.
 - The Phase-11 V0/V1 rolling HTTP contract is the compatibility bridge during the mixed-version interval.
 
 ## Trust chain
@@ -29,3 +30,9 @@ Repository code is source/CI certified only. Production application stays disabl
 6. the first blue/green rehearsal is owner-approved.
 
 AGNI and OpenAI receive no deployment-host credential or arbitrary shell authority.
+
+## Held worker controller
+
+Use the explicit `promote-held HYBRID|DISABLED` and `rollback-held HYBRID|DISABLED` commands after checking `capabilities`. Legacy `promote` and `rollback` aliases also remain held. A failed promotion does not advance release state: after restoring the matching configuration, use `restore-current-held HYBRID|DISABLED` to repair the current image set. The controller restores images and routing only; configuration, the model seal and active knowledge are operator-managed.
+
+[Held worker installation and rollback](phase15-held-worker-install.md) defines the controller closure, permissions, exact command sequence and recovery boundaries. ChatGPT publishes reviewed code and signed releases; Claude owns every production installation and live test.

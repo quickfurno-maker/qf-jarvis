@@ -13,9 +13,10 @@ COPY apps/api ./apps/api
 COPY apps/proactive-worker ./apps/proactive-worker
 COPY apps/worker ./apps/worker
 COPY apps/quickfurno-gateway ./apps/quickfurno-gateway
+COPY scripts/copy-sql-assets.mjs ./scripts/copy-sql-assets.mjs
 
 RUN pnpm install --frozen-lockfile --filter @qf-jarvis/api... --filter @qf-jarvis/quickfurno-gateway... --filter .
-RUN pnpm --filter @qf-jarvis/api... build
+RUN pnpm --filter @qf-jarvis/api... build && node scripts/copy-sql-assets.mjs
 
 # Production image needs package manifests + dist only. Remove TypeScript sources/tests from the
 # copied workspace packages after build while preserving pnpm's workspace symlink layout.

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 import { readFile, readdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -18,6 +20,8 @@ const [
   docs,
   workerDisable,
   workerActivate,
+  controllerInstaller,
+  deployerSudoers,
 ] = await Promise.all([
   read('.github/workflows/scale-container-supply-chain.yml'),
   read('.github/workflows/phase15-promote.yml'),
@@ -32,6 +36,8 @@ const [
   read('docs/operations/phase15-immutable-cicd-bluegreen.md'),
   read('deploy/quickfurno-worker/disable.sh'),
   read('deploy/quickfurno-worker/activate.sh'),
+  read('deploy/phase15/install-held-controller.sh'),
+  read('deploy/phase15/qfj-phase15-deployer.sudoers'),
 ]);
 
 const workflowNames = (await readdir(new URL('.github/workflows/', root))).filter((x) =>
@@ -176,9 +182,12 @@ add(
     controller.includes('-f "$WORKER_OBSERVABILITY"'),
 );
 add(
-  'worker replacement reuses existing disable and evidence-gated activation authority',
+  'worker replacement stays held and separate activation retains its evidence gate',
   controller.includes('WORKER_DISABLE="$ROOT/deploy/quickfurno-worker/disable.sh"') &&
-    controller.includes('WORKER_ACTIVATE="$ROOT/deploy/quickfurno-worker/activate.sh"') &&
+    !controller.includes('activate_worker') &&
+    !controller.includes('"$WORKER_ACTIVATE"') &&
+    controller.includes('verify_worker_held') &&
+    controller.includes('DISABLE_MODEL') &&
     workerDisable.includes('DISABLE_MODEL') &&
     workerActivate.includes('qfj-whatsapp-worker READY'),
 );
@@ -203,9 +212,9 @@ add(
     controller.includes('restore_runtime "$active" "$CURRENT_MANIFEST" || true'),
 );
 add(
-  'rollback smoke or activation failure restores current runtime',
+  'rollback smoke or hold failure attempts current images and retains the hold',
   controller.includes('QFJ_PHASE15_ROLLBACK_SMOKE_FAILED') &&
-    controller.includes('QFJ_PHASE15_ROLLBACK_WORKER_ACTIVATION_FAILED') &&
+    controller.includes('QFJ_PHASE15_ROLLBACK_WORKER_HOLD_FAILED') &&
     controller.includes('restore_runtime "$active" "$CURRENT_MANIFEST" || true'),
 );
 add(
@@ -223,8 +232,63 @@ add(
   wrapper.includes("CONTROL_ROOT='/srv/qf-jarvis/release-control'") &&
     wrapper.includes('must be root-owned') &&
     wrapper.includes('group/world writable') &&
-    wrapper.includes('stage|promote|rollback|reconcile-bootstrap|status'),
+    wrapper.includes(
+      'capabilities|stage|promote|promote-held|rollback|rollback-held|restore-current-held|reconcile-bootstrap|status',
+    ),
 );
+add(
+  'operator workflows require held-controller capability before any production transition',
+  promote.includes('qfj-phase15-release capabilities') &&
+    promote.indexOf('qfj-phase15-release capabilities') <
+      promote.indexOf('qfj-phase15-release stage') &&
+    promote.includes('qfj-phase15-release promote-held "$KNOWLEDGE_MODE"') &&
+    rollback.includes('qfj-phase15-release capabilities') &&
+    rollback.indexOf('qfj-phase15-release capabilities') <
+      rollback.indexOf('qfj-phase15-release rollback-held') &&
+    rollback.includes('qfj-phase15-release rollback-held "$KNOWLEDGE_MODE"') &&
+    !/qfj-phase15-release promote\\s*$/mu.test(promote) &&
+    !/qfj-phase15-release rollback\\s*$/mu.test(rollback),
+);
+add(
+  'held transitions derive the knowledge mount from config and enforce target HYBRID revision',
+  controller.includes('preflight_worker_knowledge_mode') &&
+    controller.includes('requested knowledge mode does not match worker config') &&
+    controller.includes('HYBRID config revision does not match target image source') &&
+    controller.includes('preflight_worker_binding "$STAGED_MANIFEST"') &&
+    controller.includes('preflight_worker_binding "$PREVIOUS_MANIFEST"') &&
+    controller.includes('m.RW===false') &&
+    controller.includes('ALLOW_STOPPED') &&
+    controller.includes('up -d --force-recreate quickfurno-worker'),
+);
+add(
+  'root controller update uses exact committed closure and never changes runtime or Traefik',
+  controllerInstaller.includes('git -C "$SOURCE_ROOT" archive "$EXPECTED_SOURCE_SHA"') &&
+    controllerInstaller.includes('origin/main') &&
+    controllerInstaller.includes('release.lock') &&
+    controllerInstaller.includes('controller closure must not contain symlinks') &&
+    controllerInstaller.includes('visudo -cf') &&
+    controllerInstaller.includes('installed-controller.sha256') &&
+    controllerInstaller.includes('verify_package_closure "$STAGING_ROOT"') &&
+    controllerInstaller.includes('actual.size!==expected.size') &&
+    !/^\\s*(?:docker|curl|[^#\\n]*activate\\.sh[" ]?\\s)/mu.test(controllerInstaller),
+);
+add(
+  'deployer can invoke only explicit held modes and cannot activate the worker',
+  deployerSudoers.includes('qfj-phase15-release capabilities') &&
+    deployerSudoers.includes('qfj-phase15-release promote-held HYBRID') &&
+    deployerSudoers.includes('qfj-phase15-release rollback-held DISABLED') &&
+    !deployerSudoers.includes('activate.sh') &&
+    !deployerSudoers.includes('promote-held *') &&
+    bootstrap.includes('deploy/phase15/qfj-phase15-deployer.sudoers'),
+);
+add(
+  'rollback promises image recovery only and leaves config, seal and knowledge to the operator',
+  controller.includes('"configurationRollback":"OPERATOR_MANAGED"') &&
+    controller.includes('QFJ_PHASE15_RUNTIME_RESTORE_INCOMPLETE') &&
+    controller.includes('config/seal/knowledge require operator verification') &&
+    controller.includes('restore-current-held) restore_current_held'),
+);
+
 add(
   'AGNI/OpenAI have no deployment-host authority',
   docs.includes(
@@ -235,6 +299,31 @@ add(
 if (mutableActions.length) {
   console.error('Mutable action references:');
   for (const item of mutableActions) console.error('  ' + item);
+}
+// Linux CI exercises the actual Bash control flow with isolated host-command fakes.
+if (process.platform === 'linux') {
+  const heldTests = spawnSync(
+    process.execPath,
+    [
+      '--test',
+      fileURLToPath(new URL('scripts/scale/phase15-held-controller.test.mjs', root)),
+      fileURLToPath(new URL('scripts/scale/phase15-controller-installer.test.mjs', root)),
+    ],
+    { encoding: 'utf8', timeout: 180000 },
+  );
+  if (heldTests.status !== 0) {
+    process.stderr.write(heldTests.stdout ?? '');
+    process.stderr.write(heldTests.stderr ?? '');
+    if (heldTests.error) console.error(heldTests.error);
+  }
+  add(
+    'held promotion, rollback, recovery and controller package behavioral tests',
+    heldTests.status === 0,
+  );
+} else {
+  console.log(
+    'SKIP held controller Bash behavior on ' + process.platform + '; required on Linux CI',
+  );
 }
 const failed = checks.filter(([, ok]) => !ok);
 for (const [name, ok] of checks) console.log((ok ? 'PASS' : 'FAIL') + ' ' + name);
