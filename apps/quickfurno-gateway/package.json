@@ -12,6 +12,10 @@
     "./postgres-durable-turn-spool": {
       "types": "./dist/postgres-durable-turn-spool.d.ts",
       "default": "./dist/postgres-durable-turn-spool.js"
+    },
+    "./vendor-support-contract": {
+      "types": "./dist/vendor-support-contract.d.ts",
+      "default": "./dist/vendor-support-contract.js"
     }
   },
   "scripts": {
@@ -23,6 +27,7 @@
   "dependencies": {
     "@qf-jarvis/cross-system-scale-contract": "workspace:*",
     "@qf-jarvis/event-backbone": "workspace:*",
-    "@qf-jarvis/observability": "workspace:*"
+    "@qf-jarvis/observability": "workspace:*",
+    "zod": "4.4.3"
   }
 }
