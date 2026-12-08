@@ -4,6 +4,7 @@ import {
   QuickFurnoWhatsAppHttpError,
   type QuickFurnoClientMatchRequestWriter,
   type QuickFurnoClientVendorFeedbackWriter,
+  type QuickFurnoWhatsAppReplyOutcome,
 } from '../quickfurno-whatsapp/quickfurno-http.js';
 import type {
   QuickFurnoWhatsAppConversationContextV1,
@@ -156,7 +157,9 @@ function fixture(
     specialist?: (...args: unknown[]) => Promise<unknown>;
     vendorFeedback?: QuickFurnoClientVendorFeedbackWriter['record'];
     matchRequest?: QuickFurnoClientMatchRequestWriter['request'];
-    write?: () => Promise<'queued' | 'stale'>;
+    write?: () => Promise<QuickFurnoWhatsAppReplyOutcome>;
+    coreOwnsRiyaFallback?: boolean;
+    riyaPhase4Consent?: boolean;
     traceRecord?: (event: AgentFlowTraceEvent) => void;
     traceClock?: () => string;
     turnRef?: QuickFurnoWhatsAppTurnReference;
@@ -217,6 +220,10 @@ function fixture(
       : { clientVendorFeedbackWriter: { record: vendorFeedback } }),
     ...(matchRequest === undefined ? {} : { clientMatchRequestWriter: { request: matchRequest } }),
     replyWriter: { write },
+    ...(over.coreOwnsRiyaFallback === undefined
+      ? {}
+      : { coreOwnsRiyaFallback: over.coreOwnsRiyaFallback }),
+    ...(over.riyaPhase4Consent === undefined ? {} : { riyaPhase4Consent: over.riyaPhase4Consent }),
     traceSink: { record: traceRecord },
     traceClock: over.traceClock ?? (() => '2026-09-30T10:00:00.000Z'),
   });
@@ -238,6 +245,17 @@ function fixture(
   };
 }
 describe('QuickFurno WhatsApp turn processor', () => {
+  it('keeps the phase 5 match endpoint unused even if READY material arrives', async () => {
+    const matchRequest = vi.fn<QuickFurnoClientMatchRequestWriter['request']>();
+    const f = fixture({
+      materialRead: () => Promise.resolve(readyMaterial),
+      matchRequest,
+      riyaPhase4Consent: true,
+    });
+    expect(await f.processor.processOne()).toBe('completed-queued');
+    expect(matchRequest).not.toHaveBeenCalled();
+    expect(f.matchRequest).not.toHaveBeenCalled();
+  });
   it('queues an authorized reply then terminalizes the turn', async () => {
     const f = fixture();
     expect(await f.processor.processOne()).toBe('completed-queued');
@@ -432,6 +450,90 @@ describe('QuickFurno WhatsApp turn processor', () => {
     expect(f.complete).toHaveBeenCalledOnce();
   });
 
+  it('rereads explicitly stale material once and discards the obsolete proposal', async () => {
+    let reads = 0;
+    const f = fixture({
+      materialRead: () => Promise.resolve({ ...material, revision: ++reads === 1 ? 7 : 8 }),
+      write: () => Promise.resolve({ kind: 'stale', currentRevision: 8 }),
+    });
+    expect(await f.processor.processOne()).toBe('completed-stale');
+    expect(f.read).toHaveBeenCalledTimes(2);
+    expect(f.read).toHaveBeenLastCalledWith({
+      conversationId: ref.conversationId,
+      inboundMessageId: ref.inboundMessageId,
+      expectedRevision: 8,
+    });
+    expect(f.process).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
+  it('refreshes a moved-on journey once even when the conversation revision is unchanged', async () => {
+    const f = fixture({ write: () => Promise.resolve({ kind: 'stale', currentRevision: 7 }) });
+    expect(await f.processor.processOne()).toBe('completed-stale');
+    expect(f.read).toHaveBeenCalledTimes(2);
+    expect(f.read).toHaveBeenLastCalledWith({
+      conversationId: ref.conversationId,
+      inboundMessageId: ref.inboundMessageId,
+      expectedRevision: 7,
+    });
+    expect(f.process).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
+  it('stops on a taken response slot, without another read or send', async () => {
+    const f = fixture({ write: () => Promise.resolve('slot-taken') });
+    expect(await f.processor.processOne()).toBe('completed-stale');
+    expect(f.read).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.complete).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
+  it('fails closed on an unrecognized or mismatched conflict', async () => {
+    const f = fixture({ write: () => Promise.resolve('conflict') });
+    expect(await f.processor.processOne()).toBe('failed-indeterminate');
+    expect(f.read).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.fail).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
+  it('does not resend when stale material refresh is unavailable', async () => {
+    let reads = 0;
+    const f = fixture({
+      materialRead: () =>
+        ++reads === 1
+          ? Promise.resolve(material)
+          : Promise.reject(new QuickFurnoWhatsAppHttpError('request-failed')),
+      write: () => Promise.resolve({ kind: 'stale', currentRevision: 8 }),
+    });
+    expect(await f.processor.processOne()).toBe('failed-indeterminate');
+    expect(f.process).toHaveBeenCalledOnce();
+    expect(f.write).toHaveBeenCalledOnce();
+    expect(f.release).not.toHaveBeenCalled();
+  });
+  it('leaves an eligible null proposal to Core without sending or fabricating a fallback', async () => {
+    const m: QuickFurnoWhatsAppTurnMaterialV2 = {
+      ...readyMaterial,
+      coreAvailability: {
+        version: 1,
+        snapshotRef: 'test',
+        taxonomyVersion: 1,
+        cities: [],
+        services: [],
+        availability: [],
+      },
+    };
+    const f = fixture({
+      materialRead: () => Promise.resolve(m),
+      specialist: () => Promise.resolve(null),
+      coreOwnsRiyaFallback: true,
+    });
+    expect(await f.processor.processOne()).toBe('completed-no-reply');
+    expect(f.write).not.toHaveBeenCalled();
+    expect(f.traceEvents.some((e) => e.resultCode === 'core-fallback-required')).toBe(true);
+    expect(f.complete).toHaveBeenCalledOnce();
+  });
   it('records explicit client vendor feedback before Riya and refreshes Core journey', async () => {
     let reads = 0;
     const f = fixture({

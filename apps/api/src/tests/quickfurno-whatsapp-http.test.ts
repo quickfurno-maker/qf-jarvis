@@ -1,4 +1,6 @@
 import { createHash, generateKeyPairSync, verify } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createQuickFurnoWhatsAppSpecialistRuntime } from '../quickfurno-whatsapp/specialist-runtime.js';
 import { describe, expect, it, vi } from 'vitest';
 import {
   createQuickFurnoClientMatchRequestWriter,
@@ -20,6 +22,7 @@ import {
   QFJ_WHATSAPP_TURN_MATERIAL_PATH,
   QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN,
   type QuickFurnoWhatsAppTurnMaterialV2,
+  type QuickFurnoWhatsAppReplyProposal,
 } from '../quickfurno-whatsapp/contracts.js';
 
 const keys = generateKeyPairSync('ed25519');
@@ -88,6 +91,895 @@ function authorityResponse(
 }
 
 describe('QuickFurno WhatsApp signed HTTP clients', () => {
+  describe('Core PR #702 phase 4', () => {
+    const dir = new URL(
+      '../../../../docs/operations/riya-core-phase4-golden-20261208/',
+      import.meta.url,
+    );
+    const now = '2026-12-08T00:00:00.000Z';
+    const conversationId = '22222222-2222-4222-8222-222222222222';
+    function materialFixture(name: string): QuickFurnoWhatsAppTurnMaterialV2 {
+      return JSON.parse(
+        readFileSync(new URL(name + '.material-v2.response.json.txt', dir), 'utf8'),
+      ) as QuickFurnoWhatsAppTurnMaterialV2;
+    }
+    function runtime() {
+      const model = vi.fn(() => Promise.reject(new Error('unexpected model call')));
+      const specialist = createQuickFurnoWhatsAppSpecialistRuntime({
+        runtimeId: 'qfj.fixture.phase4',
+        jarvisRuntime: {
+          processInboundForProposedReply: model,
+          processInboundForRiyaConversationEvolution: model,
+          processInboundForCoreAuthorizedReply: model,
+          processInbound: model,
+          applyConversationControlCommand: model,
+          readConversationOperationsSnapshot: model,
+        },
+        requireRiyaJourneyContext: true,
+        riyaPhase4Consent: true,
+      });
+      return { model, specialist };
+    }
+    it.each([
+      {
+        name: 'consent',
+        phase: 'CONSENT',
+        materialHash: '59a3ea6001400fcd2aaa64c4aee8ce56d0b95f232fb0127029044c71244ff05c',
+        replyHash: '0672f89c174ff198aef9a69097d2416634eb4cd7e5e715b3b686bdfaaae3b978',
+      },
+      {
+        name: 'post-lead',
+        phase: 'COMPLETE',
+        materialHash: '7ac80ccfa596d5abe67d08405ca7a93d29f88ac1355e0be1b057cdf982996eed',
+        replyHash: '43a1e367fb327fec16917a035aaea4729549766daed6671ebc7868f2c7f47818',
+      },
+      {
+        name: 'decline',
+        phase: 'SUMMARY',
+        materialHash: '0854fd0204b081109d3c5fa5494617814e20602e1e190dce66c1a2a3ca31e453',
+        replyHash: '9ebba93d0c52b47190fe06a0d9ddf73bb50660364492365826e2c7cbd16b54c2',
+      },
+      {
+        name: 'locality',
+        phase: 'LOCATION',
+        materialHash: '6ee7cf03312237d38ed6e1a568ea594c1912332059ab891fc48f5a848c90bf5b',
+        replyHash: '73b6d1f5ade137da2900835bb922df92b18ac06e67900c5ff114e8d47ff34dd9',
+      },
+    ])(
+      'round trips exact signed $name fixtures without model or matching',
+      async ({ name, phase, materialHash, replyHash }) => {
+        const materialBody = readFileSync(
+          new URL(name + '.material-v2.response.json.txt', dir),
+          'utf8',
+        );
+        const replyBody = readFileSync(new URL(name + '.reply-v4.request.json.txt', dir), 'utf8');
+        expect(createHash('sha256').update(materialBody).digest('hex')).toBe(materialHash);
+        expect(createHash('sha256').update(replyBody).digest('hex')).toBe(replyHash);
+        const m = materialFixture(name);
+        const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+          const path = new URL(url).pathname;
+          const request = JSON.parse(init.body) as Record<string, unknown>;
+          const material = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH;
+          expect(path).toBe(material ? QFJ_WHATSAPP_TURN_MATERIAL_PATH : QFJ_WHATSAPP_REPLY_PATH);
+          expect(request['conversationId']).toBe(conversationId);
+          expect(request['expectedRevision']).toBe(m.revision);
+          const signature = init.headers['x-qfj-signature'];
+          if (signature === undefined) throw new Error('signature missing');
+          expect(
+            verify(
+              null,
+              Buffer.from(
+                signingInput(
+                  material
+                    ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+                    : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+                  path,
+                  String(request['requestId']),
+                  now,
+                  init.body,
+                ),
+                'utf8',
+              ),
+              keys.publicKey,
+              Buffer.from(signature, 'base64url'),
+            ),
+          ).toBe(true);
+          if (material) {
+            expect(request['inboundMessageId']).toBe(m.inboundMessageId);
+            return Promise.resolve({ status: 200, text: () => Promise.resolve(materialBody) });
+          }
+          expect(init.body).toBe(replyBody);
+          return Promise.resolve({
+            status: 202,
+            text: () =>
+              Promise.resolve(
+                JSON.stringify({
+                  protocol: 'qfj.whatsapp.reply',
+                  version: 4,
+                  requestId: request['requestId'],
+                  status: 'queued',
+                  clientJourney: { profileRevision: 12, requirementRevision: 7 },
+                }),
+              ),
+          });
+        });
+        const cfg = { ...config(post), clock: () => now };
+        const parsed = await createQuickFurnoWhatsAppMaterialReader(cfg).read({
+          conversationId,
+          inboundMessageId: m.inboundMessageId,
+          expectedRevision: m.revision,
+        });
+        const { model, specialist } = runtime();
+        const proposal = await specialist.process(parsed);
+        if (
+          proposal === null ||
+          'qualificationRequestId' in proposal ||
+          proposal.clientJourneyProposal === undefined
+        )
+          throw new Error('phase4 proposal missing');
+        expect(proposal.clientJourneyProposal.nextPhase).toBe(phase);
+        expect(proposal.clientJourneyProposal.name).toBeUndefined();
+        expect(proposal.clientJourneyProposal.clears).toEqual([]);
+        expect(proposal.clientJourneyProposal.sets).toEqual(
+          name === 'locality' ? [{ field: 'area', value: 'Baner', provenance: 'user_stated' }] : [],
+        );
+        if (name === 'consent') {
+          expect(proposal.body.length).toBeLessThanOrEqual(670);
+          expect(proposal.clientJourneyProposal.summaryConfirmed).toBe(true);
+          expect(proposal.body).not.toMatch(/\b(?:consent|agree|reply yes)\b/iu);
+        }
+        if (name === 'post-lead')
+          expect(proposal.body).toContain('no professionals have been assigned');
+        expect(model).not.toHaveBeenCalled();
+        expect(
+          await createQuickFurnoWhatsAppReplyWriter(cfg, {
+            distinguishRiyaV4Conflicts: true,
+          }).write({ conversationId, expectedRevision: m.revision, proposal }),
+        ).toBe('queued');
+        expect(post).toHaveBeenCalledTimes(2);
+      },
+    );
+    describe('Core PR #704 converted matching outcomes', () => {
+      const phase5Dir = new URL(
+        '../../../../docs/operations/riya-core-phase5-golden-20261208/',
+        import.meta.url,
+      );
+      const phase5Now = '2026-12-08T02:00:00.000Z';
+      function matchingFixture(name: string): QuickFurnoWhatsAppTurnMaterialV2 {
+        return JSON.parse(
+          readFileSync(new URL(name + '.material-v2.response.json.txt', phase5Dir), 'utf8'),
+        ) as QuickFurnoWhatsAppTurnMaterialV2;
+      }
+      it.each([
+        {
+          name: 'held',
+          count: 0,
+          materialHash: '462bbf46f13e8b25cde40f9705f44181b76b3d74f891c9747b05a24a3121e075',
+          replyHash: 'd339149f1de5e5937f1f3e4d65f4c8aa11e2c3c3822bb34fe1ca8febfd69ab03',
+          body: 'Your registered request is on hold for testing. No professionals have been assigned.',
+        },
+        {
+          name: 'not-started',
+          count: 0,
+          materialHash: '4cb30352b42a6cbd4e159a872f252a7418346a9c8acf253a59fbea4e25b39e4f',
+          replyHash: '467fe74fdf823fe8d8ec5acf7c9bc9fd2e0a7acfb5cc12558124459f68e884d9',
+          body: 'Your request is registered. Matching has not started.',
+        },
+        {
+          name: 'in-progress',
+          count: 0,
+          materialHash: '33fc0c5ce0f7ccf69d25433fe0494bbd0e2040f1d5615a34559e736a865cbba3',
+          replyHash: '1a11d3dc87f164647183cd9756e8fc07f7aaaf7b5e42e37a16d5e69d0a96c146',
+          body: 'Your request is registered. We are checking for eligible professionals. No professionals have been assigned yet.',
+        },
+        {
+          name: 'duplicate',
+          count: 0,
+          materialHash: 'b266d9943b1db7ee0ffb708c2c1f70f41ea74ecf693bebb40fcf387f2b849e6c',
+          replyHash: '02b9dd982f4c8f3d1657405d0189f6d108d6b3f15e6f2c3136aabe1f3d652bb0',
+          body: 'Your request is registered. A duplicate request was identified, so no new matching attempt has been started for it.',
+        },
+        {
+          name: 'paused',
+          count: 0,
+          materialHash: '3fabd1ba81ea05566e024c7b31aee3400f672d7b9a00a54b482100f3a0c4a732',
+          replyHash: '44b1777158fc32bd99e19a58bea3a5ae4915a377607505a4829d98f0099df3fa',
+          body: 'Your request is registered. Automatic matching is currently paused.',
+        },
+        {
+          name: 'manual-review',
+          count: 0,
+          materialHash: '0e31a9b6770282468ebc0bfe09c9fb133cd3d59543d648a2c1c06e51e918c28c',
+          replyHash: '1061e406f149bae2e189a3ec4f87c6929b81becad9fb98378257e4a12a99f49a',
+          body: 'Your request is registered. It needs manual review before matching can proceed.',
+        },
+        {
+          name: 'waiting',
+          count: 0,
+          materialHash: 'aca7556ce98f2cce334341d936416c63f6feb91844789a98c952df11c203bcf8',
+          replyHash: 'ab3b99e076af0a2ef60b97803a1da72843e0a46036f4eb4b3106e9a8960aaf44',
+          body: 'Your request is registered. There are no eligible professionals available for this request at the moment.',
+        },
+        {
+          name: 'partial-one',
+          count: 1,
+          materialHash: 'c94d79e2f3753e7572b1c399e674e805e1277b3ad79c4807e68e9a65f47a3a17',
+          replyHash: '603bba99196b8799d2a24bd3914ef345dd25cf78e4b39ab15be50f93c0ae3ed3',
+          body: 'Your request is registered. One professional assignment is recorded so far. You choose whether to proceed with any quote you receive.',
+        },
+        {
+          name: 'partial-two',
+          count: 2,
+          materialHash: 'b6fb53a2a5e632b66b2e5d7097a38d3fc6175ebf015e1483bb13281831fa0411',
+          replyHash: '87dafa52726335cda5624797d77e4847c3d7f9039ad46b8c942ffffad69bd4f7',
+          body: 'Your request is registered. Two professional assignments are recorded so far. You choose whether to proceed with any quote you receive.',
+        },
+        {
+          name: 'matched-three',
+          count: 3,
+          materialHash: 'a0601c6c6327c057437f0119b70d6f79722f9fa826084f1d27aee6ee59334e88',
+          replyHash: 'e442b6c4fdf5582db3a05ea4107837664005d4eb1c4c557b25edbde268bb97d0',
+          body: 'Your request is registered and matched. There are 3 professional assignments recorded for it. You choose whether to proceed with any quote you receive.',
+        },
+        {
+          name: 'matched-six',
+          count: 6,
+          materialHash: '458b1b828f03ce5e37c12e441bb3e10e7efd626607a8d6b8c5cab717bd4ccd65',
+          replyHash: 'ef58926673b3aca194fa22eaf0d3ab0f0e3c1efa6ce6b9a0300cc67574468c19',
+          body: 'Your request is registered and matched. There are 6 professional assignments recorded for it. You choose whether to proceed with any quote you receive.',
+        },
+      ])(
+        'round trips exact signed $name status without executing matching',
+        async ({ name, count, materialHash, replyHash, body }) => {
+          const materialBody = readFileSync(
+            new URL(name + '.material-v2.response.json.txt', phase5Dir),
+            'utf8',
+          );
+          const replyBody = readFileSync(
+            new URL(name + '.reply-v4.request.json.txt', phase5Dir),
+            'utf8',
+          );
+          expect(createHash('sha256').update(materialBody).digest('hex')).toBe(materialHash);
+          expect(createHash('sha256').update(replyBody).digest('hex')).toBe(replyHash);
+          const m = matchingFixture(name);
+          const paths: string[] = [];
+          const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+            const path = new URL(url).pathname;
+            paths.push(path);
+            const request = JSON.parse(init.body) as Record<string, unknown>;
+            const isMaterial = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH;
+            expect(path).toBe(
+              isMaterial ? QFJ_WHATSAPP_TURN_MATERIAL_PATH : QFJ_WHATSAPP_REPLY_PATH,
+            );
+            expect(request['conversationId']).toBe(conversationId);
+            expect(request['expectedRevision']).toBe(m.revision);
+            const signature = init.headers['x-qfj-signature'];
+            if (signature === undefined) throw new Error('signature missing');
+            expect(
+              verify(
+                null,
+                Buffer.from(
+                  signingInput(
+                    isMaterial
+                      ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+                      : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+                    path,
+                    String(request['requestId']),
+                    phase5Now,
+                    init.body,
+                  ),
+                  'utf8',
+                ),
+                keys.publicKey,
+                Buffer.from(signature, 'base64url'),
+              ),
+            ).toBe(true);
+            if (isMaterial) {
+              expect(request['inboundMessageId']).toBe(m.inboundMessageId);
+              return Promise.resolve({ status: 200, text: () => Promise.resolve(materialBody) });
+            }
+            expect(init.body).toBe(replyBody);
+            return Promise.resolve({
+              status: 202,
+              text: () =>
+                Promise.resolve(
+                  JSON.stringify({
+                    protocol: 'qfj.whatsapp.reply',
+                    version: 4,
+                    requestId: request['requestId'],
+                    status: 'queued',
+                    clientJourney: { profileRevision: 12, requirementRevision: 6 },
+                  }),
+                ),
+            });
+          });
+          const cfg = { ...config(post), clock: () => phase5Now };
+          const parsed = await createQuickFurnoWhatsAppMaterialReader(cfg).read({
+            conversationId,
+            inboundMessageId: m.inboundMessageId,
+            expectedRevision: m.revision,
+          });
+          if ('purpose' in parsed) throw new Error('unexpected qualification material');
+          expect(parsed.clientMatchDecision?.assignmentCount).toBe(count);
+          expect(parsed.clientMatchDecision?.coreReady).toBe(false);
+          expect(parsed.clientMatchDecision?.executionAuthorized).toBe(false);
+          const { model, specialist } = runtime();
+          const proposal = await specialist.process(parsed);
+          if (
+            proposal === null ||
+            'qualificationRequestId' in proposal ||
+            proposal.clientJourneyProposal === undefined
+          )
+            throw new Error('missing matching status proposal');
+          expect(proposal.body).toBe(body);
+          expect(proposal.clientJourneyProposal).toMatchObject({
+            nextPhase: 'COMPLETE',
+            summaryConfirmed: true,
+            sets: [],
+            clears: [],
+          });
+          expect(proposal.clientJourneyProposal.name).toBeUndefined();
+          expect(model).not.toHaveBeenCalled();
+          expect(
+            await createQuickFurnoWhatsAppReplyWriter(cfg, {
+              distinguishRiyaV4Conflicts: true,
+            }).write({ conversationId, expectedRevision: m.revision, proposal }),
+          ).toBe('queued');
+          expect(paths).toEqual([QFJ_WHATSAPP_TURN_MATERIAL_PATH, QFJ_WHATSAPP_REPLY_PATH]);
+        },
+      );
+      it('uses actual recorded counts without assuming a reason code for matched states', async () => {
+        const m = matchingFixture('matched-three');
+        const decision = m.clientMatchDecision;
+        if (decision === undefined) throw new Error('fixture decision');
+        const { model, specialist } = runtime();
+        for (const count of [4, 5]) {
+          const result = await specialist.process({
+            ...m,
+            clientMatchDecision: {
+              ...decision,
+              assignmentCount: count,
+              reasonCode: 'SYNTHETIC_CORE_REASON',
+            },
+          });
+          if (result === null || 'qualificationRequestId' in result)
+            throw new Error('missing status');
+          expect(result.body).toContain(String(count) + ' professional assignments recorded');
+          expect(result.clientJourneyProposal).toMatchObject({
+            nextPhase: 'COMPLETE',
+            sets: [],
+            clears: [],
+          });
+        }
+        expect(model).not.toHaveBeenCalled();
+      });
+      it('fails closed on unknown, missing, stale, invalid, or unauthorized converted matching facts', async () => {
+        const m = matchingFixture('held');
+        const d = m.clientMatchDecision;
+        if (d === undefined) throw new Error('fixture decision');
+        const { model, specialist } = runtime();
+        const { leadId: omittedLead, ...missingLead } = d;
+        expect(omittedLead).toBeDefined();
+        const invalid: NonNullable<QuickFurnoWhatsAppTurnMaterialV2['clientMatchDecision']>[] = [
+          { ...d, reasonCode: 'UNKNOWN_BLOCK' },
+          { ...d, state: 'WAITING_FOR_SUPPLY', reasonCode: 'UNKNOWN_WAIT' },
+          { ...d, assignmentCount: 1 },
+          { ...d, state: 'PARTIALLY_MATCHED', assignmentCount: 0 },
+          { ...d, state: 'PARTIALLY_MATCHED', assignmentCount: 3 },
+          { ...d, state: 'MATCHED', assignmentCount: 2 },
+          { ...d, state: 'MATCHED', assignmentCount: 7 },
+          { ...d, state: 'MATCHED', assignmentCount: 3.5 },
+          { ...d, state: 'READY', coreReady: true },
+          { ...d, missingFields: ['area'] },
+          { ...d, requirementRevision: d.requirementRevision + 1 },
+          missingLead,
+        ];
+        for (const clientMatchDecision of invalid)
+          expect(await specialist.process({ ...m, clientMatchDecision })).toBeNull();
+        expect(await specialist.process({ ...m, jarvisAllowed: false })).toBeNull();
+        expect(await specialist.process({ ...m, aiPaused: true })).toBeNull();
+        expect(await specialist.process({ ...m, humanTakeover: true })).toBeNull();
+        expect(model).not.toHaveBeenCalled();
+      });
+    });
+    it('enforces the exact 670/671 consent-summary boundary in the builder and signed writer', async () => {
+      const m = materialFixture('consent');
+      const j = m.clientJourney;
+      if (j?.version !== 2) throw new Error('fixture journey');
+      const { specialist, model } = runtime();
+      const original = await specialist.process(m);
+      if (original === null || 'qualificationRequestId' in original)
+        throw new Error('fixture proposal');
+      const padding = 670 - original.body.length - '\nScope: '.length;
+      const withScope = (length: number) => ({
+        ...m,
+        clientJourney: {
+          ...j,
+          activeRequirement: { ...j.activeRequirement, scope: 'x'.repeat(length) },
+        },
+      });
+      const boundary = await specialist.process(withScope(padding));
+      if (boundary === null || 'qualificationRequestId' in boundary)
+        throw new Error('boundary proposal');
+      expect(boundary.body.length).toBe(670);
+      expect(boundary.clientJourneyProposal?.nextPhase).toBe('CONSENT');
+      expect(await specialist.process(withScope(padding + 1))).toBeNull();
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
+        const req = JSON.parse(init.body) as Record<string, unknown>;
+        return Promise.resolve({
+          status: 202,
+          text: () =>
+            Promise.resolve(
+              JSON.stringify({
+                protocol: 'qfj.whatsapp.reply',
+                version: 4,
+                requestId: req['requestId'],
+                status: 'queued',
+                clientJourney: { profileRevision: 12, requirementRevision: 7 },
+              }),
+            ),
+        });
+      });
+      const writer = createQuickFurnoWhatsAppReplyWriter({ ...config(post), clock: () => now });
+      expect(
+        await writer.write({ conversationId, expectedRevision: m.revision, proposal: boundary }),
+      ).toBe('queued');
+      await expect(
+        writer.write({
+          conversationId,
+          expectedRevision: m.revision,
+          proposal: { ...boundary, body: boundary.body + 'x' },
+        }),
+      ).rejects.toMatchObject({ code: 'invalid-input' });
+      expect(post).toHaveBeenCalledOnce();
+      expect(model).not.toHaveBeenCalled();
+    });
+    it('accepts explicit locality without a catalogue and preserves the stated value', async () => {
+      const m = materialFixture('locality');
+      const { specialist, model } = runtime();
+      for (const area of ['North Test Enclave', 'AB', 'A'.repeat(128)]) {
+        const text = 'My locality is ' + area + '.';
+        const result = await specialist.process({
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        });
+        expect(result).toMatchObject({
+          clientJourneyProposal: {
+            sets: [{ field: 'area', value: area, provenance: 'user_stated' }],
+          },
+        });
+      }
+      const text = 'West Test Enclave';
+      const result = await specialist.process(
+        {
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        },
+        {
+          version: 1,
+          authority: 'NON_AUTHORITATIVE_CONVERSATION_CONTEXT',
+          text: 'ASSISTANT: Which locality is the property in? You can reply with just the locality.',
+          includedTurns: 1,
+          truncated: false,
+        },
+      );
+      expect(result).toMatchObject({
+        clientJourneyProposal: {
+          sets: [{ field: 'area', value: text, provenance: 'user_stated' }],
+        },
+      });
+      expect(model).not.toHaveBeenCalled();
+    });
+    it.each([
+      'My locality is maybe Baner.',
+      'My area is Baner or Wakad.',
+      'My area is A.',
+      'My area is ' + 'A'.repeat(129),
+      'My area is Baner. I need painting.',
+      'My area island',
+      'Unknown',
+      'Budget is 2 lakh',
+    ])('does not manufacture a locality from ambiguous current text: %s', async (text) => {
+      const m = materialFixture('locality');
+      const { specialist, model } = runtime();
+      // The ordinary governed draft is intentionally unavailable in this harness; the locality
+      // shortcut must not create an area proposal before that draft is reached.
+      await expect(
+        specialist.process({
+          ...m,
+          normalizedText: text,
+          inbound: { version: 1, messageType: 'text', normalizedText: text },
+        }),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(model).toHaveBeenCalledOnce();
+    });
+    it('does not take an area from forwarded text or an old locality question', async () => {
+      const m = materialFixture('locality');
+      const text = 'North Test Enclave';
+      const first = runtime();
+      const labelled = 'My area is ' + text;
+      await expect(
+        first.specialist.process({
+          ...m,
+          normalizedText: labelled,
+          inbound: { version: 1, messageType: 'text', normalizedText: labelled, forwarded: true },
+        }),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(first.model).toHaveBeenCalledOnce();
+      const second = runtime();
+      await expect(
+        second.specialist.process(
+          {
+            ...m,
+            normalizedText: text,
+            inbound: { version: 1, messageType: 'text', normalizedText: text },
+          },
+          {
+            version: 1,
+            authority: 'NON_AUTHORITATIVE_CONVERSATION_CONTEXT',
+            text:
+              'ASSISTANT: Which locality is the property in? You can reply with just the locality.\nUSER: I do not know.\nUSER: ' +
+              text,
+            includedTurns: 3,
+            truncated: false,
+          },
+        ),
+      ).rejects.toThrow('Riya customer orchestration did not complete');
+      expect(second.model).toHaveBeenCalledOnce();
+    });
+    it('does not advance when a summary is too long or its locality is absent', async () => {
+      const m = materialFixture('consent');
+      const j = m.clientJourney;
+      if (j?.version !== 2) throw new Error('fixture journey');
+      const { specialist, model } = runtime();
+      expect(
+        await specialist.process({
+          ...m,
+          clientJourney: {
+            ...j,
+            activeRequirement: { ...j.activeRequirement, scope: 'x'.repeat(670) },
+          },
+        }),
+      ).toBeNull();
+      expect(
+        await specialist.process({ ...m, clientJourney: { ...j, properties: [] } }),
+      ).toBeNull();
+      expect(
+        await specialist.process({
+          ...m,
+          coreAvailability: {
+            version: 1,
+            snapshotRef: 'empty',
+            taxonomyVersion: 1,
+            cities: [],
+            services: [],
+            availability: [],
+          },
+        }),
+      ).toBeNull();
+      expect(model).not.toHaveBeenCalled();
+    });
+    it('never interprets typed agreement as consent; waits for Core state', async () => {
+      const m = materialFixture('consent');
+      const j = m.clientJourney;
+      if (j?.version !== 2) throw new Error('fixture journey');
+      const { specialist, model } = runtime();
+      const text = 'Yes, I agree';
+      const result = await specialist.process({
+        ...m,
+        normalizedText: text,
+        inbound: { version: 1, messageType: 'text', normalizedText: text },
+        clientJourney: { ...j, activeRequirement: { ...j.activeRequirement, phase: 'CONSENT' } },
+      });
+      expect(result).toMatchObject({
+        body: 'The choice is yours. Please use the consent buttons when you are ready.',
+      });
+      expect(result).not.toHaveProperty('clientJourneyProposal');
+      expect(result !== null && 'body' in result ? result.body : '').not.toContain('registered');
+      expect(model).not.toHaveBeenCalled();
+    });
+    it('acknowledges a Core-confirmed held lead without permitting later edits', async () => {
+      const m = materialFixture('post-lead');
+      const { specialist, model } = runtime();
+      const text = 'Change my budget to 3 lakh';
+      const result = await specialist.process({
+        ...m,
+        normalizedText: text,
+        inbound: { version: 1, messageType: 'text', normalizedText: text },
+      });
+      expect(result).toMatchObject({
+        clientJourneyProposal: { nextPhase: 'COMPLETE', sets: [], clears: [] },
+      });
+      expect(result).not.toHaveProperty('clientJourneyProposal.name');
+      expect(await specialist.process({ ...m, jarvisAllowed: false })).toBeNull();
+      expect(model).not.toHaveBeenCalled();
+    });
+    it('refuses inferred or out-of-bounds locality and edits on consent or completed proposals before HTTP', async () => {
+      const { specialist } = runtime();
+      const area = await specialist.process(materialFixture('locality'));
+      const consent = await specialist.process(materialFixture('consent'));
+      const complete = await specialist.process(materialFixture('post-lead'));
+      if (
+        area === null ||
+        consent === null ||
+        complete === null ||
+        'qualificationRequestId' in area ||
+        'qualificationRequestId' in consent ||
+        'qualificationRequestId' in complete ||
+        area.clientJourneyProposal === undefined ||
+        consent.clientJourneyProposal === undefined ||
+        complete.clientJourneyProposal === undefined
+      )
+        throw new Error('fixture proposal');
+      const edit = area.clientJourneyProposal.sets[0];
+      if (edit === undefined) throw new Error('area edit missing');
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>();
+      const writer = createQuickFurnoWhatsAppReplyWriter({ ...config(post), clock: () => now });
+      const invalid: QuickFurnoWhatsAppReplyProposal[] = [
+        {
+          ...area,
+          clientJourneyProposal: {
+            ...area.clientJourneyProposal,
+            sets: [{ ...edit, provenance: 'model_inferred' }],
+          },
+        },
+        {
+          ...area,
+          clientJourneyProposal: { ...area.clientJourneyProposal, sets: [{ ...edit, value: 'A' }] },
+        },
+        {
+          ...area,
+          clientJourneyProposal: {
+            ...area.clientJourneyProposal,
+            sets: [{ ...edit, value: 'A'.repeat(129) }],
+          },
+        },
+        { ...consent, body: 'x'.repeat(671) },
+        {
+          ...consent,
+          clientJourneyProposal: { ...consent.clientJourneyProposal, summaryConfirmed: false },
+        },
+        { ...consent, clientJourneyProposal: { ...consent.clientJourneyProposal, sets: [edit] } },
+        {
+          ...consent,
+          clientJourneyProposal: {
+            ...consent.clientJourneyProposal,
+            name: { value: 'Test', provenance: 'user_stated' },
+          },
+        },
+        {
+          ...complete,
+          clientJourneyProposal: {
+            ...complete.clientJourneyProposal,
+            clears: [{ field: 'budget', provenance: 'user_stated' }],
+          },
+        },
+        { ...complete, clientJourneyProposal: { ...complete.clientJourneyProposal, sets: [edit] } },
+        {
+          ...complete,
+          clientJourneyProposal: {
+            ...complete.clientJourneyProposal,
+            name: { value: 'Test', provenance: 'user_stated' },
+          },
+        },
+      ];
+      for (const proposal of invalid)
+        await expect(
+          writer.write({ conversationId, expectedRevision: proposal.boundRevision, proposal }),
+        ).rejects.toMatchObject({ code: 'invalid-input' });
+      expect(post).not.toHaveBeenCalled();
+    });
+  });
+  it('accepts and emits the exact Riya Core golden wire fixtures', async () => {
+    const dir = new URL('../../../../docs/operations/riya-core-golden-20261207/', import.meta.url);
+    const material = readFileSync(new URL('turn-material-v2.response.json.txt', dir), 'utf8');
+    const reply = readFileSync(new URL('whatsapp-reply-v4.request.json.txt', dir), 'utf8');
+    expect(createHash('sha256').update(material, 'utf8').digest('hex')).toBe(
+      'ba89a82fda9d527a569edfd47d119f9978ac25fa7d5a0fe30a69f0ca90feb920',
+    );
+    expect(createHash('sha256').update(reply, 'utf8').digest('hex')).toBe(
+      '61cbd5d5acc2ffc630a8fe0cf682d5d3ff269969a5cd8f298fe2fff67ebbf986',
+    );
+    const conversationId = '22222222-2222-4222-8222-222222222222';
+    const inboundMessageId = '33333333-3333-4333-8333-333333333333';
+    const profileId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const requirementId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const now = '2026-12-07T16:00:00.000Z';
+    const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+      const path = new URL(url).pathname;
+      const request = JSON.parse(init.body) as Record<string, unknown>;
+      const isMaterial = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH;
+      expect(path).toBe(isMaterial ? QFJ_WHATSAPP_TURN_MATERIAL_PATH : QFJ_WHATSAPP_REPLY_PATH);
+      expect(request['conversationId']).toBe(conversationId);
+      expect(request['expectedRevision']).toBe(7);
+      expect(request['issuedAt']).toBe(now);
+      const signature = init.headers['x-qfj-signature'];
+      if (signature === undefined) throw new Error('signature missing in fixture request');
+      expect(
+        verify(
+          null,
+          Buffer.from(
+            signingInput(
+              isMaterial
+                ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+                : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+              path,
+              String(request['requestId']),
+              now,
+              init.body,
+            ),
+            'utf8',
+          ),
+          keys.publicKey,
+          Buffer.from(signature, 'base64url'),
+        ),
+      ).toBe(true);
+      if (isMaterial) {
+        expect(request['requestId']).toBe(requestIds[0]);
+        expect(request['inboundMessageId']).toBe(inboundMessageId);
+        return Promise.resolve({ status: 200, text: () => Promise.resolve(material) });
+      }
+      expect(request['requestId']).toBe(requestIds[1]);
+      expect(init.body).toBe(reply);
+      return Promise.resolve({
+        status: 202,
+        text: () =>
+          Promise.resolve(
+            JSON.stringify({
+              protocol: 'qfj.whatsapp.reply',
+              version: 4,
+              requestId: request['requestId'],
+              status: 'queued',
+              clientJourney: { profileRevision: 12, requirementRevision: 5 },
+            }),
+          ),
+      });
+    });
+    const c = { ...config(post), clock: () => now };
+    const result = await createQuickFurnoWhatsAppMaterialReader(c).read({
+      conversationId,
+      inboundMessageId,
+      expectedRevision: 7,
+    });
+    expect(result).toMatchObject({
+      clientJourney: {
+        version: 2,
+        profileId,
+        profileRevision: 12,
+        activeRequirement: {
+          requirementId,
+          revision: 4,
+          location: 'PUNE',
+          phase: 'BUDGET_TIMELINE',
+          summaryConfirmed: false,
+        },
+        properties: [{ area: 'Baner' }],
+      },
+      clientMatchDecision: {
+        state: 'REQUIREMENT_INCOMPLETE',
+        assignmentCount: 0,
+        coreReady: false,
+        executionAuthorized: false,
+      },
+      clientVendorJourney: { vendorsReleased: 0 },
+      coreAvailability: { availability: [{ serviceRef: 'PAINTING', cityRefs: ['PUNE'] }] },
+    });
+    const outcome = await createQuickFurnoWhatsAppReplyWriter(c).write({
+      conversationId,
+      expectedRevision: 7,
+      proposal: {
+        actor: 'RIYA',
+        proposalId: 'fixture.riya.budget-timeline.1',
+        boundRevision: 7,
+        body: 'Thanks! That is painting for your 2BHK apartment in Baner, with a budget of 2 lakh and a preferred start next month. Is that right?',
+        clientJourneyProposal: {
+          version: 1,
+          profileId,
+          profileRevision: 12,
+          requirementId,
+          requirementRevision: 4,
+          nextPhase: 'SUMMARY',
+          summaryConfirmed: false,
+          sets: [
+            { field: 'budget', value: '2 lakh', provenance: 'user_stated' },
+            { field: 'timeline', value: 'next month', provenance: 'user_stated' },
+          ],
+          clears: [],
+        },
+      },
+    });
+    expect(outcome).toBe('queued');
+    expect(post).toHaveBeenCalledTimes(2);
+  });
+  it.each([
+    { file: 'reply-v4-queued.response.json.txt', status: 202, expected: 'queued' },
+    { file: 'reply-v4-replay.response.json.txt', status: 202, expected: 'queued' },
+    {
+      file: 'reply-v4-stale.response.json.txt',
+      status: 409,
+      expected: { kind: 'stale', currentRevision: 8 },
+    },
+    { file: 'reply-v4-slot-taken.response.json.txt', status: 409, expected: 'slot-taken' },
+    {
+      file: 'reply-v4-journey-mismatch.response.json.txt',
+      status: 409,
+      expected: { kind: 'stale', currentRevision: 7 },
+    },
+    {
+      file: 'reply-v4-stale-missing-revision.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
+    {
+      file: 'reply-v4-stale-backwards-revision.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
+    { file: 'reply-v4-stale-unsafe-revision.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-slot-with-revision.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-unknown-conflict.response.json.txt', status: 409, expected: 'conflict' },
+    {
+      file: 'reply-v4-legacy-lowercase-conflict.response.json.txt',
+      status: 409,
+      expected: 'conflict',
+    },
+    { file: 'reply-v4-unbound-conflict.response.json.txt', status: 409, expected: 'conflict' },
+    { file: 'reply-v4-invalid.response.json.txt', status: 422, expected: 'rejected' },
+    { file: 'reply-v4-forbidden.response.json.txt', status: 403, expected: 'rejected' },
+  ])(
+    'handles the confirmed v4 outcome $file without retransmission',
+    async ({ file, status, expected }) => {
+      const dir = new URL(
+        '../../../../docs/operations/riya-core-golden-20261207/',
+        import.meta.url,
+      );
+      const reply = readFileSync(new URL('whatsapp-reply-v4.request.json.txt', dir), 'utf8');
+      const response = readFileSync(new URL(file, dir), 'utf8');
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+        expect(new URL(url).pathname).toBe(QFJ_WHATSAPP_REPLY_PATH);
+        expect(init.body).toBe(reply);
+        return Promise.resolve({ status, text: () => Promise.resolve(response) });
+      });
+      const writer = createQuickFurnoWhatsAppReplyWriter(
+        {
+          ...config(post),
+          clock: () => '2026-12-07T16:00:00.000Z',
+          requestId: () => '55555555-5555-4555-8555-555555555555',
+        },
+        { distinguishRiyaV4Conflicts: true },
+      );
+      const call = writer.write({
+        conversationId: '22222222-2222-4222-8222-222222222222',
+        expectedRevision: 7,
+        proposal: {
+          actor: 'RIYA',
+          proposalId: 'fixture.riya.budget-timeline.1',
+          boundRevision: 7,
+          body: 'Thanks! That is painting for your 2BHK apartment in Baner, with a budget of 2 lakh and a preferred start next month. Is that right?',
+          clientJourneyProposal: {
+            version: 1,
+            profileId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+            profileRevision: 12,
+            requirementId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
+            requirementRevision: 4,
+            nextPhase: 'SUMMARY',
+            summaryConfirmed: false,
+            sets: [
+              { field: 'budget', value: '2 lakh', provenance: 'user_stated' },
+              { field: 'timeline', value: 'next month', provenance: 'user_stated' },
+            ],
+            clears: [],
+          },
+        },
+      });
+      if (expected === 'rejected')
+        await expect(call).rejects.toMatchObject({ code: 'request-failed' });
+      else expect(await call).toEqual(expected);
+      expect(post).toHaveBeenCalledOnce();
+    },
+  );
   it('material reader signs the exact bytes and accepts only the bound response identity', async () => {
     const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
       const request = JSON.parse(init.body) as Record<string, unknown>;

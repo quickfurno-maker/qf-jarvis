@@ -111,6 +111,7 @@ import type {
   QuickFurnoWhatsAppWorkerMaterial,
 } from './contracts.js';
 import { bindOpenAIV1SealForProduction } from './openai-production-seal-binding.js';
+import { RIYA_OWNER_KNOWLEDGE_V1_REVISION } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { bindJf5cSealForProduction } from './production-seal-binding.js';
 import type { QuickFurnoWhatsAppProductionWorkerConfig } from './production-worker-config.js';
 import { createAgentFlowTraceObservationWriter } from './agent-flow-trace-observation.js';
@@ -863,6 +864,10 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       const riyaSpecialist = createQuickFurnoWhatsAppSpecialistRuntime({
         runtimeId: config.runtimeId,
         jarvisRuntime: riyaRuntime,
+        requireRiyaJourneyContext:
+          config.knowledge.mode === 'HYBRID' &&
+          config.knowledge.revision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+        riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       });
       const runtime: QuickFurnoWhatsAppSpecialistRuntime = Object.freeze({
         process(
@@ -942,7 +947,11 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       clientVendorFeedbackWriter: createQuickFurnoClientVendorFeedbackWriter(httpConfig),
       clientMatchRequestWriter: createQuickFurnoClientMatchRequestWriter(httpConfig),
       aarohiProjectionWriter: createQuickFurnoAarohiProjectionWriter(httpConfig),
-      replyWriter: createQuickFurnoWhatsAppReplyWriter(httpConfig),
+      replyWriter: createQuickFurnoWhatsAppReplyWriter(httpConfig, {
+        distinguishRiyaV4Conflicts: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      }),
+      coreOwnsRiyaFallback: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
       ...(traceObservation === undefined ? {} : { traceSink: traceObservation }),
     });
 

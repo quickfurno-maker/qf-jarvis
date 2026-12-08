@@ -33,7 +33,7 @@ function material(
   };
 }
 
-function runtime() {
+function runtime(requireRiyaJourneyContext = false) {
   const agentCall = vi.fn((envelope: { partyType?: string }) =>
     Promise.resolve({
       runtimeResult: {
@@ -61,6 +61,7 @@ function runtime() {
     service: createQuickFurnoWhatsAppSpecialistRuntime({
       runtimeId: 'qfj.whatsapp.prod',
       jarvisRuntime,
+      requireRiyaJourneyContext,
     }),
     agentCall,
   };
@@ -80,6 +81,44 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
         dataClass: 'HOSTED_ALLOWED',
       }),
     );
+  });
+
+  it('does not use the stateless model for owner knowledge v1 without both Core snapshots', async () => {
+    const r = runtime(true);
+    expect(await r.service.process(material())).toBeNull();
+    expect(r.agentCall).not.toHaveBeenCalled();
+    expect(
+      await r.service.process({
+        protocol: 'qfj.whatsapp.turn-material',
+        version: 2,
+        requestId: '11111111-1111-4111-8111-111111111111',
+        tenantId: 'quickfurno',
+        conversationId: '22222222-2222-4222-8222-222222222222',
+        revision: 9,
+        purpose: 'lead_qualification',
+        assignedActor: 'RIYA',
+        inboundMessageId: '33333333-3333-4333-8333-333333333333',
+        receivedAt: '2026-09-18T12:00:00.000Z',
+        dataClass: 'HOSTED_ALLOWED',
+        qualification: {
+          requestId: '44444444-4444-4444-8444-444444444444',
+          target: 'propertyType',
+          questionText: 'Quick detail 1/3',
+          allowedOptions: ['Apartment'],
+          answerText: 'Apartment',
+        },
+      }),
+    ).toBeNull();
+    expect(r.agentCall).not.toHaveBeenCalled();
+
+    // Scope only the Riya lane: another specialist is not disabled by this requirement.
+    const vendor = material({
+      assignedActor: 'ANISHA',
+      subjectType: 'vendor',
+      partyType: 'VENDOR',
+    });
+    expect(await r.service.process(vendor)).toMatchObject({ actor: 'ANISHA' });
+    expect(r.agentCall).toHaveBeenCalledOnce();
   });
 
   it('adds QuickFurno-owned conversation context as explicitly non-authoritative input', async () => {
@@ -124,6 +163,7 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
     );
     const service = createQuickFurnoWhatsAppSpecialistRuntime({
       runtimeId: 'qfj.whatsapp.prod',
+      requireRiyaJourneyContext: true,
       jarvisRuntime: {
         processInboundForProposedReply: vi.fn(),
         processInboundForRiyaConversationEvolution: processRiya,
@@ -187,6 +227,10 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
       services: [{ ref: 'PAINTING', displayName: 'Painting' }],
       availability: [{ serviceRef: 'PAINTING', cityRefs: ['PUNE'] as readonly string[] }],
     };
+
+    expect(await service.process(material({ clientJourney: journey }))).toBeNull();
+    expect(await service.process(material({ coreAvailability: availability }))).toBeNull();
+    expect(processRiya).not.toHaveBeenCalled();
 
     const reply = await service.process(
       material({

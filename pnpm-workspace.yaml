@@ -10,6 +10,10 @@ overrides:
   fast-uri: 3.1.8
   js-yaml: 3.15.2
   source-map-js: 1.2.2
+  cross-spawn: 7.1.1
+  vite: 8.1.6
+  '@modelcontextprotocol/server': 2.3.0
+  ws: 8.23.0
 
 # ---------------------------------------------------------------------------
 # Project package-manager policy.

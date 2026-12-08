@@ -1,0 +1,1 @@
+{"kind":"local-processor-expectation","specialistProposal":null,"processorOutcome":"completed-no-reply","replyWriterCalls":0,"fallbackAuthority":"quickfurno-core","outboundAuthorization":false}
