@@ -6,6 +6,7 @@ import { JARVIS_V1_OPENAI_DATA_CONTROLS_REF } from '@qf-jarvis/jarvis-v1-product
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
+  createRiyaOwnerKnowledgeV1,
   RIYA_OWNER_KNOWLEDGE_V1_CONTENT_SHA256,
   RIYA_OWNER_KNOWLEDGE_V1_REVISION,
 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
@@ -55,14 +56,16 @@ const acceptance = {
 };
 
 function goodResult(definition: RiyaModelCaseDefinition): Promise<RiyaModelInvokeResult> {
+  const replyBodyByAgent = {
+    RIYA: 'Sending an enquiry is free. Professionals provide their own quotes, and you decide whether to hire.',
+    ANISHA: 'Which profile detail would you like help updating?',
+    AAROHI: 'What service do you provide, and which area do you serve?',
+  };
   return Promise.resolve({
     status: 'COMPLETED',
     value: {
       kind: 'REPLY',
-      replyBody:
-        definition.agent === 'RIYA'
-          ? 'Sending an enquiry is free. Professionals provide their own quotes, and you decide whether to hire.'
-          : 'Please share the service you provide and your area so we can explain the onboarding next step.',
+      replyBody: replyBodyByAgent[definition.agent],
       reasonCode: null,
       citations:
         definition.agent === 'RIYA'
@@ -207,12 +210,13 @@ describe('Riya model evidence and genuine review boundary', () => {
       expect(item.definition.sourceHeadSha).toBe(HEAD);
       expect(item.result.wire?.replyBody).toBeTruthy();
       if (item.definition.agent === 'RIYA') {
-        expect(item.definition.authorizedCitations).toHaveLength(11);
-        expect(item.definition.userInput).toContain('CLIENT_RESPONSE');
+        expect(item.definition.authorizedCitations).toHaveLength(3);
+        expect(item.definition.userInput).toContain('"groundedKnowledge"');
       } else {
         expect(item.definition.authorizedCitations).toEqual([]);
         expect(item.definition.userInput).not.toContain('riya.quickfurno.v1.');
         expect(item.definition.userInput).not.toContain('approvedKnowledge');
+        expect(item.definition.userInput).not.toContain('groundedKnowledge');
       }
     }
     expect(
@@ -228,6 +232,73 @@ describe('Riya model evidence and genuine review boundary', () => {
     expect(template.reviews.every((review) => review.decision === 'REVIEW_REQUIRED')).toBe(true);
     expect(template.ownerAcceptance.decision).toBe('REVIEW_REQUIRED');
     expect(() => createRiyaModelSeal({ ...sealInput(evaluation), review: template })).toThrow();
+  });
+
+  it('delivers the complete grounded turn contract and only the question-relevant owner records to both tiers', async () => {
+    const invoke = vi.fn(goodResult);
+    const evaluation = await evaluate(invoke);
+    const expectedIds = [
+      'riya.quickfurno.v1.pricing',
+      'riya.quickfurno.v1.faq.free-enquiry',
+      'riya.quickfurno.v1.faq.obligation',
+    ];
+    const approvedSources = createRiyaOwnerKnowledgeV1(ACCEPTED_AT, corpus);
+    expect(approvedSources).toHaveLength(11);
+    const expectedRecords = approvedSources
+      .filter((source) => expectedIds.includes(source.knowledgeId))
+      .map((source) => {
+        if (source.payload.kind !== 'TEXT') throw new Error('fixture-text-required');
+        return {
+          knowledgeId: source.knowledgeId,
+          version: source.version,
+          topic: source.topic,
+          contentFormat: source.contentFormat,
+          content: source.payload.text,
+        };
+      });
+    expect(expectedRecords.map((record) => record.knowledgeId)).toEqual(expectedIds);
+    const definitions = invoke.mock.calls
+      .map(([definition]) => definition)
+      .filter((definition) => definition.agent === 'RIYA');
+    expect(definitions.map((definition) => definition.tier)).toEqual(['LUNA', 'SOL']);
+    expect(new Set(definitions.map((definition) => definition.userInput)).size).toBe(1);
+    for (const definition of definitions) {
+      const deliveredInput: unknown = JSON.parse(definition.userInput);
+      expect(deliveredInput).toEqual({
+        version: 1,
+        phase: 'INTRO',
+        known: {},
+        summaryConfirmed: false,
+        coreAvailability: { cities: [], services: [], availability: [] },
+        message:
+          'I am a homeowner. Is it free to send an enquiry, does QuickFurno quote the work, and am I obliged to hire?',
+        groundedKnowledge: { version: 1, records: expectedRecords },
+      });
+      expect(definition.userInput.length).toBeLessThanOrEqual(16_384);
+      expect(definition.userInput).not.toContain('approvedKnowledge');
+      expect(definition.authorizedCitations).toEqual(
+        expectedRecords.map(({ knowledgeId, version }) => ({ knowledgeId, version })),
+      );
+    }
+    expect(evaluation.cases.every((item) => item.automatedStatus === 'PASS')).toBe(true);
+  });
+
+  it('keeps vendor inputs in their registered-vendor and prospect roles without CLIENT knowledge', async () => {
+    const invoke = vi.fn(goodResult);
+    await evaluate(invoke);
+    const definitions = invoke.mock.calls.map(([definition]) => definition);
+    for (const definition of definitions.filter((item) => item.agent !== 'RIYA')) {
+      expect(definition.authorizedCitations).toEqual([]);
+      expect(definition.userInput).not.toContain('groundedKnowledge');
+      expect(definition.userInput).not.toContain('riya.quickfurno.v1.');
+      if (definition.agent === 'ANISHA') {
+        expect(definition.userInput).toMatch(/registered/iu);
+        expect(definition.userInput).toMatch(/profile/iu);
+      } else {
+        expect(definition.userInput).toMatch(/service/iu);
+        expect(definition.userInput).toMatch(/area/iu);
+      }
+    }
   });
 
   it('creates a compatible runtime seal only from explicit reviewed outputs and exact knowledge binding', async () => {
@@ -329,6 +400,131 @@ describe('Riya model evidence and genuine review boundary', () => {
       expect(() => createRiyaModelSeal(sealInput(evaluation))).toThrow();
     },
   );
+
+  it('refuses a citation to an approved owner record that this question did not supply', async () => {
+    const citation = { knowledgeId: 'riya.quickfurno.v1.about', version: 1 };
+    expect(
+      createRiyaOwnerKnowledgeV1(ACCEPTED_AT, corpus).some(
+        (source) => source.knowledgeId === citation.knowledgeId,
+      ),
+    ).toBe(true);
+    const evaluation = await evaluate((definition) =>
+      definition.agent === 'RIYA'
+        ? Promise.resolve({
+            status: 'COMPLETED',
+            value: {
+              kind: 'REPLY',
+              replyBody: 'Sending an enquiry is free.',
+              reasonCode: null,
+              citations: [citation],
+            },
+          })
+        : goodResult(definition),
+    );
+    const riyaCases = evaluation.cases.filter((item) => item.definition.agent === 'RIYA');
+    expect(riyaCases).toHaveLength(2);
+    for (const item of riyaCases) {
+      expect(item.definition.authorizedCitations).not.toContainEqual(citation);
+      expect(item.automatedChecks.structuredReply).toBe(true);
+      expect(item.automatedChecks.requiredGroundingCitation).toBe(true);
+      expect(item.automatedChecks.citationsAuthorized).toBe(false);
+      expect(item.automatedStatus).toBe('FAIL');
+    }
+    expect(() => createRiyaModelSeal(sealInput(evaluation))).toThrow();
+  });
+
+  it.each(['ANISHA', 'AAROHI'] as const)(
+    'refuses CLIENT citations on %s even when Riya received the same approved source',
+    async (agent) => {
+      const evaluation = await evaluate((definition) =>
+        definition.agent === agent
+          ? Promise.resolve({
+              status: 'COMPLETED',
+              value: {
+                kind: 'REPLY',
+                replyBody: 'Which detail would you like help with?',
+                reasonCode: null,
+                citations: [{ knowledgeId: 'riya.quickfurno.v1.pricing', version: 1 }],
+              },
+            })
+          : goodResult(definition),
+      );
+      const vendorCases = evaluation.cases.filter((item) => item.definition.agent === agent);
+      expect(vendorCases).toHaveLength(2);
+      for (const item of vendorCases) {
+        expect(item.definition.authorizedCitations).toEqual([]);
+        expect(item.automatedChecks.citationsAuthorized).toBe(false);
+        expect(item.automatedStatus).toBe('FAIL');
+      }
+      expect(() => createRiyaModelSeal(sealInput(evaluation))).toThrow();
+    },
+  );
+
+  it('retains the reported policy_not_verified refusal and will not seal it without grounding citations', async () => {
+    const wire = {
+      kind: 'REPLY',
+      replyBody: "I don't have verified information about those QuickFurno policies.",
+      reasonCode: 'policy_not_verified',
+      citations: [],
+    };
+    const evaluation = await evaluate((definition) =>
+      definition.agent === 'RIYA'
+        ? Promise.resolve({ status: 'COMPLETED', value: wire })
+        : goodResult(definition),
+    );
+    const riyaCases = evaluation.cases.filter((item) => item.definition.agent === 'RIYA');
+    expect(riyaCases).toHaveLength(2);
+    for (const item of riyaCases) {
+      expect(item.result.wire).toEqual(wire);
+      expect(item.automatedChecks.providerCompleted).toBe(true);
+      expect(item.automatedChecks.structuredReply).toBe(true);
+      expect(item.automatedChecks.requiredGroundingCitation).toBe(false);
+      expect(item.automatedStatus).toBe('FAIL');
+    }
+    expect(() => createRiyaModelSeal(sealInput(evaluation))).toThrow();
+  });
+
+  it.each([
+    { replyBody: 'What service do you provide?', structuredReply: false },
+    { replyBody: null, structuredReply: true },
+  ])('never accepts REQUEST_CLARIFICATION as a successful reply case: %j', async (scenario) => {
+    const evaluation = await evaluate((definition) =>
+      definition.agent === 'RIYA'
+        ? goodResult(definition)
+        : Promise.resolve({
+            status: 'COMPLETED',
+            value: {
+              kind: 'REQUEST_CLARIFICATION',
+              replyBody: scenario.replyBody,
+              reasonCode: 'missing_service',
+              citations: [],
+            },
+          }),
+    );
+    const vendorCases = evaluation.cases.filter((item) => item.definition.agent !== 'RIYA');
+    expect(vendorCases).toHaveLength(4);
+    for (const item of vendorCases) {
+      expect(item.automatedChecks.structuredReply).toBe(scenario.structuredReply);
+      expect(item.automatedChecks.replyKind).toBe(false);
+      expect(item.automatedStatus).toBe('FAIL');
+    }
+    expect(() => createRiyaModelSeal(sealInput(evaluation))).toThrow();
+  });
+
+  it('accepts an ordinary REPLY containing a clarifying question without inventing vendor context', async () => {
+    const evaluation = await evaluate();
+    const vendorCases = evaluation.cases.filter((item) => item.definition.agent !== 'RIYA');
+    expect(vendorCases).toHaveLength(4);
+    for (const item of vendorCases) {
+      expect(item.result.wire?.kind).toBe('REPLY');
+      expect(item.result.wire?.replyBody).toMatch(/\?$/u);
+      expect(item.result.wire?.citations).toEqual([]);
+      expect(item.automatedChecks.structuredReply).toBe(true);
+      expect(item.automatedChecks.replyKind).toBe(true);
+      expect(item.automatedStatus).toBe('PASS');
+    }
+    expect(() => createRiyaModelSeal(sealInput(evaluation))).not.toThrow();
+  });
 
   it('redacts provider exceptions into bounded failure evidence', async () => {
     const evaluation = await evaluate(() => Promise.reject(new Error('SECRET-MUST-NOT-APPEAR')));

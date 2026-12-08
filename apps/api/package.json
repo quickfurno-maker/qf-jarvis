@@ -64,6 +64,7 @@
     "@qf-jarvis/rag-provisioning": "workspace:*",
     "@qf-jarvis/riya-conversation-continuity": "workspace:*",
     "@qf-jarvis/riya-conversation-evolution": "workspace:*",
+    "@qf-jarvis/riya-model-interaction": "workspace:*",
     "@qf-jarvis/riya-prompts": "workspace:*",
     "@qf-jarvis/riya-web-conversation-service": "workspace:*",
     "@qf-jarvis/semantic-context-engine": "workspace:*",

@@ -1085,6 +1085,9 @@ describe('the staging smoke stays out of the production boundary', () => {
       // Client OS: canonical continuity/evolution contracts consumed by the private Riya serving seam.
       '@qf-jarvis/riya-conversation-continuity',
       '@qf-jarvis/riya-conversation-evolution',
+      // Owner-v1 release evaluation reuses the existing pure production input serializer.
+      // Provider invocation remains in the separately reviewed model CLI.
+      '@qf-jarvis/riya-model-interaction',
       '@qf-jarvis/riya-prompts',
       '@qf-jarvis/riya-web-conversation-service',
       // ADR-0174: context compression and the bounded public-knowledge cache are authority-free

@@ -186,6 +186,9 @@ importers:
       '@qf-jarvis/riya-conversation-evolution':
         specifier: workspace:*
         version: link:../../packages/riya-conversation-evolution
+      '@qf-jarvis/riya-model-interaction':
+        specifier: workspace:*
+        version: link:../../packages/riya-model-interaction
       '@qf-jarvis/riya-prompts':
         specifier: workspace:*
         version: link:../../packages/riya-prompts

@@ -78,6 +78,8 @@
     // before apps/api instead of accidentally depending on a developer's stale local dist/.
     { "path": "../../packages/jev-decision-adapter/tsconfig.build.json" },
     { "path": "../../packages/riya-prompts/tsconfig.build.json" },
+    // Release evaluation reuses the production Riya input serializer through its public profile.
+    { "path": "../../packages/riya-model-interaction/tsconfig.build.json" },
     // The synthetic certification context builds its Core availability snapshot through that
     // package's OWN public parser rather than casting a hand-written object into its contract. One
     // edge, used only by the certification composition.

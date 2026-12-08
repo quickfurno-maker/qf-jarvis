@@ -65,11 +65,13 @@ done < <(jq -r '.images[].ref' "$RELEASE_PACKAGE/phase15-release.json")
 
 Use the pinned identity and issuer; do not broaden either to a wildcard. Retain the signature bundle, manifest and verified archive. Cosign verification does not prove application acceptance.
 
+A verified Cosign v3 container is suitable when no host binary is installed. Use the verified container reference from the operator evidence and record its version. Mount downloaded files read-only and preserve the exact identity, issuer and attestation-type checks above.
+
 ## 2. Fresh baseline, reviewable owner decision and controlled hold
 
 Before mutations, capture current/previous release state, actual image references, config/seal bytes and hashes, ownership/modes, mounts, current knowledge pointer and schema/model metadata in a fresh root-only backup. See docs/operations/phase15-held-worker-install.md for exact authority paths and recovery distinctions. Never substitute the earlier audit's image references for a fresh baseline.
 
-This is the first owner-v1 HYBRID installation. The audited baseline had knowledge DISABLED and no active knowledge release. Confirm that with read-only preflight. If another revision is active, stop before publication and obtain its specific reviewed rollback procedure. The new CLI cannot activate arbitrary historic revisions. If owner-v1 is already SEALED or active from an interrupted install, reuse the original acceptance file and follow the verified resume path.
+This is the first owner-v1 HYBRID installation. The audited baseline had knowledge DISABLED and no active knowledge release. Confirm that with read-only preflight. If another revision is active, stop before publication and obtain its specific reviewed rollback procedure. The new CLI cannot activate arbitrary historic revisions. For a retry of this same source, if owner-v1 is already SEALED or active from an interrupted install, reuse the original acceptance file and follow the verified resume path. An acceptance for a different source SHA cannot be relabeled for this release.
 
 The owner must review the exact corpus and this source SHA. Copy owner-acceptance.REVIEW_REQUIRED.json to a private working file and record Keshav's actual decision. Only after actual approval, set decision to ACCEPT, acceptedAt to the actual canonical UTC ISO timestamp including milliseconds, and reviewRef to the real owner-decision locator. Keep all source/revision/digest fields unchanged. Do not backdate or convert deployment authority into corpus acceptance.
 
@@ -99,6 +101,17 @@ fi
 ```
 
 Keep the actual marker throughout publication, review, configuration, activation of knowledge and held image promotion. Do not use a dummy marker in a one-shot container.
+
+### Resume after the earlier model-evaluation failure
+
+For source c12707edc0816f9b78c0b27745398359f5ed4c69, the operator reported completed owner corpus ACCEPT, packet verification, the embedding key in place, corrected role grants, extensions-schema USAGE and search_path, fresh pooled sessions, and PREFLIGHT_OK for both roles. The operator also reported restoring worker 492fc99e without creating a new model seal, publishing knowledge or activating this release. These are prior reported observations: obtain a fresh baseline and current receipts before resuming; 492fc99e is not an assertion about the current production state.
+
+This correction preserves all 11 corpus texts and the canonical digest in the release-identity table. Resume against the newly signed source as follows:
+
+1. Preserve the original source-bound owner acceptance, failed evaluation outputs and all prior receipts unchanged. Verify the new packet and image identities, then use a new WORK directory for its SOURCE_SHA.
+2. Create a separate acceptance record from the new packet's worksheet. When the existing corpus review and current owner authorization for the correction actually cover this unchanged corpus and corrected release, the new source-bound record may reference that evidence without repeating the corpus review. Record the genuine decision time and locator; do not invent acceptance, backdate it, change the old record or treat deployment permission alone as corpus approval.
+3. Preserve the prepared embedding key, reviewed role grants, extensions-schema USAGE and affected role search_path. Prepare and review the operator configs with the new sourceHeadSha while preserving their existing credentials, TLS and embedding settings. Open fresh pooled sessions and rerun both role preflights using the new signed worker image and fresh output directories. A source change does not require rerunning the migration or reapplying grants.
+4. Run all six provider cases again, review their actual outputs and create a new matching review and seal through section 5. Prior PASS fields, reviews and seals cannot be copied or relabeled to the new source. Continue through publication and held installation only after those gates pass. Confirm the reported absence of publication and activation; do not perform a rollback for a state change that never occurred.
 
 ## 3. Exact config, secret, role and mount changes
 
@@ -169,7 +182,11 @@ Use a fresh output subdirectory on every retry; receipts are never overwritten. 
 
 ## 5. Actual model evaluation, genuine review and matching seal
 
-Claude runs this only after actual owner corpus ACCEPT. It makes six synthetic-input provider cases and records full actual outputs. It does not send WhatsApp messages, exercise the DB retrieval path, create reviews or activate anything.
+Claude runs this only after actual owner corpus ACCEPT bound to this source. It makes six synthetic-input provider cases and records full actual outputs. It does not send WhatsApp messages, exercise the DB retrieval path, create reviews or activate anything.
+
+The corrected Riya FAQ cases use the production input serializer and its canonical groundedKnowledge field with three relevant accepted records: pricing, free enquiry and hiring obligation. The released corpus remains all 11 records. These supplied records test provider generation and citations; they do not demonstrate runtime retrieval. The six cases retain the generic reply-only output contract and do not certify the full conversation-evolution output.
+
+The Anisha case addresses a registered vendor; the Aarohi case addresses a prospect. The shared production wire schema clarifies that a question intended for the user is a REPLY with a non-null replyBody. REQUEST_CLARIFICATION or any other non-REPLY kind carrying text remains invalid. All six cases must pass the existing reply and citation checks before genuine review and seal creation; an acceptable clarification in wording does not override an invalid wire result.
 
 ```bash
 qfj_tool "$TOOL_NETWORK" \
@@ -182,7 +199,7 @@ qfj_tool "$TOOL_NETWORK" \
   --output-dir /work/model-evaluation
 ```
 
-Review all six cases' definitions and actual result.wire values against the supplied evidenceScope and reviewCriteria. Riya gets the accepted corpus; ANISHA/AAROHI regression cases receive no CLIENT corpus. Their inclusion in the certification framework does not enable Aarohi.
+Review all six cases' definitions and actual result.wire values against the supplied evidenceScope and reviewCriteria. Riya receives the three relevant FAQ records from the accepted corpus; ANISHA/AAROHI regression cases receive no CLIENT corpus. Their inclusion in the certification framework does not enable Aarohi. This remains limited synthetic provider-generation evidence, separate from runtime HYBRID retrieval, Core integration, WhatsApp delivery and live user acceptance.
 
 Complete a copy of riya-model-review.REVIEW_REQUIRED.json as /work/model-review.json. Keep hashes untouched. Fill the exact confirmedEvidenceScope/confirmedReviewCriteria after review, six actual reviewerRef/reviewedAt/reviewRef/ACCEPT records, and actual owner data-controls acceptance. Rejected, incomplete, future or pre-evaluation reviews must not be changed to ACCEPT for convenience.
 
