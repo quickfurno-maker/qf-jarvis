@@ -1,4 +1,9 @@
-import { randomUUID } from 'node:crypto';
+import { createPrivateKey, createPublicKey, randomUUID } from 'node:crypto';
+import { createVendorSupportCore } from './vendor-support-core.js';
+import {
+  createVendorSupportProcessor,
+  type SupportNoReplyDiagnostic,
+} from './vendor-support-processor.js';
 
 import { createRuntimePolicy } from '@qf-jarvis/agent-runtime';
 import {
@@ -93,6 +98,7 @@ import { createQuickFurnoWorkerKillSwitch } from './production-kill-switch.js';
 import {
   quickFurnoWorkerAgniCaseHttpPost,
   quickFurnoWorkerHttpPost,
+  vendorSupportWorkerPost,
 } from './production-network.js';
 import { createAdaptiveQuickFurnoWhatsAppSpecialistRuntime } from './adaptive-specialist-runtime.js';
 import { createQuickFurnoWhatsAppAuthorityStatePort } from './authority-state-port.js';
@@ -291,6 +297,10 @@ function adaptiveTextSignals(text: string) {
 }
 
 export interface QuickFurnoWhatsAppProductionWorkerHooks {
+  readonly onVendorSupportNoReply?: (
+    diagnostic: SupportNoReplyDiagnostic,
+    queueOutcome: 'COMPLETED' | 'FAILED',
+  ) => void;
   readonly onCompletedNoReply?: (
     observation: QuickFurnoWhatsAppCompletedNoReplyObservation,
   ) => void;
@@ -951,7 +961,44 @@ export async function createQuickFurnoWhatsAppProductionWorker(
           })()
         : await createFileDurableTurnSpool(config.turnStore.directory);
     await spool.recoverStale(config.staleProcessingMs, Date.now());
+    const vendorSupportProcessor =
+      config.vendorSupport === undefined
+        ? undefined
+        : createVendorSupportProcessor({
+            core: createVendorSupportCore({
+              baseUrl: config.quickfurno.baseUrl,
+              requestKey: {
+                keyId: config.quickfurno.keyId,
+                key: createPrivateKey(config.quickfurno.privateKeyPem),
+              },
+              responseKeys: config.vendorSupport.coreResponseKeys.map((k) => ({
+                keyId: k.keyId,
+                key: createPublicKey(k.publicKeyPem),
+              })),
+              post: vendorSupportWorkerPost,
+              clock: Date.now,
+              timeoutMs: Math.min(2500, config.quickfurno.timeoutMs),
+            }),
+            clock: Date.now,
+          });
     const processor = createQuickFurnoWhatsAppTurnProcessor({
+      ...(vendorSupportProcessor === undefined ? {} : { vendorSupportProcessor }),
+      onVendorSupportNoReply(event, queueOutcome) {
+        try {
+          emitStructuredLog('INFO', 'vendor.support.terminal_no_reply', {
+            'worker.actor': event.actor,
+            'worker.reason_code': event.reasonCode,
+            'worker.channel': event.channel,
+          });
+        } catch {
+          /* independent log below */
+        }
+        try {
+          hooks.onVendorSupportNoReply?.(event, queueOutcome);
+        } catch {
+          /* non-authoritative */
+        }
+      },
       queue: spool,
       materialReader: createQuickFurnoWhatsAppMaterialReader(httpConfig),
       conversationContextReader: createQuickFurnoWhatsAppConversationContextReader(httpConfig),

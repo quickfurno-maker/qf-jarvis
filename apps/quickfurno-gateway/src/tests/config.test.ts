@@ -65,11 +65,23 @@ describe('Phase 13 gateway deployment config', () => {
     ['wrong schema', { schemaVersion: 2 }],
     ['wrong environment', { environment: 'unknown' }],
     ['wrong service identity', { serviceId: 'qf-jarvis.other' }],
+    ['invalid support switch', { vendorSupportEnabled: 'true' }],
+    ['unknown config field', { vendorSupportUnknown: true }],
   ])('fails closed on %s', (_label, over) => {
     const dir = root();
     const path = join(dir, 'gateway.json');
     writeFileSync(path, JSON.stringify(config(over)));
     expect(() => loadGatewayConfig(path)).toThrow('gateway_config_invalid');
+  });
+
+  it('requires an explicit boolean support switch and otherwise leaves it absent', () => {
+    const path = join(root(), 'gateway.json');
+    writeFileSync(path, JSON.stringify(config()));
+    expect(loadGatewayConfig(path).vendorSupportEnabled).toBeUndefined();
+    writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: false })));
+    expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
+    writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: true })));
+    expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(true);
   });
 
   it('accepts new-key-only after the overlap window', () => {

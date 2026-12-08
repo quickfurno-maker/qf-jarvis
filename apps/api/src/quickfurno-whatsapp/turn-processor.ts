@@ -6,6 +6,11 @@ import {
   type AgentFlowTraceStatus,
 } from '@qf-jarvis/agent-flow-trace-contract';
 
+import type { SupportAdmission } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import type {
+  createVendorSupportProcessor,
+  SupportNoReplyDiagnostic,
+} from './vendor-support-processor.js';
 import type { QuickFurnoWhatsAppWorkerMaterial } from './contracts.js';
 import type {
   QuickFurnoClientMatchRequestWriter,
@@ -36,6 +41,7 @@ export interface QuickFurnoWhatsAppTurnReference {
   readonly subjectType: 'unknown' | 'prospect' | 'client' | 'vendor';
   readonly turnPurpose?: 'lead_qualification';
   readonly qualificationRequestId?: string;
+  readonly vendorSupport?: SupportAdmission;
 }
 
 export interface QuickFurnoWhatsAppTurnClaimSelection {
@@ -69,6 +75,11 @@ export interface QuickFurnoWhatsAppTurnProcessor {
 
 export interface QuickFurnoWhatsAppTurnProcessorConfig {
   readonly queue: QuickFurnoWhatsAppTurnQueue;
+  readonly vendorSupportProcessor?: ReturnType<typeof createVendorSupportProcessor>;
+  readonly onVendorSupportNoReply?: (
+    diagnostic: SupportNoReplyDiagnostic,
+    queueOutcome: 'COMPLETED' | 'FAILED',
+  ) => void;
   readonly materialReader: QuickFurnoWhatsAppMaterialReader;
   readonly conversationContextReader?: QuickFurnoWhatsAppConversationContextReader;
   readonly specialistRuntime: QuickFurnoWhatsAppSpecialistRuntime;
@@ -598,6 +609,59 @@ export function createQuickFurnoWhatsAppTurnProcessor(
   const processClaimed = async (
     ref: QuickFurnoWhatsAppTurnReference,
   ): Promise<QuickFurnoWhatsAppProcessorOutcome> => {
+    if (ref.vendorSupport !== undefined) {
+      const channel = ref.vendorSupport.channel;
+      const observe = (
+        reasonCode: SupportNoReplyDiagnostic['reasonCode'],
+        queueOutcome: 'COMPLETED' | 'FAILED',
+      ) => {
+        try {
+          config.onVendorSupportNoReply?.({ actor: 'ANISHA', channel, reasonCode }, queueOutcome);
+        } catch {
+          /* diagnostics are non-authoritative */
+        }
+      };
+      if (
+        config.vendorSupportProcessor === undefined ||
+        ref.assignedActor !== 'ANISHA' ||
+        ref.subjectType !== 'vendor'
+      ) {
+        await config.queue.fail(ref.inboundMessageId);
+        observe('CHANNEL_DISABLED', 'FAILED');
+        return 'failed-indeterminate';
+      }
+      let noReply: SupportNoReplyDiagnostic | undefined;
+      const outcome = await config.vendorSupportProcessor.process(
+        {
+          binding: {
+            tenantId: 'quickfurno',
+            actor: 'ANISHA',
+            vendorId: ref.vendorSupport.vendorId,
+            conversationId: ref.conversationId,
+            inboundMessageId: ref.inboundMessageId,
+            channel: ref.vendorSupport.channel,
+            expectedRevision: ref.conversationRevision,
+          },
+          deadlineAt: ref.vendorSupport.deadlineAt,
+        },
+        (diagnostic) => {
+          noReply = diagnostic;
+        },
+      );
+      if (outcome === 'retryable' && Date.now() < Date.parse(ref.vendorSupport.deadlineAt)) {
+        await config.queue.release(ref.inboundMessageId);
+        return 'released-pre-agent';
+      }
+      if (outcome === 'failed-indeterminate' || outcome === 'retryable') {
+        await config.queue.fail(ref.inboundMessageId);
+        observe(outcome === 'retryable' ? 'DEADLINE_EXCEEDED' : 'EXECUTION_UNRESOLVED', 'FAILED');
+        return 'failed-indeterminate';
+      }
+      await config.queue.complete(ref.inboundMessageId);
+      if (outcome === 'completed-no-reply')
+        observe(noReply?.reasonCode ?? 'INVALID_RESPONSE', 'COMPLETED');
+      return outcome;
+    }
     const parent = extractRemoteContext({
       ...(ref.traceparent === undefined ? {} : { traceparent: ref.traceparent }),
       ...(ref.tracestate === undefined ? {} : { tracestate: ref.tracestate }),

@@ -528,6 +528,8 @@ describe('(12, 13) the repository invariants this slice must not move', () => {
 
       '0020_scale_phase14_trace_context.sql':
         'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
+      '0021_vendor_support_turn_binding.sql':
+        '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
     };
     const dir = join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
@@ -543,7 +545,7 @@ describe('(12, 13) the repository invariants this slice must not move', () => {
       ).toBe(hash);
     }
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition.
-    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 20)).toBe(false);
+    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 21)).toBe(false);
   });
 
   it('no memory, transcript or session store was introduced', () => {

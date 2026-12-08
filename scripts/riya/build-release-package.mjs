@@ -14,6 +14,11 @@ const SOURCE_FILES = [
   'docs/operations/riya-owner-knowledge-v1.json',
   'packages/postgres-knowledge-index/src/migrations/0001_hybrid_knowledge_index.sql',
   'docs/operations/phase15-held-worker-install.md',
+  'docs/operations/anisha-vendor-support-install.md',
+  'docs/contracts/vendor-support-v1/README.md',
+  'docs/contracts/vendor-support-v1/signed-fixtures.json',
+  'apps/quickfurno-gateway/src/vendor-support-contract.ts',
+  'packages/event-backbone/src/persistence/migrations/0021_vendor_support_turn_binding.sql',
 ];
 export const CONTROLLER_CLOSURE = [
   'deploy/phase15',
@@ -229,6 +234,10 @@ export function buildReleasePackage({
       '---',
       '',
       readFileSync(join(sourceDir, SOURCE_FILES[0]), 'utf8'),
+      '',
+      '---',
+      '',
+      readFileSync(join(sourceDir, 'docs/operations/anisha-vendor-support-install.md'), 'utf8'),
     ].join('\n'),
   );
   const files = [...written]

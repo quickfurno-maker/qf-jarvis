@@ -22,6 +22,7 @@ import { QFJ_SCALE_DEFAULTS, QfjIsolationFailure, QfjIsolationGate } from './iso
 
 export interface QfjScaleHttpResponse {
   readonly status: number;
+  readonly headers?: Readonly<Record<string, string>>;
   text(): Promise<string>;
 }
 
@@ -125,10 +126,27 @@ export function boundedNodeHttpPost(
 
         response.on('end', () => {
           if (failed) return;
-          const body = Buffer.concat(chunks).toString('utf8');
+          const bytes = Buffer.concat(chunks);
+          const body = bytes.toString('utf8');
+          if (!Buffer.from(body, 'utf8').equals(bytes)) {
+            reject(new QfjIsolationFailure('QFJ_INVALID_RESPONSE', false));
+            return;
+          }
+          const headers = new Map<string, string>();
+          const duplicates = new Set<string>();
+          for (let i = 0; i < response.rawHeaders.length; i += 2) {
+            const name = response.rawHeaders[i]?.toLowerCase();
+            const value = response.rawHeaders[i + 1];
+            if (name === undefined || value === undefined || duplicates.has(name)) continue;
+            if (headers.has(name)) {
+              headers.delete(name);
+              duplicates.add(name);
+            } else headers.set(name, value);
+          }
           resolve(
             Object.freeze({
               status: response.statusCode ?? 503,
+              headers: Object.freeze(Object.fromEntries(headers)),
               text(): Promise<string> {
                 return Promise.resolve(body);
               },

@@ -1,5 +1,6 @@
 import { createHash, verify } from 'node:crypto';
 import type { VerificationKey } from './protocol.js';
+import type { SupportAdmission } from './vendor-support-contract.js';
 
 export const WHATSAPP_TURN_PATH = '/internal/v1/quickfurno/whatsapp-turn' as const;
 export const WHATSAPP_TURN_METHOD = 'POST' as const;
@@ -30,6 +31,8 @@ export interface WhatsAppTurnV1 {
   readonly turnPurpose?: 'conversation' | 'lead_qualification';
   readonly qualificationRequestId?: string;
   readonly normalizedText?: string;
+  // Trusted internal admission only; the legacy wire parser rejects this field.
+  readonly vendorSupport?: SupportAdmission;
 }
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);

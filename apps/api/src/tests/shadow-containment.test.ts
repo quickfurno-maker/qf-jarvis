@@ -347,6 +347,8 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/quickfurno-whatsapp/no-reply-diagnostics.ts',
     'src/tests/quickfurno-whatsapp-no-reply-diagnostics.test.ts',
     'src/tests/quickfurno-whatsapp-riya-hybrid-runtime.test.ts',
+    // Vendor-support proposal tests: naming the two channels grants no sending or tool capability.
+    'src/tests/vendor-support-processor.test.ts',
 
     // AN-A2 source and contract tests: exactly these named files may
     // *reference* the canonical WhatsApp turn-material TYPE. No outbound

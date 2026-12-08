@@ -130,6 +130,47 @@ function runtime(): DatabasePool {
 }
 
 describe('Postgres durable turn spool', () => {
+  it('persists support vendor and channel binding and serializes cross-channel turns', async () => {
+    const spool = createPostgresDurableTurnSpool(runtime());
+    const a = turn({
+      requestId: randomUUID(),
+      inboundMessageId: randomUUID(),
+      conversationId: randomUUID(),
+      assignedActor: 'ANISHA',
+      subjectType: 'vendor',
+      vendorSupport: {
+        vendorId: randomUUID(),
+        channel: 'VENDOR_DASHBOARD',
+        deadlineAt: '2026-09-18T12:00:20.000Z',
+      },
+    });
+    if (a.vendorSupport === undefined) throw new Error('missing support fixture');
+    expect((await spool.accept(a, '2026-09-18T12:00:01.000Z')).outcome).toBe('accepted');
+    expect((await spool.accept(a, '2026-09-18T12:00:02.000Z')).outcome).toBe('replay');
+    expect(
+      (
+        await spool.accept(
+          { ...a, vendorSupport: { ...a.vendorSupport, channel: 'WHATSAPP' } },
+          '2026-09-18T12:00:02.000Z',
+        )
+      ).outcome,
+    ).toBe('conflict');
+    const b = {
+      ...a,
+      requestId: randomUUID(),
+      inboundMessageId: randomUUID(),
+      conversationRevision: 5,
+      vendorSupport: { ...a.vendorSupport, channel: 'WHATSAPP' as const },
+    };
+    expect((await spool.accept(b, '2026-09-18T12:00:03.000Z')).outcome).toBe('accepted');
+    const first = await spool.claimNext();
+    expect(first?.vendorSupport).toEqual(a.vendorSupport);
+    expect(await spool.claimNext()).toBeNull();
+    await spool.complete(a.inboundMessageId);
+    expect((await spool.claimNext())?.vendorSupport).toEqual(b.vendorSupport);
+    await spool.complete(b.inboundMessageId);
+  });
+
   it('stores only opaque routing identity and converges replay/duplicate/conflict', async () => {
     const spool = createPostgresDurableTurnSpool(runtime());
     const accepted = await spool.accept(turn(), '2026-09-18T12:00:01.000Z');

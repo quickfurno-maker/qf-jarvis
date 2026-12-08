@@ -1,6 +1,7 @@
 import { chmod, open, mkdir, readFile, readdir, rename, stat } from 'node:fs/promises';
 import { isAbsolute, join } from 'node:path';
 import type { WhatsAppTurnV1 } from './whatsapp-turn-protocol.js';
+import { supportAdmissionSchema, type SupportAdmission } from './vendor-support-contract.js';
 
 export interface DurableTraceContextV1 {
   readonly traceparent: string;
@@ -21,6 +22,7 @@ export interface DurableTurnRecordV1 {
   readonly turnPurpose?: 'lead_qualification';
   readonly qualificationRequestId?: string;
   readonly acceptedAt: string;
+  readonly vendorSupport?: SupportAdmission;
 }
 
 export type TurnAcceptResult =
@@ -108,6 +110,7 @@ function stableRecord(
         }
       : {}),
     acceptedAt,
+    ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
   });
 }
 
@@ -120,7 +123,10 @@ function sameIdentity(a: DurableTurnRecordV1, b: DurableTurnRecordV1): boolean {
     a.assignedActor === b.assignedActor &&
     a.subjectType === b.subjectType &&
     a.turnPurpose === b.turnPurpose &&
-    a.qualificationRequestId === b.qualificationRequestId
+    a.qualificationRequestId === b.qualificationRequestId &&
+    a.vendorSupport?.vendorId === b.vendorSupport?.vendorId &&
+    a.vendorSupport?.channel === b.vendorSupport?.channel &&
+    a.vendorSupport?.deadlineAt === b.vendorSupport?.deadlineAt
   );
 }
 
@@ -144,6 +150,7 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
     'tracestate',
     'turnPurpose',
     'qualificationRequestId',
+    'vendorSupport',
   ]);
   const actualKeys = Object.keys(r);
   if (
@@ -164,6 +171,10 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
   const turnPurpose = r['turnPurpose'];
   const qualificationRequestId = r['qualificationRequestId'];
   const acceptedAt = r['acceptedAt'];
+  const support =
+    r['vendorSupport'] === undefined
+      ? undefined
+      : supportAdmissionSchema.safeParse(r['vendorSupport']);
   if (
     version !== 1 ||
     (requestId !== undefined && (typeof requestId !== 'string' || !UUID.test(requestId))) ||
@@ -204,6 +215,14 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
   )
     return null;
   if (turnPurpose === undefined && qualificationRequestId !== undefined) return null;
+  if (
+    support !== undefined &&
+    (!support.success ||
+      assignedActor !== 'ANISHA' ||
+      subjectType !== 'vendor' ||
+      turnPurpose !== undefined)
+  )
+    return null;
   return Object.freeze({
     version: 1,
     ...(requestId === undefined ? {} : { requestId }),
@@ -222,6 +241,7 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
         }
       : {}),
     acceptedAt,
+    ...(support?.success === true ? { vendorSupport: support.data } : {}),
   });
 }
 async function readRecord(path: string): Promise<DurableTurnRecordV1 | null> {

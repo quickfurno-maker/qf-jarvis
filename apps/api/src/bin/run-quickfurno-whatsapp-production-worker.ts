@@ -40,10 +40,24 @@ async function main(): Promise<void> {
       serviceInstanceId: config.runtimeId,
       environment: config.environment,
       imageSha: config.revision,
-      migrationHead: PHASE14_MIGRATION_HEAD,
+      migrationHead:
+        config.vendorSupport === undefined
+          ? PHASE14_MIGRATION_HEAD
+          : '0021_vendor_support_turn_binding',
       configSchemaVersion: String(config.schemaVersion),
     });
     worker = await createQuickFurnoWhatsAppProductionWorker(config, {
+      onVendorSupportNoReply(observation, queueOutcome): void {
+        process.stdout.write(
+          JSON.stringify({
+            event: 'qfj.vendor_support.terminal_no_reply',
+            actor: observation.actor,
+            channel: observation.channel,
+            reasonCode: observation.reasonCode,
+            queueOutcome,
+          }) + '\n',
+        );
+      },
       onCompletedNoReply(observation): void {
         process.stdout.write(
           JSON.stringify({

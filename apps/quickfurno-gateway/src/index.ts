@@ -61,6 +61,9 @@ if (turnStoreMode === 'POSTGRES') {
 }
 
 const config = loadGatewayConfig(configPath);
+if (config.vendorSupportEnabled === true && turnStoreMode !== 'POSTGRES') {
+  throw new Error('vendor_support_postgres_required');
+}
 if (process.env['NODE_ENV'] === 'production' && config.environment !== 'production') {
   throw new Error('gateway_environment_mismatch');
 }

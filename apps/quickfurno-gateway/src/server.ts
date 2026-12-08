@@ -31,6 +31,8 @@ import {
 } from './protocol.js';
 import { BoundedReplayCache, type ReplayGuard } from './replay-cache.js';
 import type { DurableTurnSpool } from './durable-turn-spool.js';
+import { VENDOR_SUPPORT_PATHS } from './vendor-support-contract.js';
+import { admitVendorSupportTurn } from './vendor-support-admission.js';
 import {
   WHATSAPP_TURN_METHOD,
   WHATSAPP_TURN_PATH,
@@ -202,6 +204,41 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
 
           if (request.method === 'GET' && url.pathname === '/healthz') {
             writeJson(response, 200, { status: 'ok', service: 'qf-jarvis-gateway', version: 1 });
+            return;
+          }
+
+          if (request.method === 'POST' && url.pathname === VENDOR_SUPPORT_PATHS.turns) {
+            if (!contentTypeAllowed(request)) {
+              writeJson(response, 415, { error: 'invalid_request' });
+              return;
+            }
+            const raw = await readBoundedBody(request);
+            if (raw === null) {
+              writeJson(response, 413, { error: 'invalid_request' });
+              return;
+            }
+            const rawText = Buffer.from(raw).toString('utf8');
+            if (!Buffer.from(rawText, 'utf8').equals(Buffer.from(raw))) {
+              writeJson(response, 400, { error: 'invalid_request' });
+              return;
+            }
+            const admitted = await admitVendorSupportTurn({
+              raw: rawText,
+              headers: {
+                'x-qfj-key-id': singleHeader(request, 'x-qfj-key-id') ?? '',
+                'x-qfj-signature': singleHeader(request, 'x-qfj-signature') ?? '',
+              },
+              config: dependencies.config,
+              ...(dependencies.turnSpool === undefined ? {} : { spool: dependencies.turnSpool }),
+              now: now(),
+            });
+            response.writeHead(admitted.status, {
+              'content-type': JSON_TYPE,
+              'cache-control': 'no-store',
+              'content-length': Buffer.byteLength(admitted.raw, 'utf8'),
+              ...admitted.headers,
+            });
+            response.end(admitted.raw);
             return;
           }
 
