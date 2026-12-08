@@ -14,10 +14,12 @@ import {
   createDatabasePool,
   type DatabasePool,
 } from '@qf-jarvis/event-backbone';
+import { createHybridKnowledgeSearchRequest } from '@qf-jarvis/knowledge-index';
 import { createDeterministicTestEmbeddingPort } from '@qf-jarvis/knowledge-index/testing';
 import {
   applyKnowledgeIndexMigration,
   assertPostgresKnowledgeReleaseReady,
+  createPostgresHybridCandidateStore,
 } from '@qf-jarvis/postgres-knowledge-index';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -204,6 +206,31 @@ describe('Riya knowledge publication on real PostgreSQL and real restricted role
         RIYA_KNOWLEDGE_EMBEDDING_MODEL,
       ),
     ).resolves.toBeUndefined();
+    const queryText = 'free enquiry';
+    const [queryVector] = await createDeterministicTestEmbeddingPort('HOSTED').embed([queryText]);
+    if (queryVector === undefined) throw new Error('test-query-vector-missing');
+    const candidates = await createPostgresHybridCandidateStore(
+      runtime,
+      RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+    ).search(
+      createHybridKnowledgeSearchRequest({
+        requestId: 'riya.owner-v1.integration',
+        tenantId: 'quickfurno',
+        agentScope: 'CLIENT',
+        purpose: 'CLIENT_RESPONSE',
+        dataClass: 'HOSTED_ALLOWED',
+        asOf: fixture.now,
+        queryText,
+        topicFilters: ['riya.quickfurno.faq.free-enquiry'],
+        candidatePool: 64,
+        maxResults: 4,
+        maxContentChars: 4096,
+      }),
+      queryVector,
+      RIYA_KNOWLEDGE_EMBEDDING_MODEL,
+    );
+    expect(candidates.lexical).toHaveLength(1);
+    expect(candidates.vector).toHaveLength(1);
     expect(
       await runRiyaKnowledgeCommand({ ...request, command: 'verify' }, readerPorts),
     ).toMatchObject({
@@ -221,6 +248,31 @@ describe('Riya knowledge publication on real PostgreSQL and real restricted role
     });
     expect(writerPorts.createEmbedding).toHaveBeenCalledTimes(beforeRepeat);
     expect(writerPorts.embed).toHaveBeenCalledOnce();
+  }, 60_000);
+
+  it('refuses hidden vector type/operator resolution for both actual roles and recovers after the session setting is restored', async () => {
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const request = {
+      command: 'preflight' as const,
+      sourceHeadSha: fixture.acceptance.sourceHeadSha,
+      schemaChecksum,
+    };
+    for (const pool of [runtime, ingestor]) {
+      const checkedPorts = ports(pool);
+      // Test-only session setting on a guarded disposable database, never a role/global change.
+      await pool.query('SET search_path TO pg_catalog');
+      try {
+        await expect(runRiyaKnowledgeCommand(request, checkedPorts)).rejects.toThrow(
+          'knowledge-vector-resolution-refused',
+        );
+        expect(checkedPorts.createEmbedding).not.toHaveBeenCalled();
+      } finally {
+        await pool.query('RESET search_path');
+      }
+      expect(await runRiyaKnowledgeCommand(request, checkedPorts)).toMatchObject({
+        result: 'PREFLIGHT_OK',
+      });
+    }
   }, 60_000);
 
   it('refuses real runtime writes, privileged sessions, wrong checksum and missing ingestor grant before embeddings', async () => {

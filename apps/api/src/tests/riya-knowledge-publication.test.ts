@@ -63,6 +63,7 @@ function harness() {
     privileges: true,
     superuser: false,
     bypassRls: false,
+    vectorVisible: true,
   };
   const query = vi.fn((sql: string) => {
     let rows: unknown[];
@@ -77,7 +78,10 @@ function harness() {
       ];
     else if (sql.includes('pg_catalog.pg_attribute'))
       rows = [{ dimension: state.dimension, type_name: 'vector' }];
-    else if (sql.includes('index_metadata'))
+    else if (sql.includes('NULL::vector')) {
+      if (!state.vectorVisible) return Promise.reject(new Error('fixture-vector-not-visible'));
+      rows = [];
+    } else if (sql.includes('index_metadata'))
       rows = state.metadata
         ? [{ embedding_dimension: 1536, embedding_model_ref: state.model }]
         : [];
@@ -208,6 +212,25 @@ describe('Riya knowledge operator commands, offline injected ports only', () => 
     ).toBe(false);
     expect(h.releaseClient).toHaveBeenCalledOnce();
   });
+
+  it.each(['qf_jarvis_runtime', 'qf_jarvis_knowledge_ingestor'])(
+    'refuses an inaccessible vector cast/operator as %s before embeddings or writes',
+    async (role) => {
+      const h = harness();
+      h.state.role = role;
+      h.state.vectorVisible = false;
+      await expect(
+        runRiyaKnowledgeCommand(
+          { command: 'preflight', sourceHeadSha: head, schemaChecksum: checksum },
+          h.ports,
+        ),
+      ).rejects.toThrow('knowledge-vector-resolution-refused');
+      expect(h.ports.createEmbedding).not.toHaveBeenCalled();
+      expect(h.ports.createWriter).not.toHaveBeenCalled();
+      expect(h.query.mock.calls.at(-1)?.[0]).toBe('ROLLBACK');
+      expect(h.releaseClient).toHaveBeenCalledOnce();
+    },
+  );
 
   it('uses real ingestion and streaming publication for the exact eleven, leaving the old pointer intact', async () => {
     const h = harness();

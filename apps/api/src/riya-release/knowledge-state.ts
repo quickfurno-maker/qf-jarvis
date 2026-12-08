@@ -103,6 +103,15 @@ export async function readRiyaKnowledgeSnapshot(
       dimensions.rows[0].type_name !== 'vector'
     )
       knowledgeFailure('knowledge-embedding-dimension-mismatch');
+    // Match the serving store's unqualified vector cast/operator without reading any corpus row.
+    // Migration SET LOCAL search_path does not guarantee visibility in this role's later sessions.
+    try {
+      await client.query(
+        'SELECT (c.embedding <=> NULL::vector)::float8 AS cosine_distance FROM qf_jarvis_knowledge.chunk c LIMIT 0',
+      );
+    } catch {
+      knowledgeFailure('knowledge-vector-resolution-refused');
+    }
     const metadata = await client.query<{
       embedding_dimension: number;
       embedding_model_ref: string;
