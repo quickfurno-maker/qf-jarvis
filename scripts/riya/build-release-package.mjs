@@ -7,6 +7,13 @@ import { fileURLToPath } from 'node:url';
 export const KNOWLEDGE_REVISION = 'knowledge.quickfurno.riya.owner.v1.20261207';
 export const CORPUS_SHA256 = 'f70e9d53ade433fe9e656dbb0377f19dcb809c8bed819812d7caa6152f03d4d9';
 export const PACKAGE_PROTOCOL = 'qfj.riya-release-package.v1';
+export const VENDOR_REVISION = 'knowledge.quickfurno.anisha.owner.v1.20261208';
+export const VENDOR_CORPUS_SHA256 =
+  '156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af';
+export const VENDOR_FILE_SHA256 =
+  '7fe3ac39d2c23c2242e06fa12e14d98ccf9d768b2360658803b51359cdec426d';
+const VENDOR_CORPUS_FILE = 'docs/operations/anisha-vendor-knowledge-v1.json';
+const VENDOR_EVIDENCE_FILE = 'docs/operations/anisha-owner-acceptance.EVIDENCE.json';
 const SHA = /^[0-9a-f]{40}$/u;
 const DIGEST = /^[0-9a-f]{64}$/u;
 const SOURCE_FILES = [
@@ -16,7 +23,8 @@ const SOURCE_FILES = [
   'docs/operations/phase15-held-worker-install.md',
   'docs/operations/anisha-vendor-support-install.md',
   'docs/operations/anisha-knowledge-lane-install.md',
-  'docs/operations/anisha-owner-acceptance.REVIEW_REQUIRED.json',
+  VENDOR_CORPUS_FILE,
+  VENDOR_EVIDENCE_FILE,
   'packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql',
   'docs/contracts/vendor-support-v1/README.md',
   'docs/contracts/vendor-support-v1/signed-fixtures.json',
@@ -78,6 +86,75 @@ export function validateCorpus(input) {
   if (hash(JSON.stringify(records)) !== CORPUS_SHA256) fail('riya-corpus-digest-mismatch');
   return records;
 }
+/** The supplied file is a byte-identity artifact; projection changes no ID or text. */
+export function validateVendorCorpus(bytes) {
+  if (hash(bytes) !== VENDOR_FILE_SHA256) fail('vendor-corpus-file-digest-mismatch');
+  const input = JSON.parse(bytes.toString('utf8'));
+  if (
+    input.schemaVersion !== 1 ||
+    input.knowledgeRevision !== VENDOR_REVISION ||
+    input.audience !== 'VENDOR' ||
+    input.purpose !== 'VENDOR_RESPONSE' ||
+    input.canonicalSha256 !== VENDOR_CORPUS_SHA256 ||
+    !Array.isArray(input.records) ||
+    input.records.length !== 20 ||
+    input.ownerDecision?.decision !== 'ACCEPT' ||
+    input.ownerDecision?.acceptedAt !== '2026-12-08T13:44:00.000Z' ||
+    input.ownerDecision?.confirmedAt !== '2026-12-08T13:58:00.000Z'
+  )
+    fail('vendor-corpus-metadata-mismatch');
+  const records = input.records.map((record) => {
+    if (
+      !exactKeys(record, ['id', 'group', 'text']) ||
+      typeof record.id !== 'string' ||
+      !/^anisha[.]quickfurno[.]v1[.]faq[.][a-z0-9.-]+$/u.test(record.id) ||
+      typeof record.group !== 'string' ||
+      typeof record.text !== 'string' ||
+      !record.text.includes('\n')
+    )
+      fail('vendor-corpus-record-invalid');
+    return { id: record.id, text: record.text };
+  });
+  if (
+    new Set(records.map((r) => r.id)).size !== 20 ||
+    hash(JSON.stringify(records)) !== VENDOR_CORPUS_SHA256
+  )
+    fail('vendor-corpus-digest-mismatch');
+  return records;
+}
+function bindVendorAcceptance(evidence, sourceHeadSha) {
+  if (
+    evidence.schemaVersion !== 1 ||
+    evidence.decision !== 'ACCEPT' ||
+    evidence.ownerRef !== 'owner.quickfurno' ||
+    evidence.knowledgeRevision !== VENDOR_REVISION ||
+    evidence.recordCount !== 20 ||
+    evidence.canonicalSha256 !== VENDOR_CORPUS_SHA256 ||
+    evidence.fileSha256 !== VENDOR_FILE_SHA256 ||
+    evidence.originalAcceptedAt !== '2026-12-08T13:44:00.000Z' ||
+    evidence.confirmedAt !== '2026-12-08T13:58:00.000Z' ||
+    evidence.contentVerified !== true ||
+    evidence.correctionConfirmation !== 'CONFIRMED' ||
+    evidence.correctedRecordId !== 'anisha.quickfurno.v1.faq.how-do-i-get-alerts-for-new-leads' ||
+    evidence.packPricesAsOf !== '2026-12-08' ||
+    typeof evidence.reviewRef !== 'string' ||
+    !evidence.reviewRef.trim() ||
+    evidence.reviewRef.length > 500
+  )
+    fail('vendor-owner-evidence-refused');
+  return {
+    schemaVersion: 1,
+    ownerRef: 'owner.quickfurno',
+    reviewRef: evidence.reviewRef,
+    decision: 'ACCEPT',
+    sourceHeadSha,
+    knowledgeRevision: VENDOR_REVISION,
+    corpusSha256: VENDOR_CORPUS_SHA256,
+    recordCount: 20,
+    acceptedAt: evidence.confirmedAt,
+  };
+}
+
 /** Independently checks the public patch emitted by the exact worker candidate. */
 export function expectedWorkerPatch(sourceHeadSha, corpus) {
   if (!SHA.test(sourceHeadSha)) fail('invalid-source-head');
@@ -153,6 +230,10 @@ export function buildReleasePackage({
   }
   const corpusBytes = readFileSync(join(sourceDir, SOURCE_FILES[1]));
   const corpus = validateCorpus(JSON.parse(corpusBytes.toString('utf8')));
+  const vendorBytes = readFileSync(join(sourceDir, VENDOR_CORPUS_FILE));
+  const vendorRecords = validateVendorCorpus(vendorBytes);
+  const vendorEvidence = JSON.parse(readFileSync(join(sourceDir, VENDOR_EVIDENCE_FILE), 'utf8'));
+  const vendorAcceptance = bindVendorAcceptance(vendorEvidence, sourceHeadSha);
   const workerPatch = JSON.parse(readFileSync(workerPatchFile, 'utf8'));
   if (JSON.stringify(workerPatch) !== JSON.stringify(expectedWorkerPatch(sourceHeadSha, corpus)))
     fail('worker-image-config-patch-mismatch');
@@ -174,6 +255,9 @@ export function buildReleasePackage({
   put('SOURCE_SHA', sourceHeadSha + '\n');
   put('phase15-release.json', releaseBytes);
   put('riya-worker.patch.json', json(workerPatch));
+  if (hash(written.get(VENDOR_CORPUS_FILE)) !== VENDOR_FILE_SHA256) fail('vendor-copy-mismatch');
+  put('anisha-owner-v1.records.json', json(vendorRecords));
+  put('anisha-owner-acceptance.ACCEPT.json', json(vendorAcceptance));
   put(
     'owner-acceptance.REVIEW_REQUIRED.json',
     json({
@@ -228,6 +312,10 @@ export function buildReleasePackage({
       '',
       '- Canonical eleven-record corpus SHA-256: ' + CORPUS_SHA256,
       '- Corpus file bytes SHA-256: ' + hash(corpusBytes),
+      '- Anisha canonical twenty-record corpus SHA-256: ' + VENDOR_CORPUS_SHA256,
+      '- Anisha original file bytes SHA-256: ' + VENDOR_FILE_SHA256,
+      '- Anisha projected records file SHA-256: ' + hash(json(vendorRecords)),
+      '- Anisha source-bound ACCEPT file SHA-256: ' + hash(json(vendorAcceptance)),
       '- Phase15 manifest file SHA-256: ' + hash(releaseBytes),
       '- Controller checksum-list SHA-256: ' + hash(controllerChecksums),
       '- Worker patch file SHA-256: ' + hash(json(workerPatch)),
@@ -270,6 +358,21 @@ export function buildReleasePackage({
       allowedPurposes: ['CLIENT_RESPONSE'],
       embeddingModel: 'text-embedding-3-small',
       embeddingDimensions: 1536,
+    },
+    vendorKnowledge: {
+      revision: VENDOR_REVISION,
+      recordCount: 20,
+      corpusSha256: VENDOR_CORPUS_SHA256,
+      corpusFileSha256: VENDOR_FILE_SHA256,
+      projectedFileSha256: hash(json(vendorRecords)),
+      acceptanceFileSha256: hash(json(vendorAcceptance)),
+      originalAcceptedAt: vendorEvidence.originalAcceptedAt,
+      confirmedAt: vendorEvidence.confirmedAt,
+      records: vendorRecords.map((record) => ({ id: record.id, textSha256: hash(record.text) })),
+      allowedAgentScopes: ['VENDOR'],
+      allowedPurposes: ['VENDOR_RESPONSE'],
+      packPricesAsOf: '2026-12-08',
+      activation: 'CLAUDE_ONLY_AFTER_VERIFICATION',
     },
     images: release.images,
     phase15ManifestSha256: hash(releaseBytes),

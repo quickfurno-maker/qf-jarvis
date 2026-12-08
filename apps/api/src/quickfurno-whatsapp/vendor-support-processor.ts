@@ -26,8 +26,12 @@ interface ApprovedAnswer {
 /** Must serve only verified VENDOR/VENDOR_RESPONSE records for this exact sealed revision.
  * A miss or uncertain relevance is null, not an ungrounded model answer.
  */
+export interface ExactApprovedFaq extends ApprovedAnswer {
+  readonly ticketTopic?: Topic;
+}
 export interface VendorSupportKnowledge {
   answer(material: SupportMaterial, signal: AbortSignal): Promise<ApprovedAnswer | null>;
+  lookupExactFaq?(material: SupportMaterial, signal: AbortSignal): Promise<ExactApprovedFaq | null>;
 }
 export interface SupportTurnRef {
   readonly binding: TurnBinding;
@@ -152,7 +156,7 @@ async function plan(
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
   const text = material.inbound.normalizedText;
   const rules = vendorPolicyKeys(text);
-  const selectedTopic: Topic | null = rules.includes('BAD_LEAD')
+  let selectedTopic: Topic | null = rules.includes('BAD_LEAD')
     ? 'BAD_LEAD'
     : rules.includes('NO_REFUNDS') || rules.includes('NO_PAUSE') || rules.includes('NO_EXPIRY')
       ? 'PAYMENT_CREDITS'
@@ -160,6 +164,45 @@ async function plan(
         ? 'TECHNICAL_PROBLEM'
         : topicFor(text);
   const asksHuman = human.test(text);
+  // An exact approved informational FAQ is not a request for an account or payment action.
+  // The local sealed lookup classifies the four approved dispute questions as tickets instead.
+  // No fuzzy match, model call, or financial operation is added by this branch.
+  if (
+    !asksHuman &&
+    !complaint.test(text) &&
+    !rules.includes('NO_SECRETS') &&
+    config.knowledge?.lookupExactFaq !== undefined
+  ) {
+    const remaining = deadline - config.clock() - 3500;
+    if (remaining > 0) {
+      try {
+        const match = await config.knowledge.lookupExactFaq(
+          material,
+          AbortSignal.timeout(remaining),
+        );
+        if (match !== null) {
+          if (match.ticketTopic !== undefined) selectedTopic = match.ticketTopic;
+          else if (
+            match.text.trim().length > 0 &&
+            match.text.length <= 3072 &&
+            match.citations.length === 1
+          ) {
+            return {
+              actions: [],
+              reply: {
+                kind: 'TEXT',
+                text: match.text,
+                citations: [...match.citations],
+                readReceiptIds: [],
+              },
+            };
+          }
+        }
+      } catch {
+        /* Unverified knowledge remains a ticket. */
+      }
+    }
+  }
   // An unambiguous informational lookup uses a fresh, signed vendor-specific Core receipt.
   if (
     !asksHuman &&
@@ -208,7 +251,8 @@ async function plan(
     selectedTopic === null &&
     rules.length === 0 &&
     !asksHuman &&
-    config.knowledge !== undefined
+    config.knowledge !== undefined &&
+    config.knowledge.lookupExactFaq === undefined
   ) {
     const remaining = deadline - config.clock() - 3500;
     if (remaining > 0) {

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "decision": "ACCEPT",
+  "ownerRef": "owner.quickfurno",
+  "knowledgeRevision": "knowledge.quickfurno.anisha.owner.v1.20261208",
+  "recordCount": 20,
+  "canonicalSha256": "156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af",
+  "fileSha256": "7fe3ac39d2c23c2242e06fa12e14d98ccf9d768b2360658803b51359cdec426d",
+  "originalAcceptedAt": "2026-12-08T13:44:00.000Z",
+  "correctedRecordId": "anisha.quickfurno.v1.faq.how-do-i-get-alerts-for-new-leads",
+  "confirmedAt": "2026-12-08T13:58:00.000Z",
+  "reviewRef": "Owner chat: Approved all, 8 Dec 2026 19:14 IST; corrected alerts answer confirmed Yes to all, 19:28 IST. Exact original review reference is in the verified corpus ownerDecision.",
+  "contentVerified": true,
+  "correctionConfirmation": "CONFIRMED",
+  "packPricesAsOf": "2026-12-08"
+}
