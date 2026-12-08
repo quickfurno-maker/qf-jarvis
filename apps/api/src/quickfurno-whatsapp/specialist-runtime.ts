@@ -406,8 +406,65 @@ function phase4Summary(material: QuickFurnoWhatsAppTurnMaterialV2): string | nul
   return body.length <= QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS ? body : null;
 }
 
+// Core PR #704 owns matching. This boundary only renders bound, read-only status facts.
+function convertedRiyaBody(
+  decision: NonNullable<QuickFurnoWhatsAppTurnMaterialV2['clientMatchDecision']>,
+  agreedButton: boolean,
+): string | null {
+  const count = decision.assignmentCount;
+  if (
+    decision.leadId === undefined ||
+    decision.coreReady ||
+    decision.missingFields.length !== 0 ||
+    !Number.isSafeInteger(count) ||
+    count < 0 ||
+    count > 6
+  )
+    return null;
+  if (decision.state === 'BLOCKED' && count === 0) {
+    switch (decision.reasonCode) {
+      case 'LEAD_HELD_FOR_TESTING':
+        return agreedButton
+          ? 'Your request is registered. It is on hold for testing, so no professionals have been assigned.'
+          : 'Your registered request is on hold for testing. No professionals have been assigned.';
+      case 'MATCHING_NOT_STARTED':
+        return 'Your request is registered. Matching has not started.';
+      case 'MATCHING_IN_PROGRESS':
+        return 'Your request is registered. We are checking for eligible professionals. No professionals have been assigned yet.';
+      case 'DUPLICATE_REQUEST':
+        return 'Your request is registered. A duplicate request was identified, so no new matching attempt has been started for it.';
+      case 'AUTO_ASSIGNMENT_PAUSED':
+        return 'Your request is registered. Automatic matching is currently paused.';
+      case 'MANUAL_REVIEW':
+        return 'Your request is registered. It needs manual review before matching can proceed.';
+      default:
+        return null;
+    }
+  }
+  if (
+    decision.state === 'WAITING_FOR_SUPPLY' &&
+    count === 0 &&
+    decision.reasonCode === 'NO_ELIGIBLE_VENDORS'
+  ) {
+    return 'Your request is registered. There are no eligible professionals available for this request at the moment.';
+  }
+  if (decision.state === 'PARTIALLY_MATCHED' && count >= 1 && count <= 2) {
+    return count === 1
+      ? 'Your request is registered. One professional assignment is recorded so far. You choose whether to proceed with any quote you receive.'
+      : 'Your request is registered. Two professional assignments are recorded so far. You choose whether to proceed with any quote you receive.';
+  }
+  if (decision.state === 'MATCHED' && count >= 3) {
+    // This is the recorded assignment count, not a promise of concurrent active vendors or calls.
+    return (
+      'Your request is registered and matched. There are ' +
+      String(count) +
+      ' professional assignments recorded for it. You choose whether to proceed with any quote you receive.'
+    );
+  }
+  return null;
+}
 // undefined means the existing governed model may draft an ordinary discovery/FAQ reply.
-// null is an intentional refusal. Deterministic consent/held-lead turns never call the model.
+// null is an intentional refusal. Deterministic consent/converted-lead turns never call the model.
 function phase4RiyaTurn(
   material: QuickFurnoWhatsAppTurnMaterialV2,
   context?: QuickFurnoWhatsAppConversationContextV1,
@@ -435,23 +492,11 @@ function phase4RiyaTurn(
       : undefined;
   const text = material.normalizedText?.trim() ?? '';
   if (r.status === 'converted') {
-    if (
-      r.phase !== 'COMPLETE' ||
-      m.state !== 'BLOCKED' ||
-      m.reasonCode !== 'LEAD_HELD_FOR_TESTING' ||
-      m.leadId === undefined ||
-      m.assignmentCount !== 0 ||
-      m.coreReady
-    )
-      return null;
-    return phase4BoundProposal(
-      material,
-      selection === AGREE_LABEL
-        ? 'Your request is registered. It is on hold for testing, so no professionals have been assigned.'
-        : 'Your registered request is on hold for testing. No professionals have been assigned.',
-      'COMPLETE',
-      r.summaryConfirmed,
-    );
+    if (r.phase !== 'COMPLETE') return null;
+    const body = convertedRiyaBody(m, selection === AGREE_LABEL);
+    return body === null
+      ? null
+      : phase4BoundProposal(material, body, 'COMPLETE', r.summaryConfirmed);
   }
   if (r.status !== 'discovering' && r.status !== 'ready_for_lead') return null;
   if (
@@ -494,7 +539,7 @@ function phase4RiyaTurn(
     const summary = phase4Summary(material);
     return summary === null ? null : phase4BoundProposal(material, summary, 'CONSENT', true);
   }
-  if (m.state === 'READY') return null; // Phase 5 is not enabled.
+  if (m.state === 'READY') return null; // Core PR #704 never delegates matching to Riya.
   if (m.state === 'REQUIREMENT_INCOMPLETE' || m.state === 'LEAD_REQUIRED') {
     const area = statedArea(material, context);
     if (area !== undefined && area !== currentArea(material)) {
