@@ -42,6 +42,8 @@ let runtime: DatabasePool;
 let holdDirectory: string;
 let holdFile: string;
 let schemaChecksum: string;
+let vectorSchemaIdentifier: string;
+let restorePublicVectorSchemaUsage = false;
 const testRolePassword = 'qf_riya_knowledge_disposable_test_only';
 
 function poolFor(role?: 'qf_jarvis_knowledge_ingestor' | 'qf_jarvis_runtime'): DatabasePool {
@@ -81,6 +83,28 @@ beforeAll(async () => {
   await admin.query(
     "ALTER ROLE qf_jarvis_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD 'qf_riya_knowledge_disposable_test_only'",
   );
+  const extension = await admin.query<{ schema_identifier: string; public_usage: boolean }>(
+    [
+      "SELECT pg_catalog.format('%I', n.nspname) AS schema_identifier,",
+      'EXISTS (SELECT 1 FROM pg_catalog.aclexplode(COALESCE(n.nspacl,',
+      "pg_catalog.acldefault('n', n.nspowner))) acl",
+      "WHERE acl.grantee=0 AND acl.privilege_type='USAGE') AS public_usage",
+      'FROM pg_catalog.pg_extension e JOIN pg_catalog.pg_namespace n ON n.oid=e.extnamespace',
+      "WHERE e.extname='vector'",
+    ].join(' '),
+  );
+  expect(extension.rows).toHaveLength(1);
+  const vectorSchema = extension.rows[0];
+  if (vectorSchema === undefined) throw new Error('test-vector-schema-missing');
+  vectorSchemaIdentifier = vectorSchema.schema_identifier;
+  restorePublicVectorSchemaUsage = vectorSchema.public_usage;
+  // Other integration fixtures recreate public without PUBLIC USAGE. Reproduce that
+  // baseline even when this suite runs alone, then provision only the two actual roles.
+  // The identifier is quoted by PostgreSQL; the role names are fixed test identities.
+  await admin.query(`REVOKE USAGE ON SCHEMA ${vectorSchemaIdentifier} FROM PUBLIC`);
+  await admin.query(
+    `GRANT USAGE ON SCHEMA ${vectorSchemaIdentifier} TO qf_jarvis_knowledge_ingestor, qf_jarvis_runtime`,
+  );
   ingestor = poolFor('qf_jarvis_knowledge_ingestor');
   runtime = poolFor('qf_jarvis_runtime');
   holdDirectory = mkdtempSync(join(tmpdir(), 'qf-riya-knowledge-integration-'));
@@ -100,8 +124,14 @@ afterAll(async () => {
     if (pools.length > 0)
       await pools[0]?.query('DROP SCHEMA IF EXISTS qf_jarvis_knowledge CASCADE');
   } finally {
-    await Promise.all(pools.map(closeDatabasePool));
-    if (typeof holdDirectory === 'string') rmSync(holdDirectory, { recursive: true, force: true });
+    try {
+      if (typeof vectorSchemaIdentifier === 'string' && restorePublicVectorSchemaUsage)
+        await admin.query(`GRANT USAGE ON SCHEMA ${vectorSchemaIdentifier} TO PUBLIC`);
+    } finally {
+      await Promise.all(pools.map(closeDatabasePool));
+      if (typeof holdDirectory === 'string')
+        rmSync(holdDirectory, { recursive: true, force: true });
+    }
   }
 });
 
@@ -130,6 +160,16 @@ describe('Riya knowledge publication on real PostgreSQL and real restricted role
     const common = { sourceHeadSha: fixture.acceptance.sourceHeadSha, schemaChecksum };
     const writerPorts = ports(ingestor);
     const readerPorts = ports(runtime);
+    for (const pool of [ingestor, runtime]) {
+      const privileges = await pool.query<{ usage: boolean; create_objects: boolean }>(
+        [
+          "SELECT has_schema_privilege(current_user, extnamespace, 'USAGE') AS usage,",
+          "has_schema_privilege(current_user, extnamespace, 'CREATE') AS create_objects",
+          "FROM pg_catalog.pg_extension WHERE extname='vector'",
+        ].join(' '),
+      );
+      expect(privileges.rows).toEqual([{ usage: true, create_objects: false }]);
+    }
     const preflight = await runRiyaKnowledgeCommand(
       { ...common, command: 'preflight' },
       writerPorts,
@@ -268,6 +308,33 @@ describe('Riya knowledge publication on real PostgreSQL and real restricted role
         expect(checkedPorts.createEmbedding).not.toHaveBeenCalled();
       } finally {
         await pool.query('RESET search_path');
+      }
+      expect(await runRiyaKnowledgeCommand(request, checkedPorts)).toMatchObject({
+        result: 'PREFLIGHT_OK',
+      });
+    }
+  }, 60_000);
+
+  it('refuses missing vector schema usage for both actual roles and recovers after the grant is restored', async () => {
+    const fixture = await createRiyaModelReleaseTestFixture();
+    const request = {
+      command: 'preflight' as const,
+      sourceHeadSha: fixture.acceptance.sourceHeadSha,
+      schemaChecksum,
+    };
+    for (const [role, pool] of [
+      ['qf_jarvis_runtime', runtime],
+      ['qf_jarvis_knowledge_ingestor', ingestor],
+    ] as const) {
+      const checkedPorts = ports(pool);
+      await admin.query(`REVOKE USAGE ON SCHEMA ${vectorSchemaIdentifier} FROM ${role}`);
+      try {
+        await expect(runRiyaKnowledgeCommand(request, checkedPorts)).rejects.toThrow(
+          'knowledge-vector-resolution-refused',
+        );
+        expect(checkedPorts.createEmbedding).not.toHaveBeenCalled();
+      } finally {
+        await admin.query(`GRANT USAGE ON SCHEMA ${vectorSchemaIdentifier} TO ${role}`);
       }
       expect(await runRiyaKnowledgeCommand(request, checkedPorts)).toMatchObject({
         result: 'PREFLIGHT_OK',
