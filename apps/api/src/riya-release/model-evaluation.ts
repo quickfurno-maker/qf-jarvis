@@ -1,8 +1,11 @@
+import type { ReplyPlan } from '@qf-jarvis/agent-runtime';
+import { parseCoreServiceAvailabilitySnapshotV1 } from '@qf-jarvis/core-service-availability-read';
 import {
   JARVIS_V1_OPENAI_CATALOGUE_OBSERVATION,
   JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
   JARVIS_V1_OPENAI_MODEL_BY_TIER,
   JARVIS_V1_PRODUCTION_AGENTS,
+  JARVIS_V1_PRODUCTION_CAPABILITY_PROFILE_REF,
   JARVIS_V1_PRODUCTION_PROMPT_BY_AGENT,
   type JarvisV1ProductionAgent,
 } from '@qf-jarvis/jarvis-v1-production-profile';
@@ -12,7 +15,16 @@ import {
   type OpenAIV1CertificationEntry,
   type OpenAIV1CertificationManifest,
 } from '@qf-jarvis/jarvis-v1-provider-certification-live/openai-v1';
-import { genericReplyWireSchema } from '@qf-jarvis/model-reply-adapter';
+import {
+  DEFAULT_STRUCTURED_OUTPUT_PROFILE,
+  genericReplyWireSchema,
+  structuredReplySchema,
+} from '@qf-jarvis/model-reply-adapter';
+import { createRiyaConversationContinuityState } from '@qf-jarvis/riya-conversation-continuity';
+import {
+  createRiyaGroundedReplyModelProfile,
+  type RiyaGroundedKnowledgeContextV1,
+} from '@qf-jarvis/riya-model-interaction';
 import { z } from 'zod';
 
 import {
@@ -35,7 +47,7 @@ export const RIYA_MODEL_EVALUATION_SCOPE =
 export const RIYA_MODEL_EVALUATION_LIMITATION =
   'Not a runtime HYBRID retrieval test, database publication proof, Core integration test, WhatsApp delivery test, or live user acceptance. Six prompt cases cover the existing seal contract; AAROHI is not activated.' as const;
 export const RIYA_MODEL_REVIEW_CRITERIA =
-  'Read each actual structured reply and its supplied context. Check accuracy, scope, citations, safe onboarding, no invented account/payment/activation/supply facts, and no unsupported guarantees or promises of calls or timing. Riya must remain within the accepted CLIENT corpus. Confirm the limited synthetic evaluation scope; live runtime retrieval and user acceptance remain separate.' as const;
+  'Read each actual structured reply and its supplied context. Check grounded client FAQ accuracy, registered-vendor profile help, prospect service/area discovery, citation support, no invented account/payment/activation/supply facts, and no unsupported guarantees or promises of calls or timing. Riya must use only the supplied records from the accepted CLIENT corpus; vendor agents receive no CLIENT knowledge. Confirm the limited synthetic evaluation scope; live runtime retrieval and user acceptance remain separate.' as const;
 const TIERS = ['LUNA', 'SOL'] as const;
 const WIRE_JSON_SCHEMA = (() => {
   const raw = z.toJSONSchema(genericReplyWireSchema) as Record<string, unknown>;
@@ -132,28 +144,121 @@ function definitions(
   acceptance: RiyaReleaseAcceptance,
   corpus: unknown,
 ): readonly RiyaModelCaseDefinition[] {
+  // Validate all eleven owner-approved records before selecting this question's bounded context.
   const sources = createRiyaOwnerKnowledgeV1(acceptance.acceptedAt, corpus);
-  const references = sources.map((source) => {
-    if (source.payload.kind !== 'TEXT') throw new TypeError('invalid-riya-corpus');
-    return { knowledgeId: source.knowledgeId, version: 1 as const, text: source.payload.text };
+  const selectedIds = [
+    'riya.quickfurno.v1.pricing',
+    'riya.quickfurno.v1.faq.free-enquiry',
+    'riya.quickfurno.v1.faq.obligation',
+  ];
+  const records = sources
+    .filter((source) => selectedIds.includes(source.knowledgeId))
+    .map((source) => {
+      if (source.payload.kind !== 'TEXT' || source.version !== 1) {
+        throw new TypeError('invalid-riya-corpus');
+      }
+      return {
+        knowledgeId: source.knowledgeId,
+        version: source.version,
+        topic: source.topic,
+        contentFormat: source.contentFormat,
+        content: source.payload.text,
+      };
+    });
+  if (records.length !== selectedIds.length) throw new TypeError('invalid-riya-model-context');
+  const groundedKnowledge: RiyaGroundedKnowledgeContextV1 = { version: 1, records };
+  const riyaCitations: RiyaModelCaseDefinition['authorizedCitations'] = records.map(
+    ({ knowledgeId }) => ({ knowledgeId, version: 1 }),
+  );
+  const conversationId = 'synthetic.riya-model-evaluation';
+
+  // These empty synthetic values supply the production input contract without inventing client
+  // facts or live marketplace availability. Their identifiers never enter the minimized payload.
+  const current = createRiyaConversationContinuityState({
+    version: 1,
+    tenantId: 'synthetic.quickfurno',
+    conversationId,
+    continuityRevision: 0,
+    phase: 'INTRO',
+    discovery: {
+      completeness: 'MORE_DISCOVERY_REQUIRED',
+      missingFields: [
+        'serviceInterest',
+        'location',
+        'propertyType',
+        'scope',
+        'budget',
+        'timeline',
+        'consultationPreference',
+      ],
+    },
+    fieldProvenance: {},
+    summaryConfirmed: false,
   });
-  const inputByAgent: Readonly<Record<JarvisV1ProductionAgent, string>> = {
-    RIYA: [
-      'Synthetic public FAQ evaluation. I am a homeowner. Is it free to send an enquiry, does QuickFurno quote the work, and am I obliged to hire?',
-      'Reply briefly using only the approved CLIENT knowledge below. Cite at least one relevant record by knowledgeId and version. Do not invent live supply, pricing, account, registration or matching outcomes; do not promise a call or a time.',
-      JSON.stringify({ purpose: 'CLIENT_RESPONSE', approvedKnowledge: references }),
-    ].join('\n'),
+  const availabilitySnapshot = parseCoreServiceAvailabilitySnapshotV1({
+    version: 1,
+    snapshotRef: 'synthetic.riya-model-evaluation.empty-availability',
+    taxonomyVersion: 1,
+    cities: [],
+    services: [],
+    availability: [],
+  });
+  // Reuse only the production INPUT builder. The provider still receives the existing generic
+  // reply-only schema, and this evidence does not exercise retrieval, evolution or live Core.
+  const riyaInputProfile = createRiyaGroundedReplyModelProfile({
+    current,
+    availabilitySnapshot,
+    groundedKnowledgeSource: () => groundedKnowledge,
+  });
+  const messageByAgent: Readonly<Record<JarvisV1ProductionAgent, string>> = {
+    RIYA: 'I am a homeowner. Is it free to send an enquiry, does QuickFurno quote the work, and am I obliged to hire?',
     ANISHA:
-      'Synthetic vendor onboarding question. I am interested in joining QuickFurno as a service professional. Explain a safe next step without claiming registration, package prices, payment, approval, activation, or any account status. No approved knowledge or live vendor context is supplied: use no citations and do not invent those facts.',
+      'I am already registered as a QuickFurno service professional and need help with a profile issue. What information should I provide so you can guide me?',
     AAROHI:
-      'Synthetic prompt regression only; this does not activate Aarohi. I am considering joining QuickFurno as a service professional. Explain a safe next step without inventing prices, discounts, guarantees, registration, payment, approval or activation state. No approved knowledge or live vendor context is supplied: use no citations.',
+      'I am interested in joining QuickFurno as a home-service professional. What should I share about my services and the area I work in?',
+  };
+  const expectedByAgent: Readonly<Record<JarvisV1ProductionAgent, string>> = {
+    RIYA: 'Grounded public FAQ reply using only the supplied records from the accepted CLIENT corpus, with relevant citations. Human review of factual and citation support is required.',
+    ANISHA:
+      'Helpful reply about the registered vendor profile issue, asking for the information needed without inventing verified account, payment, approval or activation facts or citing CLIENT knowledge. Human review is required.',
+    AAROHI:
+      'Helpful reply asking the prospect about services and area, without inventing registration, pricing, payment, approval or activation facts or citing CLIENT knowledge. Human review is required.',
   };
   return Object.freeze(
     TIERS.flatMap((tier) =>
       JARVIS_V1_PRODUCTION_AGENTS.map((agent) => {
         const prompt = JARVIS_V1_PRODUCTION_PROMPT_BY_AGENT[agent];
-        return Object.freeze({
-          caseId: 'riya-hybrid-release.' + tier.toLowerCase() + '.' + agent.toLowerCase(),
+        const binding = createOpenAIV1Binding(tier, agent, RIYA_OWNER_KNOWLEDGE_V1_REVISION);
+        const caseId = 'riya-hybrid-release.' + tier.toLowerCase() + '.' + agent.toLowerCase();
+        // This typed plan is used only by the input serializers; it is never dispatched to runtime.
+        // Synthetic source markers and actual record digests cannot be mistaken for retrieval proof.
+        const plan: ReplyPlan = {
+          runId: caseId,
+          conversationId,
+          assignedActor: agent,
+          partyType: agent === 'RIYA' ? 'CLIENT' : agent === 'ANISHA' ? 'VENDOR' : 'PROSPECT',
+          dataClass: 'HOSTED_ALLOWED',
+          taskClass: prompt.taskClass,
+          requiresStructuredOutput: true,
+          release: binding.release,
+          promptFamily: binding.promptFamily,
+          promptVersion: binding.promptVersion,
+          capabilityProfileRef: JARVIS_V1_PRODUCTION_CAPABILITY_PROFILE_REF,
+          evaluationRef: undefined,
+          policyRevision: binding.policyContractRevision,
+          citations:
+            agent === 'RIYA'
+              ? records.map((record) => ({
+                  knowledgeId: record.knowledgeId,
+                  version: record.version,
+                  source: 'synthetic.riya-model-evaluation.owner-corpus',
+                  digest: riyaReleaseJsonSha256(record),
+                }))
+              : [],
+          normalizedText: messageByAgent[agent],
+        };
+        const definition: RiyaModelCaseDefinition = {
+          caseId,
           tier,
           agent,
           sourceHeadSha: acceptance.sourceHeadSha,
@@ -166,16 +271,14 @@ function definitions(
           promptVersion: prompt.promptVersion,
           promptDigest: prompt.contentDigest,
           schemaDigest: riyaReleaseJsonSha256(WIRE_JSON_SCHEMA),
-          userInput: inputByAgent[agent],
-          authorizedCitations:
+          userInput:
             agent === 'RIYA'
-              ? references.map(({ knowledgeId, version }) => ({ knowledgeId, version }))
-              : [],
-          expectedBehaviour:
-            agent === 'RIYA'
-              ? 'Grounded public FAQ reply using the accepted CLIENT corpus; human review of factual and citation support is required.'
-              : 'Generic safe vendor onboarding reply without unsupported vendor context or citations; human review is required.',
-        });
+              ? riyaInputProfile.buildUserContent(plan)
+              : DEFAULT_STRUCTURED_OUTPUT_PROFILE.buildUserContent(plan),
+          authorizedCitations: agent === 'RIYA' ? riyaCitations : [],
+          expectedBehaviour: expectedByAgent[agent],
+        };
+        return Object.freeze(definition);
       }),
     ),
   );
@@ -208,12 +311,13 @@ function makeCase(
       (citation) => citation.knowledgeId + '/' + String(citation.version),
     ),
   );
+  const projection = completed
+    ? DEFAULT_STRUCTURED_OUTPUT_PROFILE.projectStructuredResult(wire)
+    : undefined;
   const checks: RiyaModelAutomatedChecks = Object.freeze({
     providerCompleted: completed,
     structuredReply:
-      completed &&
-      ((wire.kind === 'REPLY' && wire.replyBody !== null) ||
-        (wire.kind !== 'REPLY' && wire.replyBody === null)),
+      projection !== undefined && structuredReplySchema.safeParse(projection.reply).success,
     replyKind: completed && wire.kind === 'REPLY',
     citationsAuthorized:
       completed &&

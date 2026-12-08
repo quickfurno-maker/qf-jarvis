@@ -70,9 +70,20 @@ const VERSION = z.int().min(1).max(1_000_000);
  */
 export const genericReplyWireSchema = z
   .object({
-    kind: z.enum(STRUCTURED_REPLY_KINDS),
+    kind: z
+      .enum(STRUCTURED_REPLY_KINDS)
+      .describe(
+        'Use REPLY for every customer-visible answer, including a clarifying question. All other kinds are control outcomes with no customer-visible text and require replyBody to be null.',
+      ),
     // REQUIRED and nullable, not optional. `null` is how this wire says "no body this turn".
-    replyBody: z.string().min(1).max(MAX_REPLY_BODY_CHARS).nullable(),
+    replyBody: z
+      .string()
+      .min(1)
+      .max(MAX_REPLY_BODY_CHARS)
+      .nullable()
+      .describe(
+        'For kind REPLY, provide the customer-visible answer or clarifying question. For every other kind, this field must be null.',
+      ),
     reasonCode: z
       .string()
       .min(1)
