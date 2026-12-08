@@ -1,5 +1,6 @@
 import type { VendorReleaseSnapshot } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
 import { findExactVendorFaq, validateFaqRecords } from '../anisha-release/faq-contract.js';
+import type { VendorFaqSemanticMatcher } from './vendor-faq-matching.js';
 import type { ExactApprovedFaq, VendorSupportKnowledge } from './vendor-support-processor.js';
 import type { SupportMaterial } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
 
@@ -42,6 +43,7 @@ const ticketTopics = new Map<string, NonNullable<ExactApprovedFaq['ticketTopic']
 export function createSealedVendorKnowledge(
   pin: VendorKnowledgePin,
   read: () => Promise<VendorReleaseSnapshot>,
+  semantic?: VendorFaqSemanticMatcher,
 ): VendorSupportKnowledge {
   async function lookupExactFaq(
     material: SupportMaterial,
@@ -65,7 +67,21 @@ export function createSealedVendorKnowledge(
     )
       return null;
     validateFaqRecords(snapshot.records);
-    const match = findExactVendorFaq(snapshot.records, material.inbound.normalizedText);
+    let match = findExactVendorFaq(snapshot.records, material.inbound.normalizedText);
+    if (match === null && semantic !== undefined && !isAborted()) {
+      const selected = await semantic.match(
+        snapshot.records,
+        material.inbound.normalizedText,
+        signal,
+      );
+      const record = snapshot.records.find((r) => r.id === selected);
+      if (record !== undefined && !isAborted())
+        match = findExactVendorFaq(
+          snapshot.records,
+          record.text.slice(0, record.text.indexOf('\n')),
+        );
+    }
+    if (isAborted()) return null;
     const id = match?.citations[0];
     if (match === null || id === undefined) return null;
     const ticketTopic = ticketTopics.get(id);

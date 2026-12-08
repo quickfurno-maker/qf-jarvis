@@ -1501,7 +1501,7 @@ describe('(78, 79, 80, 81) repository invariants', () => {
           statement.includes("from '@qf-jarvis/postgres-knowledge-index/vendor-release'")
         ) {
           expect(statement).toMatch(
-            /import \{\s*applyVendorLaneMigration,\s*readVendorLane,\s*vendorSha,?\s*\} from/,
+            /import \{\s*applyVendorLaneMigration,\s*readVendorLane,\s*rankSealedVendorFaqs,\s*vendorSha,?\s*\} from/,
           );
           expect(text).toContain("from './durable-database-harness.js'");
           expect(text.indexOf('const databaseUrl = requireTestDatabaseUrl()')).toBeLessThan(

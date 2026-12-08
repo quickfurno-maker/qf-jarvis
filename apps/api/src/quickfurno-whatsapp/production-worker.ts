@@ -1,5 +1,9 @@
 import { createPrivateKey, createPublicKey, randomUUID } from 'node:crypto';
-import { readVendorLane } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import {
+  rankSealedVendorFaqs,
+  readVendorLane,
+} from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import { createVendorFaqSemanticMatcher } from './vendor-faq-matching.js';
 import { createSealedVendorKnowledge } from './vendor-support-knowledge.js';
 import { createVendorSupportCore } from './vendor-support-core.js';
 import {
@@ -970,10 +974,37 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         ? undefined
         : (() => {
             if (pool === undefined) throw new Error('vendor-knowledge-postgres-required');
-            return createSealedVendorKnowledge(
-              { ...vendorPin, sourceHeadSha: config.revision },
-              () => readVendorLane(pool),
-            );
+            const pin = { ...vendorPin, sourceHeadSha: config.revision };
+            const semantic =
+              vendorPin.matchingMode === 'SEMANTIC_V1_1'
+                ? (() => {
+                    if (config.knowledge.mode !== 'HYBRID')
+                      throw new Error('vendor-faq-semantic-embedding-required');
+                    const e = config.knowledge.embedding;
+                    const adapter = createOpenAICompatibleEmbeddingPort({
+                      endpoint: e.endpoint,
+                      modelRef: e.modelRef,
+                      executionClass: e.executionClass,
+                      ...(e.bearerToken === undefined ? {} : { bearerToken: e.bearerToken }),
+                      timeoutMs: Math.min(e.timeoutMs, 2000),
+                      maxBatchItems: 1,
+                      maxInputChars: Math.min(e.maxInputChars, 240),
+                    });
+                    const embedding = Object.freeze({
+                      modelRef: adapter.modelRef,
+                      dimension: adapter.dimension,
+                      executionClass: adapter.executionClass,
+                      embed(texts: readonly string[]) {
+                        observation.recordEmbeddingUsage(texts);
+                        return adapter.embed(texts);
+                      },
+                    });
+                    return createVendorFaqSemanticMatcher(embedding, (vector) =>
+                      rankSealedVendorFaqs(pool, pin, vector),
+                    );
+                  })()
+                : undefined;
+            return createSealedVendorKnowledge(pin, () => readVendorLane(pool), semantic);
           })();
     const vendorSupportProcessor =
       config.vendorSupport === undefined

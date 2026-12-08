@@ -1,6 +1,7 @@
 import {
   applyVendorLaneMigration,
   readVendorLane,
+  rankSealedVendorFaqs,
   vendorSha,
 } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
 import { runAnishaKnowledgeCommand } from '../anisha-release/knowledge-runner.js';
@@ -540,6 +541,25 @@ describe('Independent Anisha knowledge lifecycle (disposable DB, synthetic sourc
       );
       const snapshot = await readVendorLane(runtime);
       expect(snapshot.records).toHaveLength(20);
+      if (snapshot.active === null) throw new Error('missing active vendor fixture');
+      const record = snapshot.records[0];
+      if (record === undefined) throw new Error('missing record fixture');
+      const vectors = await writer.createEmbedding().embed([record.text]);
+      const query = vectors[0];
+      if (query === undefined) throw new Error('missing vector fixture');
+      const ranking = await rankSealedVendorFaqs(runtime, snapshot.active, query);
+      expect(ranking).toHaveLength(20);
+      expect(new Set(ranking.map((r) => r.id))).toEqual(new Set(snapshot.records.map((r) => r.id)));
+      expect(ranking.find((r) => r.id === record.id)?.cosine).toBeCloseTo(1, 5);
+      await expect(
+        rankSealedVendorFaqs(runtime, { ...snapshot.active, sealSha256: '0'.repeat(64) }, query),
+      ).rejects.toThrow('vendor-knowledge-semantic-pin-mismatch');
+      await expect(rankSealedVendorFaqs(ingestor, snapshot.active, query)).rejects.toThrow(
+        'vendor-knowledge-semantic-pin-mismatch',
+      );
+      await expect(rankSealedVendorFaqs(runtime, snapshot.active, [1, 2])).rejects.toThrow(
+        'vendor-knowledge-semantic-vector-invalid',
+      );
       for (const record of corpus) {
         const sep = record.text.indexOf('\n');
         expect(findExactVendorFaq(snapshot.records, record.text.slice(0, sep))).toEqual({

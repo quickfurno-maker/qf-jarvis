@@ -117,6 +117,57 @@ function validConfig(root: string) {
 }
 
 describe('QuickFurno WhatsApp production worker configuration', () => {
+  it('keeps vendor semantic FAQ opt-in and requires the approved hosted embedding binding', () => {
+    const root = tempRoot(),
+      path = join(root, 'vendor-faq.json'),
+      base = validConfig(root);
+    const pin = {
+      revision: 'knowledge.quickfurno.anisha.owner.v1.20261208',
+      corpusSha256: 'a'.repeat(64),
+      storedSha256: 'b'.repeat(64),
+      sealSha256: 'c'.repeat(64),
+    };
+    const support = {
+      mode: 'SEALED_FAQ',
+      knowledge: pin,
+      coreResponseKeys: [
+        { keyId: 'core-fixture-response', publicKeyFile: base.quickfurno.privateKeyFile },
+      ],
+    };
+    const config = {
+      ...base,
+      spoolDirectory: undefined,
+      turnStore: { mode: 'POSTGRES' },
+      agentLanes: ['RIYA', 'ANISHA'],
+      vendorSupport: support,
+    };
+    writeFileSync(path, JSON.stringify(config));
+    expect(
+      loadQuickFurnoWhatsAppProductionWorkerConfig(path).vendorSupport?.knowledge?.matchingMode,
+    ).toBeUndefined();
+    const semantic = {
+      ...config,
+      vendorSupport: { ...support, knowledge: { ...pin, matchingMode: 'SEMANTIC_V1_1' } },
+    };
+    writeFileSync(path, JSON.stringify(semantic));
+    expect(() => loadQuickFurnoWhatsAppProductionWorkerConfig(path)).toThrow();
+    writeFileSync(path, JSON.stringify({ ...semantic, knowledge: { mode: 'DISABLED' } }));
+    expect(() => loadQuickFurnoWhatsAppProductionWorkerConfig(path)).toThrow();
+    writeFileSync(
+      path,
+      JSON.stringify({
+        ...semantic,
+        knowledge: {
+          ...base.knowledge,
+          embedding: { ...base.knowledge.embedding, modelRef: 'text-embedding-3-small' },
+        },
+      }),
+    );
+    expect(
+      loadQuickFurnoWhatsAppProductionWorkerConfig(path).vendorSupport?.knowledge?.matchingMode,
+    ).toBe('SEMANTIC_V1_1');
+  });
+
   it('allows erasure independently of memory reads only in isolated Postgres staging', () => {
     const root = tempRoot();
     const file = join(root, 'purge-staging.json');

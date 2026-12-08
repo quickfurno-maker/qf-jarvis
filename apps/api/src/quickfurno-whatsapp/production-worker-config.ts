@@ -219,6 +219,7 @@ const schema = z
             revision: z.string().regex(/^knowledge\.quickfurno\.anisha\.owner\.v1\.[0-9]{8}$/u),
             corpusSha256: z.string().regex(/^[0-9a-f]{64}$/u),
             storedSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+            matchingMode: z.enum(['EXACT', 'SEMANTIC_V1_1']).optional(),
             sealSha256: z.string().regex(/^[0-9a-f]{64}$/u),
           })
           .optional(),
@@ -293,6 +294,10 @@ const schema = z
       value.vendorSupport !== undefined &&
       ((value.vendorSupport.mode === 'SEALED_FAQ') !==
         (value.vendorSupport.knowledge !== undefined) ||
+        (value.vendorSupport.knowledge?.matchingMode === 'SEMANTIC_V1_1' &&
+          (value.knowledge.mode !== 'HYBRID' ||
+            value.knowledge.embedding.executionClass !== 'HOSTED' ||
+            value.knowledge.embedding.modelRef !== 'text-embedding-3-small')) ||
         value.turnStore?.mode !== 'POSTGRES' ||
         !value.agentLanes.includes('ANISHA') ||
         value.agentLanes.includes('AAROHI') ||
@@ -479,6 +484,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
       revision: string;
       corpusSha256: string;
       storedSha256: string;
+      matchingMode?: 'EXACT' | 'SEMANTIC_V1_1' | undefined;
       sealSha256: string;
     }>;
     coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];

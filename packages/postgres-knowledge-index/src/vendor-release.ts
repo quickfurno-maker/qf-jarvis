@@ -454,3 +454,59 @@ export async function activateVendorLane(
     client.release();
   }
 }
+
+/** Rank all sealed vendor rows in a read-only, pin-checked snapshot. */
+export async function rankSealedVendorFaqs(
+  pool: Pool,
+  pin: Omit<VendorReleaseBinding, 'approvedAt'>,
+  query: readonly number[],
+): Promise<readonly { id: string; cosine: number }[]> {
+  if (
+    query.length !== 1536 ||
+    query.some((x) => !Number.isFinite(x)) ||
+    !query.some((x) => x !== 0)
+  )
+    fail('semantic-vector-invalid');
+  const sum = await checksums();
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    await client.query("SET LOCAL statement_timeout = '2000ms'");
+    const snap = await snapshot(client, undefined, false, sum);
+    const active = snap.active;
+    if (
+      snap.role !== 'qf_jarvis_runtime' ||
+      snap.releaseState !== 'SEALED' ||
+      snap.documentCount !== VENDOR_FAQ_COUNT ||
+      active?.revision !== pin.revision ||
+      active.sourceHeadSha !== pin.sourceHeadSha ||
+      active.corpusSha256 !== pin.corpusSha256 ||
+      active.storedSha256 !== pin.storedSha256 ||
+      active.sealSha256 !== pin.sealSha256
+    )
+      fail('semantic-pin-mismatch');
+    const ranked = await client.query<{ id: string; cosine: number }>(
+      'SELECT d.knowledge_id AS id,(1-(c.embedding <=> $1::vector))::float8 AS cosine ' +
+        'FROM qf_jarvis_knowledge.release_document rd JOIN qf_jarvis_knowledge.document_version d ON (d.knowledge_id,d.version)=(rd.knowledge_id,rd.version) ' +
+        'JOIN qf_jarvis_knowledge.chunk c ON (c.knowledge_id,c.version)=(d.knowledge_id,d.version) ' +
+        'WHERE rd.revision=$2 AND c.chunk_index=0 AND c.embedding_model_ref=$3 LIMIT 21',
+      [JSON.stringify(query), active.revision, VENDOR_EMBEDDING_MODEL],
+    );
+    const expected = new Set(snap.records.map((r) => r.id));
+    if (
+      ranked.rows.length !== VENDOR_FAQ_COUNT ||
+      new Set(ranked.rows.map((r) => r.id)).size !== VENDOR_FAQ_COUNT ||
+      ranked.rows.some(
+        (r) => !expected.has(r.id) || !Number.isFinite(r.cosine) || r.cosine < -1 || r.cosine > 1,
+      )
+    )
+      fail('semantic-rank-invalid');
+    await client.query('COMMIT');
+    return ranked.rows;
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
+}
