@@ -252,6 +252,18 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
    * Everything else on the list below — QuickFurno Core Automation, WhatsApp, webhooks, tool calls, workflows, raw pools and
    * raw SQL — stays forbidden EVERYWHERE, including in these two.
    */
+  // Owner-v1 publication runs only as an explicit install operator. These capabilities do not
+  // belong to the SHADOW runner or serving composition; the import-graph check below proves that.
+  const RIYA_RELEASE_DATABASE_FILES: readonly string[] = Object.freeze([
+    'src/riya-release/knowledge-cli.ts',
+    'src/riya-release/knowledge-runner.ts',
+    'src/riya-release/knowledge-state.ts',
+  ]);
+  const RIYA_RELEASE_DATABASE_SPECS: readonly string[] = Object.freeze([
+    'src/tests/riya-knowledge-publication.integration.test.ts',
+    'src/tests/riya-knowledge-publication.test.ts',
+  ]);
+  const RIYA_KNOWLEDGE_STATE = 'src/riya-release/knowledge-state.ts';
   const DATABASE_COMPOSITION_FILES: readonly string[] = Object.freeze([
     'src/jf6-private-process/create-riya-service-boundary.ts',
     // JF-7: the worker config validates the caller-supplied DatabaseConfig and the worker creates the
@@ -392,6 +404,15 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/aarohi-phase2/social-provider-port.ts',
     'src/aarohi-phase2/worker.ts',
     'src/tests/aarohi-phase2-social-reply.test.ts',
+    // Owner-v1 operators name the existing pure seal/config parsers and config artifact filename.
+    // The evaluation states explicitly that its evidence is not a delivery test. No send, tool,
+    // webhook, workflow or live business capability is granted by these vocabulary permissions.
+    'src/riya-release/knowledge-runner.ts',
+    'src/riya-release/model-evaluation.ts',
+    'src/riya-release/worker-config.ts',
+    'src/tests/riya-model-release.test.ts',
+    'src/tests/riya-reference-knowledge-policy.test.ts',
+    'src/tests/riya-release-worker-config.test.ts',
   ]);
   const QUICKFURNO_WHATSAPP_WORKFLOW_FILES: readonly string[] = Object.freeze([
     // The specialist seam reuses the existing bounded Mastra turn wrapper; it does not define a new workflow.
@@ -412,9 +433,11 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
       const code = codeOnly(readFileSync(file, 'utf8'))
         .replace(/DIRECT_BUSINESS_OR_CORE_AUTOMATION_EXECUTION/g, 'MANDATORY_REFUSAL_KIND')
         .toLowerCase();
-      const composesDatabase = DATABASE_COMPOSITION_FILES.some((allowed) =>
-        normalise(file).endsWith(`/${allowed}`),
-      );
+      const composesDatabase = [
+        ...DATABASE_COMPOSITION_FILES,
+        ...RIYA_RELEASE_DATABASE_FILES,
+        ...RIYA_RELEASE_DATABASE_SPECS,
+      ].some((allowed) => normalise(file).endsWith(`/${allowed}`));
       // JF-4: these files may name `workflow`, and nothing else on the list.
       const orchestratesCustomerTurn = CUSTOMER_ORCHESTRATION_FILES.some((allowed) =>
         normalise(file).endsWith(`/${allowed}`),
@@ -459,26 +482,94 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
       if (!composesDatabase) {
         expect(code, file).not.toContain('event-backbone');
       }
-      // Raw SQL is permitted ONLY in the test harness, which has to seed rows and damage the schema
-      // to prove startup refuses. No production file may contain a statement.
+      // Serving source remains SQL-free. The one explicit publication snapshot reader has only
+      // a read-only transaction and SELECTs; writes stay inside the reviewed knowledge adapter.
       if (!normalise(file).includes('/tests/')) {
-        for (const sql of ['insert into', 'begin;', 'select ', 'update ', 'delete ']) {
+        const readsKnowledgeSnapshot = normalise(file).endsWith(`/${RIYA_KNOWLEDGE_STATE}`);
+        for (const sql of [
+          'insert into',
+          'begin;',
+          'update ',
+          'delete ',
+          ...(readsKnowledgeSnapshot ? [] : ['select ']),
+        ]) {
           expect(code, `${file}: ${sql}`).not.toContain(sql);
+        }
+        if (readsKnowledgeSnapshot) {
+          expect(code, file).toContain('begin isolation level repeatable read read only');
+          expect(code, file).toContain("client.query('commit')");
+          expect(code, file).toContain("client.query('rollback')");
+          expect(code, file).not.toMatch(
+            /\b(?:insert\s+into|update\s+[\w."]+\s+set|delete\s+from|create\s+(?:table|schema|role|extension)|alter\s+(?:table|schema|role|database)|drop\s+|truncate\s+|grant\s+|revoke\s+|copy\s+|set\s+(?:role|session))/,
+          );
+          expect(code, file).not.toMatch(
+            /createdatabasepool|createdatabaseconfig|connectionstring/,
+          );
         }
       }
     }
   });
 
-  it('(130, 131) exactly five reviewed files name persistence, and four are production', () => {
+  it('(130, 131) keeps the serving and release-operator persistence inventories exact', () => {
     const naming = allFiles().filter((file) =>
       codeOnly(readFileSync(file, 'utf8')).toLowerCase().includes('event-backbone'),
     );
-    expect(naming.map((f) => normalise(f).split('/apps/api/')[1] ?? '').sort()).toEqual([
-      ...DATABASE_COMPOSITION_FILES,
-    ]);
-    // JF-6 durable composition + JF-7 worker config/pool + the existing durable runtime are
-    // production seams; the harness remains test-only and excluded.
-    expect(naming.filter((f) => !normalise(f).includes('/tests/'))).toHaveLength(4);
+    expect(naming.map((f) => normalise(f).split('/apps/api/')[1] ?? '').sort()).toEqual(
+      [
+        ...DATABASE_COMPOSITION_FILES,
+        ...RIYA_RELEASE_DATABASE_FILES,
+        ...RIYA_RELEASE_DATABASE_SPECS,
+      ].sort(),
+    );
+    // Four pre-existing serving compositions plus three separate publication operator files.
+    // The shared harness and two publication specs remain excluded from the production build.
+    expect(naming.filter((f) => !normalise(f).includes('/tests/'))).toHaveLength(7);
+    for (const relative of [
+      'src/riya-release/knowledge-runner.ts',
+      RIYA_KNOWLEDGE_STATE,
+      'src/tests/riya-knowledge-publication.test.ts',
+    ]) {
+      const code = codeOnly(readFileSync(join(APP_DIR, relative), 'utf8'));
+      expect(code, relative).toMatch(
+        /import type \{ DatabasePool \} from '@qf-jarvis\/event-backbone'/,
+      );
+      expect(code, relative).not.toMatch(/createDatabasePool|createDatabaseConfig/);
+    }
+  });
+
+  it('the controlled shadow import graph never reaches release operators', () => {
+    const files = new Map(allFiles().map((file) => [normalise(file), file]));
+    const shadowEntries = [
+      'src/bin/run-shadow-once.ts',
+      'src/bin/generate-shadow-evidence.ts',
+      'src/cli/run-shadow-once.ts',
+      'src/cli/generate-shadow-evidence.ts',
+    ];
+    const roots = [...files.keys()].filter(
+      (file) =>
+        file.includes('/src/shadow/') || shadowEntries.some((entry) => file.endsWith('/' + entry)),
+    );
+    expect(roots.length).toBeGreaterThan(shadowEntries.length);
+    const pending = [...roots];
+    const visited = new Set<string>();
+    while (pending.length > 0) {
+      const file = pending.pop();
+      if (file === undefined || visited.has(file)) continue;
+      visited.add(file);
+      expect(file).not.toContain('/src/riya-release/');
+      expect(file).not.toMatch(
+        /\/src\/bin\/run-riya-(?:knowledge|model-evaluate|model-seal|worker-config)\.ts$/,
+      );
+      const code = codeOnly(readFileSync(file, 'utf8'));
+      const imports = [...code.matchAll(/(?:from\s*|import\s*\(\s*|import\s*)['"]([^'"]+)['"]/g)];
+      for (const statement of imports) {
+        const specifier = statement[1] ?? '';
+        if (!specifier.startsWith('.')) continue;
+        const target = normalise(join(file, '..', specifier.replace(/\.js$/, '.ts')));
+        if (files.has(target)) pending.push(target);
+      }
+    }
+    expect(visited.size).toBeGreaterThan(roots.length);
   });
 
   it('(132) the prompt and schema are fixed in source and not configurable', () => {

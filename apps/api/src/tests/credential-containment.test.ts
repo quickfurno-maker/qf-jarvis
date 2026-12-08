@@ -108,6 +108,68 @@ const OPENAI_LAUNCH_FILES: readonly string[] = Object.freeze([
 const isOpenAILaunchFile = (f: string): boolean =>
   OPENAI_LAUNCH_FILES.some((one) => normalise(f).endsWith(`/${one}`));
 
+// Owner-v1 release operators run only at Claude's explicit install boundary. Keep this inventory
+// closed by filename: serving code and reusable packages must not inherit these operator capabilities.
+const RIYA_KNOWLEDGE_CLI = 'src/riya-release/knowledge-cli.ts';
+const RIYA_KNOWLEDGE_CONTRACT = 'src/riya-release/knowledge-contract.ts';
+const RIYA_KNOWLEDGE_RUNNER = 'src/riya-release/knowledge-runner.ts';
+const RIYA_KNOWLEDGE_STATE = 'src/riya-release/knowledge-state.ts';
+const RIYA_MODEL_CLI = 'src/riya-release/model-cli.ts';
+const RIYA_MODEL_CONTRACT = 'src/riya-release/model-contract.ts';
+const RIYA_MODEL_EVALUATION = 'src/riya-release/model-evaluation.ts';
+const RIYA_MODEL_SEAL = 'src/riya-release/model-seal.ts';
+const RIYA_WORKER_CONFIG = 'src/riya-release/worker-config.ts';
+const RIYA_RELEASE_FILES: readonly string[] = Object.freeze([
+  RIYA_KNOWLEDGE_CLI,
+  RIYA_KNOWLEDGE_CONTRACT,
+  RIYA_KNOWLEDGE_RUNNER,
+  RIYA_KNOWLEDGE_STATE,
+  RIYA_MODEL_CLI,
+  RIYA_MODEL_CONTRACT,
+  RIYA_MODEL_EVALUATION,
+  RIYA_MODEL_SEAL,
+  RIYA_WORKER_CONFIG,
+]);
+const RIYA_RELEASE_BINS: readonly string[] = Object.freeze([
+  'src/bin/run-riya-knowledge.ts',
+  'src/bin/run-riya-model-evaluate.ts',
+  'src/bin/run-riya-model-seal.ts',
+  'src/bin/run-riya-worker-config.ts',
+]);
+const RIYA_RELEASE_DATABASE_FILES: readonly string[] = Object.freeze([
+  RIYA_KNOWLEDGE_CLI,
+  RIYA_KNOWLEDGE_CONTRACT,
+  RIYA_KNOWLEDGE_RUNNER,
+  RIYA_KNOWLEDGE_STATE,
+  RIYA_WORKER_CONFIG,
+]);
+const RIYA_RELEASE_OPENAI_FILES: readonly string[] = Object.freeze([
+  RIYA_KNOWLEDGE_CLI,
+  RIYA_KNOWLEDGE_CONTRACT,
+  RIYA_KNOWLEDGE_RUNNER,
+  RIYA_MODEL_CLI,
+  RIYA_MODEL_EVALUATION,
+  RIYA_MODEL_SEAL,
+  RIYA_WORKER_CONFIG,
+]);
+const RIYA_RELEASE_FS_PRIMITIVES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  // Explicit publication command: bounded inputs, held-worker sentinel, schema checksum and receipts.
+  [RIYA_KNOWLEDGE_CLI]: [
+    'closeSync',
+    'lstatSync',
+    'mkdirSync',
+    'openSync',
+    'readFileSync',
+    'writeFileSync',
+  ],
+  // Explicit evaluation/seal commands: bounded inputs and exclusive-create private evidence outputs.
+  [RIYA_MODEL_CLI]: ['existsSync', 'mkdirSync', 'readFileSync', 'statSync', 'writeFileSync'],
+  // Offline candidate generation only; no install, pool, provider or active-pointer authority.
+  [RIYA_WORKER_CONFIG]: ['mkdirSync', 'readFileSync', 'writeFileSync'],
+});
+const isRiyaReleaseFile = (file: string, only: readonly string[] = RIYA_RELEASE_FILES): boolean =>
+  only.some((one) => normalise(file).endsWith(`/${one}`));
+
 const JF7_BIN = 'src/bin/run-quickfurno-whatsapp-production-worker.ts';
 const JF7_CONFIG = 'src/quickfurno-whatsapp/production-worker-config.ts';
 const JF7_KILL_SWITCH = 'src/quickfurno-whatsapp/production-kill-switch.ts';
@@ -156,6 +218,31 @@ const PROCESS_ALLOWLIST: Readonly<Record<string, readonly string[]>> = Object.fr
   'src/bin/run-jf5b-live-certification.ts': ['process.exitCode', 'process.argv'],
   'src/composition/jf5b-live-composition.ts': ['process.stdout', 'process.stderr', 'process.stdin'],
   [OPENAI_LAUNCH_SMOKE_BIN]: [
+    'process.argv',
+    'process.stdout',
+    'process.stderr',
+    'process.exitCode',
+  ],
+  // Four explicit release bins: no environment, input stream, signal handlers or process spawning.
+  'src/bin/run-riya-knowledge.ts': [
+    'process.argv',
+    'process.stdout',
+    'process.stderr',
+    'process.exitCode',
+  ],
+  'src/bin/run-riya-model-evaluate.ts': [
+    'process.argv',
+    'process.stdout',
+    'process.stderr',
+    'process.exitCode',
+  ],
+  'src/bin/run-riya-model-seal.ts': [
+    'process.argv',
+    'process.stdout',
+    'process.stderr',
+    'process.exitCode',
+  ],
+  'src/bin/run-riya-worker-config.ts': [
     'process.argv',
     'process.stdout',
     'process.stderr',
@@ -365,6 +452,25 @@ describe('(68) node:fs is confined to one designated adapter', () => {
       }
       if (normalise(file).endsWith(`/${OPENAI_LAUNCH_SMOKE_CLI}`)) {
         expect(code, file).toMatch(/import \{ mkdirSync, writeFileSync \} from 'node:fs'/);
+        continue;
+      }
+      const releaseFs = Object.entries(RIYA_RELEASE_FS_PRIMITIVES).find(([one]) =>
+        normalise(file).endsWith(`/${one}`),
+      );
+      if (releaseFs !== undefined) {
+        const fsImports = [...code.matchAll(/import\s*\{([^}]+)\}\s*from ['"]node:fs['"]/g)];
+        expect(fsImports, file).toHaveLength(1);
+        expect(
+          fsImports[0]?.[1]
+            ?.split(',')
+            .map((name) => name.trim())
+            .filter(Boolean)
+            .sort(),
+          file,
+        ).toEqual([...releaseFs[1]].sort());
+        expect(code, file).not.toMatch(
+          /node:fs\/promises|appendFile|unlink|\brm\s*\(|rmdir|rename|chmod|chown|copyFile|createWriteStream|truncate/,
+        );
         continue;
       }
       if (isAarohiPhase2File(file, AAROHI_PHASE2_CONFIG)) {
@@ -577,24 +683,44 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
           expect(code, file).not.toMatch(/child_process|exec\(|spawn\(/);
           continue;
         }
+        if (forbidden === 'openai' && isRiyaReleaseFile(file, RIYA_RELEASE_OPENAI_FILES)) {
+          // Only the two operator composition roots construct approved workspace transports.
+          // The other modules name artifact schemas, the pure seal binder or a fixed endpoint.
+          expect(code, file).not.toMatch(/from ['"]openai(?:\/[^'"]*)?['"]/);
+          if (isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_CONTRACT, RIYA_WORKER_CONFIG])) {
+            expect(code.match(/https:\/\/api\.openai\.com\/v1\/embeddings/g), file).toHaveLength(1);
+            expect(code.replace('https://api.openai.com/v1/embeddings', ''), file).not.toContain(
+              'openai.com',
+            );
+          } else {
+            expect(code, file).not.toContain('openai.com');
+          }
+          if (!isRiyaReleaseFile(file, [RIYA_MODEL_CLI, RIYA_KNOWLEDGE_CLI])) {
+            expect(code, file).not.toMatch(
+              /new\s+openaimodelprovider|createfetchopenaitransport\s*\(|createfileopenaicredentialbinding\s*\(|createopenaicompatibleembeddingport\s*\(/,
+            );
+          }
+          continue;
+        }
         expect(code, `${file}: ${forbidden}`).not.toContain(forbidden);
       }
-      // Database vocabulary is confined to five exact modules. JF-7 adds a bounded config parser
-      // (the only new connection-string seam) and the worker composition (the only new pool creator).
-      // Both still go through event-backbone; neither imports `pg`, embeds SQL or owns migrations.
+      // Serving database permissions remain unchanged. The separate owner-v1 operator inventory
+      // adds one bounded publication pool and one read-only schema/release snapshot, never a driver
+      // import or migration executor. Each capability is constrained by exact filename below.
       if (
         !isDesignatedDatabaseModule(file) &&
         !isJf6RiyaServiceComposition(file) &&
         normalise(file).split('/apps/api/')[1] !== KNOWLEDGE_FRESHNESS_COMPOSITION_MODULE &&
         !isDesignatedQueueTypeModule(file) &&
-        !isJf7File(file, [JF7_CONFIG, JF7_WORKER])
+        !isJf7File(file, [JF7_CONFIG, JF7_WORKER]) &&
+        !isRiyaReleaseFile(file, RIYA_RELEASE_DATABASE_FILES)
       ) {
         expect(code, file).not.toContain('postgres');
       }
     }
   });
 
-  it('exactly six production modules name a database, with only reviewed config/pool seams', () => {
+  it('only the exact serving and release-operator modules name a database', () => {
     const touching = productionFiles().filter((file) => {
       const code = codeOnly(readFileSync(file, 'utf8')).toLowerCase();
       return (
@@ -613,20 +739,54 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
         DESIGNATED_QUEUE_TYPE_MODULE,
         JF7_CONFIG,
         JF7_WORKER,
+        ...RIYA_RELEASE_DATABASE_FILES,
       ].sort(),
     );
 
-    // All five reach persistence only through public workspace APIs: no `pg`, raw Pool constructor,
-    // SQL, migrations or HTTP server. Only the JF-7 config parser may handle a connection string,
-    // and only the two reviewed composition roots may call createDatabasePool.
+    // All connections use public workspace APIs: no driver, raw Pool constructor or HTTP server.
+    // Serving modules still contain no SQL or migration logic. The publication operator's one
+    // read-only snapshot is isolated below; its writer is the existing reviewed knowledge adapter.
     for (const file of touching) {
       const code = codeOnly(readFileSync(file, 'utf8'));
       const label = normalise(file).split('/apps/api/')[1] ?? '';
       expect(code, label).not.toMatch(/from ['"]pg['"]/);
       expect(code, label).not.toMatch(/\bnew\s+Pool\b/);
-      expect(code, label).not.toMatch(/\b(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ALTER TABLE)\b/);
-      expect(code, label).not.toMatch(/migrat/i);
-      if (!isJf7File(file, [JF7_CONFIG])) {
+      if (isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_STATE])) {
+        // The one operator snapshot reader receives an injected pool and cannot write.
+        // INSERT/UPDATE strings occur only as privilege names inside a SELECT audit.
+        expect(code, label).toContain('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+        expect(code, label).toContain("client.query('COMMIT')");
+        expect(code, label).toContain("client.query('ROLLBACK')");
+        expect(code, label).toContain('client.release()');
+        expect(code, label).not.toMatch(
+          /\b(?:INSERT\s+INTO|UPDATE\s+[\w."]+\s+SET|DELETE\s+FROM|CREATE\s+(?:TABLE|SCHEMA|ROLE|EXTENSION)|ALTER\s+(?:TABLE|SCHEMA|ROLE|DATABASE)|DROP\s+|TRUNCATE\s+|GRANT\s+|REVOKE\s+|COPY\s+|SET\s+(?:ROLE|SESSION))/i,
+        );
+        expect(code, label).toMatch(
+          /import type \{ DatabasePool \} from '@qf-jarvis\/event-backbone'/,
+        );
+        expect(code, label).not.toMatch(/createDatabasePool|createDatabaseConfig|connectionString/);
+      } else {
+        expect(code, label).not.toMatch(
+          /\b(SELECT|INSERT|UPDATE|DELETE|CREATE TABLE|ALTER TABLE)\b/,
+        );
+        expect(code, label).not.toMatch(/\.query\s*(?:<[^;]*?>)?\s*\(|\.connect\s*\(/);
+      }
+      if (
+        !isRiyaReleaseFile(file, [
+          RIYA_KNOWLEDGE_CLI,
+          RIYA_KNOWLEDGE_CONTRACT,
+          RIYA_KNOWLEDGE_STATE,
+        ])
+      ) {
+        expect(code, label).not.toMatch(/migrat/i);
+      } else {
+        // Naming and hashing the already-installed schema is permitted; applying one is not.
+        expect(code, label).not.toMatch(/\b(?:run|apply|execute)Migration\w*\s*\(/i);
+      }
+      if (
+        !isJf7File(file, [JF7_CONFIG]) &&
+        !isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_CLI, RIYA_KNOWLEDGE_CONTRACT])
+      ) {
         expect(code, label).not.toMatch(/connectionString/);
       }
       expect(code, label).not.toMatch(/createServer|express|fastify/i);
@@ -639,7 +799,7 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
       codeOnly(readFileSync(file, 'utf8')).includes('createDatabasePool'),
     );
     expect(poolCreators.map((f) => normalise(f).split('/apps/api/')[1] ?? '').sort()).toEqual(
-      [DESIGNATED_DATABASE_MODULE, JF7_WORKER].sort(),
+      [DESIGNATED_DATABASE_MODULE, JF7_WORKER, RIYA_KNOWLEDGE_CLI].sort(),
     );
 
     // And the operator boundary names the queue as a TYPE ONLY -- erased at compile time, so it
@@ -688,6 +848,8 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
       'src/quickfurno-whatsapp/production-worker.ts': 1,
       // Offline OpenAI launch smoke owns one hard provider-call deadline and clears it in finally.
       [OPENAI_LAUNCH_SMOKE_CLI]: 1,
+      // Owner-v1 evaluation operator: one provider-call deadline, always cleared in finally.
+      [RIYA_MODEL_CLI]: 1,
       // Aarohi Phase 2: one abortable Core call, one discovery provider call, one social provider
       // call, and one abortable worker idle delay. Every timer is one-shot and cleared exactly once.
       [AAROHI_PHASE2_CORE_CLIENT]: 1,
@@ -709,6 +871,67 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
       expect(code.match(/clearTimeout/g), file).toHaveLength(expected);
       // Not a repeating or rescheduling timer.
       expect(code, file).not.toMatch(/setInterval|refresh\s*\(\s*\)/);
+    }
+  });
+});
+
+describe('owner-v1 release operators stay outside serving and reusable packages', () => {
+  it('keeps the exact operator inventory and import boundary closed', () => {
+    const relative = (file: string): string => normalise(file).split('/apps/api/')[1] ?? '';
+    const files = productionFiles();
+    expect(
+      files
+        .filter((file) => relative(file).startsWith('src/riya-release/'))
+        .map(relative)
+        .sort(),
+    ).toEqual([...RIYA_RELEASE_FILES].sort());
+    expect(
+      files
+        .filter((file) => isRiyaReleaseFile(file, RIYA_RELEASE_BINS))
+        .map(relative)
+        .sort(),
+    ).toEqual([...RIYA_RELEASE_BINS].sort());
+
+    const packageFiles = readdirSync(join(REPO_ROOT, 'packages'))
+      .filter((name) => statSync(join(REPO_ROOT, 'packages', name)).isDirectory())
+      .flatMap((name) => {
+        const root = join(REPO_ROOT, 'packages', name, 'src');
+        return walk(root).filter((file) => !normalise(file).includes('/tests/'));
+      });
+    for (const file of [...files, ...packageFiles]) {
+      const code = codeOnly(readFileSync(file, 'utf8'));
+      const imports = [...code.matchAll(/(?:from\s*|import\s*\(\s*|import\s*)['"]([^'"]+)['"]/g)];
+      for (const statement of imports) {
+        const specifier = statement[1] ?? '';
+        if (!specifier.startsWith('.')) continue;
+        const target = normalise(join(file, '..', specifier));
+        if (!target.includes('/apps/api/src/riya-release/')) continue;
+        expect(isRiyaReleaseFile(file, [...RIYA_RELEASE_FILES, ...RIYA_RELEASE_BINS]), file).toBe(
+          true,
+        );
+      }
+    }
+  });
+
+  it('grants each release module only its reviewed composition capability', () => {
+    for (const file of productionFiles().filter((one) => isRiyaReleaseFile(one))) {
+      const code = codeOnly(readFileSync(file, 'utf8'));
+      if (!isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_CLI])) {
+        expect(code, file).not.toMatch(
+          /createDatabasePool|createDatabaseConfig|createOpenAICompatibleEmbeddingPort/,
+        );
+      }
+      if (!isRiyaReleaseFile(file, [RIYA_MODEL_CLI])) {
+        expect(code, file).not.toMatch(
+          /new\s+OpenAIModelProvider|createFetchOpenAITransport|createFileOpenAICredentialBinding/,
+        );
+      }
+      if (!isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_RUNNER])) {
+        expect(code, file).not.toMatch(/createPostgresKnowledgeIndexWriter/);
+      }
+      if (!isRiyaReleaseFile(file, [RIYA_KNOWLEDGE_STATE])) {
+        expect(code, file).not.toMatch(/\.query\s*(?:<[^;]*?>)?\s*\(|\.connect\s*\(/);
+      }
     }
   });
 });
@@ -1259,9 +1482,43 @@ describe('(78, 79, 80, 81) repository invariants', () => {
           continue;
         }
         if (
+          name === 'riya-knowledge-publication.integration.test.ts' &&
+          statement.includes("from '@qf-jarvis/postgres-knowledge-index'")
+        ) {
+          // Explicit disposable-database suite only. The shared harness must reject nonlocal and
+          // nontest targets before pool construction, roles or migration setup; no provider calls.
+          // The candidate store proves actual restricted-role lexical/vector retrieval after publish.
+          expect(statement).toMatch(
+            /import \{\s*applyKnowledgeIndexMigration,\s*assertPostgresKnowledgeReleaseReady,\s*createPostgresHybridCandidateStore,?\s*\} from/,
+          );
+          expect(text).toContain("from './durable-database-harness.js'");
+          expect(text.indexOf('const databaseUrl = requireTestDatabaseUrl()')).toBeGreaterThan(-1);
+          expect(text.indexOf('const databaseUrl = requireTestDatabaseUrl()')).toBeLessThan(
+            text.indexOf('createDatabasePool('),
+          );
+          expect(text).toContain("from '@qf-jarvis/knowledge-index/testing'");
+          continue;
+        }
+        if (
           name === 'file-openai-credential-binding.test.ts' &&
           statement.includes('../secrets/file-openai-credential-binding.js')
         ) {
+          continue;
+        }
+        if (
+          name === 'openai-launch-smoke-riya-guard.test.ts' &&
+          statement.includes('../cli/run-openai-launch-smoke.js')
+        ) {
+          // This guard regression imports the legacy operator only with the credential seam mocked.
+          expect(text).toContain("vi.mock('../secrets/file-openai-credential-binding.js'");
+          expect(text).toContain('not.toHaveBeenCalled()');
+          continue;
+        }
+        if (
+          name === 'riya-model-release.test.ts' &&
+          statement.includes('../quickfurno-whatsapp/openai-production-seal-binding.js')
+        ) {
+          // Pure artifact verification; its production containment above forbids all I/O.
           continue;
         }
         expect(statement).not.toMatch(/\b(pg|postgres|supabase|dockerode|groq-sdk|openai)\b/);

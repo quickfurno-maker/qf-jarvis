@@ -4,9 +4,10 @@ import type { KnowledgeSourceDocumentInput } from '@qf-jarvis/knowledge-ingestio
 // The approved content is an offline release input, never a runtime catalogue or fallback.
 // The publisher must supply the separately reviewed artifact; serving imports only the revision.
 export const RIYA_OWNER_KNOWLEDGE_V1_REVISION = 'knowledge.quickfurno.riya.owner.v1.20261207';
-const APPROVED_CONTENT_SHA256 = 'f70e9d53ade433fe9e656dbb0377f19dcb809c8bed819812d7caa6152f03d4d9';
+export const RIYA_OWNER_KNOWLEDGE_V1_CONTENT_SHA256 =
+  'f70e9d53ade433fe9e656dbb0377f19dcb809c8bed819812d7caa6152f03d4d9';
 
-function approvedRecords(
+export function readRiyaOwnerKnowledgeV1Artifact(
   artifact: unknown,
 ): readonly { readonly id: string; readonly text: string }[] {
   if (!Array.isArray(artifact) || artifact.length !== 11) {
@@ -28,7 +29,8 @@ function approvedRecords(
     return { id: value.id, text: value.text };
   });
   if (
-    createHash('sha256').update(JSON.stringify(records)).digest('hex') !== APPROVED_CONTENT_SHA256
+    createHash('sha256').update(JSON.stringify(records)).digest('hex') !==
+    RIYA_OWNER_KNOWLEDGE_V1_CONTENT_SHA256
   ) {
     throw new Error('riya-owner-knowledge-v1-content-invalid');
   }
@@ -44,11 +46,11 @@ export function createRiyaOwnerKnowledgeV1(
   if (
     !Number.isFinite(instant.getTime()) ||
     instant.toISOString() !== approvedAt ||
-    !new Date(instant.getTime() + 330 * 60 * 1000).toISOString().startsWith('2026-12-07T')
+    instant.getTime() < Date.parse('2026-12-06T18:30:00.000Z')
   ) {
     throw new Error('riya-owner-knowledge-v1-approval-time-invalid');
   }
-  const records = approvedRecords(artifact);
+  const records = readRiyaOwnerKnowledgeV1Artifact(artifact);
 
   const common = {
     version: 1,

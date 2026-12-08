@@ -108,12 +108,22 @@ describe('Riya owner-approved knowledge v1, offline only', () => {
     );
   });
 
-  it('refuses missing, malformed or wrong-day approval timestamps', () => {
+  it('permits a genuine later approval without backdating the source revision', () => {
+    const later = '2026-12-08T08:00:00.000Z';
+    const inputs = createRiyaOwnerKnowledgeV1(later, artifact);
+    expect(inputs).toHaveLength(11);
+    expect(inputs.every((input) => input.effectiveFrom === later)).toBe(true);
+    expect(inputs.every((input) => input.sourceRevision === 'owner-approved-2026-12-07.v1')).toBe(
+      true,
+    );
+  });
+
+  it('refuses missing, malformed or pre-source approval timestamps', () => {
     for (const invalid of [
       '',
       '2026-12-07',
       '2026-12-07T13:41:00Z',
-      '2026-12-08T13:41:00.000Z',
+      '2026-12-06T18:29:59.999Z',
       'not a date',
     ]) {
       expect(() => createRiyaOwnerKnowledgeV1(invalid, artifact)).toThrow(
