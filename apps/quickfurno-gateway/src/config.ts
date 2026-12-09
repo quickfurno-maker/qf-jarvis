@@ -8,6 +8,8 @@ import {
   type VerificationKey,
 } from './protocol.js';
 
+import { validateCatalogOrigin } from './vendor-catalog.js';
+
 const MAX_CONFIG_BYTES = 64 * 1024;
 
 export interface GatewayConfig {
@@ -20,6 +22,8 @@ export interface GatewayConfig {
   readonly replayTtlMs: number;
   readonly replayMaxEntries: number;
   readonly vendorSupportEnabled?: boolean;
+  readonly anishaPreregistrationEnabled?: boolean;
+  readonly vendorCatalogBaseUrl?: string;
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -52,7 +56,11 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         'replayTtlMs',
         'schemaVersion',
         'serviceId',
+        ...(Object.hasOwn(root, 'vendorCatalogBaseUrl') ? ['vendorCatalogBaseUrl'] : []),
         ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
+        ...(Object.hasOwn(root, 'anishaPreregistrationEnabled')
+          ? ['anishaPreregistrationEnabled']
+          : []),
       ]
         .sort()
         .join(',')
@@ -60,6 +68,12 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     throw new Error('gateway_config_invalid');
   }
 
+  const anishaPreregistrationEnabled = root['anishaPreregistrationEnabled'];
+  if (
+    anishaPreregistrationEnabled !== undefined &&
+    typeof anishaPreregistrationEnabled !== 'boolean'
+  )
+    throw new Error('gateway_config_invalid');
   const vendorSupportEnabled = root['vendorSupportEnabled'];
   if (vendorSupportEnabled !== undefined && typeof vendorSupportEnabled !== 'boolean')
     throw new Error('gateway_config_invalid');
@@ -74,6 +88,16 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     throw new Error('gateway_config_invalid');
   }
 
+  const rawCatalogOrigin = root['vendorCatalogBaseUrl'];
+  let vendorCatalogBaseUrl: string | undefined;
+  if (rawCatalogOrigin !== undefined) {
+    if (typeof rawCatalogOrigin !== 'string') throw new Error('gateway_config_invalid');
+    try {
+      vendorCatalogBaseUrl = validateCatalogOrigin(rawCatalogOrigin, environment === 'local');
+    } catch {
+      throw new Error('gateway_config_invalid');
+    }
+  }
   const keys = root['quickfurnoVerificationKeys'];
   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 4) {
     throw new Error('gateway_config_invalid');
@@ -139,5 +163,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     replayTtlMs,
     replayMaxEntries,
     ...(vendorSupportEnabled === undefined ? {} : { vendorSupportEnabled }),
+    ...(vendorCatalogBaseUrl === undefined ? {} : { vendorCatalogBaseUrl }),
+    ...(anishaPreregistrationEnabled === undefined ? {} : { anishaPreregistrationEnabled }),
   });
 }

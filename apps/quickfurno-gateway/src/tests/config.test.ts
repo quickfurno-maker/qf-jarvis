@@ -66,6 +66,9 @@ describe('Phase 13 gateway deployment config', () => {
     ['wrong environment', { environment: 'unknown' }],
     ['wrong service identity', { serviceId: 'qf-jarvis.other' }],
     ['invalid support switch', { vendorSupportEnabled: 'true' }],
+    ['invalid preregistration switch', { anishaPreregistrationEnabled: 'true' }],
+    ['catalog path injection', { vendorCatalogBaseUrl: 'https://core.example.test/path' }],
+    ['catalog insecure production origin', { vendorCatalogBaseUrl: 'http://localhost' }],
     ['unknown config field', { vendorSupportUnknown: true }],
   ])('fails closed on %s', (_label, over) => {
     const dir = root();
@@ -82,6 +85,31 @@ describe('Phase 13 gateway deployment config', () => {
     expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
     writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: true })));
     expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(true);
+  });
+
+  it('requires explicit opt-in for preregistration independently of registered vendor support', () => {
+    const path = join(root(), 'gateway.json');
+    writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: true })));
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBeUndefined();
+    writeFileSync(
+      path,
+      JSON.stringify(config({ vendorSupportEnabled: false, anishaPreregistrationEnabled: true })),
+    );
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBe(true);
+    expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
+    writeFileSync(path, JSON.stringify(config({ anishaPreregistrationEnabled: false })));
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBe(false);
+  });
+
+  it('allows a trusted HTTPS catalog origin without enabling the lane', () => {
+    const path = join(root(), 'gateway.json');
+    writeFileSync(
+      path,
+      JSON.stringify(config({ vendorCatalogBaseUrl: 'https://core.example.test/' })),
+    );
+    const loaded = loadGatewayConfig(path);
+    expect(loaded.vendorCatalogBaseUrl).toBe('https://core.example.test');
+    expect(loaded.anishaPreregistrationEnabled).toBeUndefined();
   });
 
   it('accepts new-key-only after the overlap window', () => {
