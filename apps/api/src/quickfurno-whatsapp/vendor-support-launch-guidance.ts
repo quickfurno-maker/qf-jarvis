@@ -21,9 +21,9 @@ const guidance = [
       'Sign up kaise karun',
     ],
     answer: [
-      'Open https://quickfurno.in/vendor and choose New Vendor Signup. Verify your WhatsApp number using the one-time code in the sign-up screen, enter your business details, place your office pin, choose Areas you work in (or Whole city), and upload office or GST proof. Staff will make a verification call. Only the owner can approve your vendor account. Never share your code with anyone.',
-      'QuickFurno के वेंडर साइन-अप में अपना WhatsApp नंबर पर आए कोड को साइन-अप स्क्रीन पर डालकर सत्यापित करें। बिज़नेस की जानकारी, ऑफिस पिन और काम करने के इलाके (या Whole city) चुनें। ऑफिस या GST का प्रमाण अपलोड करें। टीम सत्यापन के लिए कॉल करेगी। केवल मालिक आपका अकाउंट मंज़ूर कर सकते हैं। कोड किसी से साझा न करें।',
-      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details aur office pin dein, Areas you work in ya Whole city choose karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
+      'Open https://quickfurno.in/vendor and choose New Vendor Signup. Verify your WhatsApp number using the one-time code in the sign-up screen, enter your business details, search your office on Google and pick it from the suggestions, choose Areas you work in (or Whole city), and upload office or GST proof. Staff will make a verification call. Only the owner can approve your vendor account. Never share your code with anyone.',
+      'QuickFurno के वेंडर साइन-अप में अपना WhatsApp नंबर पर आए कोड को साइन-अप स्क्रीन पर डालकर सत्यापित करें। बिज़नेस की जानकारी भरें, Google पर अपना ऑफिस खोजें और सुझावों में से चुनें और काम करने के इलाके (या Whole city) चुनें। ऑफिस या GST का प्रमाण अपलोड करें। टीम सत्यापन के लिए कॉल करेगी। केवल मालिक आपका अकाउंट मंज़ूर कर सकते हैं। कोड किसी से साझा न करें।',
+      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details bharein, Google par apna office search karke suggestion se choose karein, Areas you work in ya Whole city choose karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
     ],
   },
   {

@@ -404,8 +404,16 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)(
 
 describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (channel) => {
   it.each([
-    ['How do I sign up?', 'signup', 'office pin'],
-    ['Registration kaise karu?', 'signup', 'office pin'],
+    [
+      'How do I sign up?',
+      'signup',
+      'search your office on Google and pick it from the suggestions',
+    ],
+    [
+      'Registration kaise karu?',
+      'signup',
+      'Google par apna office search karke suggestion se choose karein',
+    ],
     ['काम करने के इलाके कैसे चुनें?', 'areas', 'Whole city'],
     ['What proof do I upload?', 'proof', 'GST proof'],
     ['Verification call kya hai?', 'call', 'owner'],
@@ -431,6 +439,7 @@ describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (
     });
     if (p?.reply.kind !== 'TEXT') throw new Error('expected text');
     expect(p.reply.text).toContain(needle);
+    expect(p.reply.text).not.toMatch(/office pin|pin your office|pin\s*code|ऑफिस पिन|पिन\s*कोड/iu);
   });
   it.each([
     ['My OTP has not arrived', 'TECHNICAL_PROBLEM'],
