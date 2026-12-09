@@ -144,6 +144,8 @@ export const readTypes = [
   'READ_VENDOR_CREDITS',
   'READ_RECENT_LEADS',
   'READ_RECENT_PAYMENTS',
+  'READ_VENDOR_APPLICATION_STATUS',
+  'READ_RECENT_SUPPORT_TICKETS',
 ] as const;
 export type ReadType = (typeof readTypes)[number];
 const listParams = z.strictObject({
@@ -164,6 +166,16 @@ const readRequest = z.discriminatedUnion('readType', [
   z.strictObject({
     ...requestBase,
     readType: z.literal('READ_RECENT_PAYMENTS'),
+    parameters: listParams,
+  }),
+  z.strictObject({
+    ...requestBase,
+    readType: z.literal('READ_VENDOR_APPLICATION_STATUS'),
+    parameters: z.strictObject({}),
+  }),
+  z.strictObject({
+    ...requestBase,
+    readType: z.literal('READ_RECENT_SUPPORT_TICKETS'),
     parameters: listParams,
   }),
 ]);
@@ -245,6 +257,11 @@ const payment = z.strictObject({
   status: text(80),
   date: instant,
 });
+const supportTicket = z.strictObject({
+  ticketNumber: z.string().regex(/^T-[1-9]\d{0,15}$/u),
+  status: z.enum(['open', 'admin_replied', 'vendor_replied', 'closed']),
+  updatedAt: instant,
+});
 const readData = z.discriminatedUnion('readType', [
   z.strictObject({ readType: z.literal('READ_VENDOR_CREDITS'), balance: revision }),
   z.strictObject({
@@ -255,6 +272,15 @@ const readData = z.discriminatedUnion('readType', [
   z.strictObject({
     readType: z.literal('READ_RECENT_PAYMENTS'),
     items: z.array(payment).max(25),
+    nextCursor: text(512).nullable(),
+  }),
+  z.strictObject({
+    readType: z.literal('READ_VENDOR_APPLICATION_STATUS'),
+    status: z.enum(['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED', 'INACTIVE', 'UNKNOWN']),
+  }),
+  z.strictObject({
+    readType: z.literal('READ_RECENT_SUPPORT_TICKETS'),
+    items: z.array(supportTicket).max(25),
     nextCursor: text(512).nullable(),
   }),
 ]);

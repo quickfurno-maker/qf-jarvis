@@ -21,9 +21,9 @@ const guidance = [
       'Sign up kaise karun',
     ],
     answer: [
-      "Open QuickFurno's vendor sign-up. Verify your WhatsApp number using the one-time code in the sign-up screen, enter your business details, place your office pin, choose Areas you work in (or Whole city), and upload office or GST proof. Staff will make a verification call. Only the owner can approve your vendor account. Never share your code with anyone.",
-      'QuickFurno के वेंडर साइन-अप में अपना WhatsApp नंबर पर आए कोड को साइन-अप स्क्रीन पर डालकर सत्यापित करें। बिज़नेस की जानकारी, ऑफिस पिन और काम करने के इलाके (या Whole city) चुनें। ऑफिस या GST का प्रमाण अपलोड करें। टीम सत्यापन के लिए कॉल करेगी। केवल मालिक आपका अकाउंट मंज़ूर कर सकते हैं। कोड किसी से साझा न करें।',
-      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details aur office pin dein, Areas you work in ya Whole city choose karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
+      'Open https://quickfurno.in/vendor and choose New Vendor Signup. Verify your WhatsApp number using the one-time code in the sign-up screen, enter your business details, search your office on Google and pick it from the suggestions, choose Areas you work in (or Whole city), and upload office or GST proof. Staff will make a verification call. Only the owner can approve your vendor account. Never share your code with anyone.',
+      'QuickFurno के वेंडर साइन-अप में अपना WhatsApp नंबर पर आए कोड को साइन-अप स्क्रीन पर डालकर सत्यापित करें। बिज़नेस की जानकारी भरें, Google पर अपना ऑफिस खोजें और सुझावों में से चुनें और काम करने के इलाके (या Whole city) चुनें। ऑफिस या GST का प्रमाण अपलोड करें। टीम सत्यापन के लिए कॉल करेगी। केवल मालिक आपका अकाउंट मंज़ूर कर सकते हैं। कोड किसी से साझा न करें।',
+      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details bharein, Google par apna office search karke suggestion se choose karein, Areas you work in ya Whole city choose karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
     ],
   },
   {
@@ -113,7 +113,7 @@ const guidance = [
     ],
   },
   {
-    id: 'trial',
+    id: 'paid-intro-policy',
     en: [
       'Is there a free trial',
       'What happens after approval',
@@ -127,9 +127,9 @@ const guidance = [
       'Free trial kaise milega',
     ],
     answer: [
-      'After your profile is approved, you can claim a one-time free trial pack of 5 lead credits. A credit is used when a lead is delivered. Leads depend on eligible enquiries for your services and chosen areas; no delivery date is guaranteed.',
-      'प्रोफ़ाइल मंज़ूर होने के बाद आप एक बार 5 लीड क्रेडिट वाला मुफ्त ट्रायल पैक ले सकते हैं। लीड मिलने पर एक क्रेडिट इस्तेमाल होता है। लीड आपके काम और चुने हुए इलाकों की योग्य पूछताछ पर निर्भर हैं; कोई तय तारीख की गारंटी नहीं है।',
-      'Profile approve hone ke baad ek baar 5 lead credits ka free trial pack claim kar sakte hain. Lead deliver hone par ek credit use hota hai. Leads aapke services aur selected areas ki eligible enquiries par depend karti hain; delivery date guaranteed nahi hai.',
+      'There are no free leads or free trial. Intro 5 is a paid option for 5 leads, once per vendor for life. After approval, see your vendor dashboard for current options.',
+      'मुफ्त लीड या मुफ्त ट्रायल नहीं है। Intro 5 में 5 सशुल्क लीड हैं, हर वेंडर के लिए जीवन में केवल एक बार। मंज़ूरी के बाद मौजूदा विकल्प डैशबोर्ड पर देखें।',
+      'Free leads ya free trial nahi hai. Intro 5 paid hai: 5 leads, vendor ki lifetime mein sirf ek baar. Approval ke baad current options vendor dashboard par dekhein.',
     ],
   },
   {

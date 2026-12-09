@@ -13,6 +13,10 @@
       "types": "./dist/postgres-durable-turn-spool.d.ts",
       "default": "./dist/postgres-durable-turn-spool.js"
     },
+    "./anisha-preregistration-contract": {
+      "types": "./dist/anisha-preregistration-contract.d.ts",
+      "default": "./dist/anisha-preregistration-contract.js"
+    },
     "./vendor-support-contract": {
       "types": "./dist/vendor-support-contract.d.ts",
       "default": "./dist/vendor-support-contract.js"

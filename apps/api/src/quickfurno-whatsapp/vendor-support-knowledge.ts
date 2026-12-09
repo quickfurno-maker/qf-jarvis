@@ -19,9 +19,8 @@ const informationalIds = new Set(
     'how-quickly-should-i-contact-a-client',
     'how-do-i-update-a-lead',
     'what-is-a-credit',
-    'which-packs-can-i-buy',
+    // Superseded commercial records remain in the immutable seal, but are never served.
     'do-packs-expire',
-    'is-there-a-free-trial',
     'how-do-i-change-my-services-or-areas',
     'how-long-does-approval-take',
     'how-do-i-change-my-phone-number',
