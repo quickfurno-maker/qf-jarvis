@@ -997,6 +997,9 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             }),
             clock: Date.now,
             ...(vendorKnowledge === undefined ? {} : { knowledge: vendorKnowledge }),
+            ...(config.vendorSupport.launchGuidance === undefined
+              ? {}
+              : { launchGuidance: config.vendorSupport.launchGuidance }),
           });
     const processor = createQuickFurnoWhatsAppTurnProcessor({
       ...(vendorSupportProcessor === undefined ? {} : { vendorSupportProcessor }),

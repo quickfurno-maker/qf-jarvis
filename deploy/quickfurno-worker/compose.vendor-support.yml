@@ -1,0 +1,9 @@
+services:
+  quickfurno-worker:
+    volumes:
+      - type: bind
+        source: /srv/qf-jarvis/secrets/core-vendor-support-response-public.pem
+        target: /run/secrets/core-vendor-support-response-public.pem
+        read_only: true
+        bind:
+          create_host_path: false
