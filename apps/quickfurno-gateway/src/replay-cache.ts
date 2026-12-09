@@ -16,10 +16,9 @@ export class BoundedReplayCache implements ReplayGuard {
     }
     const existing = this.#entries.get(requestId);
     if (existing !== undefined && existing > nowMs) return false;
-    if (this.#entries.size >= this.maxEntries) {
-      const oldest = this.#entries.keys().next().value;
-      if (oldest !== undefined) this.#entries.delete(oldest);
-    }
+    // A bounded cache must not evict a still-valid signed request. At capacity,
+    // refuse new admissions until an existing entry expires.
+    if (this.#entries.size >= this.maxEntries) return false;
     this.#entries.set(requestId, nowMs + this.ttlMs);
     return true;
   }
