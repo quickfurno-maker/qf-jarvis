@@ -11,6 +11,7 @@ import { QFJ_RIYA_CONSENT_SUMMARY_MAX_CHARS } from './contracts.js';
 import type {
   QuickFurnoLeadQualificationMaterialV1,
   QuickFurnoQualificationProposal,
+  QuickFurnoRiyaLocationProposalV1,
   QuickFurnoWhatsAppAgent,
   QuickFurnoWhatsAppConversationContextV1,
   QuickFurnoWhatsAppReplyProposal,
@@ -267,7 +268,7 @@ function riyaConversationProposal(
 
 const AREA_QUESTION = 'Which locality is the property in? You can reply with just the locality.';
 const SUMMARY_CONFIRMATION =
-  /^(?:yes|yes,? (?:that(?:'|\u2019)s (?:right|correct)|correct)|correct|that(?:'|\u2019)s (?:right|correct)|all correct|confirmed|haan|ha|sahi hai|bilkul sahi)[.!]?$/iu;
+  /^(?:yes|yes,? (?:that(?:'|\u2019)s (?:right|correct)|correct)|correct|that(?:'|\u2019)s (?:right|correct)|all correct|confirmed|haan|ha|sahi hai|bilkul sahi|हाँ|हां|जी हाँ|सही है|बिल्कुल सही|ठीक है)[.!।]?$/iu;
 const DECLINE_LABEL = 'no, not now';
 const AGREE_LABEL = 'yes, i agree';
 
@@ -278,6 +279,7 @@ function phase4BoundProposal(
   nextPhase: NonNullable<QuickFurnoWhatsAppReplyProposal['clientJourneyProposal']>['nextPhase'],
   summaryConfirmed: boolean,
   area?: string,
+  locationProposal?: QuickFurnoRiyaLocationProposalV1,
 ): QuickFurnoWhatsAppReplyProposal | null {
   const journey = material.clientJourney;
   if (journey === undefined) return noReply('RIYA_JOURNEY_CONTEXT_MISSING');
@@ -300,6 +302,7 @@ function phase4BoundProposal(
       requirementRevision: journey.activeRequirement.revision,
       nextPhase,
       summaryConfirmed,
+      ...(locationProposal === undefined ? {} : { locationProposal }),
       sets: Object.freeze(
         area === undefined
           ? []
@@ -364,7 +367,10 @@ function hasSummaryControlCharacter(value: string): boolean {
   return Array.from(value).some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127);
 }
 
-function phase4Summary(material: QuickFurnoWhatsAppTurnMaterialV2): string | null {
+function phase4Summary(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  locationShared = false,
+): string | null {
   const j = material.clientJourney;
   const a = material.coreAvailability;
   if (j === undefined || a === undefined) return null;
@@ -403,7 +409,7 @@ function phase4Summary(material: QuickFurnoWhatsAppTurnMaterialV2): string | nul
     'Your requirement:',
     'Name: ' + j.name,
     'Service: ' + service.displayName,
-    'Location: ' + area + ', ' + city.displayName,
+    'Location: ' + area + ', ' + city.displayName + (locationShared ? ' (location shared)' : ''),
     'Property: ' +
       r.propertyType +
       (bhk === undefined || r.propertyType.includes(bhk) ? '' : ', ' + bhk),
@@ -475,6 +481,140 @@ function convertedRiyaBody(
   }
   return null;
 }
+function optionalLocationTurn(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  noReply: NoReplyReporter,
+  text: string,
+): QuickFurnoWhatsAppReplyProposal | null | undefined {
+  const l = material.clientLocation,
+    j = material.clientJourney,
+    m = material.clientMatchDecision;
+  const pinTurn = material.inbound.messageType === 'location';
+  if (l === undefined) return pinTurn ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : undefined;
+  const r = j?.activeRequirement;
+  const p = j?.version === 2 ? j.properties.filter((x) => x.relation === 'current') : undefined;
+  if (r === undefined) return noReply('RIYA_MATCH_DECISION_MISMATCH');
+  if (
+    l.requirementId !== r.requirementId ||
+    l.requirementRevision !== r.revision ||
+    p?.length !== 1 ||
+    l.propertyId !== p[0]?.propertyId ||
+    l.area !== p[0].area ||
+    !material.coreAvailability?.cities.some((c) => c.ref === r.location)
+  )
+    return noReply('RIYA_MATCH_DECISION_MISMATCH');
+  if (
+    r.phase !== 'SUMMARY' ||
+    m?.state !== 'LEAD_REQUIRED' ||
+    m.missingFields.length !== 0 ||
+    m.coreReady ||
+    r.status === 'converted'
+  ) {
+    return pinTurn ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : undefined;
+  }
+  const lang = j?.preferredLanguage ?? 'en';
+  const localized = (en: string, hi: string, hinglish: string) =>
+    lang === 'hi' ? hi : lang === 'hinglish' ? hinglish : en;
+  const clean = !material.inbound.forwarded && !material.inbound.frequentlyForwarded;
+  const confirmation =
+    clean && material.inbound.messageType === 'text' && SUMMARY_CONFIRMATION.test(text);
+  const skip =
+    clean &&
+    ((material.inbound.messageType === 'button_reply' &&
+      material.inbound.selection?.id === 'riya.location.skip.v1') ||
+      (material.inbound.messageType === 'text' &&
+        /^(?:no|no,? not now|skip|skip location|not now|no thanks|continue without (?:the )?(?:pin|location)|nahi|nahin|nhi|abhi nahi|location nahi|location nahi bhejna|bina location ke|नहीं|नही|अभी नहीं|लोकेशन नहीं|बिना लोकेशन के)[.!।]?$/iu.test(
+          text,
+        )));
+  const action = (
+    kind: QuickFurnoRiyaLocationProposalV1['action'],
+    pin?: string,
+  ): QuickFurnoRiyaLocationProposalV1 =>
+    Object.freeze({
+      version: 1,
+      action: kind,
+      propertyId: l.propertyId,
+      sourceInboundMessageId: material.inboundMessageId,
+      ...(pin === undefined ? {} : { pinInboundMessageId: pin }),
+    });
+  const summary = (kind: 'SKIP' | 'ACCEPT_PIN' | 'USE_PIN', pin?: string) => {
+    const body = phase4Summary(material, kind !== 'SKIP');
+    return body === null
+      ? noReply('RIYA_CONSENT_SUMMARY_INVALID')
+      : phase4BoundProposal(noReply, material, body, 'CONSENT', true, undefined, action(kind, pin));
+  };
+  if (pinTurn) {
+    // Only the negotiated local deterministic path sees the raw coordinates.
+    // Core owns the actual service-area polygon and canonical locality mapping.
+    if (material.dataClass !== 'LOCAL_ONLY' || l.state !== 'ASKED')
+      return noReply('DATA_CLASS_REFUSED');
+    const pin = material.inbound.location,
+      v = l.validation;
+    const valid =
+      pin !== undefined &&
+      Number.isFinite(pin.latitude) &&
+      Math.abs(pin.latitude) <= 90 &&
+      Number.isFinite(pin.longitude) &&
+      Math.abs(pin.longitude) <= 180;
+    if (
+      clean &&
+      valid &&
+      v?.sourceInboundMessageId === material.inboundMessageId &&
+      v.outcome === 'MATCH'
+    )
+      return summary('ACCEPT_PIN', material.inboundMessageId);
+    const mismatch = v?.outcome === 'AREA_MISMATCH';
+    const outside = v?.outcome === 'OUTSIDE_SERVICE_AREA';
+    const body = mismatch
+      ? localized(
+          'That location does not match the locality you gave. We can continue with the typed locality. Please confirm it or correct it.',
+          'यह लोकेशन बताए गए इलाके से मेल नहीं खाती। हम बताए गए इलाके से आगे बढ़ सकते हैं। कृपया उसे सही करें या पुष्टि करें।',
+          'Yeh location aapke bataye area se match nahi karti. Typed area se aage badh sakte hain. Please area confirm ya correct karein.',
+        )
+      : outside
+        ? localized(
+            'That location is outside our service area. We can continue with your typed locality if that is correct. Please confirm it or correct it.',
+            'यह लोकेशन हमारे सेवा क्षेत्र से बाहर है। अगर बताया गया इलाका सही है तो हम उससे आगे बढ़ सकते हैं। कृपया पुष्टि करें या सुधारें।',
+            'Yeh pin service area ke bahar hai. Agar typed area sahi hai toh usse continue kar sakte hain. Please confirm ya correct karein.',
+          )
+        : localized(
+            'I could not verify that location. No problem, we can use your typed locality. Please confirm it or correct it.',
+            'मैं इस लोकेशन की पुष्टि नहीं कर पाई। कोई बात नहीं, बताए गए इलाके से आगे बढ़ सकते हैं। कृपया पुष्टि करें या सुधारें।',
+            'Location verify nahi ho payi. Koi baat nahi, typed area se continue kar sakte hain. Please confirm ya correct karein.',
+          );
+    return phase4BoundProposal(
+      noReply,
+      material,
+      body,
+      'SUMMARY',
+      false,
+      undefined,
+      action('SKIP'),
+    );
+  }
+  if (l.state === 'NOT_ASKED' && confirmation) {
+    return phase4BoundProposal(
+      noReply,
+      material,
+      localized(
+        'If you like, share the property location using the WhatsApp location button so we can find nearby professionals. It is optional; you can skip it and use your typed locality.',
+        'अगर आप चाहें तो WhatsApp लोकेशन बटन से प्रॉपर्टी की लोकेशन भेजें, ताकि नज़दीकी पेशेवर मिल सकें। यह वैकल्पिक है; आप इसे छोड़कर बताए गए इलाके से आगे बढ़ सकते हैं।',
+        'Aap chahein toh WhatsApp location button se property ki location bhej dein, taaki nearby professionals mil sakein. Yeh optional hai; skip karke typed area se continue kar sakte hain.',
+      ),
+      'SUMMARY',
+      false,
+      undefined,
+      action('REQUEST'),
+    );
+  }
+  if (l.state === 'ASKED' && (skip || confirmation)) return summary('SKIP');
+  if (l.state === 'SHARED' && confirmation && l.acceptedPinInboundMessageId !== undefined)
+    return summary('USE_PIN', l.acceptedPinInboundMessageId);
+  // Ordinary questions/corrections keep the existing governed flow. Core marks ASKED
+  // as skipped atomically on an ordinary reply; the request must never be repeated.
+  return undefined;
+}
+
 // undefined means the existing governed model may draft an ordinary discovery/FAQ reply.
 // null is an intentional refusal. Deterministic consent/converted-lead turns never call the model.
 function phase4RiyaTurn(
@@ -488,7 +628,15 @@ function phase4RiyaTurn(
   if (material.aiPaused) return noReply('RIYA_AI_PAUSED');
   if (material.cancelled) return noReply('RIYA_CANCELLED');
   if (material.subjectStatus !== 'clear') return noReply('RIYA_SUBJECT_BLOCKED');
-  if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
+  if (
+    material.dataClass !== 'HOSTED_ALLOWED' &&
+    !(
+      material.dataClass === 'LOCAL_ONLY' &&
+      material.inbound.messageType === 'location' &&
+      material.clientLocation !== undefined
+    )
+  )
+    return noReply('DATA_CLASS_REFUSED');
 
   const j = material.clientJourney;
   const m = material.clientMatchDecision;
@@ -514,6 +662,7 @@ function phase4RiyaTurn(
   )
     return noReply('RIYA_REQUIREMENT_STATUS_REFUSED');
   const authorityRequired =
+    material.inbound.messageType === 'location' ||
     consentInput ||
     m?.state === 'READY' ||
     requirement?.status === 'converted' ||
@@ -532,6 +681,9 @@ function phase4RiyaTurn(
   const r = j.activeRequirement;
   if (m === undefined)
     return authorityRequired ? noReply('RIYA_MATCH_DECISION_MISSING') : undefined;
+  const location = optionalLocationTurn(material, noReply, text);
+  if (location !== undefined) return location;
+  if (material.inbound.messageType === 'location') return noReply('DATA_CLASS_REFUSED');
   if (r.status === 'converted') {
     if (r.phase !== 'COMPLETE') return noReply('RIYA_CONVERTED_PHASE_INVALID');
     const body = convertedRiyaBody(m, selection === AGREE_LABEL);
@@ -778,6 +930,16 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
 
       if (expectedSubjectByActor[material.assignedActor] !== material.subjectType)
         return noReply('ACTOR_SUBJECT_MISMATCH');
+      if (material.inbound.messageType === 'location') {
+        if (
+          config.riyaPhase4Consent !== true ||
+          material.assignedActor !== 'RIYA' ||
+          material.dataClass !== 'LOCAL_ONLY'
+        )
+          return noReply('DATA_CLASS_REFUSED');
+        const phase4 = phase4RiyaTurn(material, conversationContext, noReply);
+        return phase4 === undefined ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : phase4;
+      }
       if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
 
       if (config.riyaPhase4Consent === true && material.assignedActor === 'RIYA') {

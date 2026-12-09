@@ -74,9 +74,39 @@ export type QuickFurnoWhatsAppInboundMessageType =
   | 'system'
   | 'unsupported';
 
+/** Opt-in Core-owned location lane; precise coordinates occur only on the current inbound. */
+export interface QuickFurnoRiyaInboundLocationV1 {
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly name?: string;
+  readonly address?: string;
+}
+export interface QuickFurnoRiyaClientLocationV1 {
+  readonly version: 1;
+  readonly requirementId: string;
+  readonly requirementRevision: number;
+  readonly propertyId: string;
+  readonly area: string;
+  readonly state: 'NOT_ASKED' | 'ASKED' | 'SKIPPED' | 'SHARED';
+  readonly acceptedPinInboundMessageId?: string;
+  readonly validation?: Readonly<{
+    sourceInboundMessageId: string;
+    boundaryRevision: string;
+    outcome: 'MATCH' | 'OUTSIDE_SERVICE_AREA' | 'AREA_MISMATCH' | 'UNVERIFIED';
+  }>;
+}
+export interface QuickFurnoRiyaLocationProposalV1 {
+  readonly version: 1;
+  readonly action: 'REQUEST' | 'ACCEPT_PIN' | 'SKIP' | 'USE_PIN';
+  readonly propertyId: string;
+  readonly sourceInboundMessageId: string;
+  readonly pinInboundMessageId?: string;
+}
+
 export interface QuickFurnoWhatsAppInboundMaterialV1 {
   readonly version: 1;
   readonly messageType: QuickFurnoWhatsAppInboundMessageType;
+  readonly location?: QuickFurnoRiyaInboundLocationV1;
   readonly normalizedText?: string;
   readonly attachment?: {
     readonly kind: 'image' | 'document' | 'audio' | 'video' | 'sticker';
@@ -328,6 +358,7 @@ export interface QuickFurnoWhatsAppTurnMaterialV2 extends Omit<
   readonly clientVendorJourney?: QuickFurnoClientVendorJourneyV1;
   /** Current QuickFurno Core service/city authority captured for the same Riya turn. */
   readonly coreAvailability?: QuickFurnoCoreAvailabilitySnapshotV1;
+  readonly clientLocation?: QuickFurnoRiyaClientLocationV1;
 }
 
 export interface QuickFurnoWhatsAppConversationContextV1 {
@@ -358,6 +389,7 @@ export interface QuickFurnoWhatsAppExperienceV1 {
 
 export interface QuickFurnoClientJourneyProposalV1 {
   readonly version: 1;
+  readonly locationProposal?: QuickFurnoRiyaLocationProposalV1;
   readonly profileId: string;
   readonly profileRevision: number;
   readonly requirementId: string;

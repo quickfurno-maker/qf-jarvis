@@ -1,0 +1,1433 @@
+{
+  "schemaVersion": 1,
+  "protocol": "qfj.riya-location.fixtures.v1",
+  "purpose": "Synthetic public contract evaluation only; not a real pin, owner approval, service boundary, or deployment key.",
+  "now": "2026-12-09T01:30:00.000Z",
+  "keys": [
+    {
+      "keyId": "FIXTURE_RIYA_REQUEST_ONLY",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAEVg5SKK7K+4UEsFQr0RNmNFlayhw8aQtHzDpJcA3j+M=\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "keyId": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEARpUMuXXAAph3NeSZ8T/asnbsy/HzL7aluX1tRmN0ClM=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "cases": [
+    {
+      "id": "request-en",
+      "expectedAction": "REQUEST",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000100\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "OG0hAY0mWkF-IZj7beZlf69DW8jU21DgGcVl6XwjiBM_TMuIhWWMy1mJocfEQZGdhuGag1KGUWZ-KqNUEadMCA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "4ebc69b360b7011fc2b88186c91648e3",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.369Z",
+            "x-qfj-scale-signature": "iOn_IaDjBvniIL6h7hNvMoCOBYIODP_sM1KHyDeM3t_h7-7PDiPOxQTZrOKbIRCUkOCnwahdWCb3CGaXTqrrBw"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000100\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"Yes, that's correct.\"},\"normalizedText\":\"Yes, that's correct.\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"NOT_ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "XBhHxeP4vABQjMcbv9MxG24aoLIrsl-RLYbGELHOINOlZXSIQPcYHYbCGL_g5xhKU0Sx20WM0Hg0a0gx6hKBAg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000100:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"If you like, share the property location using the WhatsApp location button so we can find nearby professionals. It is optional; you can skip it and use your typed locality.\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"REQUEST\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000100\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"d5e9ffd4af48b276a9bb673f274c7f080f690fc5d046d47c3586610d36f334dc\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "-wdcMmGDrz_i9wQE-l5hbOpcpCl6wQDTpB5oa3if7vADnT2kUUFc78fb5dlGqNOFfwWqaO9JgpOqDdctr09iCA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "d5e9ffd4af48b276a9bb673f274c7f080f690fc5d046d47c3586610d36f334dc",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "97f075f34ad088f1e4fabc13d2d61cd9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.380Z",
+            "x-qfj-scale-signature": "q_Vji5WT-ESQxXq0VK8Si5CaqWJ22TubOzvoijUI7iEgUxpOqC0ijt4jwhsSpW7QDcbO1QdPKj2JthWMw8aHAw"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"REQUEST\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000100\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "XcfvuIPPMTSdzfUtxJnOQEJueXNfJB5o0BJ3Jmdq_8fC6Ean_h0K83GlD075dAUQFVgfJheOQ6_ZLHRV2k2CDw"
+          }
+        }
+      }
+    },
+    {
+      "id": "request-hi",
+      "expectedAction": "REQUEST",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000101\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "n5OBrBZ97aQEUGdL0k3UnxI8pd6pyQDLmsA8PpuAu2WZTOsq-lOxMaTocwd5rS_LfZN6x9qyEmIk62KZKzBcDQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "2f1e22448899f7463a4659f4b378e4e1",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.382Z",
+            "x-qfj-scale-signature": "Eh1fGWrFFZZ5VORPGajLUIRpBdUG8miliHZoVuizgNifEjTcK9vGvd5KNYfZXRSCTWe1syx-peyOHeHmEGlxDA"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000101\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"सही है\"},\"normalizedText\":\"सही है\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hi\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"NOT_ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "JLncVRCRaB1QAHsueQFVLXLuWL06hRDGXSMaolEi4agasXWEJGA8wKKfeII3JhvBAEY5h0G5TP-YAsZMczcnBg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000101:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"अगर आप चाहें तो WhatsApp लोकेशन बटन से प्रॉपर्टी की लोकेशन भेजें, ताकि नज़दीकी पेशेवर मिल सकें। यह वैकल्पिक है; आप इसे छोड़कर बताए गए इलाके से आगे बढ़ सकते हैं।\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"REQUEST\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000101\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"2c5f4811fd4165fa19ebf7fcfd7bb660f7e28d9ac41f7cb093bd36c06d02c2e7\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "rPTclnMUnqLFSJffRyXyp1TsUqGM2DednzZJ5MEVd2kp-Zs-mH0lKO9TtFzUcyslwegKthtVN_d8pPOzDt5DBg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "2c5f4811fd4165fa19ebf7fcfd7bb660f7e28d9ac41f7cb093bd36c06d02c2e7",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "8bb808db3da3cf7d14b046163a36647e",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.385Z",
+            "x-qfj-scale-signature": "jWSuo2Z62l1IkYIlY7OJsdaHEvCHq6e5jBXPzOhCZieLaBcihjnN3mB7zm7QqECKPg9gZVEL_l1V1g8q4BeuAw"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"REQUEST\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000101\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "dcAub6QzseWQSTGMturlbcgQ1256KQaUb8rh2RlGAeZDpRPM2Ro7xprgmigM8A5il7i6AhYlIDr9IX0OBmk_Dg"
+          }
+        }
+      }
+    },
+    {
+      "id": "request-hinglish",
+      "expectedAction": "REQUEST",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000102\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "Lqy4zOaaR0W0XkrYQBFfhx28OtqfzAV4WqRvnWQJ8JzECPr50QyMEG92cwU6aXCzwCcPa7kcmt2TJbNqB9L0Cg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "79e143e810f901619d9d28ab530606a0",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.386Z",
+            "x-qfj-scale-signature": "3ZEZnS0qpzfgTkU7fu_3iOftdvmrKSu5QOf3By6UObyUIyFyCv2P71uD1OsLPYm7GnDz6zweTgsTlrvRsM-SBw"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000102\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"haan\"},\"normalizedText\":\"haan\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hinglish\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"NOT_ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "YNKf3iFMFq1DIZOniSYySCQsk-nS8RSU9X0-b6nS9NIPNYp6wFPc9psQpMKD67IbbSMVuKIZ3aYjKDyqBkE9Dw"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000102:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Aap chahein toh WhatsApp location button se property ki location bhej dein, taaki nearby professionals mil sakein. Yeh optional hai; skip karke typed area se continue kar sakte hain.\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"REQUEST\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000102\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"b5e45111b78d43810b23965b2eab756db10938d0c4d1b719e2f65e6ef87adec3\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "uVlsoaSRxyhahaq3FLPDbhM0zp2LVjULuXvouEuFWPOWznHelJJJv3s89xtHA-7k2KFcWXeCm2QFMCCnuci7CA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "b5e45111b78d43810b23965b2eab756db10938d0c4d1b719e2f65e6ef87adec3",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "2314fdc14b9317cfb6ceddc8b3c9aae7",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.394Z",
+            "x-qfj-scale-signature": "YtuYmdvkg_rPm7Ma6pfc3lk73q0r_wylcBhFP1GSUg0nhBknc6jjT8w4g8LU-aJRKKHKlv8qLaOWQLlWEgMsDw"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"REQUEST\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000102\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "ykFhSG14firV9f40kKTLULJTjVVPnrTlQe9XjQgfaBNATIg4A7UWat1GBtlbl3c8QSpGYz5xIxQWD50E96NcAA"
+          }
+        }
+      }
+    },
+    {
+      "id": "share-valid",
+      "expectedAction": "ACCEPT_PIN",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000103\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "7wfXKmECoxI4je8c908gESQ1Lfw-mtMhcXAyxVRnSjSZ1twuj8qGrBjTlGuRCdY54gW2w4MQXtMEzMl6R6E7Cw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "fb4acee144f891edf73153d4dc12f57b",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.395Z",
+            "x-qfj-scale-signature": "P5cXiYn70Tzo1AmAyKqFGdl1WKZIbt0TY3vpaLjIeeXnI6D-dMuXWd_9_PVXh0cZ1y7oSGR3Ez-uyzAuiP8PBg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000103\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000103\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "IiSkqG8PZ_06IYM3S1FPTs_-HoTawu9urOnfZl7z7Fpt014a-7N9fM67cisZp1dlPN7Tt838CGEor6L8OxfRAg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000103:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune (location shared)\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"ACCEPT_PIN\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000103\",\"pinInboundMessageId\":\"33333333-3333-4333-8333-000000000103\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"84f2e6ee86c9b142a7617a5eec1b4b9a69c7617c87adf75fd0ccc45c7a5cc86e\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "rDiXyU0kEyEXRRZCJn2dpuEaDUGD896n2A76rxgYb8-xbcVHGRFRyGIr8Dhl25rcS5q7jfMx4UbhK79HrNorAw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "84f2e6ee86c9b142a7617a5eec1b4b9a69c7617c87adf75fd0ccc45c7a5cc86e",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "997341dd536b97d6f65cf6c8fed929d9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.398Z",
+            "x-qfj-scale-signature": "Xbzg_NW8wYgEGZ-nsYeNsBbuFZ_4xckmStpTPRjA7E9jSk4uhc3GRRSoiFvGWNQR5qNRD7jKNW5d-Y7whGyyBQ"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"ACCEPT_PIN\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000103\",\"state\":\"SHARED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "hjWAMz2Ny5fxAwMEmh7QOrW_28MkZrBmqOlAn_wZm40SmAWtLNepEfOWTUxReZhawIpautbtLrA6mwVahDrHDg"
+          }
+        }
+      }
+    },
+    {
+      "id": "decline-en",
+      "expectedAction": "SKIP",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000104\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "WUnao-qKTrFUyJiC1kIZ0xRwiySzY-TZ-donIJ3BM81GC_S36X1s1YcStFQxE0KWPcCTJ7HKoBAFwL6WFjfuDA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "58a284209d1acb24919d54627ea87985",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.399Z",
+            "x-qfj-scale-signature": "KVLo5bbhB_Cy1ZtlXCc5yM91ZSd8-Q01DW5eT1bDBs9CTJwz0lyf68wFOEm_af8fXnyrzEPFCqy8yFJG9B5vCg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000104\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"No thanks\"},\"normalizedText\":\"No thanks\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "v4wyCCErQxOkDx7GlihkbpxrYP0Y0ob6IIuwRKsT6aIKC8SnlaePDCP2WMcjZpO5yskdQTwcP9A0XjUtIDscAA"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000104:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000104\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"1b880f1b51c78f792575c74b749bc0797424d137a0c5c95e7cb6570302a20583\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "po251OA7eRgJ8JtBtPKXh8eBhaO8oEIbCStNkcCjeGjL2o61PoDtxrdTtKC0dXCqi-u4D-v6mMZvoHRJ-mNlAA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "1b880f1b51c78f792575c74b749bc0797424d137a0c5c95e7cb6570302a20583",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "f7495f9aff28016e0fd7a66eba6590cc",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.400Z",
+            "x-qfj-scale-signature": "U65zwRNKR19bdCZln5y2-JrXDm4MuAPQYIo3PUIR3YqtoTmjgIJXrYmm_fANbv4ld-SGcm2_rUAIYvtw4jLSAA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000104\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "m333CA0x43sPAuvkyXfshlkaLsJ80B7KTys-jCnflGVPu1sr1jpAjI-C12V2Ok_X0y11vPIs50jaG-AE57nyDQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "decline-hi",
+      "expectedAction": "SKIP",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000105\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "Q30NRbankQtxbN-rUdSlcf8jvlmb3insrRGDCZxwIra9zlBrBRKw6xcO8OnqPOsPJd6Sfrcpcd6gZCaYlae1Ag",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "01ea204644f1bae00d0d076889b8ea10",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.401Z",
+            "x-qfj-scale-signature": "dX5xTaZ6kW7KEpSsNAu2zztOY8C5vV6ZlWAyRORQNXj4JIMdn8hqlgOMEODVqtbRuRWq9Jmy9InswzmDUVmyAg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000105\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"अभी नहीं\"},\"normalizedText\":\"अभी नहीं\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hi\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "7bdefatekvOlXk1g9S7Cnf1-CbxVcVi70y2vsR3TkTJZ98h5nov5hRdUYhwThAT4u9-GJR8hOL_5WUDhPDFUDA"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000105:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000105\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"fc175f2cc185c55a46c51bae9be501987e59011184c4dbc9dc4e76fd0f97fd11\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "1503DNNCw-OLfyPmS8F6l4wvFL2JjcKUpujtPNNzpXofFoLyDIJE_x-kwk7PgaHJGAV454i93UYHDp5SFGLaBA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "fc175f2cc185c55a46c51bae9be501987e59011184c4dbc9dc4e76fd0f97fd11",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "dc275a3e348421a0d157c216f466bfc1",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.402Z",
+            "x-qfj-scale-signature": "GySxlxxkUFJlxt55m6VaidH__SsbX43qLk_7EhAnxzzBRCUZ9MYjsG0X7MnO7iTXrCPFNh84f7IBQtj0aBlGAA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000105\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "FTjFLwEH7yRxPuSkas4dhrhPE2R0ym8Bq-euv1bCxbMZOiY792KrqOGI0mPge8xitd20kNsAb29aakhX0NNPBw"
+          }
+        }
+      }
+    },
+    {
+      "id": "decline-hinglish",
+      "expectedAction": "SKIP",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000106\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "2BaNiRUZdVJim08TkVXG0efexLpgWG07CaiZCctoTcnyQAxhmApb-NSV3lkl4E_2nTkO6VVYUuz6pWJqkmuSCQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "557fc8f2b1bee82c87c70470ccec933d",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.403Z",
+            "x-qfj-scale-signature": "4hiL3NKNKFr99JYgAUz6cDhyw_wmLYyapkOtAGm-qB1PvBcviudEyCcDSQvNMAPH2rpR2HLFT_gA3WCoIIPhDQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000106\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"location nahi bhejna\"},\"normalizedText\":\"location nahi bhejna\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hinglish\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "RUmRGo9DwQ7ParmRfUvkrz0YZoe7Qtd6-U_lutO-k8AIt8BHQwAjtAnw2zX3Vf04EpXXc66rVArcQANoQTaiBQ"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000106:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000106\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"f48f2af708b0ffe663707424616fd0b11f9e72cbaf29070c5cea68e336ef72d2\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "nzK1kLxVXqU5WmX-3gWIztmbpVW3JhI9bpdoxTjKI0_3y1oOT00UssazsAN95jidAy_SvuNFXk-zNLmOG0fQCw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "f48f2af708b0ffe663707424616fd0b11f9e72cbaf29070c5cea68e336ef72d2",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "dad6f78e0a75d8eaef4516fa05a80018",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.404Z",
+            "x-qfj-scale-signature": "hvRxraxzgNKaZCjOrZE3uiy_Jq54s4OVT4hrFRSkRwYKuXWCatGJphsgc1nl1-w0EiUVtGQM-wvb55kVU1UbBQ"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000106\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "5xFI7bDDbQznjq8qt00aBgSTjp4W_90ZFBtTW5LXBUjlIwkbrmEAGXuslMSWE_8pI9BHnOGtu09RacM1xhYZAg"
+          }
+        }
+      }
+    },
+    {
+      "id": "decline-button",
+      "expectedAction": "SKIP",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000107\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "gSqbS_Ryeyj2RGbtYZfXJNQgfmQ3_dy7V7Mddk_cZOXEema3BkVz5FtX75xo0b4DSprilkCDsF-qzY2ByrIhCA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "3c8bf042e5c83743476f45dfbd385ae1",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.405Z",
+            "x-qfj-scale-signature": "psX8fYWHnOGW7w6h4vp6CZU8igf8EZl3jcXQAyYGgaLkLRgk9qC4MhHyK8YXVyTb1ZR606Bs-3vy02CfwdWnDw"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000107\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"button_reply\",\"selection\":{\"id\":\"riya.location.skip.v1\",\"title\":\"Skip location\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "GeNbxMteaKz_39tg-VRRV3magsreAByH-Swg8rCUxjdW9qw7qCg9VUGaArRsCEDQXwHN1MebU-DaE8B6sDo4Bg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000107:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000107\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"30b8dcef4f963f62989d685611b71527804702bb863628746b3b8429d3523e81\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "-vzRSb9KaUg_efbL20IYDssLBGgzoHJ4sTj7f-7K9uviNmJVJhZtyvhUm8i3fIkxMRZ9tosrKLSuoJmWI8q7Cg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "30b8dcef4f963f62989d685611b71527804702bb863628746b3b8429d3523e81",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "e1c08e50dd62c92b80470197ddfdcac7",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.405Z",
+            "x-qfj-scale-signature": "RsBnjVgSRuKxAUwLvk2OiBzQrhw76OQDCqTxXzoMRvloMejYoK7lFiKuGokmhTE62f_MVxOdFitD6A_4bSlZDw"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000107\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "aP4VviewmHjfSXU5rKqNYww9gbBlpxG08R2PegeiusS4bXvJvx0uzaLpqq7EmhayCnozfiDvxiCZ1ZmYMoxDDA"
+          }
+        }
+      }
+    },
+    {
+      "id": "ignore-then-confirm",
+      "expectedAction": "SKIP",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000108\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "nU4ccPBtMv8pQgPhxFCOmS8vkrteXrrFG4g1xbDSg-BgWjCtc6ivFdxlznMo3ow126uaTgFJ3I4mhhbsVo20BQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "a510864b1b52bfae67fec26c1877d0f3",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.406Z",
+            "x-qfj-scale-signature": "pL9Xdzvk0AaOvh2THalWJy61GRXk2zCtm2FaxpyryebiQY2QmkosNRlmLMRi-96ZaOC8JKA2crF6OQuSeZaIBQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000108\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"correct\"},\"normalizedText\":\"correct\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "62nTSSsrOaG5zt6LMLp6aE16XBlqsmz3jhromBmE2qdeDHMCGTjweS5gmiNhgl8nAzIifH6h-TymTugCpzU1Dg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000108:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000108\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"b91c1b9d30b26c7f860293ba58acbc3ffac8f42b9859a222f34f37bdca41caca\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "LylkuDNpGOw4m7mtII-KwAvArZ90LQAJQpWNMV4NVq4B6P9efwimXcXxJRMxUgy6Rs8V0gp7IFp3v3Z9XdF6DA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "b91c1b9d30b26c7f860293ba58acbc3ffac8f42b9859a222f34f37bdca41caca",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "77e76410a5ce604ebfe5801a27b61fa4",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.407Z",
+            "x-qfj-scale-signature": "PpHpgQrtD_qnhg9QidECNffRIJa4JxhrBwv3k61iXwdZoBTr4n7SCYCXCfq5uuFCxYRDS6Gfc9epH4CWa_ZGDQ"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000108\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "z2HKu74_74Zriqzto-ssyLlwN-81PoVWOwasvNtd7PlfPM8K0jgJYwaGk1FjLRUMmfsOkef_HCz0gGTkK1FUCQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "outside-pune",
+      "expectedAction": "SKIP",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000109\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "o9y_CTwvxgO3ScUcfwH5iIWOrf2JvTldo99Tn6w7F2m_jp0PNtPi-j1ReoAU-EmCdnSsYJI_XFp5vg8XKw8VAQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "109a1057cb8726f80b34e1a246301077",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.408Z",
+            "x-qfj-scale-signature": "PIi2sPuyWmF0TTp89Ya_Y1HKar5Vqu4LyZCo1Kra9NyunmYyIHbcxAk4KT_sjr2f1L2dgLXQu__y5OnUlvUfAQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000109\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":19.07,\"longitude\":72.87,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000109\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"OUTSIDE_SERVICE_AREA\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "HCDT-aEzGXiaYDw5HS-HUc3ebr09D57ebPC3rxZYXCh6se6BQSAa7_Y2jP-ZeufYgKjm8qhPrZe6nJUie9dOAg"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000109:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"That location is outside our service area. We can continue with your typed locality if that is correct. Please confirm it or correct it.\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000109\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"05d2932b8a817de96acef86fee48ce2c190db1dc19c478e968239562fcb8807d\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "Q__6AXlb4Xe87mZ-KBhXE0JCVoY_B4o1nOkQ1UGC4-YiMLYcSM83O47QHxQdPSCqnLV6a90XSBnMsuyKoc9OBw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "05d2932b8a817de96acef86fee48ce2c190db1dc19c478e968239562fcb8807d",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "bbcc6a8dbb7db65f2f2d9b64ecf8b335",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.409Z",
+            "x-qfj-scale-signature": "Mi1otc2DDDNHPHLV0c_SnvWtPzdCh_Zwd5-sDMjWlav3NcebilV5zA8u1cuZ29LmWpgWkGQ6ZnpbiyxPA7_bBA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000109\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "42k5hdUpW9HTvyJNKssG_wO-VCS_a_299MJya76m8kNieq_LbWzmLXiQiuFYt0qvorQzQzgWT6MMsLttxayxAQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "typed-area-conflict",
+      "expectedAction": "SKIP",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000110\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "q4yFuQQt3f076ARE7NXTbLwqlt9iS1P5ulGQVY-388BCmuX3aAN3v3NN0J5JkbOcltt_CI5UgMrT7PydjfT3Ag",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "8ae13f1cf51e7470ba02825fc6ba9fd9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.409Z",
+            "x-qfj-scale-signature": "FkmuqcPYbVTXMoCArfRRUzaBKC6e_5iMKWrKwYTwq3c-sl1U7gE5GCtrWBCV_W_QYMS66UVI-_6Ehiv6R7Y0BQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000110\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hinglish\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000110\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"AREA_MISMATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "JbR-rCDDJF7qx0Lc4yBzsvs6hLvH2an-t84fzKbIKQCZXkRdGJCL1JMgn9l9H_6omUhPM0nUQbAlfnHzEhW3Cw"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000110:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Yeh location aapke bataye area se match nahi karti. Typed area se aage badh sakte hain. Please area confirm ya correct karein.\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000110\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"9fadfd91d7678aaa46938d3767937b6e7a68636f1257ba83af9664f3d4ace2b2\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "mnJmN4QngBp-UyH8ONDVMAnYPVqRbi-xZerXmFoLiFzMFDB5WfMNCqAOgbS9RCDyDzSL9ELYzCjEBqaETMsGAg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "9fadfd91d7678aaa46938d3767937b6e7a68636f1257ba83af9664f3d4ace2b2",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "46f540c41c8087734636c761089db704",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.410Z",
+            "x-qfj-scale-signature": "lKrJnpABWbLQV9zLvJdCVhjeqXmAXgJX8uTOpEg1Ak8ZkRjrAAFuoRX8aJenRDspgG6fYmd-AU0SoLpf9MQDCg"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000110\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "6axWHn2_1JwtAxsdRNfiZpPCNLo-_-uXFADzRy0yRl53S6wv-f3mg2AL_dOdFW0One4OAO9acA4fP24-4TgoDg"
+          }
+        }
+      }
+    },
+    {
+      "id": "unverified-pin",
+      "expectedAction": "SKIP",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000111\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "kZaZLimvA4UNGC2DVPfRu2xHFgErO1WnWdB1pH_zRqFlf3co8o5yjVddjYHoUQLiMzXxjYCxje-RyQFMpmveCg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "f71c11adfd8f79e71a0604436c85b88f",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.411Z",
+            "x-qfj-scale-signature": "PLfn5ZR6lxuAzzhgtBVHgXHTnOg2-u6SBimMuhI7iLAw7BZB1w0p6GP3vgFvV2dfXDptCvS7jmBZw7NAu11TDg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000111\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"hi\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000111\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"UNVERIFIED\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "qExMtmWQxDxnAP_M59YcwIRWE-tJEofVJo2m2k22bR-UtG-V3SoMjthtt-feubf3Xzzd4QGbPUoh5LNF1Zx8AQ"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000111:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"मैं इस लोकेशन की पुष्टि नहीं कर पाई। कोई बात नहीं, बताए गए इलाके से आगे बढ़ सकते हैं। कृपया पुष्टि करें या सुधारें।\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000111\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"59614a00adef3487272cb884ad7aa76dc33b58e3a21a0c1cb094c02c6bbe2074\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "aPSb5eqEMpLbcjwMdMgo8kuu_dNeTuDqNLf_-U5J9WMEC3qQol6CkAfeDhhZt-jGc8oBChIbw8Upp5OO4wQfDA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "59614a00adef3487272cb884ad7aa76dc33b58e3a21a0c1cb094c02c6bbe2074",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "9b6a6acb93514440c160968a1c6892df",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.411Z",
+            "x-qfj-scale-signature": "lODY8PhaV4MJIJI0lB12P7clZwHK9Nz9bYmDgEsXeEI4f0H3RakOqBTJMbOS8y_bu34xba5UVzEvI8rq8fiSCw"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000111\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "OpfTgFbjMCOwb6R-bTCPCHHsKSRiBsJyfE73l9toYm-AI1eiD3uDfrYhvt0APQFnRVtVCAkRcYB_xIGh9m41CQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "forwarded-pin",
+      "expectedAction": "SKIP",
+      "expectedPhase": "SUMMARY",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000112\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "u36VwUhyU3-HLpE_gckFhnJFRnO7JtR90xZV6sSAPZf9O09W-ePbGDJHtLgK9_PW_6vpQPdLKZqPB5SKAEAoAg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "04163b561d05ff7599b579ccd92f44c9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.412Z",
+            "x-qfj-scale-signature": "lCuFlv83rzJRjDDfA7vbc-7YSsdwBgeUfvAh0YM4q0x4RzD0Mej9V4ZtxjCWZ1elYpFLj768kXt_vxcBf26sAw"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000112\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"},\"forwarded\":true},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000112\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "T2RuG7vr-RoRB_ttCLKZfdSjHSlhIrecpSed0Ivimp9NaO2LR8RCUK7VLre1OgJ3Vi6EuM8nBwCwv3dvEDVcDQ"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000112:8:SUMMARY\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"I could not verify that location. No problem, we can use your typed locality. Please confirm it or correct it.\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"SUMMARY\",\"summaryConfirmed\":false,\"locationProposal\":{\"version\":1,\"action\":\"SKIP\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000112\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"2637acc8d355624052894bba82e604540d963e254ff0e149e4eb9606f2531dad\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "hHSVH6oRJlgeCB541jqHXwXIjHgEdRIjenpLf0jPOPMWIhHeUySHNdz7WDQyx9iaapJ4IxTYShDJ6MSXRUF5Cg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "2637acc8d355624052894bba82e604540d963e254ff0e149e4eb9606f2531dad",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "8953e0bf28fc54ab4caa5bf7f0e61085",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.413Z",
+            "x-qfj-scale-signature": "J2r-nnC_nROB1qg-O09-Vo5TpydUEAMEeMJRCGj22ZzOlQXRbxYrz98VGfUlczC4G0OTg_0OZiG8UFaqZmrUBg"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"SKIP\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000112\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "UGuDE0EBJ3cdYd3zx2q1EyYmZRk6IXygm3VtEp7xfkZc1NMGJYe3aWkvWoAXMJQSmcds0NEyFIDgi-uz5XajAA"
+          }
+        }
+      }
+    },
+    {
+      "id": "repeat-after-skip",
+      "expectedAction": null,
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000113\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "3gyCRxxGIZrHqcV_BrB5zHUp8DN5zz7j9MEm87H7rCooz9p5U7Tg8AO2JdkcnnLOntcxRULQbnz-poabLmamBA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "83f7dd03972348a5151675aec92f1d4a",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.414Z",
+            "x-qfj-scale-signature": "zypoeXAgmgkHJbDfKzS1bK1oIbsyox9waRlGj7p5DbFdZnd3_gOmwNmc_P7eYcRPFyn_p2RbkWbJ1sezwhmACg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000113\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"correct\"},\"normalizedText\":\"correct\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"SKIPPED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "GI7eLo3l3I7exQ6JIKcLQ-oY0uqgJcLwT7qjmdd1Do8pgp6onZ9z2_Jghf0Ps3wBBhwY001B5U-oy2sF1I6NCw"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000113:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"39194c97e3c1a05496847f3faa49a1c016614bd501d589df6d0bcf5d3c6c196b\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "dcwp8bsyikclgxshqdLG29e_eNlwcTxJFT5GInO6oSyD-LKbTOx5qzYTi6S8WTZYF3PqAkHdD5v7OLZCJEUzAQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "39194c97e3c1a05496847f3faa49a1c016614bd501d589df6d0bcf5d3c6c196b",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "5d97e10fa6ee0a6e753384244661a39d",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.415Z",
+            "x-qfj-scale-signature": "TyzyIYkFH16lc_qydYiQkvaxfs7cJtbIiSGj0hHIqNEu6xcr3KOA9GdUVIhviUpiYH-ZWOCSh8wwMoKEi3otCA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6}}",
+          "headers": {}
+        }
+      }
+    },
+    {
+      "id": "reuse-shared",
+      "expectedAction": "USE_PIN",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000114\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "zeoJ_-Mwfh0nyBiyK0xAAQAeNthRdocDU8yJ6YRDF2wAViervHjFSyZ7J8-vqOVCRaW2QFfNJCJ2RuQZrZrlBA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "b9a94010108624be425c31f0c3e8fc9c",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.415Z",
+            "x-qfj-scale-signature": "Dq6P-k0pRRSFPoq2rJbQDT78MWEVj9MbAfeMgmHowdSDJ-MZhG8tpbLslmQIkija7vS_mEgRVClrE7fEf3I2BA"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000114\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"text\",\"normalizedText\":\"correct\"},\"normalizedText\":\"correct\",\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"SHARED\",\"acceptedPinInboundMessageId\":\"77777777-7777-4777-8777-777777777777\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "LFPENfz4X-t3UDQprNSsEJG_Oo_j3Vg3wx7n8sirFL0oQ9CR5rWC8QafNyHQyxvh8dk9WGg8QtORma7eMMnHDw"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000114:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune (location shared)\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"USE_PIN\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000114\",\"pinInboundMessageId\":\"77777777-7777-4777-8777-777777777777\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"d4a07eefce1cfb4eef738b6aace11c73f1933da262e164379a881ba2e047e7d6\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "z9BHoRAOkth5XilbSRWeXot0p_qeT3VWFEVUjih7kAWxVHlnoa1UhMZe2lFuUUgHOHSGNTzrymZ-7Wkvfos0AQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "d4a07eefce1cfb4eef738b6aace11c73f1933da262e164379a881ba2e047e7d6",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "c021d8ddebc12371ad99a9cdb08296b3",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.416Z",
+            "x-qfj-scale-signature": "HqwsOezS7r_c9XIlHSa9VvjqtAsgxWdGftTsXv4W3v1uW7u7sW9XYKcId_kg7y9wqiIRMw-i36M2gwOgwRQnDA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6},\"locationReceipt\":{\"version\":1,\"action\":\"USE_PIN\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000114\",\"state\":\"SHARED\"}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "tmakJ-guOr6n8PxoaxOZk-Zx80qBAReTsP-8KbeeC2kfx8XEbzPAMR6M8UCpf4OSO2DXZI_XeCHYkABDIWpYAw"
+          }
+        }
+      }
+    },
+    {
+      "id": "outside-numeric-range",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000115\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "Uva1bWH4uh04FA2_pbxZKif9woy2u8lYdstSTCkDfXUOaORiKLUx1NM8Dlbhg_KJdKNUjF9EDxjFNmDDpkK1Cw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "f0f45c350c15e00423058709d2f3fbf6",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.416Z",
+            "x-qfj-scale-signature": "XCfhmXohWoBZLtrUPaqI6RDIcp3brgo9YEvZaKM9dWT7yIek1Wm8BMwMkmIMs2-ipObalz4vke_BUmIFJPtPBg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000115\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":91,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000115\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "X6-QGgaj0bRwNY3DbJwqcJFxqV8HsOx6rwvlwqeD-hLGOl7HSxQSiQg7mnswiru3ejBlppA0_qiAz5FbJMmRAA"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-validation-inbound",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000116\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "KqcavSnavFwAvrru8vNqyaO1aYBVp86oR2jzAIt-TgfMWkb06shJIg_MpiraOTcjJ094cUXvjlZNssmiNXGpCQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "d9d3027010ed74e4fc2aa155ec3844e9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.418Z",
+            "x-qfj-scale-signature": "G63O1l2HfVoppjrK1ZFH2UFXA3OgJFvifd6iUrqBc7zYR3RFtZ5894eADY__8KyeVRVp02PjQCxv4pL89rbjDg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000116\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"77777777-7777-4777-8777-777777777777\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "_1uaRVwQqLV5HmHlFvJzcMAsZCLSWKYHC1w1yYbMUag1qlOuJLLyFFiAv7mWpK6up_dF75JTxwj3b9at-heJCQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-property",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000117\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "x_ms0aJK9JIYlWJ08qxVTVau4Xr7Ro6aET4bq2nD0L_aq7Kfn9IUwYBfCml3sj64fv1wBq7jC8YG1M3-E_lsBA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "57d1436350db29fbabbc913a839d33fc",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.418Z",
+            "x-qfj-scale-signature": "nQ3ooBngVEWmpN_NBBU8ZwP_SvLwzbVMtGIfMohpwf-21aH428iZ1wZ3teVxK8c11JS9Ve1Pzrx-W3a_zUzSCQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000117\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"77777777-7777-4777-8777-777777777777\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000117\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "cwUNKXrr_yuF3_f65UIsTRLdm4aPqbil6KIM5mSbX53BKaMyudsvGoeGUSGsq5iKWxIRb_7AkFQc_EtF7N9dCg"
+          }
+        }
+      }
+    },
+    {
+      "id": "hosted-coordinate-refused",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000118\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "mYcnoejj5mGDO3_ePgC3ZwqQ-E6PQAPDNaFlaxvwezlnIMFDOoQsW48TQoP6-BMhLcPruxVSurcUliwOSNcNCg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "0258a128696455b41a53263e61959c2f",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.419Z",
+            "x-qfj-scale-signature": "aJRnzS28vzt58vg2ImBccmK4nKxIs0ZduFwIEUNrw28MAf14JjIWfqePQdiU01SDCMMLAgAFgHJ3aCd2roXDBA"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"HOSTED_ALLOWED\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000118\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000118\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "HNKFMO3gSPb_hwjBmTmXJwNVqnSB1iPvRuV0HJKyJDLLD1y9FZ1hK5kX5Sf_3wB-K9WvHMxI886srnhIfK1fBQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown-location-key",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000119\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "rhSC1x5OX32mC6YKbFHDOoBV4g5KRlZg5pga4w4ZkCd2j4uSEpEsJuqZUXkHaIBwi1Q4tlb336GWJiOfVf68Cg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "2888935f94b65eb4a3ce520e561431d2",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.420Z",
+            "x-qfj-scale-signature": "zSowNU6vZXdLwT0elv18p_Ez0UrMENRa_xAzNiGu-fKM-EH8zIn_Opq6Eow_SinXrQZvgz0aUNQC40nSi_SfBw"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000119\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\",\"privateField\":\"forbidden\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000119\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "IVagE7OHvlAAQkKzl6oDxQcjNRq-unHLvVHbNC-ZGWWwxhTMUOLhi7HD4z_lcLJrnMIvZKq0rmy-gF7VBiOyCw"
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-response-signer",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000120\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "vu0lOx3D36HTo_LoEuUdNriswj_TMQ6nIg1HCnS-FcdIzPg_u2jqf2rzYMFnAFUuGGDd8bsUjW4GhgNUjmSJAg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "be25d18e5ddcfeedd78420de0a3673d9",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.421Z",
+            "x-qfj-scale-signature": "IM3wfPWHLHoixIkDWJ9Htwi1UbZSeB7kAib9MVH2-jNbPR2lIKUqhSk01LAFuymzQ3khqwJw72IWWPCFcCj3BQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000120\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000120\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "GyTP135K0qRDIbQtqkht7KIwiESCDQowronsM2SjKlMKgCGAl7XPoBFQPjwlwVo0vEw23s_n9T9HcYffn2PuBQ"
+          }
+        }
+      }
+    },
+    {
+      "id": "missing-response-signature",
+      "expectedAction": null,
+      "expectedPhase": null,
+      "expectedError": "response-invalid",
+      "expectedReplyError": null,
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000121\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "cUhoUaIJBYtO5ykd19t5fsD9ePE4-Mr2fSQhFdH-ogW-xFFTUgXrWAfwcl80RavvEtZoEuok-D2A7k7Y71lRDQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "5d7119b12dd588423744260199021fc0",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.421Z",
+            "x-qfj-scale-signature": "E_HMFG86TRKvx0hAJeUXnjHavDyyluE8R3hJ6WajuyQJhG8AfVey0Cbz0U8LMZUx_5QcKOoR2Q2rOel8SG-5BQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000121\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000121\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {}
+        }
+      }
+    },
+    {
+      "id": "missing-reply-receipt",
+      "expectedAction": "ACCEPT_PIN",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": "response-invalid",
+      "expectedReplyOutcome": "queued",
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000122\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "DulqubZpiFMbFTmUoJ5I0EXKw-mHWzrqUbxNhLNtursRJx8vEo5TRTYaSYeoWoFXaCU62WfO4eLZ_g80-sIqAA",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "bcbdaf4a0a63d2cec45de8d9a196aadf",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.422Z",
+            "x-qfj-scale-signature": "N0-yfzld3E04kwuqNgcTcCNeNHwe23u6S9Doiq0UqHZSYMwgsSTQXvrvZ3Hub0IY7rPvYTLXaks2LFQOZPzEDg"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000122\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000122\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "ofhiDbxQwqX0CUl3-VTLUwCO8dnKpmEj8lp_Ph9jqcidMhchkpUcZyrKRj-bQ0qvgFdTvvStCkK5QDHrYq9XCA"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000122:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune (location shared)\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"ACCEPT_PIN\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000122\",\"pinInboundMessageId\":\"33333333-3333-4333-8333-000000000122\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"ae077eb856042729a754e95e9c35c6dc82dc26ad5e4d42306172a7317e455c42\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "Vs8bmRYzhD6JDgf5GnIYvTEjuHl-rCRRNy8pG7cnL01Od8yCQV-lQagFanm_yi-n74WXMUHXSpkuxYGcm3XHBg",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "ae077eb856042729a754e95e9c35c6dc82dc26ad5e4d42306172a7317e455c42",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "0a1b40631a895c7a7c78aab199b49113",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.423Z",
+            "x-qfj-scale-signature": "F8xIoLX-SqzTvbwmjrm0K1yPK1DvHuM8fHfSN4GDtYBnXT8u3NylLG5dn_KMC6EyqxkP4ke1XHoU0mvRsq45DA"
+          }
+        },
+        "response": {
+          "status": 202,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"queued\",\"clientJourney\":{\"profileRevision\":12,\"requirementRevision\":6}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "EjZkUCTzgWP4uVBI_bxtP0xIauKd4UaluZGzTJOsBLtwsWduMxIUdx3J18isaIIE3mJwHa9MzGqzz1Fsi4MiAw"
+          }
+        }
+      }
+    },
+    {
+      "id": "stale-reply",
+      "expectedAction": "ACCEPT_PIN",
+      "expectedPhase": "CONSENT",
+      "expectedError": null,
+      "expectedReplyError": null,
+      "expectedReplyOutcome": {
+        "kind": "stale",
+        "currentRevision": 9
+      },
+      "material": {
+        "path": "/api/internal/jarvis/whatsapp-turn-material",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000123\",\"expectedRevision\":8}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "ONEfnFBVa3eEsyFPHS4CG_-c9PsVD6XzTTNChS2BEUPUhx04V-O20_M4F9puqiEQ7wlvF2YuSkIkoNiBlvJmDw",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-idempotency-key": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-correlation-id": "11111111-1111-4111-8111-111111111111",
+            "x-qfj-trace-id": "a3d23cd44f2e2cf8585f274e8a123774",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.423Z",
+            "x-qfj-scale-signature": "j98N9xQsKF45JFAD3UCo8QWF6o-AM7SOg-hiQQ3h-Pt2CdKF2HvY3FptOji-BPS-a_3lZGhCxrQk67LvsqzHCQ"
+          }
+        },
+        "response": {
+          "status": 200,
+          "raw": "{\"protocol\":\"qfj.whatsapp.turn-material\",\"version\":2,\"requestId\":\"11111111-1111-4111-8111-111111111111\",\"tenantId\":\"quickfurno\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"revision\":8,\"assignedActor\":\"RIYA\",\"subjectType\":\"client\",\"partyType\":\"CLIENT\",\"conversationState\":\"OPEN\",\"jarvisAllowed\":true,\"dataClass\":\"LOCAL_ONLY\",\"humanTakeover\":false,\"aiPaused\":false,\"cancelled\":false,\"subjectStatus\":\"clear\",\"subjectRef\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-09T01:30:00.000Z\",\"inboundMessageId\":\"33333333-3333-4333-8333-000000000123\",\"receivedAt\":\"2026-12-09T01:30:00.000Z\",\"inbound\":{\"version\":1,\"messageType\":\"location\",\"location\":{\"latitude\":18.56,\"longitude\":73.78,\"name\":\"Synthetic pin label\",\"address\":\"Synthetic fixture address\"}},\"clientJourney\":{\"version\":2,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"profileStatus\":\"known\",\"isFirstContact\":false,\"isReturningClient\":true,\"createdAt\":\"2026-12-01T09:00:00.000Z\",\"lastSeenAt\":\"2026-12-09T01:30:00.000Z\",\"name\":\"Test Homeowner\",\"preferredLanguage\":\"en\",\"missing\":[],\"activeRequirement\":{\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"revision\":5,\"status\":\"ready_for_lead\",\"phase\":\"SUMMARY\",\"summaryConfirmed\":false,\"provenance\":{\"serviceInterest\":\"user_stated\",\"location\":\"user_stated\",\"propertyType\":\"user_stated\",\"budget\":\"user_stated\",\"timeline\":\"user_stated\"},\"serviceInterest\":\"PAINTING\",\"location\":\"PUNE\",\"propertyType\":\"Apartment\",\"budget\":\"2 lakh\",\"timeline\":\"next month\"},\"properties\":[{\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"relation\":\"current\",\"area\":\"Baner\",\"propertyType\":\"Apartment\",\"bhk\":\"2BHK\"}],\"pastRequirements\":[]},\"clientMatchDecision\":{\"version\":1,\"state\":\"LEAD_REQUIRED\",\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"assignmentCount\":0,\"missingFields\":[],\"reasonCode\":\"LEAD_REQUIRED\",\"coreReady\":false,\"executionAuthorized\":false},\"clientVendorJourney\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"vendorsReleased\":0,\"vendorNoContactCount\":0,\"allReleasedVendorsContacted\":false,\"satisfactionState\":\"UNKNOWN\",\"serviceRecoveryNeeded\":false,\"reassignmentState\":\"NONE\",\"followUpDue\":false},\"coreAvailability\":{\"version\":1,\"snapshotRef\":\"fixture.availability.1\",\"taxonomyVersion\":1,\"cities\":[{\"ref\":\"PUNE\",\"displayName\":\"Pune\"}],\"services\":[{\"ref\":\"PAINTING\",\"displayName\":\"Painting\"}],\"availability\":[{\"serviceRef\":\"PAINTING\",\"cityRefs\":[\"PUNE\"]}]},\"clientLocation\":{\"version\":1,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"area\":\"Baner\",\"state\":\"ASKED\",\"validation\":{\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000123\",\"boundaryRevision\":\"fixture.pune.boundary.v1\",\"outcome\":\"MATCH\"}}}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "RP7YoEA57v_IX06ho1ovkE2LT3cK8Bb86R8wcB1wMniO0WocW6u8ii_yNJLmGTksGX6gqAfGYURh0OQ1NgJfBw"
+          }
+        }
+      },
+      "reply": {
+        "path": "/api/internal/jarvis/whatsapp-reply",
+        "request": {
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"issuedAt\":\"2026-12-09T01:30:00.000Z\",\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"expectedRevision\":8,\"proposalId\":\"riya.phase4:33333333-3333-4333-8333-000000000123:8:CONSENT\",\"actor\":\"RIYA\",\"experience\":{\"version\":1,\"actor\":\"RIYA\",\"kind\":\"text\",\"heading\":\"Riya · Client Concierge\",\"body\":\"Your requirement:\\nName: Test Homeowner\\nService: Painting\\nLocation: Baner, Pune (location shared)\\nProperty: Apartment, 2BHK\\nBudget: 2 lakh\\nPreferred timeline: next month\"},\"clientJourneyProposal\":{\"version\":1,\"profileId\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"profileRevision\":12,\"requirementId\":\"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\"requirementRevision\":5,\"nextPhase\":\"CONSENT\",\"summaryConfirmed\":true,\"locationProposal\":{\"version\":1,\"action\":\"ACCEPT_PIN\",\"propertyId\":\"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\"sourceInboundMessageId\":\"33333333-3333-4333-8333-000000000123\",\"pinInboundMessageId\":\"33333333-3333-4333-8333-000000000123\"},\"sets\":[],\"clears\":[]},\"idempotencyKey\":\"568cf49783570897d33906bc40a47482869339f008a067fd0b3b000be8a0b8db\"}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_RIYA_REQUEST_ONLY",
+            "x-qfj-signature": "MYDiyM73vaavjlVffjWPX3GNVORte4fKgIKkiwKvvmFagOPhypLravHVyobDN3epiKOqPESUsyPn9LjsHHfXDQ",
+            "x-qfj-scale-version": "1",
+            "x-qfj-request-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-idempotency-key": "568cf49783570897d33906bc40a47482869339f008a067fd0b3b000be8a0b8db",
+            "x-qfj-correlation-id": "55555555-5555-4555-8555-555555555555",
+            "x-qfj-trace-id": "a5958d144ef26ea5f3e109f869aaf12d",
+            "x-qfj-actor": "qf-jarvis",
+            "x-qfj-expected-revision": "8",
+            "x-qfj-deadline-at": "2026-12-09T01:54:21.424Z",
+            "x-qfj-scale-signature": "8gVY4MoOQRhb899U7ASLTq2RID00PYL8hR0206FLxeeTiFNN5vGl8C8LtC8ku_SocrI519XTroIxEjca4BYhDQ"
+          }
+        },
+        "response": {
+          "status": 409,
+          "raw": "{\"protocol\":\"qfj.whatsapp.reply\",\"version\":4,\"requestId\":\"55555555-5555-4555-8555-555555555555\",\"status\":\"conflict\",\"code\":\"STALE_REVISION\",\"currentRevision\":9}",
+          "headers": {
+            "content-type": "application/json",
+            "x-qfj-key-id": "FIXTURE_CORE_LOCATION_RESPONSE_ONLY",
+            "x-qfj-response-issued-at": "2026-12-09T01:30:00.000Z",
+            "x-qfj-response-signature": "iip3QfgHZi35s_erZbsuHUmM5FXSa5ZBwO0VkQf9lf_j1DrRQoWUZvftPkTStLmh6gkYJS-Q2GWjRny1JQVICQ"
+          }
+        }
+      }
+    }
+  ]
+}

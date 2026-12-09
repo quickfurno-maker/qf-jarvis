@@ -2020,3 +2020,226 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
     ).resolves.toBe('stale');
   });
 });
+
+describe('Riya optional location v1 signed boundary evaluation', () => {
+  interface Wire {
+    path: string;
+    request: { raw: string; headers: Record<string, string> };
+    response: { status: number; raw: string; headers: Record<string, string> };
+  }
+  interface Case {
+    id: string;
+    expectedAction: string | null;
+    expectedPhase: string | null;
+    expectedError: string | null;
+    expectedReplyError: string | null;
+    expectedReplyOutcome: unknown;
+    material: Wire;
+    reply?: Wire;
+  }
+  const fixtures = JSON.parse(
+    readFileSync(
+      new URL('../../../../docs/contracts/riya-location-v1/signed-fixtures.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { now: string; keys: { keyId: string; publicKeyPem: string }[]; cases: Case[] };
+  const responseKey = fixtures.keys.find((k) => k.keyId === 'FIXTURE_CORE_LOCATION_RESPONSE_ONLY');
+  const requestKey = fixtures.keys.find((k) => k.keyId === 'FIXTURE_RIYA_REQUEST_ONLY');
+  if (responseKey === undefined || requestKey === undefined)
+    throw new Error('missing synthetic fixture keys');
+  function assertStoredRequest(w: Wire) {
+    const request = JSON.parse(w.request.raw) as { requestId: string; issuedAt: string };
+    const domain =
+      w.path === QFJ_WHATSAPP_TURN_MATERIAL_PATH
+        ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+        : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN;
+    const input = [
+      domain,
+      'POST',
+      w.path,
+      'qf-jarvis',
+      'quickfurno-core',
+      request.requestId,
+      request.issuedAt,
+      requestKey?.keyId,
+      bodyDigest(w.request.raw),
+    ].join('\n');
+    expect(w.request.headers['x-qfj-key-id']).toBe(requestKey?.keyId);
+    expect(
+      verify(
+        null,
+        Buffer.from(input, 'utf8'),
+        requestKey?.publicKeyPem ?? '',
+        Buffer.from(w.request.headers['x-qfj-signature'] ?? '', 'base64url'),
+      ),
+    ).toBe(true);
+  }
+  function setup(item: Case, enabled = true) {
+    const model = vi.fn(() => Promise.reject(new Error('unexpected hosted model call')));
+    const specialist = createQuickFurnoWhatsAppSpecialistRuntime({
+      runtimeId: 'qfj.fixture.location',
+      jarvisRuntime: {
+        processInboundForProposedReply: model,
+        processInboundForRiyaConversationEvolution: model,
+        processInboundForCoreAuthorizedReply: model,
+        processInbound: model,
+        applyConversationControlCommand: model,
+        readConversationOperationsSnapshot: model,
+      },
+      riyaPhase4Consent: true,
+      requireRiyaJourneyContext: true,
+    });
+    const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+      const path = new URL(url).pathname;
+      const w = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH ? item.material : item.reply;
+      if (w === undefined) throw new Error('unexpected signed reply');
+      expect(init.body).toBe(w.request.raw);
+      assertStoredRequest(w);
+      const req = JSON.parse(init.body) as { requestId: string; issuedAt: string };
+      expect(
+        verify(
+          null,
+          Buffer.from(
+            signingInput(
+              path === QFJ_WHATSAPP_TURN_MATERIAL_PATH
+                ? QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN
+                : QFJ_WHATSAPP_REPLY_JOURNEY_SIGNING_DOMAIN,
+              path,
+              req.requestId,
+              req.issuedAt,
+              init.body,
+            ),
+          ),
+          keys.publicKey,
+          Buffer.from(init.headers['x-qfj-signature'] ?? '', 'base64url'),
+        ),
+      ).toBe(true);
+      return Promise.resolve({
+        status: w.response.status,
+        headers: w.response.headers,
+        text: () => Promise.resolve(w.response.raw),
+      });
+    });
+    const cfg = {
+      ...config(post),
+      clock: () => fixtures.now,
+      ...(enabled
+        ? {
+            riyaLocationResponseKeys: [
+              { keyId: responseKey?.keyId ?? '', publicKeyPem: responseKey?.publicKeyPem ?? '' },
+            ],
+          }
+        : {}),
+    };
+    const req = JSON.parse(item.material.request.raw) as {
+      conversationId: string;
+      inboundMessageId: string;
+      expectedRevision: number;
+    };
+    return {
+      cfg,
+      req,
+      post,
+      model,
+      specialist,
+      read: () => createQuickFurnoWhatsAppMaterialReader(cfg).read(req),
+    };
+  }
+  it.each(fixtures.cases)(
+    'replays signed $id without a model or raw pin in proposals',
+    async (item) => {
+      const { cfg, req, post, model, specialist, read } = setup(item);
+      if (item.expectedError !== null) {
+        await expect(read()).rejects.toMatchObject({ code: item.expectedError });
+        expect(post).toHaveBeenCalledOnce();
+        expect(model).not.toHaveBeenCalled();
+        return;
+      }
+      const material = await read();
+      const proposal = await specialist.process(material);
+      if (
+        proposal === null ||
+        'qualificationRequestId' in proposal ||
+        proposal.clientJourneyProposal === undefined
+      )
+        throw new Error('expected location proposal');
+      expect(proposal.clientJourneyProposal.nextPhase).toBe(item.expectedPhase);
+      expect(proposal.clientJourneyProposal.locationProposal?.action ?? null).toBe(
+        item.expectedAction,
+      );
+      expect(JSON.stringify(proposal)).not.toMatch(
+        /18\.56|73\.78|19\.07|72\.87|Synthetic pin label|Synthetic fixture address|latitude|longitude/,
+      );
+      if (item.expectedAction === 'ACCEPT_PIN' || item.expectedAction === 'USE_PIN')
+        expect(proposal.body).toContain('location shared');
+      else expect(proposal.body).not.toContain('location shared');
+      expect(model).not.toHaveBeenCalled();
+      const write = () =>
+        createQuickFurnoWhatsAppReplyWriter(cfg, { distinguishRiyaV4Conflicts: true }).write({
+          conversationId: req.conversationId,
+          expectedRevision: req.expectedRevision,
+          proposal,
+        });
+      if (item.expectedReplyError !== null)
+        await expect(write()).rejects.toMatchObject({ code: item.expectedReplyError });
+      else expect(await write()).toEqual(item.expectedReplyOutcome);
+      expect(post).toHaveBeenCalledTimes(2);
+    },
+  );
+  it('does not accept a location capability without an enrolled response key', async () => {
+    const item = fixtures.cases.find((c) => c.id === 'share-valid');
+    if (item === undefined) throw new Error('missing fixture');
+    const f = setup(item, false);
+    await expect(f.read()).rejects.toMatchObject({ code: 'response-invalid' });
+    expect(f.model).not.toHaveBeenCalled();
+  });
+  it('refuses a location proposal containing raw coordinate fields before signing', async () => {
+    const item = fixtures.cases.find((c) => c.id === 'share-valid');
+    if (item === undefined) throw new Error('missing fixture');
+    const f = setup(item);
+    const material = await f.read(),
+      proposal = await f.specialist.process(material);
+    if (
+      proposal === null ||
+      'qualificationRequestId' in proposal ||
+      proposal.clientJourneyProposal?.locationProposal === undefined
+    )
+      throw new Error('expected fixture proposal');
+    const altered = {
+      ...proposal,
+      clientJourneyProposal: {
+        ...proposal.clientJourneyProposal,
+        locationProposal: { ...proposal.clientJourneyProposal.locationProposal, latitude: 18.56 },
+      },
+    };
+    await expect(
+      createQuickFurnoWhatsAppReplyWriter(f.cfg).write({
+        conversationId: f.req.conversationId,
+        expectedRevision: f.req.expectedRevision,
+        proposal: altered,
+      }),
+    ).rejects.toMatchObject({ code: 'invalid-input' });
+    expect(f.post).toHaveBeenCalledOnce();
+  });
+  it('never invokes the model for a location turn even if the phase-4 capability is disabled', async () => {
+    const item = fixtures.cases.find((c) => c.id === 'share-valid');
+    if (item === undefined) throw new Error('missing fixture');
+    const f = setup(item),
+      material = await f.read();
+    const model = vi.fn(() => Promise.reject(new Error('unexpected model')));
+    const specialist = createQuickFurnoWhatsAppSpecialistRuntime({
+      runtimeId: 'qfj.fixture.location.off',
+      jarvisRuntime: {
+        processInboundForProposedReply: model,
+        processInboundForRiyaConversationEvolution: model,
+        processInboundForCoreAuthorizedReply: model,
+        processInbound: model,
+        applyConversationControlCommand: model,
+        readConversationOperationsSnapshot: model,
+      },
+      riyaPhase4Consent: false,
+    });
+    expect(await specialist.process(material)).toBeNull();
+    expect(model).not.toHaveBeenCalled();
+  });
+});
