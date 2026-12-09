@@ -23,14 +23,14 @@ const guidance = [
     answer: [
       "Open QuickFurno's vendor sign-up. Verify your WhatsApp number using the one-time code in the sign-up screen, enter your business details, place your office pin, choose Areas you work in (or Whole city), and upload office or GST proof. Staff will make a verification call. Only the owner can approve your vendor account. Never share your code with anyone.",
       'QuickFurno के वेंडर साइन-अप में अपना WhatsApp नंबर पर आए कोड को साइन-अप स्क्रीन पर डालकर सत्यापित करें। बिज़नेस की जानकारी, ऑफिस पिन और काम करने के इलाके (या Whole city) चुनें। ऑफिस या GST का प्रमाण अपलोड करें। टीम सत्यापन के लिए कॉल करेगी। केवल मालिक आपका अकाउंट मंज़ूर कर सकते हैं। कोड किसी से साझा न करें।',
-      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details aur office pin dein, Areas you work in ya Whole city select karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
+      'QuickFurno vendor sign-up kholen. WhatsApp number ko sign-up screen par code se verify karein, business details aur office pin dein, Areas you work in ya Whole city choose karein aur office ya GST proof upload karein. Team verification call karegi. Approval sirf owner de sakte hain. Code kisi ko share na karein.',
     ],
   },
   {
     id: 'areas',
     en: [
       'What are Areas you work in',
-      'How do I select my service areas',
+      'How can I pick my service areas',
       'How do I choose my service areas',
       'What does Whole city mean',
       'Can I work in the whole city',
@@ -39,7 +39,7 @@ const guidance = [
     ],
     hi: ['काम करने के इलाके कैसे चुनें', 'पूरे शहर में काम कर सकते हैं', 'होल सिटी क्या है'],
     hinglish: [
-      'Area kaise select karu',
+      'Area kaise choose karu',
       'Areas kaise choose karein',
       'Whole city kya hai',
       'Pure city mein kaam kar sakta hoon',
@@ -47,7 +47,7 @@ const guidance = [
     answer: [
       "Choose the areas where you actually work. The sign-up screen starts with your office area and five nearby areas; edit those selections or choose Whole city. Leads go only to vendors covering the client's area, with nearer eligible vendors ranked first.",
       'जहाँ आप काम करते हैं, वे इलाके चुनें। शुरुआत में आपके ऑफिस का इलाका और पाँच नज़दीकी इलाके चुने होते हैं। इन्हें बदल सकते हैं या Whole city चुन सकते हैं। ग्राहक का इलाका कवर करने वाले योग्य वेंडर को ही लीड जाती है, नज़दीकी वेंडर पहले आते हैं।',
-      'Apne kaam ke areas select karein. Shuru mein office area aur paanch nearby areas selected hote hain. Unhe edit karein ya Whole city choose karein. Client ke area ko cover karne wale eligible vendors ko hi lead milti hai; nearer vendor pehle.',
+      'Apne kaam ke areas choose karein. Shuru mein office area aur paanch nearby areas selected hote hain. Unhe edit karein ya Whole city choose karein. Client ke area ko cover karne wale eligible vendors ko hi lead milti hai; nearer vendor pehle.',
     ],
   },
   {

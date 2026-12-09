@@ -332,6 +332,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     // Reviewed QuickFurno transport/processor seam. These files may name the WhatsApp surface,
     // but they acquire no provider send authority, tool capability, raw database handle or webhook.
     'src/quickfurno-whatsapp/contracts.ts',
+    // Public launch guidance and proposal-only processor may name the channel; no tool or SQL capability.
+    'src/quickfurno-whatsapp/vendor-support-launch-guidance.ts',
+    'src/quickfurno-whatsapp/vendor-support-processor.ts',
     // Client OS + Agent Flow observation adapters are part of the same reviewed private WhatsApp
     // serving seam. They may name WhatsApp types but cannot send, execute, authorize or own state.
     'src/quickfurno-whatsapp/agent-flow-trace-observation.ts',
