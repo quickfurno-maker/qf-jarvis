@@ -16,6 +16,7 @@ import {
 } from './vendor-support-core.js';
 
 import { vendorPolicyKeys, vendorPolicyNotice } from './vendor-support-owner-policy.js';
+import { launchGuidanceAnswer } from './vendor-support-launch-guidance.js';
 
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
@@ -48,6 +49,7 @@ export interface SupportProcessorConfig {
   readonly core: VendorSupportCore;
   readonly clock: () => number;
   readonly knowledge?: VendorSupportKnowledge;
+  readonly launchGuidance?: 'OWNER_20261209';
   readonly onCompletedNoReply?: (diagnostic: SupportNoReplyDiagnostic) => void;
 }
 function report(config: SupportProcessorConfig, binding: TurnBinding, reason: NoReplyCode): void {
@@ -164,6 +166,20 @@ async function plan(
         ? 'TECHNICAL_PROBLEM'
         : topicFor(text);
   const asksHuman = human.test(text);
+  // Explicit launch opt-in: exact public guidance; not a new sealed corpus.
+  if (config.launchGuidance === 'OWNER_20261209' && !asksHuman) {
+    const guidance = launchGuidanceAnswer(text);
+    if (guidance !== null)
+      return {
+        actions: [],
+        reply: {
+          kind: 'TEXT',
+          text: guidance.text,
+          citations: [...guidance.citations],
+          readReceiptIds: [],
+        },
+      };
+  }
   // An exact approved informational FAQ is not a request for an account or payment action.
   // The local sealed lookup classifies the four approved dispute questions as tickets instead.
   // No fuzzy match, model call, or financial operation is added by this branch.
@@ -310,7 +326,24 @@ async function plan(
         read.observedAt +
         '.'
       : '';
-  const summary = vendorReadableSummary(topic, text);
+  // Launch summaries do not copy raw vendor text into the ticket.
+  const summary =
+    config.launchGuidance === 'OWNER_20261209'
+      ? [
+          'You asked for help with ' + topicDescription[topic] + '.',
+          vendorPolicyNotice(text),
+          rules.includes('NO_SECRETS') &&
+          /\b(?:otp|one[- ]time code|verification code|login code)\b|\u0913\u091f\u0940\u092a\u0940/u.test(
+            text.toLowerCase(),
+          ) &&
+          /\b(?:not|missing|nahi|nahin|nhi)\b|\u0928\u0939\u0940\u0902/u.test(text.toLowerCase())
+            ? 'Check the WhatsApp number you entered and retry from the sign-up or login screen. Do not share the code.'
+            : '',
+          'The owner can review this request.',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : vendorReadableSummary(topic, text);
   const actions: SupportAction[] = [
     {
       kind: 'OPEN_SUPPORT_TICKET',
@@ -320,11 +353,11 @@ async function plan(
       ...(link === undefined ? {} : { link }),
     },
   ];
-  if (asksHuman)
+  if (asksHuman || config.launchGuidance === 'OWNER_20261209')
     actions.push({
       kind: 'HANDOVER_TO_HUMAN',
       actionId: supportStableId(key, 'handover'),
-      reason: 'VENDOR_REQUEST',
+      reason: asksHuman ? 'VENDOR_REQUEST' : 'UNRESOLVED',
     });
   return { actions, reply: { kind: 'SUPPORT_TICKET_RECEIPT' } };
 }

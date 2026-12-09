@@ -40,6 +40,7 @@ WORKER_BASE_OPENAI="$ROOT/deploy/quickfurno-worker/compose.openai.production.yml
 WORKER_REGISTRY="$ROOT/deploy/quickfurno-worker/compose.registry.yml"
 WORKER_COORDINATION="$ROOT/deploy/quickfurno-worker/compose.coordination.yml"
 WORKER_KNOWLEDGE="$ROOT/deploy/quickfurno-worker/compose.knowledge.yml"
+WORKER_VENDOR_SUPPORT="$ROOT/deploy/quickfurno-worker/compose.vendor-support.yml"
 WORKER_JEV="$ROOT/deploy/quickfurno-worker/compose.jev.yml"
 WORKER_OBSERVABILITY="$ROOT/deploy/quickfurno-worker/compose.observability.yml"
 WORKER_DISABLE="$ROOT/deploy/quickfurno-worker/disable.sh"
@@ -405,6 +406,31 @@ worker_args(){
     HYBRID) WORKER_ARGS+=(-f "$WORKER_KNOWLEDGE") ;;
     *) die "worker knowledge mode invalid" ;;
   esac
+  # The signed optional overlay mounts only the separately enrolled PUBLIC response key.
+  # Do not expose private credential directories or require this file for Riya-only rollback.
+  local support_mode
+  support_mode="$(node - "$WORKER_CONFIG" <<'NODE'
+const fs = require("node:fs");
+try {
+  const config = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+  if (config.vendorSupport === undefined) process.stdout.write("OFF");
+  else {
+    const keys = config.vendorSupport.coreResponseKeys;
+    if (!Array.isArray(keys) || keys.length !== 1 || keys[0]?.publicKeyFile !== "/run/secrets/core-vendor-support-response-public.pem") throw new Error("binding");
+    const path = "/srv/qf-jarvis/secrets/core-vendor-support-response-public.pem";
+    const st = fs.lstatSync(path);
+    if (!st.isFile() || st.isSymbolicLink() || st.size < 1 || st.size > 16384 || (st.mode & 0o022) !== 0) throw new Error("file");
+    const pem = fs.readFileSync(path, "utf8");
+    if (!pem.trim().startsWith("-----BEGIN PUBLIC KEY-----") || require("node:crypto").createPublicKey(pem).asymmetricKeyType !== "ed25519") throw new Error("public key");
+    process.stdout.write("ON");
+  }
+} catch {
+  process.stderr.write("QFJ_PHASE15_CONSUMER_REFUSED: vendor support public key binding invalid\n");
+  process.exit(1);
+}
+NODE
+)" || return 1
+  if [[ "$support_mode" == "ON" ]]; then WORKER_ARGS+=(-f "$WORKER_VENDOR_SUPPORT"); fi
   case "$WORKER_JEV_MODE" in
     DISABLED) ;;
     SHADOW) WORKER_ARGS+=(-f "$WORKER_JEV") ;;
@@ -420,7 +446,7 @@ roll_worker_disabled(){
   preflight_worker_knowledge_mode || return 1
   preflight_worker_binding "$manifest" || return 1
   verify_image "$ref" "$sha" || return 1
-  worker_args
+  worker_args || return 1
   env QFJ_WORKER_IMAGE_TAG="$sha" QFJ_WORKER_IMAGE_REF="$ref" \
     docker compose "${WORKER_ARGS[@]}" up -d --force-recreate quickfurno-worker || return 1
   id="$(env QFJ_WORKER_IMAGE_TAG="$sha" QFJ_WORKER_IMAGE_REF="$ref" docker compose "${WORKER_ARGS[@]}" ps -q quickfurno-worker)"

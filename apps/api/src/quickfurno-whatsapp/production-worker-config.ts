@@ -214,6 +214,7 @@ const schema = z
     vendorSupport: z
       .strictObject({
         mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ']).default('TICKET_ONLY'),
+        launchGuidance: z.literal('OWNER_20261209').optional(),
         knowledge: z
           .strictObject({
             revision: z.string().regex(/^knowledge\.quickfurno\.anisha\.owner\.v1\.[0-9]{8}$/u),
@@ -475,6 +476,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly anishaCoreContextMode: 'DISABLED' | 'STAGING_ONLY';
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ';
+    launchGuidance?: 'OWNER_20261209';
     knowledge?: Readonly<{
       revision: string;
       corpusSha256: string;
@@ -779,6 +781,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       : {
           vendorSupport: Object.freeze({
             mode: input.vendorSupport.mode,
+            ...(input.vendorSupport.launchGuidance === undefined
+              ? {}
+              : { launchGuidance: input.vendorSupport.launchGuidance }),
             ...(input.vendorSupport.knowledge === undefined
               ? {}
               : { knowledge: Object.freeze({ ...input.vendorSupport.knowledge }) }),
