@@ -1,8 +1,10 @@
 /**
- * Owner-approved public joining facts only. No generated prose, identity, reads,
+ * Owner-approved joining facts and live public Core catalog only. No generated prose, identity, account reads,
  * tools, account access or provider sends. Complete-clause matching is intentional:
  * an unrecognized clause (including an instruction) hands the whole turn to Core.
  */
+import type { VendorCatalog } from './vendor-catalog.js';
+
 export type PreregistrationLanguage = 'EN' | 'HI' | 'HINGLISH' | 'UNKNOWN';
 type Language = Exclude<PreregistrationLanguage, 'UNKNOWN'>;
 type History = readonly { role: 'SENDER' | 'ANISHA'; text: string }[];
@@ -13,11 +15,30 @@ export type PreregistrationDecision =
 const launch = 'anisha.quickfurno.launch.v1.';
 const faq = 'anisha.quickfurno.v1.faq.';
 const owner = 'anisha.quickfurno.preregistration.v1.';
+export const CATALOG_LIVE_CITATION = 'qfj.core.vendor-catalog.read.v1';
+export const CATALOG_FALLBACK_CITATION = owner + 'catalog-unavailable';
+const catalogFallback: Record<Language, string> = {
+  EN: 'I cannot check the live catalog right now; please see your vendor dashboard.',
+  HI: 'अभी लाइव कैटलॉग नहीं देख पा रही हूँ; कृपया अपने वेंडर डैशबोर्ड पर देखें।',
+  HINGLISH:
+    'Abhi live catalog check nahi ho pa raha hai; please apne vendor dashboard par dekhein.',
+};
+const catalogHead: Record<Language, string> = {
+  EN: 'Current catalog (GST included where priced):',
+  HI: 'मौजूदा कैटलॉग (कीमत GST सहित):',
+  HINGLISH: 'Current catalog (price GST included):',
+};
+const dashboard: Record<Language, string> = {
+  EN: 'See your vendor dashboard for the full list and eligibility.',
+  HI: 'पूरी सूची और पात्रता अपने वेंडर डैशबोर्ड पर देखें।',
+  HINGLISH: 'Full list aur eligibility vendor dashboard par dekhein.',
+};
 interface Topic {
   id: string;
   questions: Record<Language, readonly RegExp[]>;
   answers: Record<Language, string>;
   citations: readonly string[];
+  catalog?: 'packs' | 'categories' | 'locations';
 }
 
 const topics: readonly Topic[] = [
@@ -42,10 +63,10 @@ const topics: readonly Topic[] = [
       ],
     },
     answers: {
-      EN: 'Join only at https://quickfurno.in/vendor. Verify your WhatsApp number on the site, fill in business details, pin your office, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.',
-      HI: 'केवल https://quickfurno.in/vendor पर जुड़ें। साइट पर WhatsApp नंबर सत्यापित करें, बिज़नेस की जानकारी और ऑफिस पिन दें, काम के इलाके या Whole city चुनें और ऑफिस या GST प्रमाण अपलोड करें। टीम सत्यापन कॉल करेगी; केवल मालिक मंज़ूरी देते हैं। OTP साझा न करें।',
+      EN: 'Join only at https://quickfurno.in/vendor → New Vendor Signup. Verify your WhatsApp number using the code on the site, fill in business details, pin your office, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.',
+      HI: 'केवल https://quickfurno.in/vendor पर New Vendor Signup चुनें। साइट पर आए WhatsApp कोड से नंबर सत्यापित करें, बिज़नेस की जानकारी और ऑफिस पिन दें, काम के इलाके या Whole city चुनें और ऑफिस या GST प्रमाण अपलोड करें। टीम सत्यापन कॉल करेगी; केवल मालिक मंज़ूरी देते हैं। OTP साझा न करें।',
       HINGLISH:
-        'Sirf https://quickfurno.in/vendor par join karein. Site par WhatsApp number verify karein, business details aur office pin dein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
+        'Sirf https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karke number verify karein, business details aur office pin dein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
     },
     citations: [launch + 'signup', owner + 'signup-url'],
   },
@@ -137,40 +158,88 @@ const topics: readonly Topic[] = [
       ],
     },
     answers: {
-      EN: 'After profile approval, you can claim a one-time free trial of 5 lead credits. One credit is used per delivered lead. Delivery depends on eligible enquiries; no delivery date is guaranteed.',
-      HI: 'प्रोफ़ाइल मंज़ूर होने के बाद एक बार 5 लीड क्रेडिट का मुफ्त ट्रायल ले सकते हैं। हर मिली लीड पर एक क्रेडिट इस्तेमाल होता है। लीड योग्य पूछताछ पर निर्भर हैं, कोई तारीख तय नहीं है।',
+      EN: 'There are no free leads or free trial. Intro 5 is a paid option for 5 leads, once per vendor for life. After approval, see your vendor dashboard for current options.',
+      HI: 'मुफ्त लीड या मुफ्त ट्रायल नहीं है। Intro 5 में 5 सशुल्क लीड हैं, हर वेंडर के लिए जीवन में केवल एक बार। मंज़ूरी के बाद मौजूदा विकल्प डैशबोर्ड पर देखें।',
       HINGLISH:
-        'Profile approve hone ke baad ek baar 5 lead credits ka free trial claim kar sakte hain. Har delivered lead par ek credit use hota hai. Delivery eligible enquiries par depend karti hai; date guaranteed nahi hai.',
+        'Free leads ya free trial nahi hai. Intro 5 paid hai: 5 leads, vendor ki lifetime mein sirf ek baar. Approval ke baad current options vendor dashboard par dekhein.',
     },
-    citations: [launch + 'trial', faq + 'is-there-a-free-trial', faq + 'what-is-a-credit'],
+    citations: [owner + 'paid-intro-policy'],
   },
   {
     id: 'prices',
     questions: {
       EN: [
-        /^(?:what are your (?:lead )?(?:prices|rates|charges)|what (?:do|will) i pay per lead|how much (?:does|will) (?:each|one) lead cost|what are the (?:20|40|60) lead pack prices|are your prices inclusive of gst|are (?:the )?prices including gst|(?:lead |pack )?price list)$/u,
-        /^(?:(?:what are|what is|what's) (?:the )?(?:vendor |lead |pack |lead pack )?(?:prices?|pricing|costs?|rates?|charges?)|how much (?:do|does) (?:a |the )?(?:lead|leads|lead packs?|packs?) cost|how much (?:per lead|for (?:20|40|60) leads)|(?:lead |pack |vendor )?(?:prices?|pricing|rates?|charges?|cost)|which packs can i buy|what (?:lead )?packs (?:are available|can i buy)|(?:is|does) (?:gst|tax) (?:included|extra)|is gst included in (?:the )?(?:price|prices|packs)|how much (?:is|are) (?:the )?(?:20|40|60)(?: lead)? pack)$/u,
+        /^(?:what are your (?:lead )?(?:prices|rates|charges)|what (?:do|will) i pay per lead|how much (?:does|will) (?:each|one) lead cost|what are the \d{1,4} lead pack prices|are your prices inclusive of gst|are (?:the )?prices including gst|(?:lead |pack )?price list)$/u,
+        /^(?:(?:what are|what is|what's) (?:the )?(?:vendor |lead |pack |lead pack )?(?:prices?|pricing|costs?|rates?|charges?)|how much (?:do|does) (?:a |the )?(?:lead|leads|lead packs?|packs?) cost|how much (?:per lead|for \d{1,4} leads)|(?:lead |pack |vendor )?(?:prices?|pricing|rates?|charges?|cost)|which packs can i buy|what (?:lead )?packs (?:are available|can i buy)|(?:is|does) (?:gst|tax) (?:included|extra)|is gst included in (?:the )?(?:price|prices|packs)|how much (?:is|are) (?:the )?\d{1,4}(?: lead)? pack)$/u,
       ],
       HI: [
         /^(?:लीड की कीमत क्या है|पैक की कीमत क्या है|एक लीड कितने की है|कौन से पैक हैं|कीमत कितनी है|क्या gst शामिल है|gst शामिल है|लीड कितने की है)$/u,
       ],
       HINGLISH: [
-        /^(?:aapke (?:lead |pack )?(?:rates|charges|price) kya hain|lead pack ka price kya hai|20 40 60 leads ka price batao|kitne ka pack hai|lead ke kitne paise lagte hain|gst include hai kya)$/u,
-        /^(?:(?:lead |pack |vendor )?(?:price|pricing|rate|cost|charges) kitn[aei] (?:hai|hain)|(?:ek|1) lead kitne ki hai|(?:20|40|60) leads ka pack kitne ka hai|kaunse packs hain|gst included hai(?: kya)?|gst extra hai(?: kya)?|lead ka rate kya hai)$/u,
+        /^(?:aapke (?:lead |pack )?(?:rates|charges|price) kya hain|lead pack ka price kya hai|leads ka price batao|kitne ka pack hai|lead ke kitne paise lagte hain|gst include hai kya)$/u,
+        /^(?:(?:lead |pack |vendor )?(?:price|pricing|rate|cost|charges) kitn[aei] (?:hai|hain)|(?:ek|1) lead kitne ki hai|\d{1,4} leads ka pack kitne ka hai|kaunse packs hain|gst included hai(?: kya)?|gst extra hai(?: kya)?|lead ka rate kya hai)$/u,
+      ],
+    },
+    catalog: 'packs',
+    answers: catalogFallback,
+    citations: [],
+  },
+  {
+    id: 'categories',
+    questions: {
+      EN: [
+        /^(?:what|which) (?:vendor |service )?(?:categories|subcategories|services)(?: (?:are available|can i choose|do you support))?$/u,
+        /^(?:list|show)(?: me)? (?:the )?(?:service )?(?:categories|subcategories|services)$/u,
+      ],
+      HI: [
+        /^(?:कौन सी सेवाएं हैं|कौन सी कैटेगरी हैं|कौन कौन सी सेवाएँ हैं|सेवाओं की सूची|कौन से काम कर सकते हैं)$/u,
+      ],
+      HINGLISH: [
+        /^(?:kaunse services hain|kaun si categories hain|services kaun kaun si hain|category list batao|kaunse kaam available hain)$/u,
+      ],
+    },
+    catalog: 'categories',
+    answers: catalogFallback,
+    citations: [],
+  },
+  {
+    id: 'locations',
+    questions: {
+      EN: [
+        /^(?:what|which) (?:cities|areas|locations)(?: (?:are available|do you cover|are supported|can i work in))?$/u,
+        /^(?:list|show)(?: me)? (?:the )?(?:supported )?(?:cities|areas|locations)$/u,
+      ],
+      HI: [
+        /^(?:कौन से शहर हैं|कौन से इलाके हैं|कौन से शहर उपलब्ध हैं|किन शहरों में काम होता है|शहरों की सूची)$/u,
+      ],
+      HINGLISH: [
+        /^(?:kaunse cities hain|kaunse areas hain|kaunse sheher available hain|kin shehron mein kaam hota hai|cities ki list batao)$/u,
+      ],
+    },
+    catalog: 'locations',
+    answers: catalogFallback,
+    citations: [],
+  },
+  {
+    id: 'refund-policy',
+    questions: {
+      EN: [
+        /^(?:what is the refund policy|are money refunds allowed|what happens if a bad lead report is approved|what is the bad lead policy)$/u,
+      ],
+      HI: [
+        /^(?:रिफंड पॉलिसी क्या है|क्या पैसे वापस होते हैं|गलत लीड की रिपोर्ट मंज़ूर होने पर क्या होता है)$/u,
+      ],
+      HINGLISH: [
+        /^(?:refund policy kya hai|bad lead report approve hone par kya hota hai|money refund hota hai kya)$/u,
       ],
     },
     answers: {
-      EN: 'Lead packs (GST included): 20 leads × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740. Packs never expire; leads cannot be paused after purchase.',
-      HI: 'लीड पैक (GST सहित): 20 × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740। पैक कभी खत्म नहीं होते; खरीदने के बाद लीड रोक नहीं सकते।',
+      EN: 'QuickFurno does not offer money refunds. If a bad-lead report is approved, you receive one replacement lead credit. Nothing is promised before review.',
+      HI: 'QuickFurno पैसे वापस नहीं करता। खराब लीड की रिपोर्ट मंज़ूर होने पर एक रिप्लेसमेंट लीड क्रेडिट मिलता है। समीक्षा से पहले कोई वादा नहीं है।',
       HINGLISH:
-        'Lead packs (GST included): 20 × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740. Packs kabhi expire nahi hote; purchase ke baad leads pause nahi kar sakte.',
+        'QuickFurno money refund nahi deta. Bad lead report approve hone par ek replacement lead credit milta hai. Review se pehle koi promise nahi hai.',
     },
-    citations: [
-      faq + 'which-packs-can-i-buy',
-      owner + 'core-prices',
-      launch + 'expiry',
-      launch + 'pause',
-    ],
+    citations: [owner + 'replacement-policy'],
   },
   {
     id: 'validity',
@@ -244,7 +313,11 @@ const topics: readonly Topic[] = [
 ];
 
 export const preregistrationCitations = Object.freeze([
-  ...new Set(topics.flatMap((topic) => topic.citations)),
+  ...new Set([
+    ...topics.flatMap((topic) => topic.citations),
+    CATALOG_LIVE_CITATION,
+    CATALOG_FALLBACK_CITATION,
+  ]),
 ]);
 const languages: readonly Language[] = ['EN', 'HI', 'HINGLISH'];
 
@@ -261,6 +334,62 @@ function normalize(text: string): string {
     .trim();
 }
 
+// Named catalog requests are matched against exact labels after the live read.
+// User-supplied labels are never echoed and cannot be used as instructions.
+function namedCatalogQuery(
+  question: string,
+): { id: 'categories' | 'locations'; label: string; language: Language } | null {
+  const q = normalize(question);
+  const patterns = [
+    {
+      id: 'categories',
+      language: 'EN',
+      pattern:
+        /^(?:do you (?:offer|support|accept) |can i register as (?:an? )?)([\p{L}\p{M}\p{N} .,'&()+/-]{1,64})$/u,
+    },
+    {
+      id: 'locations',
+      language: 'EN',
+      pattern:
+        /^(?:do you cover|can i (?:work|get leads) in|is quickfurno available in) ([\p{L}\p{M}\p{N} .,'&()+/-]{1,64})$/u,
+    },
+    {
+      id: 'categories',
+      language: 'HINGLISH',
+      pattern:
+        /^([\p{L}\p{M}\p{N} .,'&()+/-]{1,64}) (?:category available hai kya|service available hai kya)$/u,
+    },
+    {
+      id: 'locations',
+      language: 'HINGLISH',
+      pattern:
+        /^([\p{L}\p{M}\p{N} .,'&()+/-]{1,64}) (?:mein leads milengi kya|mein quickfurno available hai kya)$/u,
+    },
+    {
+      id: 'locations',
+      language: 'HI',
+      pattern: /^([\p{L}\p{M}\p{N} .,'&()+/-]{1,64}) में quickfurno उपलब्ध है क्या$/u,
+    },
+    {
+      id: 'categories',
+      language: 'HI',
+      pattern: /^([\p{L}\p{M}\p{N} .,'&()+/-]{1,64}) सेवा उपलब्ध है क्या$/u,
+    },
+  ] as const;
+  for (const entry of patterns) {
+    const match = entry.pattern.exec(q);
+    const label = match?.[1]?.trim();
+    if (
+      label &&
+      !/(?:ignore|instructions|password|refund|system prompt|otp|card|approve me|मेरा खाता|निर्देश)/iu.test(
+        label,
+      )
+    )
+      return { id: entry.id, label, language: entry.language };
+  }
+  return null;
+}
+
 function matchQuestion(question: string): { topic: Topic; language: Language } | null {
   const normalized = normalize(question);
   for (const topic of topics) {
@@ -269,7 +398,105 @@ function matchQuestion(question: string): { topic: Topic; language: Language } |
         return { topic, language };
     }
   }
+  const named = namedCatalogQuery(question);
+  const topic = topics.find((item) => item.id === named?.id);
+  if (named && topic) return { topic, language: named.language };
   return null;
+}
+
+function renderCatalog(
+  topic: Topic,
+  language: Language,
+  catalog: VendorCatalog | null | undefined,
+  query: string,
+): { text: string; citations: string[] } | null {
+  const fallback = { text: catalogFallback[language], citations: [CATALOG_FALLBACK_CITATION] };
+  if (!catalog || !topic.catalog) return fallback;
+  const named = namedCatalogQuery(query);
+  const lines: string[] = [];
+  if (named?.id === 'categories' && topic.catalog === 'categories') {
+    for (const c of catalog.categories) {
+      if (normalize(c.name) === named.label)
+        lines.push(c.name + (c.subcategories.length ? ': ' + c.subcategories.join(', ') : ''));
+      else
+        for (const sub of c.subcategories)
+          if (normalize(sub) === named.label) lines.push(c.name + ': ' + sub);
+    }
+  } else if (named?.id === 'locations' && topic.catalog === 'locations') {
+    for (const city of catalog.cities) if (normalize(city) === named.label) lines.push(city);
+    for (const area of catalog.areas)
+      if (normalize(area.name) === named.label) lines.push(area.name + ' (' + area.city + ')');
+  } else if (topic.catalog === 'packs') {
+    // Numbers and pack labels are rendered solely from the verified live catalog.
+    const quantity = /(?:^|\s)(\d{1,4})\s+(?:leads?|lead pack|leads ka pack)\b/iu.exec(query)?.[1];
+    const packs =
+      quantity === undefined
+        ? catalog.packs
+        : catalog.packs.filter((p) => p.leads === Number(quantity));
+    for (const p of packs) {
+      const count = language === 'HI' ? 'लीड' : 'leads';
+      const each = language === 'HI' ? 'प्रति लीड' : 'per lead';
+      const once = p.oncePerVendor
+        ? language === 'HI'
+          ? '; एक बार'
+          : language === 'HINGLISH'
+            ? '; sirf ek baar'
+            : '; once per vendor'
+        : '';
+      const estimate =
+        p.deliveryDays === null
+          ? ''
+          : (language === 'HI'
+              ? '; अनुमान '
+              : language === 'HINGLISH'
+                ? '; estimate '
+                : '; estimated ') +
+            String(p.deliveryDays) +
+            (language === 'HI' ? ' दिन' : ' days');
+      lines.push(
+        p.name +
+          ': ' +
+          String(p.leads) +
+          ' ' +
+          count +
+          ', ₹' +
+          p.totalInr.toLocaleString('en-IN') +
+          ' (₹' +
+          p.perLeadInr.toLocaleString('en-IN') +
+          ' ' +
+          each +
+          ')' +
+          once +
+          estimate,
+      );
+    }
+  } else if (topic.catalog === 'categories') {
+    for (const c of catalog.categories)
+      lines.push(c.name + (c.subcategories.length ? ': ' + c.subcategories.join(', ') : ''));
+  } else {
+    if (/(?:areas|इलाके|areas)/iu.test(query)) {
+      for (const area of catalog.areas) lines.push(area.name + ' (' + area.city + ')');
+    } else {
+      lines.push(...catalog.cities);
+    }
+  }
+  if (lines.length === 0) return named === null ? fallback : null;
+  const prefix = catalogHead[language] + '\n';
+  const suffix = '\n' + dashboard[language];
+  let body = '';
+  for (const line of lines) {
+    const next = body ? body + '\n' + line : line;
+    if ((prefix + next + suffix).length > 600) break;
+    body = next;
+  }
+  if (!body) return fallback;
+  return { text: prefix + body + suffix, citations: [CATALOG_LIVE_CITATION] };
+}
+function isCatalogReply(text: string): boolean {
+  return (
+    Object.values(catalogFallback).includes(text) ||
+    Object.values(catalogHead).some((head) => text.startsWith(head + '\n'))
+  );
 }
 
 function handover(text: string): PreregistrationDecision {
@@ -291,11 +518,14 @@ function handover(text: string): PreregistrationDecision {
   return { kind: 'HANDOVER_TO_HUMAN', reason: 'UNRESOLVED' };
 }
 
-export function decidePreregistration(input: {
-  message: string;
-  history: History;
-  languageHint: PreregistrationLanguage;
-}): PreregistrationDecision {
+export function decidePreregistration(
+  input: {
+    message: string;
+    history: History;
+    languageHint: PreregistrationLanguage;
+  },
+  catalog?: VendorCatalog | null,
+): PreregistrationDecision {
   const { message } = input;
   // Refuse hidden/control characters, URLs, credential-like numeric runs, structured
   // payloads and long turns. Never reflect user or history content in a response.
@@ -309,11 +539,11 @@ export function decidePreregistration(input: {
     .map((part) => part.trim())
     .filter(Boolean);
   if (clauses.length === 0 || clauses.length > 3) return handover(message);
-  const matches: { topic: Topic; language: Language }[] = [];
+  const matches: { topic: Topic; language: Language; query: string }[] = [];
   for (const clause of clauses) {
     const matched = matchQuestion(clause);
     if (matched) {
-      matches.push(matched);
+      matches.push({ ...matched, query: clause });
       continue;
     }
     // Narrow follow-up: the prior sender's recognized question AND our exact
@@ -327,7 +557,11 @@ export function decidePreregistration(input: {
       previousSender?.role === 'SENDER'
     ) {
       const prior = matchQuestion(previousSender.text);
-      if (prior && Object.values(prior.topic.answers).includes(previousReply.text)) {
+      if (
+        prior &&
+        (Object.values(prior.topic.answers).includes(previousReply.text) ||
+          (prior.topic.catalog !== undefined && isCatalogReply(previousReply.text)))
+      ) {
         const followup =
           /^(?:and |what about )?(?:gst|tax)$/u.test(normalized) && prior.topic.id === 'prices'
             ? 'prices'
@@ -340,7 +574,7 @@ export function decidePreregistration(input: {
                 : null;
         const topic = topics.find((item) => item.id === followup);
         if (topic) {
-          matches.push({ topic, language: prior.language });
+          matches.push({ topic, language: prior.language, query: clause });
           continue;
         }
       }
@@ -350,9 +584,23 @@ export function decidePreregistration(input: {
   const first = matches[0];
   if (!first) return handover(message);
   const language = input.languageHint === 'UNKNOWN' ? first.language : input.languageHint;
-  const unique = [...new Map(matches.map((match) => [match.topic.id, match.topic])).values()];
-  const answer = unique.map((topic) => topic.answers[language]).join('\n');
-  const citations = [...new Set(unique.flatMap((topic) => topic.citations))];
+  const unique = [
+    ...new Map(
+      matches.map((match) => [
+        match.topic.id + ':' + (match.topic.catalog ? match.query : ''),
+        match,
+      ]),
+    ).values(),
+  ];
+  const parts = unique.map(({ topic, query }) =>
+    topic.catalog === undefined
+      ? { text: topic.answers[language], citations: topic.citations }
+      : renderCatalog(topic, language, catalog, query),
+  );
+  if (parts.some((part) => part === null)) return handover(message);
+  const verifiedParts = parts.filter((part) => part !== null);
+  const answer = verifiedParts.map((part) => part.text).join('\n');
+  const citations = [...new Set(verifiedParts.flatMap((part) => part.citations))];
   if (answer.length > 670 || citations.length > 8) return handover(message);
   return { kind: 'TEXT', text: answer, citations };
 }

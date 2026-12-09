@@ -2,8 +2,10 @@ import { createHash, sign, verify, type KeyObject } from 'node:crypto';
 import { z } from 'zod';
 import {
   decidePreregistration,
+  CATALOG_FALLBACK_CITATION,
   preregistrationCitations,
 } from './anisha-preregistration-knowledge.js';
+import type { VendorCatalogReader } from './vendor-catalog.js';
 import type { GatewayConfig } from './config.js';
 import type { ReplayGuard } from './replay-cache.js';
 import type { ServiceKey, SignedHeaders } from './vendor-support-contract.js';
@@ -273,14 +275,16 @@ export function verifyPreregistrationResponse(input: {
   return body;
 }
 
-/** Pure synchronous ingress; no storage, Core calls, worker spool or provider access. */
-export function admitPreregistration(input: {
+/** Authenticated ingress; public reference catalog only, no identity/account reads or provider access. */
+export async function admitPreregistration(input: {
   raw: string;
   headers: SignedHeaders;
   config: GatewayConfig;
   replayGuard: ReplayGuard;
   now: Date;
-}): SignedResult {
+  clock?: () => Date;
+  catalogReader?: VendorCatalogReader;
+}): Promise<SignedResult> {
   const unbound = (status: number): SignedResult => ({
     status,
     raw: JSON.stringify({ error: 'invalid_request' }),
@@ -303,6 +307,7 @@ export function admitPreregistration(input: {
     )
   )
     return unbound(401);
+  const clock = input.clock ?? (() => input.now);
   const response = {
     protocol: request.protocol,
     version: request.version,
@@ -316,10 +321,16 @@ export function admitPreregistration(input: {
     audience: 'quickfurno-core',
   } as const;
   const respond = (status: number, body: PreregistrationResponse) =>
-    signResponse(request, input.raw, status, body, {
-      keyId: input.config.signingKey.keyId,
-      key: input.config.signingKey.privateKey,
-    });
+    signResponse(
+      request,
+      input.raw,
+      status,
+      { ...body, issuedAt: clock().toISOString() },
+      {
+        keyId: input.config.signingKey.keyId,
+        key: input.config.signingKey.privateKey,
+      },
+    );
   const error = (status: number, code: ErrorCode) =>
     respond(status, {
       ...response,
@@ -339,7 +350,23 @@ export function admitPreregistration(input: {
   if (input.config.anishaPreregistrationEnabled !== true) return error(403, 'CHANNEL_DISABLED');
   if (!input.replayGuard.claim('anisha-preregistration:' + request.requestId, now))
     return error(409, 'REPLAY');
-  const decision = decidePreregistration(request);
+  let decision = decidePreregistration(request);
+  if (
+    decision.kind === 'TEXT' &&
+    decision.citations.includes(CATALOG_FALLBACK_CITATION) &&
+    input.catalogReader !== undefined
+  ) {
+    // Only a fully admitted, recognized question can trigger the reference read.
+    let catalog = null;
+    try {
+      catalog = await input.catalogReader.read(deadline);
+    } catch {
+      /* no stale catalog or guessed prices */
+    }
+    if (clock().getTime() >= deadline) return error(408, 'REQUEST_EXPIRED');
+    decision = decidePreregistration(request, catalog);
+  }
+  if (clock().getTime() >= deadline) return error(408, 'REQUEST_EXPIRED');
   if (decision.kind === 'TEXT')
     return respond(200, { ...response, outcome: 'TEXT', reply: decision });
   return respond(200, { ...response, outcome: 'HANDOVER_TO_HUMAN', handover: decision });

@@ -33,6 +33,7 @@ import { BoundedReplayCache, type ReplayGuard } from './replay-cache.js';
 import type { DurableTurnSpool } from './durable-turn-spool.js';
 import { VENDOR_SUPPORT_PATHS } from './vendor-support-contract.js';
 import { admitVendorSupportTurn } from './vendor-support-admission.js';
+import { createVendorCatalogReader, type VendorCatalogReader } from './vendor-catalog.js';
 import {
   ANISHA_PREREGISTRATION_PATH,
   ANISHA_PREREGISTRATION_MAX_BYTES,
@@ -169,6 +170,7 @@ export interface GatewayServerDependencies {
   readonly replayGuard?: ReplayGuard;
   readonly turnSpool?: DurableTurnSpool;
   readonly now?: () => Date;
+  readonly vendorCatalogReader?: VendorCatalogReader;
 }
 
 export function createGatewayServer(dependencies: GatewayServerDependencies) {
@@ -181,6 +183,16 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
       dependencies.config.replayMaxEntries,
     );
   const now = dependencies.now ?? (() => new Date());
+  const vendorCatalogReader =
+    dependencies.vendorCatalogReader ??
+    (dependencies.config.vendorCatalogBaseUrl === undefined ||
+    dependencies.config.anishaPreregistrationEnabled !== true
+      ? undefined
+      : createVendorCatalogReader({
+          baseUrl: dependencies.config.vendorCatalogBaseUrl,
+          signingKey: dependencies.config.signingKey,
+          clock: () => now().getTime(),
+        }));
 
   const server = createServer((request, response) => {
     const startedAt = performance.now();
@@ -237,7 +249,7 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
               writeJson(response, 400, { error: 'invalid_request' });
               return;
             }
-            const admitted = admitPreregistration({
+            const admitted = await admitPreregistration({
               raw: rawText,
               headers: {
                 'x-qfj-key-id': singleHeader(request, 'x-qfj-key-id') ?? '',
@@ -246,6 +258,8 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
               config: dependencies.config,
               replayGuard,
               now: now(),
+              clock: now,
+              ...(vendorCatalogReader === undefined ? {} : { catalogReader: vendorCatalogReader }),
             });
             response.writeHead(admitted.status, {
               'content-type': JSON_TYPE,
