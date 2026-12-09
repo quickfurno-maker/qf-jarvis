@@ -24,6 +24,6 @@
     "@qf-jarvis/model-evaluation": "workspace:*",
     "@qf-jarvis/riya-conversation-continuity": "workspace:*",
     "@qf-jarvis/riya-conversation-evolution": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   }
 }

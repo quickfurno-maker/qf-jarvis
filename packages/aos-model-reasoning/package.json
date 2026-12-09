@@ -20,6 +20,6 @@
     "@qf-jarvis/aos-intelligence": "workspace:*",
     "@qf-jarvis/model-gateway": "workspace:*",
     "@qf-jarvis/model-reply-adapter": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   }
 }
