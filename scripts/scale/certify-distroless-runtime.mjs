@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 
 // Run only on local/CI candidate images. No external network, secrets or live DB.
 // Execute the exact Node binary in the image; a successful Node 24 build alone
-// does not certify the explicitly selected Node 22 production runtime.
+// does not certify the pinned distroless production runtime.
 const common = String.raw`
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -13,7 +13,9 @@ import { userInfo } from 'node:os';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 const [role, uid, gid] = process.argv.slice(1);
-assert.equal(process.version, 'v22.23.5');
+assert.equal(process.version, 'v24.23.0');
+const [major,minor] = process.versions.node.split('.').map(Number);
+assert.ok(major === 24 && minor >= 18, 'runtime outside declared Node engine >=24.18.0 <25.0.0');
 assert.equal(String(process.getuid()), uid);
 assert.equal(String(process.getgid()), gid);
 assert.equal(userInfo().uid, Number(uid));
@@ -24,7 +26,7 @@ assert.match(readFileSync('/etc/os-release','utf8'), /VERSION_ID="?13"?/);
 for (const path of ['/bin/sh','/bin/bash','/usr/bin/sh','/usr/bin/bash','/busybox/sh','/usr/bin/apt-get','/usr/bin/dpkg','/usr/bin/perl','/usr/local/bin/npm','/usr/local/bin/npx','/usr/local/bin/corepack','/nodejs/bin/npm','/nodejs/bin/npx','/nodejs/bin/corepack']) {
   assert.equal(existsSync(path), false, 'unexpected runtime utility: '+path);
 }
-// Verify actual copied library/doc bytes as the non-root runtime user, not just scanner metadata.
+// Verify actual library/doc bytes as non-root: inherited patched OpenSSL and refreshed libc6.
 assert.equal(process.arch, 'x64');
 const checked = new Set();
 for (const [pkg,version] of [['libssl3t64','3.5.10-1~deb13u1'],['libc6','2.41-12+deb13u6']]) {
@@ -57,10 +59,10 @@ for (const [pkg,version] of [['libssl3t64','3.5.10-1~deb13u1'],['libc6','2.41-12
     count++;
   }
   assert.ok(count>0,'no refreshed payload files verified');
-  console.log('Verified runtime package '+pkg+' '+version+' ('+count+' copied files)');
+  console.log('Verified runtime package '+pkg+' '+version+' ('+count+' files; '+(pkg==='libc6'?'refreshed':'inherited')+')');
 }
 for (const lib of ['libc.so.6','ld-linux-x86-64.so.2','libcrypto.so.3','libssl.so.3'])
-  assert.ok(checked.has('usr/lib/x86_64-linux-gnu/'+lib),'required refreshed library missing: '+lib);
+  assert.ok(checked.has('usr/lib/x86_64-linux-gnu/'+lib),'required verified library missing: '+lib);
 async function serve(script, env, url) {
   const child = spawn(process.execPath, [script], { env: {...process.env,...env}, stdio:['ignore','inherit','inherit'] });
   let exited = false;
@@ -127,7 +129,7 @@ const roles = [
   ['gateway', '10002', '10002'],
   ['worker', '10003', '10002'],
 ];
-const baseDigest = 'sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee';
+const baseDigest = 'sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413';
 for (const [i, image] of images.entries()) {
   const [role, uid, gid] = roles[i];
   const imageConfig = JSON.parse(
@@ -137,6 +139,10 @@ for (const [i, image] of images.entries()) {
   );
   assert.equal(imageConfig.User, uid + ':' + gid);
   assert.equal(imageConfig.Labels['org.opencontainers.image.base.digest'], baseDigest);
+  assert.equal(
+    imageConfig.Labels['org.opencontainers.image.base.name'],
+    'gcr.io/distroless/nodejs24-debian13',
+  );
   assert.ok(!imageConfig.Entrypoint || imageConfig.Entrypoint.length === 0);
   assert.equal(imageConfig.Cmd[0], '/nodejs/bin/node');
   if (role !== 'worker') assert.equal(imageConfig.Healthcheck.Test[0], 'CMD');

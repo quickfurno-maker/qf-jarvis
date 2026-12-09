@@ -85,11 +85,11 @@ const WINDOWS_GIT_CYGPATH = 'C:\\Program Files\\Git\\usr\\bin\\cygpath.exe';
 const BASH_EXECUTABLE = existsSync(WINDOWS_GIT_BASH) ? WINDOWS_GIT_BASH : 'bash';
 
 describe('the production image', () => {
-  it('pins the Node 24 builder and exact distroless Node 22 runtime by digest', () => {
+  it('pins the Node 24 builder and exact distroless Node 24 runtime by digest', () => {
     expect(DOCKERFILE_CODE).toContain('node@sha256:');
     expect(DOCKERFILE).toContain('node:24.18.0-bookworm-slim');
     expect(DOCKERFILE_CODE).toContain(
-      'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee',
+      'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs24-debian13@sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413',
     );
     // A mutable tag makes two builds of the same commit produce different filesystems.
     expect(DOCKERFILE_CODE).not.toMatch(/FROM\s+node:latest/u);
