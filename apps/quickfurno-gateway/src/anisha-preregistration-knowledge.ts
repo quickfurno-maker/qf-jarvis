@@ -63,10 +63,10 @@ const topics: readonly Topic[] = [
       ],
     },
     answers: {
-      EN: 'Join only at https://quickfurno.in/vendor → New Vendor Signup. Verify your WhatsApp number using the code on the site, fill in business details, pin your office, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.',
-      HI: 'केवल https://quickfurno.in/vendor पर New Vendor Signup चुनें। साइट पर आए WhatsApp कोड से नंबर सत्यापित करें, बिज़नेस की जानकारी और ऑफिस पिन दें, काम के इलाके या Whole city चुनें और ऑफिस या GST प्रमाण अपलोड करें। टीम सत्यापन कॉल करेगी; केवल मालिक मंज़ूरी देते हैं। OTP साझा न करें।',
+      EN: 'Join only at https://quickfurno.in/vendor → New Vendor Signup. Verify your WhatsApp number using the code on the site, fill in business details, search your office on Google and pick it from the suggestions, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.',
+      HI: 'केवल https://quickfurno.in/vendor पर New Vendor Signup चुनें। साइट पर आए WhatsApp कोड से नंबर सत्यापित करें, बिज़नेस की जानकारी भरें, Google पर अपना ऑफिस खोजें और सुझावों में से चुनें, काम के इलाके या Whole city चुनें और ऑफिस या GST प्रमाण अपलोड करें। टीम सत्यापन कॉल करेगी; केवल मालिक मंज़ूरी देते हैं। OTP साझा न करें।',
       HINGLISH:
-        'Sirf https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karke number verify karein, business details aur office pin dein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
+        'Sirf https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karke number verify karein, business details bharein, Google par apna office search karke suggestion se choose karein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
     },
     citations: [launch + 'signup', owner + 'signup-url'],
   },
@@ -87,10 +87,10 @@ const topics: readonly Topic[] = [
       ],
     },
     answers: {
-      EN: 'Pin your office. Your own area and the 5 nearest areas are selected initially; you can edit them or choose Whole city. Leads match eligible vendors serving the client’s area, nearer vendors first.',
-      HI: 'ऑफिस पिन लगाएं। शुरुआत में अपना इलाका और 5 सबसे नज़दीकी इलाके चुने जाते हैं। इन्हें बदलें या Whole city चुनें। ग्राहक का इलाका कवर करने वाले योग्य वेंडर को लीड मिलती है, नज़दीकी वेंडर पहले।',
+      EN: 'Search your office on Google and pick it from the suggestions. Your own area and the 5 nearest areas are selected initially; you can edit them or choose Whole city. Leads match eligible vendors serving the client’s area, nearer vendors first.',
+      HI: 'Google पर अपना ऑफिस खोजें और सुझावों में से चुनें। शुरुआत में अपना इलाका और 5 सबसे नज़दीकी इलाके चुने जाते हैं। इन्हें बदलें या Whole city चुनें। ग्राहक का इलाका कवर करने वाले योग्य वेंडर को लीड मिलती है, नज़दीकी वेंडर पहले।',
       HINGLISH:
-        'Office pin lagayein. Apna area aur 5 sabse paas ke areas initially selected hote hain; edit karein ya Whole city choose karein. Client ke area ko cover karne wale eligible vendors ko lead milti hai, nearer vendors pehle.',
+        'Google par apna office search karke suggestion se choose karein. Apna area aur 5 sabse paas ke areas initially selected hote hain; edit karein ya Whole city choose karein. Client ke area ko cover karne wale eligible vendors ko lead milti hai, nearer vendors pehle.',
     },
     citations: [launch + 'areas', owner + 'office-areas'],
   },

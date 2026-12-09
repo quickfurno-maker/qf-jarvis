@@ -53,7 +53,7 @@ Example TEXT (English sign-up):
   "outcome": "TEXT",
   "reply": {
     "kind": "TEXT",
-    "text": "Join only at https://quickfurno.in/vendor → New Vendor Signup. Verify your WhatsApp number using the code on the site, fill in business details, pin your office, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.",
+    "text": "Join only at https://quickfurno.in/vendor → New Vendor Signup. Verify your WhatsApp number using the code on the site, fill in business details, search your office on Google and pick it from the suggestions, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.",
     "citations": [
       "anisha.quickfurno.launch.v1.signup",
       "anisha.quickfurno.preregistration.v1.signup-url"
@@ -133,7 +133,7 @@ Reference implementation: apps/quickfurno-gateway/src/anisha-preregistration-con
 Historic sealed corpus stays immutable at docs/operations/anisha-vendor-knowledge-v1.json, digest 156077e18d9e485574814f607c6964af6b3a39e728e79e0d1dd5cac7f83b43af. Earlier free-trial and fixed-price records are superseded and must not be used for answers. Launch guidance from #358 remains source material only where consistent with the new owner instruction.
 
 - No free leads or free trial. Intro 5 is paid and is limited to five leads once per vendor for life. Packs never expire; cannot pause after purchase. No money refunds; approved bad-lead report gives one replacement lead credit. No fixed approval time. Never ask for a login code, password or card details.
-- Registration: quickfurno.in/vendor → New Vendor Signup → WhatsApp code on the site → business details, office pin and areas → one office or GST proof → staff verification call → owner approval.
+- Registration: quickfurno.in/vendor → New Vendor Signup → WhatsApp code on the site → business details, Google office location selected from suggestions and areas → one office or GST proof → staff verification call → owner approval.
 - Actual pack names, prices, quantities, estimates, categories, subcategories, cities and areas are read from Core; no hard-coded catalog. Estimate is not a promise. Catalog text is rendered deterministically, never inserted in an instruction prompt.
 - On catalog failure, no price or category guess, no stale fallback. Reply in EN/HI/Hinglish with the equivalent of “see your vendor dashboard.”
 
@@ -155,7 +155,7 @@ quickfurno-core
 
 Headers x-qfj-key-id and x-qfj-signature, as for service availability. Core #736 uses authenticated HTTPS with an exact echoed requestId and returns protocol/version/requestId/catalog; it does not currently sign the response body. Jarvis checks HTTPS origin, refuses redirects, bounds duration and body, validates strict field shapes, echoed request ID, catalog generatedAt and freshness. Cache is process-local, expires at the earlier of fetch-start + 60s and generatedAt + 60s, never used after expiry on error. No user message or vendor data is transmitted to this feed.
 
-Set optional gateway config vendorCatalogBaseUrl to the trusted Core HTTPS origin, without a path or query. Claude must verify the existing gateway Ed25519 public key ID/SPKI is admitted by Core for this signed reference read before enabling. Do not copy another service's private key or silently enroll the wrong identity; if the gateway signing identity is not an approved read identity, agree the enrollment with Claude. Core must have its service-availability switch enabled and the exact catalog route installed. When config is absent or Core refuses, fallback is safe but live catalog acceptance is not satisfied.
+Set optional gateway config vendorCatalogBaseUrl to the trusted Core HTTPS origin, without a path or query. Claude confirmed Core accepts any already enrolled JARVIS key for this read, the same key set as service availability; no additional authorization or new key is required. Preserve existing key custody. Core must have its service-availability switch enabled and the exact catalog route installed. When config is absent or Core refuses, fallback is safe but live catalog acceptance is not satisfied.
 
 Citation IDs (strict allowlist exported by preregistrationCitations):
 
