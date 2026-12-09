@@ -1,5 +1,7 @@
 # Anisha vendor support v1 — installation handoff (candidate)
 
+**For the 11 December 2026 launch, follow the current Anisha Day 1 companion installation note. Its owner work order supersedes earlier ticket-first WhatsApp and commercial guidance. Do not enable prior behaviour or an old image instead of the combined reviewed release.**
+
 Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The binding owner policy dated 8 December 2026 is enforced in ticket summaries: no refunds, only reviewed replacement enquiry for approved bad leads, no pausing after pack purchase, no expiry or guaranteed delivery dates, and no request for login codes, passwords or card details. Core renders the fixed ticket receipt without adding financial or delivery promises. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. Release B additionally supplies the exact accepted vendor Help Centre corpus and independent publication/activation binding; see the companion Anisha knowledge lane installation instructions. Keep TICKET_ONLY until the real stored FAQ evaluation, independent review and activation are complete. Do not use the Riya active knowledge pointer for vendor content.
 
 ## Prerequisites and preservation
