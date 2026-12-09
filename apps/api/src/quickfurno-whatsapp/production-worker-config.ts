@@ -229,6 +229,15 @@ const schema = z
           .max(4),
       })
       .optional(),
+    riyaLocation: z
+      .strictObject({
+        version: z.literal(1),
+        coreResponseKeys: z
+          .array(z.strictObject({ keyId: z.string().regex(KEY_ID), publicKeyFile: absolutePath }))
+          .min(1)
+          .max(4),
+      })
+      .optional(),
     // Delete processing can run even when preference reads are OFF.
     anishaMemoryPurgeMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
     anishaMemory: z
@@ -290,6 +299,19 @@ const schema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (
+      value.riyaLocation !== undefined &&
+      (!value.agentLanes.includes('RIYA') ||
+        value.knowledge.mode !== 'HYBRID' ||
+        new Set(value.riyaLocation.coreResponseKeys.map((k) => k.keyId)).size !==
+          value.riyaLocation.coreResponseKeys.length ||
+        value.riyaLocation.coreResponseKeys.some((k) => k.keyId === value.quickfurno.keyId))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['riyaLocation'],
+        message: 'Location requires RIYA HYBRID and distinct Core response key IDs',
+      });
     if (
       value.vendorSupport !== undefined &&
       ((value.vendorSupport.mode === 'SEALED_FAQ') !==
@@ -483,6 +505,10 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
       storedSha256: string;
       sealSha256: string;
     }>;
+    coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
+  }>;
+  readonly riyaLocation?: Readonly<{
+    version: 1;
     coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
   }>;
   readonly anishaMemoryPurgeMode: 'DISABLED' | 'STAGING_ONLY';
@@ -776,6 +802,23 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
     deploymentMode: input.deploymentMode,
     agentLanes: Object.freeze([...input.agentLanes]),
     anishaCoreContextMode: input.anishaCoreContextMode,
+    ...(input.riyaLocation === undefined
+      ? {}
+      : {
+          riyaLocation: Object.freeze({
+            version: 1 as const,
+            coreResponseKeys: Object.freeze(
+              input.riyaLocation.coreResponseKeys.map((k) =>
+                Object.freeze({
+                  keyId: k.keyId,
+                  publicKeyPem: boundedFile(k.publicKeyFile, MAX_PRIVATE_KEY_BYTES).toString(
+                    'utf8',
+                  ),
+                }),
+              ),
+            ),
+          }),
+        }),
     ...(input.vendorSupport === undefined
       ? {}
       : {

@@ -119,6 +119,12 @@ test('packet binds exact corpus, every controller file and source-aligned images
         (file) => file.path === 'docs/operations/anisha-vendor-support-install.md',
       ),
     );
+    for (const path of [
+      'docs/contracts/riya-location-v1/README.md',
+      'docs/contracts/riya-location-v1/signed-fixtures.json',
+      'docs/contracts/aos-area-coverage-v2/README.md',
+    ])
+      assert.ok(manifest.files.some((file) => file.path === path));
     const acceptance = JSON.parse(
       readFileSync(join(ctx.options.outputDir, 'owner-acceptance.REVIEW_REQUIRED.json'), 'utf8'),
     );

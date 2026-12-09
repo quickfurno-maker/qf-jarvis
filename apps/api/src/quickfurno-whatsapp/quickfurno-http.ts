@@ -7,7 +7,14 @@ import {
   parseBoundCoreVendorContextResponse,
   type AnishaCoreVendorContextReader,
 } from './anisha-core-context.js';
-import { createHash, createPrivateKey, sign, type KeyObject } from 'node:crypto';
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  sign,
+  verify,
+  type KeyObject,
+} from 'node:crypto';
 import { executeQfjScaleRequest, type QfjScaleActor } from '@qf-jarvis/cross-system-scale-contract';
 import { parseCoreServiceAvailabilitySnapshotV1 } from '@qf-jarvis/core-service-availability-read';
 import type { AarohiAcquisitionBehaviourInputPort } from '@qf-jarvis/jarvis-runtime';
@@ -33,6 +40,8 @@ import {
   type QuickFurnoClientJourneyField,
   type QuickFurnoClientJourneyProposalField,
   type QuickFurnoClientJourneyProposalV1,
+  type QuickFurnoRiyaClientLocationV1,
+  type QuickFurnoRiyaInboundLocationV1,
   type QuickFurnoClientJourneySnapshot,
   type QuickFurnoClientJourneySnapshotV1,
   type QuickFurnoClientJourneySnapshotV2,
@@ -83,6 +92,7 @@ export class QuickFurnoWhatsAppHttpError extends Error {
 
 export interface QuickFurnoWhatsAppHttpResponse {
   readonly status: number;
+  readonly headers?: Readonly<Record<string, string>>;
   text(): Promise<string>;
 }
 export type QuickFurnoWhatsAppHttpPost = (
@@ -103,6 +113,7 @@ export interface QuickFurnoWhatsAppHttpConfig {
   readonly clock: () => string;
   readonly requestId: () => string;
   readonly httpPost: QuickFurnoWhatsAppHttpPost;
+  readonly riyaLocationResponseKeys?: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
   readonly timeoutMs?: number;
 }
 function endpointFor(baseUrl: string, path: string): string {
@@ -145,6 +156,87 @@ function signingInput(
     '\n',
   );
 }
+/** Location extension uses the existing request signatures plus a distinct Core response
+ * signature over both exact byte strings and the HTTP status. Legacy responses are unchanged. */
+function locationResponseKeys(
+  config: QuickFurnoWhatsAppHttpConfig,
+): ReadonlyMap<string, KeyObject> {
+  const entries = config.riyaLocationResponseKeys ?? [];
+  if (entries.length > 4 || new Set(entries.map((k) => k.keyId)).size !== entries.length)
+    throw new QuickFurnoWhatsAppHttpError('invalid-config');
+  const requestPublic = createPublicKey(createPrivateKey(config.privateKeyPem)).export({
+    type: 'spki',
+    format: 'der',
+  });
+  const keys = new Map<string, KeyObject>();
+  for (const entry of entries) {
+    try {
+      if (
+        !KEY_ID.test(entry.keyId) ||
+        entry.keyId === config.keyId ||
+        !entry.publicKeyPem.trim().startsWith('-----BEGIN PUBLIC KEY-----')
+      )
+        throw new Error('invalid-key');
+      const key = createPublicKey(entry.publicKeyPem);
+      if (
+        key.type !== 'public' ||
+        key.asymmetricKeyType !== 'ed25519' ||
+        key.export({ type: 'spki', format: 'der' }).equals(requestPublic)
+      )
+        throw new Error('invalid-key');
+      keys.set(entry.keyId, key);
+    } catch {
+      throw new QuickFurnoWhatsAppHttpError('invalid-config');
+    }
+  }
+  return keys;
+}
+function verifyLocationResponse(
+  config: QuickFurnoWhatsAppHttpConfig,
+  keys: ReadonlyMap<string, KeyObject>,
+  path: string,
+  requestId: string,
+  issuedAt: string,
+  requestRaw: string,
+  response: QuickFurnoWhatsAppHttpResponse,
+  responseRaw: string,
+): void {
+  const kid = response.headers?.['x-qfj-key-id'];
+  const time = response.headers?.['x-qfj-response-issued-at'];
+  const signature = response.headers?.['x-qfj-response-signature'];
+  const key = kid === undefined ? undefined : keys.get(kid);
+  if (
+    key === undefined ||
+    typeof time !== 'string' ||
+    !INSTANT.test(time) ||
+    !Number.isFinite(Date.parse(time)) ||
+    Math.abs(Date.parse(time) - Date.parse(config.clock())) > 30000 ||
+    Date.parse(time) < Date.parse(issuedAt) - 1000 ||
+    typeof signature !== 'string' ||
+    !/^[A-Za-z0-9_-]{86}$/u.test(signature)
+  )
+    throw new QuickFurnoWhatsAppHttpError('response-invalid');
+  const input = [
+    'qfj.riya-location.response.http.sig.v1',
+    'POST',
+    path,
+    AUDIENCE,
+    CALLER,
+    requestId,
+    digestBase64Url(requestRaw),
+    String(response.status),
+    time,
+    kid,
+    digestBase64Url(responseRaw),
+  ].join('\n');
+  try {
+    if (!verify(null, Buffer.from(input, 'utf8'), key, Buffer.from(signature, 'base64url')))
+      throw new Error('invalid-signature');
+  } catch {
+    throw new QuickFurnoWhatsAppHttpError('response-invalid');
+  }
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -198,12 +290,160 @@ function boundedString(value: unknown, max: number, min = 1): string | null {
   const trimmed = value.trim();
   return trimmed.length >= min && trimmed.length <= max ? trimmed : null;
 }
+function parseInboundLocation(value: unknown): QuickFurnoRiyaInboundLocationV1 | null {
+  if (!isRecord(value) || !onlyKeys(value, ['latitude', 'longitude', 'name', 'address']))
+    return null;
+  const latitude = value['latitude'],
+    longitude = value['longitude'];
+  if (
+    typeof latitude !== 'number' ||
+    !Number.isFinite(latitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    typeof longitude !== 'number' ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180
+  )
+    return null;
+  const name = value['name'] === undefined ? undefined : boundedString(value['name'], 120);
+  const address = value['address'] === undefined ? undefined : boundedString(value['address'], 512);
+  if (name === null || address === null) return null;
+  return Object.freeze({
+    latitude,
+    longitude,
+    ...(name === undefined ? {} : { name }),
+    ...(address === undefined ? {} : { address }),
+  });
+}
+
+function parseRiyaClientLocation(
+  value: unknown,
+  journey: QuickFurnoClientJourneySnapshot | undefined,
+  inbound: QuickFurnoWhatsAppTurnMaterialV2['inbound'],
+  inboundMessageId: string,
+): QuickFurnoRiyaClientLocationV1 | null {
+  if (
+    !isRecord(value) ||
+    !onlyKeys(value, [
+      'version',
+      'requirementId',
+      'requirementRevision',
+      'propertyId',
+      'area',
+      'state',
+      'acceptedPinInboundMessageId',
+      'validation',
+    ]) ||
+    value['version'] !== 1 ||
+    journey?.version !== 2
+  )
+    return null;
+  const requirement = journey.activeRequirement;
+  const properties = journey.properties.filter((p) => p.relation === 'current');
+  const property = properties.length === 1 ? properties[0] : undefined;
+  const area = boundedString(value['area'], 128, 2);
+  const state = value['state'];
+  const pinId = value['acceptedPinInboundMessageId'];
+  if (
+    property === undefined ||
+    area === null ||
+    area !== property.area ||
+    requirement.location === undefined ||
+    value['requirementId'] !== requirement.requirementId ||
+    value['requirementRevision'] !== requirement.revision ||
+    value['propertyId'] !== property.propertyId ||
+    typeof state !== 'string' ||
+    !['NOT_ASKED', 'ASKED', 'SKIPPED', 'SHARED'].includes(state) ||
+    (state === 'SHARED' ? typeof pinId !== 'string' || !UUID.test(pinId) : pinId !== undefined)
+  )
+    return null;
+  let validation: QuickFurnoRiyaClientLocationV1['validation'];
+  if (inbound.messageType === 'location') {
+    const raw = value['validation'];
+    if (
+      inbound.location === undefined ||
+      !isRecord(raw) ||
+      !onlyKeys(raw, ['sourceInboundMessageId', 'boundaryRevision', 'outcome']) ||
+      raw['sourceInboundMessageId'] !== inboundMessageId ||
+      typeof raw['boundaryRevision'] !== 'string' ||
+      !ID.test(raw['boundaryRevision']) ||
+      typeof raw['outcome'] !== 'string' ||
+      !['MATCH', 'OUTSIDE_SERVICE_AREA', 'AREA_MISMATCH', 'UNVERIFIED'].includes(raw['outcome'])
+    )
+      return null;
+    validation = Object.freeze({
+      sourceInboundMessageId: inboundMessageId,
+      boundaryRevision: raw['boundaryRevision'],
+      outcome: raw['outcome'] as NonNullable<
+        QuickFurnoRiyaClientLocationV1['validation']
+      >['outcome'],
+    });
+  } else if (value['validation'] !== undefined) return null;
+  return Object.freeze({
+    version: 1,
+    requirementId: requirement.requirementId,
+    requirementRevision: requirement.revision,
+    propertyId: property.propertyId,
+    area,
+    state: state as QuickFurnoRiyaClientLocationV1['state'],
+    ...(typeof pinId === 'string' ? { acceptedPinInboundMessageId: pinId } : {}),
+    ...(validation === undefined ? {} : { validation }),
+  });
+}
+
+function validRiyaLocationProposal(
+  value: unknown,
+  phase: QuickFurnoClientJourneyProposalV1['nextPhase'],
+  confirmed: boolean,
+): boolean {
+  if (
+    !isRecord(value) ||
+    !onlyKeys(value, [
+      'version',
+      'action',
+      'propertyId',
+      'sourceInboundMessageId',
+      'pinInboundMessageId',
+    ]) ||
+    value['version'] !== 1 ||
+    typeof value['propertyId'] !== 'string' ||
+    !UUID.test(value['propertyId']) ||
+    typeof value['sourceInboundMessageId'] !== 'string' ||
+    !UUID.test(value['sourceInboundMessageId'])
+  )
+    return false;
+  const pin = value['pinInboundMessageId'];
+  switch (value['action']) {
+    case 'REQUEST':
+      return pin === undefined && phase === 'SUMMARY' && !confirmed;
+    case 'SKIP':
+      return (
+        pin === undefined &&
+        ((phase === 'SUMMARY' && !confirmed) || (phase === 'CONSENT' && confirmed))
+      );
+    case 'ACCEPT_PIN':
+      return (
+        typeof pin === 'string' &&
+        UUID.test(pin) &&
+        pin === value['sourceInboundMessageId'] &&
+        phase === 'CONSENT' &&
+        confirmed
+      );
+    case 'USE_PIN':
+      return typeof pin === 'string' && UUID.test(pin) && phase === 'CONSENT' && confirmed;
+    default:
+      return false;
+  }
+}
+
 function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2['inbound'] | null {
   if (
     !isRecord(value) ||
     !onlyKeys(value, [
       'version',
       'messageType',
+      'location',
       'normalizedText',
       'attachment',
       'selection',
@@ -224,6 +464,15 @@ function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2[
   )
     return null;
 
+  const location =
+    value['location'] === undefined ? undefined : parseInboundLocation(value['location']);
+  if (
+    location === null ||
+    (messageType === 'location'
+      ? location === undefined || value['normalizedText'] !== undefined
+      : location !== undefined)
+  )
+    return null;
   let normalizedText: string | undefined;
   if (value['normalizedText'] !== undefined) {
     normalizedText = boundedString(value['normalizedText'], 4096) ?? undefined;
@@ -373,6 +622,7 @@ function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2[
   return Object.freeze({
     version: 1,
     messageType: messageType as QuickFurnoWhatsAppTurnMaterialV2['inbound']['messageType'],
+    ...(location === undefined ? {} : { location }),
     ...(normalizedText ? { normalizedText } : {}),
     ...(attachment ? { attachment } : {}),
     ...(selection ? { selection } : {}),
@@ -1086,6 +1336,7 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
     'clientMatchDecision',
     'clientVendorJourney',
     'coreAvailability',
+    'clientLocation',
   ];
   if (!onlyKeys(value, allowed)) return null;
 
@@ -1108,12 +1359,19 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
     return null;
   const inbound = parseInboundMaterial(value['inbound']);
   if (!inbound) return null;
+  const localLocation =
+    inbound.messageType === 'location' &&
+    parsedAuthority.dataClass === 'LOCAL_ONLY' &&
+    parsedAuthority.assignedActor === 'RIYA' &&
+    parsedAuthority.subjectType === 'client' &&
+    value['clientLocation'] !== undefined;
   const hostedTextTypes = ['text', 'button_reply', 'list_reply'];
   const localMediaTypes = ['image', 'document', 'audio', 'video', 'sticker'];
   if (
     (parsedAuthority.dataClass === 'HOSTED_ALLOWED' &&
       !hostedTextTypes.includes(inbound.messageType)) ||
     (parsedAuthority.dataClass === 'LOCAL_ONLY' &&
+      !localLocation &&
       (!localMediaTypes.includes(inbound.messageType) || inbound.attachment === undefined)) ||
     parsedAuthority.dataClass === 'HUMAN_ONLY'
   ) {
@@ -1157,6 +1415,22 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
   ) {
     return null;
   }
+  const clientLocation =
+    value['clientLocation'] === undefined
+      ? undefined
+      : parseRiyaClientLocation(value['clientLocation'], clientJourney, inbound, inboundMessageId);
+  if (
+    clientLocation === null ||
+    (clientLocation !== undefined &&
+      (parsedAuthority.assignedActor !== 'RIYA' ||
+        parsedAuthority.subjectType !== 'client' ||
+        clientMatchDecision === undefined ||
+        !coreAvailability?.cities.some(
+          (c) => c.ref === clientJourney?.activeRequirement.location,
+        ))) ||
+    (localLocation && clientLocation === undefined)
+  )
+    return null;
   const hasRiyaContext =
     clientJourney !== undefined ||
     clientMatchDecision !== undefined ||
@@ -1185,6 +1459,7 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
     ...(clientMatchDecision === undefined ? {} : { clientMatchDecision }),
     ...(clientVendorJourney === undefined ? {} : { clientVendorJourney }),
     ...(coreAvailability === undefined ? {} : { coreAvailability }),
+    ...(clientLocation === undefined ? {} : { clientLocation }),
   });
 }
 
@@ -1493,6 +1768,7 @@ export function createQuickFurnoWhatsAppMaterialReader(
   config: QuickFurnoWhatsAppHttpConfig,
 ): QuickFurnoWhatsAppMaterialReader {
   const { key, timeoutMs } = parsePrivateKey(config);
+  const locationKeys = locationResponseKeys(config);
   return Object.freeze({
     async read(input: {
       readonly conversationId: string;
@@ -1562,6 +1838,22 @@ export function createQuickFurnoWhatsAppMaterialReader(
         parsed = JSON.parse(text);
       } catch {
         throw new QuickFurnoWhatsAppHttpError('response-invalid');
+      }
+      if (
+        isRecord(parsed) &&
+        ('clientLocation' in parsed ||
+          (isRecord(parsed['inbound']) && parsed['inbound']['messageType'] === 'location'))
+      ) {
+        verifyLocationResponse(
+          config,
+          locationKeys,
+          QFJ_WHATSAPP_TURN_MATERIAL_PATH,
+          requestId,
+          issuedAt,
+          body,
+          response,
+          text,
+        );
       }
       const material =
         input.turnPurpose === 'lead_qualification'
@@ -2304,7 +2596,16 @@ function validClientJourneyProposal(proposal: QuickFurnoClientJourneyProposalV1)
     proposal.sets.length > CLIENT_JOURNEY_PROPOSAL_FIELDS.length ||
     proposal.clears.length > CLIENT_JOURNEY_PROPOSAL_FIELDS.length ||
     !(CLIENT_JOURNEY_PHASES as readonly string[]).includes(proposal.nextPhase) ||
-    typeof proposal.summaryConfirmed !== 'boolean'
+    typeof proposal.summaryConfirmed !== 'boolean' ||
+    (proposal.locationProposal !== undefined &&
+      (!validRiyaLocationProposal(
+        proposal.locationProposal,
+        proposal.nextPhase,
+        proposal.summaryConfirmed,
+      ) ||
+        proposal.name !== undefined ||
+        proposal.sets.length !== 0 ||
+        proposal.clears.length !== 0))
   )
     return false;
   if (
@@ -2353,6 +2654,7 @@ export function createQuickFurnoWhatsAppReplyWriter(
   options: Readonly<{ distinguishRiyaV4Conflicts?: boolean }> = {},
 ): QuickFurnoWhatsAppReplyWriter {
   const { key, timeoutMs } = parsePrivateKey(config);
+  const locationKeys = locationResponseKeys(config);
   return Object.freeze({
     async write(input: {
       readonly conversationId: string;
@@ -2492,6 +2794,9 @@ export function createQuickFurnoWhatsAppReplyWriter(
             throw new QuickFurnoWhatsAppHttpError('invalid-input');
           }
         }
+        const locationAction = journeyProposal.locationProposal;
+        if (locationAction !== undefined && locationKeys.size === 0)
+          throw new QuickFurnoWhatsAppHttpError('invalid-input');
         const journeyJson = JSON.stringify(journeyProposal);
         const idempotencyKey = digestHex(
           [
@@ -2529,15 +2834,36 @@ export function createQuickFurnoWhatsAppReplyWriter(
           issuedAt,
           body,
         });
+        const locationRaw = locationAction === undefined ? undefined : await response.text();
+        if (locationRaw !== undefined) {
+          if (Buffer.byteLength(locationRaw, 'utf8') > MAX_RESPONSE_BYTES)
+            throw new QuickFurnoWhatsAppHttpError('response-invalid');
+          verifyLocationResponse(
+            config,
+            locationKeys,
+            QFJ_WHATSAPP_REPLY_PATH,
+            requestId,
+            issuedAt,
+            body,
+            response,
+            locationRaw,
+          );
+        }
         if (response.status === 409) {
           return options.distinguishRiyaV4Conflicts === true
-            ? readRiyaReplyConflict(response, requestId, input.expectedRevision)
+            ? readRiyaReplyConflict(
+                locationRaw === undefined
+                  ? response
+                  : { ...response, text: () => Promise.resolve(locationRaw) },
+                requestId,
+                input.expectedRevision,
+              )
             : 'stale';
         }
         if (response.status !== 202 && response.status !== 200) {
           throw new QuickFurnoWhatsAppHttpError('request-failed');
         }
-        const text = await response.text();
+        const text = locationRaw ?? (await response.text());
         if (
           Buffer.byteLength(text, 'utf8') < 2 ||
           Buffer.byteLength(text, 'utf8') > MAX_RESPONSE_BYTES
@@ -2567,6 +2893,24 @@ export function createQuickFurnoWhatsAppReplyWriter(
           journey['requirementRevision'] < 0
         ) {
           throw new QuickFurnoWhatsAppHttpError('response-invalid');
+        }
+        if (locationAction !== undefined) {
+          const receipt = parsed['locationReceipt'];
+          const expected =
+            locationAction.action === 'REQUEST'
+              ? 'ASKED'
+              : locationAction.action === 'SKIP'
+                ? 'SKIPPED'
+                : 'SHARED';
+          if (
+            !isRecord(receipt) ||
+            !onlyKeys(receipt, ['version', 'action', 'sourceInboundMessageId', 'state']) ||
+            receipt['version'] !== 1 ||
+            receipt['action'] !== locationAction.action ||
+            receipt['sourceInboundMessageId'] !== locationAction.sourceInboundMessageId ||
+            receipt['state'] !== expected
+          )
+            throw new QuickFurnoWhatsAppHttpError('response-invalid');
         }
         return 'queued';
       }
