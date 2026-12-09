@@ -33,6 +33,12 @@ import { BoundedReplayCache, type ReplayGuard } from './replay-cache.js';
 import type { DurableTurnSpool } from './durable-turn-spool.js';
 import { VENDOR_SUPPORT_PATHS } from './vendor-support-contract.js';
 import { admitVendorSupportTurn } from './vendor-support-admission.js';
+import { createVendorCatalogReader, type VendorCatalogReader } from './vendor-catalog.js';
+import {
+  ANISHA_PREREGISTRATION_PATH,
+  ANISHA_PREREGISTRATION_MAX_BYTES,
+  admitPreregistration,
+} from './anisha-preregistration-contract.js';
 import {
   WHATSAPP_TURN_METHOD,
   WHATSAPP_TURN_PATH,
@@ -108,11 +114,14 @@ function singleHeader(request: IncomingMessage, name: string): string | null {
   return null;
 }
 
-async function readBoundedBody(request: IncomingMessage): Promise<Uint8Array | null> {
+async function readBoundedBody(
+  request: IncomingMessage,
+  maxBytes = MAX_BODY_BYTES,
+): Promise<Uint8Array | null> {
   const declared = request.headers['content-length'];
   if (typeof declared === 'string') {
     const parsed = Number(declared);
-    if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > MAX_BODY_BYTES) return null;
+    if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > maxBytes) return null;
   }
 
   const chunks: Buffer[] = [];
@@ -124,7 +133,7 @@ async function readBoundedBody(request: IncomingMessage): Promise<Uint8Array | n
     else if (chunk instanceof Uint8Array) value = Buffer.from(chunk);
     else return null;
     bytes += value.length;
-    if (bytes > MAX_BODY_BYTES) return null;
+    if (bytes > maxBytes) return null;
     chunks.push(value);
   }
   if (bytes < 2) return null;
@@ -161,6 +170,7 @@ export interface GatewayServerDependencies {
   readonly replayGuard?: ReplayGuard;
   readonly turnSpool?: DurableTurnSpool;
   readonly now?: () => Date;
+  readonly vendorCatalogReader?: VendorCatalogReader;
 }
 
 export function createGatewayServer(dependencies: GatewayServerDependencies) {
@@ -173,6 +183,16 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
       dependencies.config.replayMaxEntries,
     );
   const now = dependencies.now ?? (() => new Date());
+  const vendorCatalogReader =
+    dependencies.vendorCatalogReader ??
+    (dependencies.config.vendorCatalogBaseUrl === undefined ||
+    dependencies.config.anishaPreregistrationEnabled !== true
+      ? undefined
+      : createVendorCatalogReader({
+          baseUrl: dependencies.config.vendorCatalogBaseUrl,
+          signingKey: dependencies.config.signingKey,
+          clock: () => now().getTime(),
+        }));
 
   const server = createServer((request, response) => {
     const startedAt = performance.now();
@@ -186,11 +206,13 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
     const metricRoute =
       pathname === WHATSAPP_TURN_PATH
         ? 'whatsapp-turn'
-        : pathname === HANDSHAKE_PATH
-          ? 'handshake'
-          : pathname === '/healthz'
-            ? 'healthz'
-            : 'other';
+        : pathname === ANISHA_PREREGISTRATION_PATH
+          ? 'anisha-preregistration'
+          : pathname === HANDSHAKE_PATH
+            ? 'handshake'
+            : pathname === '/healthz'
+              ? 'healthz'
+              : 'other';
     const parent = extractRemoteContext(request.headers);
     void withSpan(
       'jarvis.gateway',
@@ -209,6 +231,45 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
 
           if (request.method === 'GET' && url.pathname === '/healthz') {
             writeJson(response, 200, { status: 'ok', service: 'qf-jarvis-gateway', version: 1 });
+            return;
+          }
+
+          if (request.method === 'POST' && url.pathname === ANISHA_PREREGISTRATION_PATH) {
+            if (!contentTypeAllowed(request)) {
+              writeJson(response, 415, { error: 'invalid_request' });
+              return;
+            }
+            const raw = await readBoundedBody(request, ANISHA_PREREGISTRATION_MAX_BYTES);
+            if (raw === null) {
+              writeJson(response, 413, { error: 'invalid_request' });
+              return;
+            }
+            const rawText = Buffer.from(raw).toString('utf8');
+            if (!Buffer.from(rawText, 'utf8').equals(Buffer.from(raw))) {
+              writeJson(response, 400, { error: 'invalid_request' });
+              return;
+            }
+            const admitted = await admitPreregistration({
+              raw: rawText,
+              headers: {
+                'x-qfj-key-id': singleHeader(request, 'x-qfj-key-id') ?? '',
+                'x-qfj-signature': singleHeader(request, 'x-qfj-signature') ?? '',
+              },
+              config: dependencies.config,
+              replayGuard,
+              now: now(),
+              clock: now,
+              ...(vendorCatalogReader === undefined ? {} : { catalogReader: vendorCatalogReader }),
+            });
+            response.writeHead(admitted.status, {
+              'content-type': JSON_TYPE,
+              'cache-control': 'no-store',
+              'x-content-type-options': 'nosniff',
+              'referrer-policy': 'no-referrer',
+              'content-length': Buffer.byteLength(admitted.raw, 'utf8'),
+              ...admitted.headers,
+            });
+            response.end(admitted.raw);
             return;
           }
 
