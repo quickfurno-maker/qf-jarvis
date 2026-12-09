@@ -611,6 +611,9 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       clock: systemInstant,
       requestId: randomUUID,
       httpPost: quickFurnoWorkerHttpPost,
+      ...(config.riyaLocation === undefined
+        ? {}
+        : { riyaLocationResponseKeys: config.riyaLocation.coreResponseKeys }),
       timeoutMs: config.quickfurno.timeoutMs,
     };
 

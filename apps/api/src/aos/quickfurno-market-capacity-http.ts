@@ -47,6 +47,28 @@ export interface QuickFurnoAosMarketCapacitySnapshotV1 {
   readonly cells: readonly QuickFurnoAosMarketCapacityCellV1[];
 }
 
+export interface QuickFurnoAosSupplyCounts {
+  readonly registeredSupply: number;
+  readonly eligibleSupply: number;
+  readonly activeSupply: number;
+  readonly creditReadySupply: number;
+}
+export interface QuickFurnoAosAreaSupplyCellV2 extends QuickFurnoAosMarketCapacityCellV1 {
+  readonly supplyBreakdown: Readonly<{
+    selectedAreas: QuickFurnoAosSupplyCounts;
+    wholeCity: QuickFurnoAosSupplyCounts;
+  }>;
+}
+export interface QuickFurnoAosMarketCapacitySnapshotV2 extends Omit<
+  QuickFurnoAosMarketCapacitySnapshotV1,
+  'protocol' | 'cells'
+> {
+  readonly protocol: 'qfj.aos.market-capacity.snapshot.v2';
+  readonly supplyBasis: 'SERVICE_AREAS_OR_WHOLE_CITY_V1';
+  readonly population: 'LIVE_ONLY';
+  readonly cells: readonly QuickFurnoAosAreaSupplyCellV2[];
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -220,6 +242,102 @@ function parseSnapshot(value: unknown): QuickFurnoAosMarketCapacitySnapshotV1 | 
     cells: Object.freeze(cells),
   });
 }
+const supplyKeys = [
+  'registeredSupply',
+  'eligibleSupply',
+  'activeSupply',
+  'creditReadySupply',
+] as const;
+function parseSupplyCounts(value: unknown): QuickFurnoAosSupplyCounts | null {
+  if (
+    !isRecord(value) ||
+    !exactKeys(value, supplyKeys) ||
+    supplyKeys.some((k) => !nonNegativeInt(value[k]))
+  )
+    return null;
+  const registeredSupply = value['registeredSupply'] as number,
+    eligibleSupply = value['eligibleSupply'] as number,
+    activeSupply = value['activeSupply'] as number,
+    creditReadySupply = value['creditReadySupply'] as number;
+  if (
+    eligibleSupply > registeredSupply ||
+    activeSupply > registeredSupply ||
+    creditReadySupply > eligibleSupply
+  )
+    return null;
+  return Object.freeze({ registeredSupply, eligibleSupply, activeSupply, creditReadySupply });
+}
+function parseAreaCoverageSnapshot(value: unknown): QuickFurnoAosMarketCapacitySnapshotV2 | null {
+  if (
+    !isRecord(value) ||
+    !exactKeys(value, [
+      'protocol',
+      'supplyBasis',
+      'population',
+      'observedAt',
+      'windowDays',
+      'vendorOpportunityPerLead',
+      'responseEvidence',
+      'coverage',
+      'cells',
+    ]) ||
+    value['protocol'] !== 'qfj.aos.market-capacity.snapshot.v2' ||
+    value['supplyBasis'] !== 'SERVICE_AREAS_OR_WHOLE_CITY_V1' ||
+    value['population'] !== 'LIVE_ONLY' ||
+    !Array.isArray(value['cells']) ||
+    value['cells'].length > 500
+  )
+    return null;
+  const cells: QuickFurnoAosAreaSupplyCellV2[] = [];
+  for (const raw of value['cells'] as unknown[]) {
+    if (!isRecord(raw)) return null;
+    const { supplyBreakdown, ...fields } = raw;
+    const cell = parseCell(fields);
+    if (
+      cell === null ||
+      !isRecord(supplyBreakdown) ||
+      !exactKeys(supplyBreakdown, ['selectedAreas', 'wholeCity'])
+    )
+      return null;
+    const selectedAreas = parseSupplyCounts(supplyBreakdown['selectedAreas']),
+      wholeCity = parseSupplyCounts(supplyBreakdown['wholeCity']);
+    if (
+      selectedAreas === null ||
+      wholeCity === null ||
+      supplyKeys.some((k) => cell[k] !== selectedAreas[k] + wholeCity[k])
+    )
+      return null;
+    cells.push(
+      Object.freeze({ ...cell, supplyBreakdown: Object.freeze({ selectedAreas, wholeCity }) }),
+    );
+  }
+  const { supplyBasis: _basis, population: _population, ...legacy } = value;
+  const base = parseSnapshot({
+    ...legacy,
+    protocol: 'qfj.aos.market-capacity.snapshot.v1',
+    cells: cells.map(({ supplyBreakdown: _breakdown, ...fields }) => fields),
+  });
+  if (base === null) return null;
+  const c = base.coverage;
+  if (
+    c.excludedVendorRows > c.vendorRows ||
+    c.excludedDemandRows > c.demandRows ||
+    c.cellsTotal < c.cellsReturned ||
+    c.cellsTruncated !== c.cellsTotal > c.cellsReturned ||
+    cells.some((x) => x.registeredSupply > c.vendorRows - c.excludedVendorRows) ||
+    new Set(cells.map((x) => JSON.stringify([x.cityRef, x.localityRef, x.categoryRef]))).size !==
+      cells.length
+  )
+    return null;
+  return Object.freeze({
+    ...base,
+    protocol: 'qfj.aos.market-capacity.snapshot.v2',
+    supplyBasis: 'SERVICE_AREAS_OR_WHOLE_CITY_V1',
+    population: 'LIVE_ONLY',
+    cells: Object.freeze(cells),
+  });
+}
+
 function endpoint(baseUrl: string): string {
   const url = new URL(baseUrl);
   const loopback = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
@@ -262,7 +380,7 @@ export function createQuickFurnoAosMarketCapacityReader(
     throw new TypeError('aos-market-capacity-config-invalid');
 
   return Object.freeze({
-    async read(tenantId: string): Promise<QuickFurnoAosMarketCapacitySnapshotV1> {
+    async read(tenantId: string): Promise<QuickFurnoAosMarketCapacitySnapshotV2> {
       if (!REF.test(tenantId)) throw new TypeError('aos-market-capacity-input-invalid');
       const requestId = config.requestId(),
         issuedAt = config.clock();
@@ -320,7 +438,8 @@ export function createQuickFurnoAosMarketCapacityReader(
       ) {
         throw new Error('aos-market-capacity-response-invalid');
       }
-      const snapshot = parseSnapshot(parsed['snapshot']);
+      // Refuse legacy radius or unspecified-population snapshots rather than refresh misleading cells.
+      const snapshot = parseAreaCoverageSnapshot(parsed['snapshot']);
       if (!snapshot) throw new Error('aos-market-capacity-response-invalid');
       return snapshot;
     },
