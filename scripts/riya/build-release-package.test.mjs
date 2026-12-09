@@ -64,8 +64,8 @@ test('packet binds exact corpus, every controller file and source-aligned images
     assert.ok(installNote.includes('Anisha vendor support v1'));
     assert.ok(installNote.includes('Anisha Friday launch'));
     assert.ok(installNote.includes('No free leads or free trial.'));
-    assert.ok(installNote.includes('ceaa654e0e54e8f54412021d5b3b2fdea45e4c58'));
-    assert.ok(installNote.includes('893fb033ac4af7fb4646dc63b8350e8943e71e37'));
+    assert.ok(installNote.includes('595fc2e1830699bced9fcf676817b1552bc8bf6c'));
+    assert.ok(installNote.includes('49c937823c1b13ce697a380b15c9eb7cbfaadb0a'));
     assert.ok(installNote.includes('Do not install any PR image.'));
     assert.ok(!installNote.includes('One-time 5-credit free trial'));
     assert.ok(
