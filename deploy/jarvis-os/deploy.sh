@@ -174,7 +174,7 @@ prove() { # name expected actual
 echo "==> private proof"
 prove "image revision" "$SHA" \
   "$(docker inspect qf-jarvis-os --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')"
-prove "uid:gid" "10001:10001" "$(docker exec qf-jarvis-os id -u):$(docker exec qf-jarvis-os id -g)"
+prove "uid:gid" "10001:10001" "$(docker exec qf-jarvis-os node -p 'process.getuid()+":"+process.getgid()')"
 prove "read-only rootfs" "true" "$(docker inspect qf-jarvis-os --format '{{.HostConfig.ReadonlyRootfs}}')"
 prove "capabilities dropped" "[ALL]" "$(docker inspect qf-jarvis-os --format '{{.HostConfig.CapDrop}}')"
 prove "capabilities added" "[]" "$(docker inspect qf-jarvis-os --format '{{.HostConfig.CapAdd}}')"
@@ -205,7 +205,7 @@ prove "release assurance mounted read-only" "true" \
   "$(docker inspect qf-jarvis-os --format '{{range .Mounts}}{{if eq .Destination "/run/release-assurance"}}{{not .RW}}{{end}}{{end}}')"
 prove "release SHA environment" "$SHA" \
   "$(docker inspect qf-jarvis-os --format '{{range .Config.Env}}{{println .}}{{end}}' | awk -F= '$1=="QFJ_JOS_RELEASE_SHA"{print $2}')"
-CONTAINER_GROUPS="$(docker exec qf-jarvis-os id -G)"
+CONTAINER_GROUPS="$(docker exec qf-jarvis-os node -p 'process.getgroups().join(" ")')"
 if [[ " $CONTAINER_GROUPS " == *" 10002 "* ]]; then OBS_GROUP_VISIBLE=true; else OBS_GROUP_VISIBLE=false; fi
 prove "observation supplementary group" "true" "$OBS_GROUP_VISIBLE"
 

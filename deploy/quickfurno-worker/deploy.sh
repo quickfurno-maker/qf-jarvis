@@ -164,7 +164,7 @@ prove() {
 
 echo "==> disabled deployment proof"
 prove "image revision" "$SHA"   "$(docker inspect qf-jarvis-whatsapp-worker --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')"
-prove "uid:gid" "10003:10002"   "$(docker exec qf-jarvis-whatsapp-worker sh -c 'printf "%s:%s" "$(id -u)" "$(id -g)"')"
+prove "uid:gid" "10003:10002"   "$(docker exec qf-jarvis-whatsapp-worker node -p 'process.getuid()+":"+process.getgid()')"
 prove "read-only rootfs" "true"   "$(docker inspect qf-jarvis-whatsapp-worker --format '{{.HostConfig.ReadonlyRootfs}}')"
 prove "capabilities dropped" "[ALL]"   "$(docker inspect qf-jarvis-whatsapp-worker --format '{{.HostConfig.CapDrop}}')"
 prove "capabilities added" "[]"   "$(docker inspect qf-jarvis-whatsapp-worker --format '{{.HostConfig.CapAdd}}')"

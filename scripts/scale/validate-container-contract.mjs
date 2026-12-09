@@ -55,8 +55,61 @@ for (const [name, dockerfile] of [
   add(name + ' base image pinned by digest', dockerfile.includes(digest));
   add(name + ' exact revision OCI label', dockerfile.includes('org.opencontainers.image.revision'));
   add(name + ' non-root runtime', /USER\s+1000[123](?::1000[1232])?/u.test(dockerfile));
-  add(name + ' runtime npm removed', dockerfile.includes('/usr/local/bin/npm'));
-  add(name + ' runtime OS security refresh', dockerfile.includes('apt-get upgrade -y'));
+  const runtime = dockerfile.split('FROM ${RUNTIME_IMAGE} AS runtime')[1] ?? '';
+  add(
+    name + ' runtime distroless digest pinned',
+    dockerfile.includes(
+      'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs24-debian13@sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413',
+    ) && runtime.length > 0,
+  );
+  const refresh =
+    dockerfile
+      .split(
+        'FROM node@sha256:cf8b3006b7a76f12dee020c7937e045a55cb9080456a26b480e2f536968eb1b5 AS pkg-refresh\n',
+      )[1]
+      ?.split('\nFROM ${RUNTIME_IMAGE} AS runtime')[0] ?? '';
+  const paths = ['usr/lib/x86_64-linux-gnu/', 'var/lib/dpkg/status.d/', 'usr/share/doc/libc6/'];
+  add(
+    name + ' refresh uses pinned Debian builder and signed exact amd64 libc6 package',
+    refresh.includes('test "$(dpkg --print-architecture)" = amd64') &&
+      refresh.includes(
+        'apt-get -o APT::Update::Error-Mode=any -o Acquire::AllowInsecureRepositories=false update;',
+      ) &&
+      !refresh.includes('download libssl3t64=') &&
+      refresh.includes(
+        'apt-get -o APT::Get::AllowUnauthenticated=false download libc6=2.41-12+deb13u6;',
+      ) &&
+      !/--allow-unauthenticated|AllowInsecureRepositories=true|AllowUnauthenticated=true|trusted=yes|--force-yes/u.test(
+        refresh,
+      ),
+  );
+  add(
+    name + ' refresh validates extracted libc6 before recording exact version',
+    occurrences(refresh, /dpkg-deb -x /gu) === 1 &&
+      occurrences(refresh, /dpkg-deb -e /gu) === 1 &&
+      occurrences(refresh, /md5sum --quiet -c ctl\/md5sums;/gu) === 1 &&
+      refresh.includes(
+        "grep -qx 'Version: 2.41-12+deb13u6' ctl/control; cp ctl/control /refresh/var/lib/dpkg/status.d/libc6; cp ctl/md5sums /refresh/var/lib/dpkg/status.d/libc6.md5sums;",
+      ) &&
+      refresh.includes('cp -a usr/lib/x86_64-linux-gnu/. /refresh/usr/lib/x86_64-linux-gnu/;') &&
+      refresh.includes('cp -a usr/share/doc/libc6 /refresh/usr/share/doc/libc6;'),
+  );
+  add(
+    name + ' runtime copies exactly three verified libc6 paths as root',
+    paths.every((path) =>
+      runtime.includes('COPY --from=pkg-refresh --chown=0:0 /refresh/' + path + ' /' + path),
+    ) && occurrences(runtime, /^COPY --from=pkg-refresh /gmu) === paths.length,
+  );
+  add(
+    name + ' no runtime shell or package installation',
+    !/^\s*RUN\s/mu.test(runtime) && !/apt-get|groupadd|useradd|CMD-SHELL/u.test(runtime),
+  );
+  add(
+    name + ' explicit Node command and compatible argv',
+    runtime.includes('ENTRYPOINT []') &&
+      runtime.includes('PATH=/nodejs/bin:') &&
+      runtime.includes('CMD ["/nodejs/bin/node",'),
+  );
 }
 
 for (const [name, compose] of [
@@ -183,6 +236,11 @@ add(
     !ciWorkflow.includes('GIT_SHA="${GITHUB_SHA}"'),
 );
 
+add(
+  'CI exercises real Node 24 runtime and uses no shell entrypoint',
+  ciWorkflow.includes('node scripts/scale/certify-distroless-runtime.mjs') &&
+    !ciWorkflow.includes('--entrypoint sh'),
+);
 const failed = checks.filter(([, ok]) => !ok);
 for (const [name, ok] of checks) {
   process.stdout.write((ok ? 'PASS ' : 'FAIL ') + name + '\n');
