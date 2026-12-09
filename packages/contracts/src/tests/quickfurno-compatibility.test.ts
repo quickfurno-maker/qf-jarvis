@@ -1063,7 +1063,7 @@ describe('this compatibility suite declares and imports no connector client', ()
 
     // Pinned to the exact bounded set, so "no connector" is a fact about a short list rather
     // than a hopeful statement about a long one. A new dependency of any kind fails this.
-    expect(parsed.dependencies).toStrictEqual({ zod: '4.4.3' });
+    expect(parsed.dependencies).toStrictEqual({ zod: '4.6.6' });
   });
 
   it('statically imports exactly node:fs/promises, vitest and the contracts barrel', async () => {

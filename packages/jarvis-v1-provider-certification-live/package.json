@@ -29,6 +29,6 @@
     "@qf-jarvis/model-gateway": "workspace:*",
     "@qf-jarvis/prompt-registry": "workspace:*",
     "@qf-jarvis/riya-prompts": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   }
 }

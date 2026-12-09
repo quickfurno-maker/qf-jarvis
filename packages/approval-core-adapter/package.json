@@ -19,7 +19,7 @@
   "dependencies": {
     "@qf-jarvis/approval-runtime": "workspace:*",
     "@qf-jarvis/contracts": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@qf-jarvis/recommendation-runtime": "workspace:*"

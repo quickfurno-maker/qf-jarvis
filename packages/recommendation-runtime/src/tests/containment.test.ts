@@ -108,7 +108,7 @@ describe('dependencies', () => {
       '@qf-jarvis/contracts',
       'zod',
     ]);
-    expect(manifest.dependencies?.['zod']).toBe('4.4.3');
+    expect(manifest.dependencies?.['zod']).toBe('4.6.6');
     expect(manifest.devDependencies).toBeUndefined();
     // One entry point. No `./testing`, because there is no fake worth shipping: the runtime is
     // already deterministic given an identity port.

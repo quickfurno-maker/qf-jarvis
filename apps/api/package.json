@@ -70,7 +70,7 @@
     "@qf-jarvis/semantic-context-engine": "workspace:*",
     "@qf-jarvis/worker-observation-contract": "workspace:*",
     "@temporalio/client": "1.24.0",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@qf-jarvis/approval-runtime": "workspace:*",

@@ -28,6 +28,6 @@
     "@qf-jarvis/cross-system-scale-contract": "workspace:*",
     "@qf-jarvis/event-backbone": "workspace:*",
     "@qf-jarvis/observability": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   }
 }
