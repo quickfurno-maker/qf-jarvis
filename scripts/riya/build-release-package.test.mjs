@@ -62,6 +62,16 @@ test('packet binds exact corpus, every controller file and source-aligned images
     for (const image of ctx.release.images) assert.ok(installNote.includes(image.ref));
     assert.ok(installNote.includes(manifest.controllerChecksumsSha256));
     assert.ok(installNote.includes('Anisha vendor support v1'));
+    assert.ok(installNote.includes('Anisha Friday launch'));
+    assert.ok(installNote.includes('No free leads or free trial.'));
+    assert.ok(installNote.includes('a51371e468dbce2aa0a1d00301aedd362603594b'));
+    assert.ok(installNote.includes('4791970132ae80d417c6f4ca8b72fcabbcc2247a'));
+    assert.ok(installNote.includes('Do not install any PR image.'));
+    assert.ok(!installNote.includes('One-time 5-credit free trial'));
+    assert.ok(
+      manifest.files.some((file) => file.path === 'docs/operations/anisha-day1-launch-install.md'),
+    );
+
     assert.ok(
       installNote.includes('Migration 0021 is NOT required for Riya-only HYBRID activation'),
     );
