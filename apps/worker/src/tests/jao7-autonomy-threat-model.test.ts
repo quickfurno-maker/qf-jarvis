@@ -787,7 +787,7 @@ describe('JAO-7 autonomy threat model', () => {
     );
     expect(thirdParty.sort()).toStrictEqual(['@mastra/core', 'zod']);
     expect(manifest.dependencies['@mastra/core']).toBe('1.61.0');
-    expect(manifest.dependencies['zod']).toBe('4.4.3');
+    expect(manifest.dependencies['zod']).toBe('4.6.6');
     expect(Object.keys(manifest.dependencies)).not.toContain('easy-day-js');
 
     for (const [name, specifier] of Object.entries(manifest.dependencies)) {

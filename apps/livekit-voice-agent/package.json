@@ -15,6 +15,6 @@
     "@livekit/agents": "1.9.0",
     "@livekit/rtc-node": "0.13.35",
     "@qf-jarvis/operator-api-contract": "workspace:*",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   }
 }

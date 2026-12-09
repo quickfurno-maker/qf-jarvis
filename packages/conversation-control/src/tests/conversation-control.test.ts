@@ -881,7 +881,7 @@ describe('vocabularies, API surface and containment', () => {
     ) as { dependencies?: Record<string, string>; devDependencies?: Record<string, string> };
     expect(Object.keys(manifest.dependencies ?? {})).toEqual(['zod']);
     expect(manifest.devDependencies).toBeUndefined();
-    expect(manifest.dependencies?.['zod']).toBe('4.4.3');
+    expect(manifest.dependencies?.['zod']).toBe('4.6.6');
   });
 
   it('imports no workspace package in production source', () => {

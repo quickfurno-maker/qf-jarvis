@@ -148,7 +148,7 @@ describe('dependencies', () => {
       '@qf-jarvis/recommendation-runtime',
       'zod',
     ]);
-    expect(manifest.dependencies?.['zod']).toBe('4.4.3');
+    expect(manifest.dependencies?.['zod']).toBe('4.6.6');
     expect(manifest.devDependencies).toBeUndefined();
     expect(Object.keys(manifest.exports)).toEqual(['.']);
   });

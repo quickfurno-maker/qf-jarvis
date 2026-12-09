@@ -1136,7 +1136,7 @@ describe('the staging smoke stays out of the production boundary', () => {
     // and never touches the driver.
     expect(manifest.dependencies?.['pg']).toBeUndefined();
     expect(manifest.devDependencies?.['pg']).toBeUndefined();
-    expect(manifest.dependencies?.['zod']).toBe('4.4.3');
+    expect(manifest.dependencies?.['zod']).toBe('4.6.6');
   });
 
   it('the composition is reached only through its declared entry points', () => {
