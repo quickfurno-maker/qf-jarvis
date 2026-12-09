@@ -101,7 +101,11 @@ export const preregistrationResponse = z.discriminatedUnion('outcome', [
 export type PreregistrationRequest = z.infer<typeof preregistrationRequest>;
 export type PreregistrationResponse = z.infer<typeof preregistrationResponse>;
 type ErrorCode = Extract<PreregistrationResponse, { outcome: 'ERROR' }>['error']['code'];
-type SignedResult = { status: number; raw: string; headers: SignedHeaders };
+interface SignedResult {
+  status: number;
+  raw: string;
+  headers: SignedHeaders;
+}
 const keyPattern = /^[A-Za-z0-9._:-]{1,64}$/u;
 
 function digest(raw: string): string {

@@ -13,12 +13,12 @@ export type PreregistrationDecision =
 const launch = 'anisha.quickfurno.launch.v1.';
 const faq = 'anisha.quickfurno.v1.faq.';
 const owner = 'anisha.quickfurno.preregistration.v1.';
-type Topic = {
+interface Topic {
   id: string;
   questions: Record<Language, readonly RegExp[]>;
   answers: Record<Language, string>;
   citations: readonly string[];
-};
+}
 
 const topics: readonly Topic[] = [
   {
@@ -199,20 +199,20 @@ const topics: readonly Topic[] = [
     id: 'matching',
     questions: {
       EN: [
-        /^(?:how (?:do|will) (?:leads|enquiries) (?:reach|come to) (?:me|vendors)|how (?:are|do) leads (?:matched|work)|how many (?:professionals|vendors) get (?:the )?same lead|how many vendors (?:receive|get) a lead|what is a (?:lead )?credit|what does quickfurno do|how does quickfurno work(?: for vendors)?|can i get leads in pune|(?:will|do) i get (?:an )?alert(?:s)? for new leads)$/u,
+        /^(?:how (?:do|will) (?:leads|enquiries) (?:reach|come to) (?:me|vendors)|how (?:are|do) leads (?:matched|work)|how many (?:professionals|vendors) get (?:the )?same lead|how many vendors (?:receive|get) a lead|what is a (?:lead )?credit|what does quickfurno do|how does quickfurno work(?: for vendors)?|(?:will|do) i get (?:an )?alert(?:s)? for new leads)$/u,
       ],
       HI: [
-        /^(?:लीड कैसे मिलती हैं|लीड कैसे मिलेंगी|एक लीड कितने वेंडर को मिलती है|क्रेडिट क्या है|quickfurno कैसे काम करता है|क्या पुणे में लीड मिलेंगी)$/u,
+        /^(?:लीड कैसे मिलती हैं|लीड कैसे मिलेंगी|एक लीड कितने वेंडर को मिलती है|क्रेडिट क्या है|quickfurno कैसे काम करता है)$/u,
       ],
       HINGLISH: [
-        /^(?:leads? kaise mil(?:ti hain|engi)|ek lead kitne vendors ko milti hai|credit kya hai|quickfurno kaise kaam karta hai|pune mein leads milengi kya|new lead ka alert milega kya)$/u,
+        /^(?:leads? kaise mil(?:ti hain|engi)|ek lead kitne vendors ko milti hai|credit kya hai|quickfurno kaise kaam karta hai|new lead ka alert milega kya)$/u,
       ],
     },
     answers: {
-      EN: 'QuickFurno matches homeowner enquiries in Pune to suitable vendors covering the area, nearer vendors first. At most 3 professionals get the same lead. You see it in Matching and get an alert; one delivered lead uses one credit.',
-      HI: 'QuickFurno पुणे में ग्राहक की पूछताछ को उस इलाके के योग्य वेंडर से मिलाता है, नज़दीकी वेंडर पहले। एक लीड अधिकतम 3 वेंडर को मिलती है। Matching में लीड और अलर्ट मिलता है; एक लीड पर एक क्रेडिट लगता है।',
+      EN: 'QuickFurno matches homeowner enquiries to suitable vendors covering the area, nearer vendors first. At most 3 professionals get the same lead. You see it in Matching and get an alert; one delivered lead uses one credit.',
+      HI: 'QuickFurno ग्राहक की पूछताछ को उस इलाके के योग्य वेंडर से मिलाता है, नज़दीकी वेंडर पहले। एक लीड अधिकतम 3 वेंडर को मिलती है। Matching में लीड और अलर्ट मिलता है; एक लीड पर एक क्रेडिट लगता है।',
       HINGLISH:
-        'QuickFurno Pune ki homeowner enquiries suitable area-covering vendors se match karta hai, nearer vendors pehle. Ek lead max 3 professionals ko milti hai. Matching mein lead aur alert milta hai; ek delivered lead par ek credit use hota hai.',
+        'QuickFurno homeowner enquiries suitable area-covering vendors se match karta hai, nearer vendors pehle. Ek lead max 3 professionals ko milti hai. Matching mein lead aur alert milta hai; ek delivered lead par ek credit use hota hai.',
     },
     citations: [
       faq + 'how-do-leads-reach-me',
@@ -299,7 +299,7 @@ export function decidePreregistration(input: {
   const { message } = input;
   // Refuse hidden/control characters, URLs, credential-like numeric runs, structured
   // payloads and long turns. Never reflect user or history content in a response.
-  if (message.length > 600 || /[\p{Cc}\p{Cf}@:/\\#=<>{}\[\]]|\p{N}{6}/u.test(message))
+  if (message.length > 600 || /[\p{Cc}\p{Cf}@:/\\#=<>{}[\]]|\p{N}{6}/u.test(message))
     return handover(message);
   // Only an entire question or independently recognized question clauses qualify.
   // An unrecognized part escalates the entire turn; no partial answer to injections.
