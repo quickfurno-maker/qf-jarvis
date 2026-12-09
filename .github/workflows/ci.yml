@@ -255,18 +255,13 @@ jobs:
           verify_image "qf-jarvis-gateway:${QFJ_CERT_SHA}" "10002:10002"
           verify_image "qf-jarvis-whatsapp-worker:${QFJ_CERT_SHA}" "10003:10002"
 
-      - name: Verify runtime toolchain stripped
+      - name: Certify actual distroless runtime (isolated, no credentials)
         shell: bash
         run: |
-          set -euo pipefail
-          for image in \
+          node scripts/scale/certify-distroless-runtime.mjs \
             "qf-jarvis-os:${QFJ_CERT_SHA}" \
             "qf-jarvis-gateway:${QFJ_CERT_SHA}" \
             "qf-jarvis-whatsapp-worker:${QFJ_CERT_SHA}"
-          do
-            docker run --rm --entrypoint sh "$image" -c \
-              'test ! -e /usr/local/bin/npm && test ! -e /usr/local/bin/npx && test ! -e /usr/local/bin/corepack'
-          done
 
       - name: Smoke disabled Aarohi role from certified worker image
         shell: bash

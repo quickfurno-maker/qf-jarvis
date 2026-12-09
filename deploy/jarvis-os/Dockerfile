@@ -20,6 +20,8 @@
 # Base: node:24.18.0-bookworm-slim
 # Digest: sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d
 ARG NODE_IMAGE=node@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d
+# Runtime is the exact owner-selected distroless image; builder stays Node 24.
+ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee
 
 # ---------------------------------------------------------------------------------------------
 # Builder
@@ -123,48 +125,22 @@ RUN pnpm --filter @qf-jarvis/jarvis-os... build
 # ---------------------------------------------------------------------------------------------
 # Runtime
 # ---------------------------------------------------------------------------------------------
-FROM ${NODE_IMAGE} AS runtime
+# Minimal account metadata only. Numeric host mount ownership is unchanged.
+RUN printf 'root:x:0:0:root:/root:/nonexistent\njarvis:x:10001:10001:jarvis:/nonexistent:/nonexistent\nnobody:x:65534:65534:nobody:/nonexistent:/nonexistent\n' > /tmp/qfj-passwd \
+ && printf 'root:x:0:\njarvis:x:10001:\nnobody:x:65534:\n' > /tmp/qfj-group
 
-# Refresh Debian security fixes in the final runtime before this one-time release artifact is signed.
-RUN apt-get update \
- && apt-get upgrade -y \
- && rm -rf /var/lib/apt/lists/*
+FROM ${RUNTIME_IMAGE} AS runtime
+
+# Clear inherited node-only ENTRYPOINT to preserve explicit Compose/operator argv.
+ENTRYPOINT []
+ENV PATH=/nodejs/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+COPY --from=builder /tmp/qfj-passwd /etc/passwd
+COPY --from=builder /tmp/qfj-group /etc/group
 
 ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     PORT=3000 \
     NEXT_TELEMETRY_DISABLED=1
-
-# A fixed, unprivileged identity. Fixed rather than auto-assigned because the bind-mounted secret
-# on the host is chowned to the same numeric id, and a UID that moved between builds would either
-# break the mount or invite a world-readable workaround.
-RUN groupadd --gid 10001 jarvis \
- && useradd --uid 10001 --gid 10001 --no-create-home --shell /usr/sbin/nologin jarvis
-
-# Strip the build toolchain the runtime has no use for.
-#
-# This runs `node apps/jarvis-os/server.js`. It never installs a package, so npm, npx, corepack and
-# perl are pure surface. Two independent reasons to remove them:
-#
-# 1. Vulnerabilities. A scan of the previous image found 3 CRITICAL and 6 HIGH findings, and EVERY
-#    one was in this toolchain -- npm's bundled tar/undici/brace-expansion/ip-address, and Debian's
-#    perl -- with NONE in the application's traced node_modules. The pinned digest is already the
-#    current published digest for node:24.18.0-bookworm-slim, so there is no fixed base to move to;
-#    the packages had to go rather than be waited on.
-#
-# 2. Post-exploitation. `npm`/`npx` in a container is an arbitrary-package install-and-execute
-#    primitive. Removing them is worth doing even at zero known CVEs.
-#
-# perl has no installed reverse dependencies here (`apt-cache rdepends --installed perl` is empty).
-# The Essential `perl-base` is deliberately left alone -- dpkg itself needs it.
-RUN rm -rf /usr/local/lib/node_modules/npm \
-           /usr/local/lib/node_modules/corepack \
-           /usr/local/bin/npm \
-           /usr/local/bin/npx \
-           /usr/local/bin/corepack \
- && apt-get purge -y perl \
- && apt-get autoremove -y \
- && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /root/.npm /tmp/*
 
 WORKDIR /app
 
@@ -193,10 +169,10 @@ EXPOSE 3000
 # Node's built-in fetch is used rather than installing curl: a health probe is not a reason to add
 # a binary with its own CVE stream to a hardened image.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD ["node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  CMD ["/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 
 # Standalone emits the server at the app's path inside the traced tree.
-CMD ["node", "apps/jarvis-os/server.js"]
+CMD ["/nodejs/bin/node", "apps/jarvis-os/server.js"]
 
 # OCI metadata. `revision` is the exact Git SHA the image was built from, so a running container
 # can be checked against the merged commit it is supposed to be.
@@ -206,5 +182,5 @@ LABEL org.opencontainers.image.title="qf-jarvis-os" \
       org.opencontainers.image.source="https://github.com/quickfurno-maker/qf-jarvis" \
       org.opencontainers.image.revision="${GIT_SHA}" \
       org.opencontainers.image.licenses="UNLICENSED" \
-      org.opencontainers.image.base.name="node:24.18.0-bookworm-slim" \
-      org.opencontainers.image.base.digest="sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d"
+      org.opencontainers.image.base.name="gcr.io/distroless/nodejs22-debian13" \
+      org.opencontainers.image.base.digest="sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee"

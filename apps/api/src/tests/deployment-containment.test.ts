@@ -85,9 +85,12 @@ const WINDOWS_GIT_CYGPATH = 'C:\\Program Files\\Git\\usr\\bin\\cygpath.exe';
 const BASH_EXECUTABLE = existsSync(WINDOWS_GIT_BASH) ? WINDOWS_GIT_BASH : 'bash';
 
 describe('the production image', () => {
-  it('pins an exact Node 24.18.0 base by digest, never a floating tag', () => {
+  it('pins the Node 24 builder and exact distroless Node 22 runtime by digest', () => {
     expect(DOCKERFILE_CODE).toContain('node@sha256:');
     expect(DOCKERFILE).toContain('node:24.18.0-bookworm-slim');
+    expect(DOCKERFILE_CODE).toContain(
+      'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee',
+    );
     // A mutable tag makes two builds of the same commit produce different filesystems.
     expect(DOCKERFILE_CODE).not.toMatch(/FROM\s+node:latest/u);
     expect(DOCKERFILE_CODE).not.toMatch(/FROM\s+node:\d+\s*$/mu);
@@ -130,23 +133,16 @@ describe('the production image', () => {
     expect(indexed).toMatch(/^100755\s/u);
   });
 
-  it('strips the build toolchain from the runtime image', () => {
-    // Every CRITICAL and HIGH finding in the pre-correction scan was in this toolchain, and none
-    // were in the application's traced node_modules. Beyond the CVE count, `npm`/`npx` inside a
-    // container is an arbitrary-package install-and-execute primitive.
-    for (const removed of [
-      '/usr/local/lib/node_modules/npm',
-      '/usr/local/lib/node_modules/corepack',
-      '/usr/local/bin/npm',
-      '/usr/local/bin/npx',
-      '/usr/local/bin/corepack',
-    ]) {
-      expect(DOCKERFILE_CODE, removed).toContain(removed);
-    }
-    expect(DOCKERFILE_CODE).toContain('apt-get purge -y perl');
-    // Removing the package manager's own lists too, so the strip does not itself add a layer of
-    // stale metadata.
-    expect(DOCKERFILE_CODE).toContain('/var/lib/apt/lists/*');
+  it('uses a distroless runtime with no shell or package manager installation', () => {
+    const runtime = DOCKERFILE_CODE.split('FROM ${RUNTIME_IMAGE} AS runtime')[1] ?? '';
+    expect(runtime.length).toBeGreaterThan(0);
+    expect(runtime).not.toMatch(/^RUN\s/mu);
+    expect(runtime).not.toMatch(/apt-get|groupadd|useradd|CMD-SHELL/u);
+    expect(runtime).toContain('ENTRYPOINT []');
+    expect(runtime).toContain('PATH=/nodejs/bin:');
+    expect(runtime).toContain('CMD ["/nodejs/bin/node",');
+    expect(runtime).toContain('COPY --from=builder /tmp/qfj-passwd /etc/passwd');
+    expect(runtime).toContain('COPY --from=builder /tmp/qfj-group /etc/group');
   });
 
   it('runs as a fixed non-root user', () => {
@@ -154,7 +150,7 @@ describe('the production image', () => {
     expect(userLines.length).toBeGreaterThan(0);
     // The LAST USER wins. A later `USER root` would silently undo the whole hardening story.
     expect(userLines.at(-1)).toBe('USER 10001:10001');
-    expect(DOCKERFILE_CODE).toContain('--uid 10001');
+    expect(DOCKERFILE_CODE).toContain('jarvis:x:10001:10001:');
   });
 
   it('copies no secret, no VCS metadata and no documentation into a layer', () => {

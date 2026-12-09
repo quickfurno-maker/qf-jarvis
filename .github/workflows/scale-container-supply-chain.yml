@@ -79,6 +79,16 @@ jobs:
               process.stdout.write(JSON.stringify(createRiyaHybridWorkerPatch(process.argv[1], JSON.parse(readFileSync("/review/corpus.json", "utf8"))), null, 2) + "\n");
             ' "$SOURCE_SHA" > riya-worker.patch.json
 
+      - name: Certify exact candidate distroless runtime
+        env:
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        shell: bash
+        run: |
+          node scripts/scale/certify-distroless-runtime.mjs \
+            "qfj-os-candidate:${SOURCE_SHA}" \
+            "qfj-gateway-candidate:${SOURCE_SHA}" \
+            "qfj-worker-candidate:${SOURCE_SHA}"
+
       - name: Produce Jarvis OS HIGH/CRITICAL vulnerability report
         uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
         with:

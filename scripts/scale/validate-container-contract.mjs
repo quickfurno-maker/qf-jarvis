@@ -55,8 +55,23 @@ for (const [name, dockerfile] of [
   add(name + ' base image pinned by digest', dockerfile.includes(digest));
   add(name + ' exact revision OCI label', dockerfile.includes('org.opencontainers.image.revision'));
   add(name + ' non-root runtime', /USER\s+1000[123](?::1000[1232])?/u.test(dockerfile));
-  add(name + ' runtime npm removed', dockerfile.includes('/usr/local/bin/npm'));
-  add(name + ' runtime OS security refresh', dockerfile.includes('apt-get upgrade -y'));
+  const runtime = dockerfile.split('FROM ${RUNTIME_IMAGE} AS runtime')[1] ?? '';
+  add(
+    name + ' runtime distroless digest pinned',
+    dockerfile.includes(
+      'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee',
+    ) && runtime.length > 0,
+  );
+  add(
+    name + ' no runtime shell or package installation',
+    !/^\s*RUN\s/mu.test(runtime) && !/apt-get|groupadd|useradd|CMD-SHELL/u.test(runtime),
+  );
+  add(
+    name + ' explicit Node command and compatible argv',
+    runtime.includes('ENTRYPOINT []') &&
+      runtime.includes('PATH=/nodejs/bin:') &&
+      runtime.includes('CMD ["/nodejs/bin/node",'),
+  );
 }
 
 for (const [name, compose] of [
@@ -183,6 +198,11 @@ add(
     !ciWorkflow.includes('GIT_SHA="${GITHUB_SHA}"'),
 );
 
+add(
+  'CI exercises real Node 22 runtime and uses no shell entrypoint',
+  ciWorkflow.includes('node scripts/scale/certify-distroless-runtime.mjs') &&
+    !ciWorkflow.includes('--entrypoint sh'),
+);
 const failed = checks.filter(([, ok]) => !ok);
 for (const [name, ok] of checks) {
   process.stdout.write((ok ? 'PASS ' : 'FAIL ') + name + '\n');
