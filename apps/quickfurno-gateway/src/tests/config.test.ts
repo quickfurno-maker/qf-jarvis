@@ -66,6 +66,7 @@ describe('Phase 13 gateway deployment config', () => {
     ['wrong environment', { environment: 'unknown' }],
     ['wrong service identity', { serviceId: 'qf-jarvis.other' }],
     ['invalid support switch', { vendorSupportEnabled: 'true' }],
+    ['invalid preregistration switch', { anishaPreregistrationEnabled: 'true' }],
     ['unknown config field', { vendorSupportUnknown: true }],
   ])('fails closed on %s', (_label, over) => {
     const dir = root();
@@ -82,6 +83,20 @@ describe('Phase 13 gateway deployment config', () => {
     expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
     writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: true })));
     expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(true);
+  });
+
+  it('requires explicit opt-in for preregistration independently of registered vendor support', () => {
+    const path = join(root(), 'gateway.json');
+    writeFileSync(path, JSON.stringify(config({ vendorSupportEnabled: true })));
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBeUndefined();
+    writeFileSync(
+      path,
+      JSON.stringify(config({ vendorSupportEnabled: false, anishaPreregistrationEnabled: true })),
+    );
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBe(true);
+    expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
+    writeFileSync(path, JSON.stringify(config({ anishaPreregistrationEnabled: false })));
+    expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBe(false);
   });
 
   it('accepts new-key-only after the overlap window', () => {

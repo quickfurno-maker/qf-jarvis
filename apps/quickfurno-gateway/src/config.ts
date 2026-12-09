@@ -20,6 +20,7 @@ export interface GatewayConfig {
   readonly replayTtlMs: number;
   readonly replayMaxEntries: number;
   readonly vendorSupportEnabled?: boolean;
+  readonly anishaPreregistrationEnabled?: boolean;
 }
 
 function record(value: unknown): Record<string, unknown> | null {
@@ -53,6 +54,9 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         'schemaVersion',
         'serviceId',
         ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
+        ...(Object.hasOwn(root, 'anishaPreregistrationEnabled')
+          ? ['anishaPreregistrationEnabled']
+          : []),
       ]
         .sort()
         .join(',')
@@ -60,6 +64,12 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     throw new Error('gateway_config_invalid');
   }
 
+  const anishaPreregistrationEnabled = root['anishaPreregistrationEnabled'];
+  if (
+    anishaPreregistrationEnabled !== undefined &&
+    typeof anishaPreregistrationEnabled !== 'boolean'
+  )
+    throw new Error('gateway_config_invalid');
   const vendorSupportEnabled = root['vendorSupportEnabled'];
   if (vendorSupportEnabled !== undefined && typeof vendorSupportEnabled !== 'boolean')
     throw new Error('gateway_config_invalid');
@@ -139,5 +149,6 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     replayTtlMs,
     replayMaxEntries,
     ...(vendorSupportEnabled === undefined ? {} : { vendorSupportEnabled }),
+    ...(anishaPreregistrationEnabled === undefined ? {} : { anishaPreregistrationEnabled }),
   });
 }

@@ -1,0 +1,358 @@
+/**
+ * Owner-approved public joining facts only. No generated prose, identity, reads,
+ * tools, account access or provider sends. Complete-clause matching is intentional:
+ * an unrecognized clause (including an instruction) hands the whole turn to Core.
+ */
+export type PreregistrationLanguage = 'EN' | 'HI' | 'HINGLISH' | 'UNKNOWN';
+type Language = Exclude<PreregistrationLanguage, 'UNKNOWN'>;
+type History = readonly { role: 'SENDER' | 'ANISHA'; text: string }[];
+export type PreregistrationDecision =
+  | { kind: 'TEXT'; text: string; citations: string[] }
+  | { kind: 'HANDOVER_TO_HUMAN'; reason: 'VENDOR_REQUEST' | 'ESCALATION_REQUIRED' | 'UNRESOLVED' };
+
+const launch = 'anisha.quickfurno.launch.v1.';
+const faq = 'anisha.quickfurno.v1.faq.';
+const owner = 'anisha.quickfurno.preregistration.v1.';
+type Topic = {
+  id: string;
+  questions: Record<Language, readonly RegExp[]>;
+  answers: Record<Language, string>;
+  citations: readonly string[];
+};
+
+const topics: readonly Topic[] = [
+  {
+    id: 'signup',
+    questions: {
+      EN: [
+        /^(?:can i (?:join quickfurno|register as a vendor|sign up as a vendor)|i (?:want|would like) to (?:become a (?:quickfurno )?vendor|join quickfurno as a vendor)|how (?:can|do) i join quickfurno(?: as a vendor)?|where (?:can|do) i register as a vendor|what is the (?:vendor registration|sign-up|signup) (?:link|process)|please send (?:me )?the (?:vendor registration|sign-up|signup) link)$/u,
+        /^(?:how (?:do|can|should) i |how to |where (?:do|can) i )?(?:sign up|register|join|enrol|enroll)(?: (?:on|with|for) quickfurno)?(?: as a (?:vendor|professional))?$/u,
+        /^(?:how (?:do|can) i |how to )(?:become|get registered as) a (?:quickfurno )?vendor$/u,
+        /^(?:i (?:want|would like) to (?:register|join|sign up)(?: (?:as a vendor|on quickfurno|with quickfurno))?|vendor (?:registration|signup|sign up)(?: process| link| steps)?|registration (?:link|process|steps)|where is the (?:registration|sign-up|signup) link)$/u,
+      ],
+      HI: [
+        /^(?:मैं quickfurno पर वेंडर बनना चाहता हूँ|quickfurno पर रजिस्ट्रेशन कैसे करूँ|quickfurno पर registration कैसे करें|वेंडर बनने का तरीका क्या है|रजिस्ट्रेशन लिंक भेजें|पंजीकरण कैसे करें)$/u,
+        /^(?:मैं )?(?:quickfurno (?:पर|में) )?(?:वेंडर कैसे बनूँ|वेंडर कैसे बनें|रजिस्टर कैसे करूँ|रजिस्टर कैसे करें|रजिस्ट्रेशन कैसे करें|साइन अप कैसे करें|कैसे जुड़ें|कैसे जुड़ूँ)$/u,
+        /^(?:वेंडर )?(?:registration|रजिस्ट्रेशन|पंजीकरण) कैसे (?:करें|करूं|करूँ|होगा)$/u,
+      ],
+      HINGLISH: [
+        /^(?:mujhe quickfurno (?:pe|par) vendor banna hai|quickfurno (?:pe|par) registration kaise karna hai|vendor banne ka process kya hai|quickfurno se kaise judein|registration link bhej do)$/u,
+        /^(?:quickfurno (?:pe|par|mein) )?(?:vendor kaise ban(?:e|u|un|oon)|(?:registration|register|sign up|signup|join) kaise kar(?:u|un|oon|e|ein)|registration kaise hog[ai])$/u,
+        /^(?:mujhe (?:vendor banna hai|register karna hai|join karna hai)|registration (?:ka )?link (?:kya hai|bhejo|do)|vendor registration ka process kya hai)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Join only at https://quickfurno.in/vendor. Verify your WhatsApp number on the site, fill in business details, pin your office, choose service areas or Whole city and upload office or GST proof. Staff will call to verify; only the owner approves. Never share your OTP.',
+      HI: 'केवल https://quickfurno.in/vendor पर जुड़ें। साइट पर WhatsApp नंबर सत्यापित करें, बिज़नेस की जानकारी और ऑफिस पिन दें, काम के इलाके या Whole city चुनें और ऑफिस या GST प्रमाण अपलोड करें। टीम सत्यापन कॉल करेगी; केवल मालिक मंज़ूरी देते हैं। OTP साझा न करें।',
+      HINGLISH:
+        'Sirf https://quickfurno.in/vendor par join karein. Site par WhatsApp number verify karein, business details aur office pin dein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
+    },
+    citations: [launch + 'signup', owner + 'signup-url'],
+  },
+  {
+    id: 'areas',
+    questions: {
+      EN: [
+        /^(?:what areas can i choose at registration|do i have to cover the whole city|can i select only nearby areas|can i edit the suggested service areas|how are the default service areas chosen)$/u,
+        /^(?:what (?:are|is) (?:the )?(?:areas you work in|service areas|whole city)|what does whole city mean|how (?:do|can) i (?:pick|choose|select|set|edit) (?:my )?(?:service |work )?areas|can i (?:work|serve|take leads) (?:in |across )?(?:the )?whole city|how does area matching work|how many areas can i (?:choose|select)|(?:do i need|why do you need|where do i put) (?:an |my |the )?office pin)$/u,
+        /^(?:what is an office pin|how (?:do|can) i pin my office|can i choose my own areas)$/u,
+      ],
+      HI: [
+        /^(?:काम करने के इलाके कैसे चुनें|काम के इलाके कैसे चुनें|पूरे शहर में काम कर सकते हैं|होल सिटी क्या है|whole city क्या है|ऑफिस पिन (?:क्या है|कहाँ लगाएं|कैसे लगाएं))$/u,
+      ],
+      HINGLISH: [
+        /^(?:apna area kaise select karu|whole city select kar sakte hain kya|office ke paas ke areas kaise choose karu)$/u,
+        /^(?:(?:service )?areas? kaise choose kar(?:u|un|e|ein)|whole city kya hai|pure city mein kaam kar sakta hoon|office pin (?:kya hai|kaise lagau|kaise lagayein)|kitne areas select kar sakte hain)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Pin your office. Your own area and the 5 nearest areas are selected initially; you can edit them or choose Whole city. Leads match eligible vendors serving the client’s area, nearer vendors first.',
+      HI: 'ऑफिस पिन लगाएं। शुरुआत में अपना इलाका और 5 सबसे नज़दीकी इलाके चुने जाते हैं। इन्हें बदलें या Whole city चुनें। ग्राहक का इलाका कवर करने वाले योग्य वेंडर को लीड मिलती है, नज़दीकी वेंडर पहले।',
+      HINGLISH:
+        'Office pin lagayein. Apna area aur 5 sabse paas ke areas initially selected hote hain; edit karein ya Whole city choose karein. Client ke area ko cover karne wale eligible vendors ko lead milti hai, nearer vendors pehle.',
+    },
+    citations: [launch + 'areas', owner + 'office-areas'],
+  },
+  {
+    id: 'proof',
+    questions: {
+      EN: [
+        /^(?:what do i need to upload|what documents are required to become a vendor|what is the maximum upload size|which file types can i upload|do i need a gst number to register|is office proof enough|what if i have no gst|can i upload a 5 mb file)$/u,
+        /^(?:what|which) (?:office |gst |business )?(?:proof|documents?|files?) (?:do i (?:need|upload|submit)|are (?:needed|required|accepted|allowed))(?: (?:for|during) registration)?$/u,
+        /^(?:what proof do i upload|how (?:do|can) i upload (?:office|gst) proof|can i (?:upload|use) (?:office|gst) proof|is (?:a |an )?(?:gst|office proof|aadhaar) (?:mandatory|required|necessary)|do i need (?:a |an )?(?:gst|office proof|aadhaar)|can i (?:join|register) without gst|i (?:do not|don't) have gst|(?:what|which) (?:file )?formats? (?:are )?(?:accepted|allowed)|(?:what is the |what's the )?(?:maximum|max) (?:proof |upload |file )?size|can i upload (?:a )?(?:pdf|jpg|jpeg|png)|how many (?:proofs|documents) (?:do i need|must i upload))$/u,
+      ],
+      HI: [
+        /^(?:कौन सा प्रमाण अपलोड करना है|कौन से दस्तावेज़ चाहिए|कौन से दस्तावेज चाहिए|ऑफिस का प्रमाण कैसे अपलोड करें|gst (?:ज़रूरी|जरूरी) है|क्या gst (?:ज़रूरी|जरूरी) है|क्या आधार (?:ज़रूरी|जरूरी) है|किस फॉर्मेट में अपलोड करें|फाइल का साइज कितना होना चाहिए)$/u,
+      ],
+      HINGLISH: [
+        /^(?:documents kya chahiye|registration ke liye kya documents chahiye|gst number nahi hai|office proof chalega kya|kitne mb ki file upload kar sakte hain|pdf jpg png chalega kya)$/u,
+        /^(?:office proof kya upload karna hai|gst proof chalega|kaunse documents chahiye|kaun sa proof chahiye|gst (?:zaroori|jaruri|mandatory) hai(?: kya)?|gst nahi hai|aadhaar (?:zaroori|jaruri|mandatory) hai(?: kya)?|file (?:ka )?size kitna (?:hai|hona chahiye)|pdf chalega|kaunsa format chalega)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Upload one office OR GST proof at sign-up: PDF, JPG or PNG, maximum 5 MB. GST is not compulsory if you have office proof. Aadhaar is not required for this initial approval flow. Upload on the site, not in chat.',
+      HI: 'साइन-अप में ऑफिस या GST का एक प्रमाण अपलोड करें: PDF, JPG या PNG, अधिकतम 5 MB। ऑफिस प्रमाण हो तो GST अनिवार्य नहीं है। शुरुआती मंज़ूरी में आधार आवश्यक नहीं है। साइट पर अपलोड करें, चैट में नहीं।',
+      HINGLISH:
+        'Sign-up par office YA GST ka ek proof upload karein: PDF, JPG ya PNG, max 5 MB. Office proof ho toh GST compulsory nahi hai. Initial approval ke liye Aadhaar required nahi hai. Site par upload karein, chat mein nahi.',
+    },
+    citations: [launch + 'proof', owner + 'proof-upload'],
+  },
+  {
+    id: 'approval',
+    questions: {
+      EN: [
+        /^(?:what happens during verification|does someone call to verify|is there a verification call|who makes the approval decision|do you guarantee an approval time|how long does it take to get approved|how are vendors approved)$/u,
+        /^(?:what is the verification call|why is there a verification call|who (?:approves|will approve) (?:vendors|vendor accounts|a vendor|applications)|how (?:does|will) (?:the )?(?:verification|approval) (?:work|happen)|is approval automatic|will (?:staff|someone|the team) (?:call|contact) me(?: for verification)?)$/u,
+        /^(?:how long (?:does|will) (?:the )?(?:approval|verification|review) take|how long for approval|how many days for approval|what is the (?:approval|review|verification) time|is there a fixed (?:approval|review) time)$/u,
+      ],
+      HI: [
+        /^(?:वेरिफिकेशन कॉल क्या है|सत्यापन कॉल क्यों होती है|कौन मंज़ूरी देता है|मंज़ूरी में कितना समय लगेगा|सत्यापन में कितना समय लगेगा|अप्रूवल में कितना समय लगता है|मंजूरी कौन देता है)$/u,
+      ],
+      HINGLISH: [
+        /^(?:verification kaise hoti hai|approval ka process kya hai|kitne din lagte hain approval mein|staff verification ke liye call karegi kya)$/u,
+        /^(?:verification call kya hai|approval kaun karta hai|verification call kyun hoti hai|approval mein kitna time lag(?:ega|ta hai)|verification kitne din mein hoga|approval automatic hai kya|team call karegi kya)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Staff verify your business and submitted proof by a verification call. Only the QuickFurno owner can approve vendors. Approval is not automatic, and there is no promised review or approval time.',
+      HI: 'टीम सत्यापन कॉल करके बिज़नेस और जमा प्रमाण की जाँच करती है। केवल QuickFurno के मालिक मंज़ूरी देते हैं। मंज़ूरी अपने आप नहीं होती और समीक्षा या मंज़ूरी का समय तय नहीं है।',
+      HINGLISH:
+        'Staff verification call par business aur submitted proof check karti hai. Sirf QuickFurno owner approval dete hain. Approval automatic nahi hai; review ya approval ka fixed time promise nahi hai.',
+    },
+    citations: [launch + 'call', launch + 'approval-time'],
+  },
+  {
+    id: 'trial',
+    questions: {
+      EN: [
+        /^(?:how many leads are free in the trial|are there any free leads for new vendors|can i get 5 free leads after approval|do you offer a trial|what is the free trial|is the free trial one time)$/u,
+        /^(?:is there a free trial|what happens after approval|how many free leads (?:do|can) i get|how (?:do|can) i (?:get|claim) (?:the )?free trial|do (?:new |approved )?vendors get free leads|(?:is|are) (?:the )?(?:first|initial) (?:5|five) leads free|(?:free )?trial(?: pack)?(?: details| leads)?|can i try (?:it|quickfurno) for free)$/u,
+      ],
+      HI: [
+        /^(?:मंज़ूरी के बाद क्या मिलेगा|मुफ्त ट्रायल में कितनी लीड मिलेंगी|फ्री ट्रायल है|क्या फ्री ट्रायल है|कितनी मुफ्त लीड मिलेंगी)$/u,
+      ],
+      HINGLISH: [
+        /^(?:trial mein kitni lead milti hai|free leads milti hain kya|pehli 5 leads free hain kya|trial ek baar milta hai kya)$/u,
+        /^(?:approval ke baad kya milega|free trial mein kitni leads milti hain|free trial kaise milega|free trial hai(?: kya)?|kitni free leads milengi|5 leads free hain kya)$/u,
+      ],
+    },
+    answers: {
+      EN: 'After profile approval, you can claim a one-time free trial of 5 lead credits. One credit is used per delivered lead. Delivery depends on eligible enquiries; no delivery date is guaranteed.',
+      HI: 'प्रोफ़ाइल मंज़ूर होने के बाद एक बार 5 लीड क्रेडिट का मुफ्त ट्रायल ले सकते हैं। हर मिली लीड पर एक क्रेडिट इस्तेमाल होता है। लीड योग्य पूछताछ पर निर्भर हैं, कोई तारीख तय नहीं है।',
+      HINGLISH:
+        'Profile approve hone ke baad ek baar 5 lead credits ka free trial claim kar sakte hain. Har delivered lead par ek credit use hota hai. Delivery eligible enquiries par depend karti hai; date guaranteed nahi hai.',
+    },
+    citations: [launch + 'trial', faq + 'is-there-a-free-trial', faq + 'what-is-a-credit'],
+  },
+  {
+    id: 'prices',
+    questions: {
+      EN: [
+        /^(?:what are your (?:lead )?(?:prices|rates|charges)|what (?:do|will) i pay per lead|how much (?:does|will) (?:each|one) lead cost|what are the (?:20|40|60) lead pack prices|are your prices inclusive of gst|are (?:the )?prices including gst|(?:lead |pack )?price list)$/u,
+        /^(?:(?:what are|what is|what's) (?:the )?(?:vendor |lead |pack |lead pack )?(?:prices?|pricing|costs?|rates?|charges?)|how much (?:do|does) (?:a |the )?(?:lead|leads|lead packs?|packs?) cost|how much (?:per lead|for (?:20|40|60) leads)|(?:lead |pack |vendor )?(?:prices?|pricing|rates?|charges?|cost)|which packs can i buy|what (?:lead )?packs (?:are available|can i buy)|(?:is|does) (?:gst|tax) (?:included|extra)|is gst included in (?:the )?(?:price|prices|packs)|how much (?:is|are) (?:the )?(?:20|40|60)(?: lead)? pack)$/u,
+      ],
+      HI: [
+        /^(?:लीड की कीमत क्या है|पैक की कीमत क्या है|एक लीड कितने की है|कौन से पैक हैं|कीमत कितनी है|क्या gst शामिल है|gst शामिल है|लीड कितने की है)$/u,
+      ],
+      HINGLISH: [
+        /^(?:aapke (?:lead |pack )?(?:rates|charges|price) kya hain|lead pack ka price kya hai|20 40 60 leads ka price batao|kitne ka pack hai|lead ke kitne paise lagte hain|gst include hai kya)$/u,
+        /^(?:(?:lead |pack |vendor )?(?:price|pricing|rate|cost|charges) kitn[aei] (?:hai|hain)|(?:ek|1) lead kitne ki hai|(?:20|40|60) leads ka pack kitne ka hai|kaunse packs hain|gst included hai(?: kya)?|gst extra hai(?: kya)?|lead ka rate kya hai)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Lead packs (GST included): 20 leads × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740. Packs never expire; leads cannot be paused after purchase.',
+      HI: 'लीड पैक (GST सहित): 20 × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740। पैक कभी खत्म नहीं होते; खरीदने के बाद लीड रोक नहीं सकते।',
+      HINGLISH:
+        'Lead packs (GST included): 20 × ₹349 = ₹6,980; 40 × ₹339 = ₹13,560; 60 × ₹329 = ₹19,740. Packs kabhi expire nahi hote; purchase ke baad leads pause nahi kar sakte.',
+    },
+    citations: [
+      faq + 'which-packs-can-i-buy',
+      owner + 'core-prices',
+      launch + 'expiry',
+      launch + 'pause',
+    ],
+  },
+  {
+    id: 'validity',
+    questions: {
+      EN: [
+        /^(?:are there any expiry dates for packs|do unused credits expire|can vendors pause leads|can leads be stopped temporarily|what if i am on holiday after buying a pack)$/u,
+        /^(?:do (?:lead )?packs expire|when do packs expire|what is the pack validity|how long (?:are|do) packs (?:valid|last)|can i pause leads(?: during a holiday)?|can i stop leads after buying a pack|can (?:leads|packs) be paused|is there (?:a |an )?(?:expiry|validity period)|(?:pack )?(?:expiry|validity)|what about (?:expiry|validity|pausing))$/u,
+      ],
+      HI: [
+        /^(?:पैक कब खत्म होता है|पैक की वैधता कितनी है|क्या लीड रोक सकते हैं|पैक लेने के बाद लीड रोक सकते हैं|पैक कब समाप्त होता है)$/u,
+      ],
+      HINGLISH: [
+        /^(?:pack ki expiry kya hai|pack kab expire hoga|holiday mein lead pause kar sakte hain kya|kya leads rok sakte hain)$/u,
+        /^(?:pack expire hota hai kya|pack ki validity kitni hai|credits expire hote hain kya|leads pause kar sakte hain kya|pack lene ke baad leads rok sakte hain kya|validity kitni hai|pack expire kab hota hai)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Packs never expire. Once you buy a pack, leads cannot be paused and keep arriving as eligible enquiries are matched until credits are used. No delivery date is guaranteed.',
+      HI: 'पैक कभी खत्म नहीं होते। पैक खरीदने के बाद लीड रोक नहीं सकते। योग्य पूछताछ मिलने पर क्रेडिट इस्तेमाल होने तक लीड आती हैं; तारीख की गारंटी नहीं है।',
+      HINGLISH:
+        'Packs kabhi expire nahi hote. Pack kharidne ke baad leads pause nahi kar sakte; eligible enquiries match hone par credits use hone tak leads aati hain. Delivery date guaranteed nahi hai.',
+    },
+    citations: [launch + 'expiry', launch + 'pause', faq + 'do-packs-expire'],
+  },
+  {
+    id: 'matching',
+    questions: {
+      EN: [
+        /^(?:how (?:do|will) (?:leads|enquiries) (?:reach|come to) (?:me|vendors)|how (?:are|do) leads (?:matched|work)|how many (?:professionals|vendors) get (?:the )?same lead|how many vendors (?:receive|get) a lead|what is a (?:lead )?credit|what does quickfurno do|how does quickfurno work(?: for vendors)?|can i get leads in pune|(?:will|do) i get (?:an )?alert(?:s)? for new leads)$/u,
+      ],
+      HI: [
+        /^(?:लीड कैसे मिलती हैं|लीड कैसे मिलेंगी|एक लीड कितने वेंडर को मिलती है|क्रेडिट क्या है|quickfurno कैसे काम करता है|क्या पुणे में लीड मिलेंगी)$/u,
+      ],
+      HINGLISH: [
+        /^(?:leads? kaise mil(?:ti hain|engi)|ek lead kitne vendors ko milti hai|credit kya hai|quickfurno kaise kaam karta hai|pune mein leads milengi kya|new lead ka alert milega kya)$/u,
+      ],
+    },
+    answers: {
+      EN: 'QuickFurno matches homeowner enquiries in Pune to suitable vendors covering the area, nearer vendors first. At most 3 professionals get the same lead. You see it in Matching and get an alert; one delivered lead uses one credit.',
+      HI: 'QuickFurno पुणे में ग्राहक की पूछताछ को उस इलाके के योग्य वेंडर से मिलाता है, नज़दीकी वेंडर पहले। एक लीड अधिकतम 3 वेंडर को मिलती है। Matching में लीड और अलर्ट मिलता है; एक लीड पर एक क्रेडिट लगता है।',
+      HINGLISH:
+        'QuickFurno Pune ki homeowner enquiries suitable area-covering vendors se match karta hai, nearer vendors pehle. Ek lead max 3 professionals ko milti hai. Matching mein lead aur alert milta hai; ek delivered lead par ek credit use hota hai.',
+    },
+    citations: [
+      faq + 'how-do-leads-reach-me',
+      faq + 'how-many-professionals-get-the-same-lead',
+      faq + 'what-is-a-credit',
+    ],
+  },
+  {
+    id: 'otp',
+    questions: {
+      EN: [
+        /^(?:how (?:do|can) i verify my whatsapp number|where (?:do|should) i enter (?:the |my )?(?:otp|code)|how (?:do|can) i use the whatsapp code|what should i never share|should i share (?:my |the )?(?:otp|password|login code|card details))$/u,
+      ],
+      HI: [
+        /^(?:ओटीपी कहाँ डालें|otp कहाँ डालें|व्हाट्सएप नंबर कैसे सत्यापित करें|क्या otp साझा करना चाहिए)$/u,
+      ],
+      HINGLISH: [
+        /^(?:otp kahan dalna hai|whatsapp number verify kaise karu|otp share karna chahiye kya|otp kahan enter karun)$/u,
+      ],
+    },
+    answers: {
+      EN: 'Enter your WhatsApp verification code only on https://quickfurno.in/vendor. Never share your OTP, password or card details with anyone, including Anisha or staff.',
+      HI: 'WhatsApp सत्यापन कोड केवल https://quickfurno.in/vendor पर डालें। OTP, पासवर्ड या कार्ड की जानकारी Anisha या टीम समेत किसी को न दें।',
+      HINGLISH:
+        'WhatsApp verification code sirf https://quickfurno.in/vendor par enter karein. OTP, password ya card details Anisha ya staff samet kisi ko share na karein.',
+    },
+    citations: [launch + 'login', faq + 'what-should-i-never-share', owner + 'signup-url'],
+  },
+];
+
+export const preregistrationCitations = Object.freeze([
+  ...new Set(topics.flatMap((topic) => topic.citations)),
+]);
+const languages: readonly Language[] = ['EN', 'HI', 'HINGLISH'];
+
+function normalize(text: string): string {
+  return text
+    .normalize('NFKC')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/gu, ' ')
+    .replace(/^(?:hi|hello|hey|namaste|नमस्ते|please|plz)[ ,]+/u, '')
+    .replace(/^(?:please|plz) /u, '')
+    .replace(/(?:[, ]+(?:please|plz|thanks|ji))$/u, '')
+    .replace(/[.!?।]+$/u, '')
+    .trim();
+}
+
+function matchQuestion(question: string): { topic: Topic; language: Language } | null {
+  const normalized = normalize(question);
+  for (const topic of topics) {
+    for (const language of languages) {
+      if (topic.questions[language].some((pattern) => pattern.test(normalized)))
+        return { topic, language };
+    }
+  }
+  return null;
+}
+
+function handover(text: string): PreregistrationDecision {
+  const normalized = text.normalize('NFKC').toLowerCase();
+  if (
+    /\b(?:human|speak to (?:a |the )?(?:person|owner|manager)|talk to (?:a |the )?(?:person|owner|manager)|owner se baat)\b/u.test(
+      normalized,
+    ) ||
+    /(?:इंसान से बात|मालिक से बात)/u.test(normalized)
+  )
+    return { kind: 'HANDOVER_TO_HUMAN', reason: 'VENDOR_REQUEST' };
+  if (
+    /\b(?:payment|paid|refund|fraud|scam|angry|complaint|legal|lawyer|police|my (?:account|application|balance|credits|otp|payment)|otp (?:not|has not|nahi)|password|card|abuse|stupid|cheat|recharge)\b/u.test(
+      normalized,
+    ) ||
+    /(?:भुगतान|शिकायत|रिफंड|गुस्सा|पैसे वापस|कानूनी|मेरा अकाउंट|ओटीपी नहीं)/u.test(normalized)
+  )
+    return { kind: 'HANDOVER_TO_HUMAN', reason: 'ESCALATION_REQUIRED' };
+  return { kind: 'HANDOVER_TO_HUMAN', reason: 'UNRESOLVED' };
+}
+
+export function decidePreregistration(input: {
+  message: string;
+  history: History;
+  languageHint: PreregistrationLanguage;
+}): PreregistrationDecision {
+  const { message } = input;
+  // Refuse hidden/control characters, URLs, credential-like numeric runs, structured
+  // payloads and long turns. Never reflect user or history content in a response.
+  if (message.length > 600 || /[\p{Cc}\p{Cf}@:/\\#=<>{}\[\]]|\p{N}{6}/u.test(message))
+    return handover(message);
+  // Only an entire question or independently recognized question clauses qualify.
+  // An unrecognized part escalates the entire turn; no partial answer to injections.
+  const clauses = message
+    .trim()
+    .split(/[?？।]+/u)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (clauses.length === 0 || clauses.length > 3) return handover(message);
+  const matches: { topic: Topic; language: Language }[] = [];
+  for (const clause of clauses) {
+    const matched = matchQuestion(clause);
+    if (matched) {
+      matches.push(matched);
+      continue;
+    }
+    // Narrow follow-up: the prior sender's recognized question AND our exact
+    // approved answer must agree. History cannot introduce new facts or instructions.
+    const normalized = normalize(clause);
+    const previousReply = input.history.at(-1);
+    const previousSender = input.history.at(-2);
+    if (
+      clauses.length === 1 &&
+      previousReply?.role === 'ANISHA' &&
+      previousSender?.role === 'SENDER'
+    ) {
+      const prior = matchQuestion(previousSender.text);
+      if (prior && Object.values(prior.topic.answers).includes(previousReply.text)) {
+        const followup =
+          /^(?:and |what about )?(?:gst|tax)$/u.test(normalized) && prior.topic.id === 'prices'
+            ? 'prices'
+            : /^(?:and |what about )?(?:expiry|validity|pause)$/u.test(normalized) &&
+                ['prices', 'validity'].includes(prior.topic.id)
+              ? 'validity'
+              : /^(?:and |what about )?(?:file size|format|formats|gst proof)$/u.test(normalized) &&
+                  ['signup', 'proof'].includes(prior.topic.id)
+                ? 'proof'
+                : null;
+        const topic = topics.find((item) => item.id === followup);
+        if (topic) {
+          matches.push({ topic, language: prior.language });
+          continue;
+        }
+      }
+    }
+    return handover(message);
+  }
+  const first = matches[0];
+  if (!first) return handover(message);
+  const language = input.languageHint === 'UNKNOWN' ? first.language : input.languageHint;
+  const unique = [...new Map(matches.map((match) => [match.topic.id, match.topic])).values()];
+  const answer = unique.map((topic) => topic.answers[language]).join('\n');
+  const citations = [...new Set(unique.flatMap((topic) => topic.citations))];
+  if (answer.length > 670 || citations.length > 8) return handover(message);
+  return { kind: 'TEXT', text: answer, citations };
+}
