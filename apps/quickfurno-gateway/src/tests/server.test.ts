@@ -114,9 +114,13 @@ afterEach(async () => {
   );
 });
 
-async function startServer(now: Date, turnSpool?: DurableTurnSpool): Promise<string> {
+async function startServer(
+  now: Date,
+  turnSpool?: DurableTurnSpool,
+  gatewayConfig = config,
+): Promise<string> {
   const server = createGatewayServer({
-    config,
+    config: gatewayConfig,
     now: () => now,
     ...(turnSpool ? { turnSpool } : {}),
   });
@@ -294,6 +298,26 @@ describe('QuickFurno gateway HTTP boundary', () => {
 
     expect((await fetch(`${base}/v1/handshake/challenge`, options)).status).toBe(200);
     expect((await fetch(`${base}/v1/handshake/challenge`, options)).status).toBe(409);
+  });
+
+  it('retains a future-edge signature through the entire inclusive freshness window', async () => {
+    const now = new Date('2026-09-18T12:00:00.000Z');
+    const initial = now.getTime();
+    const base = await startServer(now, undefined, {
+      ...config,
+      maxClockSkewMs: 5000,
+      replayTtlMs: 5000,
+    });
+    const request = challenge(new Date(initial + 5000));
+    const body = JSON.stringify(request);
+    const options = { method: 'POST', headers: signedHeaders(body, request), body };
+    expect((await fetch(base + '/v1/handshake/challenge', options)).status).toBe(200);
+    now.setTime(initial + 5001);
+    expect((await fetch(base + '/v1/handshake/challenge', options)).status).toBe(409);
+    now.setTime(initial + 10000);
+    expect((await fetch(base + '/v1/handshake/challenge', options)).status).toBe(409);
+    now.setTime(initial + 10001);
+    expect((await fetch(base + '/v1/handshake/challenge', options)).status).toBe(401);
   });
 
   it('fails closed when the timestamp is stale', async () => {

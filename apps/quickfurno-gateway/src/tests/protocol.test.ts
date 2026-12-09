@@ -158,6 +158,17 @@ describe('QuickFurno -> Jarvis handshake protocol', () => {
     ).toBeNull();
   });
 
+  it('refuses saturation without evicting a still-live replay claim', () => {
+    const replay = new BoundedReplayCache(100, 2);
+    expect(replay.claim('first', 0)).toBe(true);
+    expect(replay.claim('second', 1)).toBe(true);
+    expect(replay.claim('overflow', 2)).toBe(false);
+    expect(replay.claim('first', 99)).toBe(false);
+    expect(replay.claim('overflow', 100)).toBe(true);
+    expect(replay.claim('second', 100)).toBe(false);
+    expect(replay.claim('second', 101)).toBe(true);
+  });
+
   it('bounds replay memory and rejects a repeated request id within the TTL', () => {
     const replay = new BoundedReplayCache(120_000, 100);
     expect(replay.claim(requestId, 1_000)).toBe(true);

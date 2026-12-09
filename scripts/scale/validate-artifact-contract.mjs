@@ -68,6 +68,21 @@ add(
     workflow.includes('actions/attest-build-provenance'),
 );
 
+add(
+  'all three complete HIGH/CRITICAL reports retain unfixed findings',
+  (workflow.match(/ignore-unfixed: false/g) ?? []).length === 3 &&
+    !workflow.includes('ignore-unfixed: true') &&
+    workflow.includes('jarvis-vulnerability-review-') &&
+    workflow.includes(
+      'enforce-trivy-report.mjs trivy-os.json trivy-gateway.json trivy-worker.json',
+    ),
+);
+add(
+  'raw vulnerability evidence is checksummed with the candidate',
+  /sha256sum[^\n]*trivy-os\.json trivy-gateway\.json trivy-worker\.json[^\n]*candidate\.sha256/u.test(
+    workflow,
+  ),
+);
 const failed = checks.filter(([, ok]) => !ok);
 for (const [name, ok] of checks) console.log((ok ? 'PASS' : 'FAIL') + ' ' + name);
 if (failed.length) {

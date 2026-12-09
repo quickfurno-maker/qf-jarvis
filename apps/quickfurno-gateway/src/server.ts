@@ -166,7 +166,12 @@ export interface GatewayServerDependencies {
 export function createGatewayServer(dependencies: GatewayServerDependencies) {
   const replayGuard =
     dependencies.replayGuard ??
-    new BoundedReplayCache(dependencies.config.replayTtlMs, dependencies.config.replayMaxEntries);
+    new BoundedReplayCache(
+      // A signature issued at the future edge of the accepted clock window
+      // can remain valid for twice the skew after first admission (inclusive).
+      Math.max(dependencies.config.replayTtlMs, 2 * dependencies.config.maxClockSkewMs + 1),
+      dependencies.config.replayMaxEntries,
+    );
   const now = dependencies.now ?? (() => new Date());
 
   const server = createServer((request, response) => {
