@@ -17,6 +17,7 @@ import {
 
 import { vendorPolicyKeys, vendorPolicyNotice } from './vendor-support-owner-policy.js';
 import { launchGuidanceAnswer } from './vendor-support-launch-guidance.js';
+import { planRegisteredWhatsAppReadOnly } from './vendor-support-readonly.js';
 
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
@@ -50,6 +51,8 @@ export interface SupportProcessorConfig {
   readonly clock: () => number;
   readonly knowledge?: VendorSupportKnowledge;
   readonly launchGuidance?: 'OWNER_20261209';
+  /** Production composition always sets this: dashboard legacy routing stays separate. */
+  readonly registeredWhatsAppReadOnly?: true;
   readonly onCompletedNoReply?: (diagnostic: SupportNoReplyDiagnostic) => void;
 }
 function report(config: SupportProcessorConfig, binding: TurnBinding, reason: NoReplyCode): void {
@@ -156,6 +159,15 @@ async function plan(
   deadline: number,
   key: string,
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
+  if (binding.channel === 'WHATSAPP' && config.registeredWhatsAppReadOnly === true)
+    return planRegisteredWhatsAppReadOnly({
+      core: config.core,
+      material,
+      binding,
+      deadline,
+      key,
+      clock: config.clock,
+    });
   const text = material.inbound.normalizedText;
   const rules = vendorPolicyKeys(text);
   let selectedTopic: Topic | null = rules.includes('BAD_LEAD')

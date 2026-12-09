@@ -335,6 +335,8 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     // Public launch guidance and proposal-only processor may name the channel; no tool or SQL capability.
     'src/quickfurno-whatsapp/vendor-support-launch-guidance.ts',
     'src/quickfurno-whatsapp/vendor-support-processor.ts',
+    // Read-only planner checks the bound channel; no provider or send capability.
+    'src/quickfurno-whatsapp/vendor-support-readonly.ts',
     // Client OS + Agent Flow observation adapters are part of the same reviewed private WhatsApp
     // serving seam. They may name WhatsApp types but cannot send, execute, authorize or own state.
     'src/quickfurno-whatsapp/agent-flow-trace-observation.ts',
@@ -353,6 +355,7 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/tests/quickfurno-whatsapp-riya-hybrid-runtime.test.ts',
     // Vendor-support proposal tests: naming the two channels grants no sending or tool capability.
     'src/tests/vendor-support-processor.test.ts',
+    'src/tests/vendor-support-readonly.test.ts',
 
     // AN-A2 source and contract tests: exactly these named files may
     // *reference* the canonical WhatsApp turn-material TYPE. No outbound

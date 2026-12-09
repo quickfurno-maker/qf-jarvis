@@ -314,6 +314,10 @@ const ownerFile = JSON.parse(
   ),
 ) as { records: { id: string; text: string }[] };
 const approvedRecords = ownerFile.records.map(({ id, text }) => ({ id, text }));
+const supersededFaqIds = new Set([
+  'anisha.quickfurno.v1.faq.which-packs-can-i-buy',
+  'anisha.quickfurno.v1.faq.is-there-a-free-trial',
+]);
 const ticketIds = new Map<string, string>([
   ['anisha.quickfurno.v1.faq.why-haven-t-i-received-leads-this-week', 'OTHER'],
   ['anisha.quickfurno.v1.faq.i-can-t-reach-the-client-or-the-number-is-wrong', 'BAD_LEAD'],
@@ -356,7 +360,10 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)(
         expect(await f.processor.process(f.ref)).toBe('completed-queued');
         const result = f.commitFn.mock.calls[0]?.[2];
         const topic = ticketIds.get(record.id);
-        if (topic !== undefined) {
+        if (supersededFaqIds.has(record.id)) {
+          expect(result?.reply.kind).toBe('SUPPORT_TICKET_RECEIPT');
+          expect(result?.reply.kind).not.toBe('TEXT');
+        } else if (topic !== undefined) {
           expect(result).toMatchObject({
             actions: [{ kind: 'OPEN_SUPPORT_TICKET', topic }],
             reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
@@ -411,7 +418,7 @@ describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (
     ['What proof do I upload?', 'proof', 'GST proof'],
     ['Verification call kya hai?', 'call', 'owner'],
     ['How long does approval take?', 'approval-time', 'cannot promise'],
-    ['What happens after approval?', 'trial', '5 lead credits'],
+    ['What happens after approval?', 'paid-intro-policy', 'There are no free leads or free trial'],
     ['Do packs expire?', 'expiry', 'never expire'],
     ['Where is payment history?', 'payment-help', 'Payment history'],
     ['Where do I enter the OTP?', 'login', 'Never share'],

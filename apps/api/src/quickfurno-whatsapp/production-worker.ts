@@ -984,6 +984,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       config.vendorSupport === undefined
         ? undefined
         : createVendorSupportProcessor({
+            registeredWhatsAppReadOnly: true,
             core: createVendorSupportCore({
               baseUrl: config.quickfurno.baseUrl,
               requestKey: {
