@@ -62,6 +62,54 @@ for (const [name, dockerfile] of [
       'ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs22-debian13@sha256:c73ddeb03e1dc2d579aa111c83d6699c6b8b487e35c0c631d4a3a20229fc25ee',
     ) && runtime.length > 0,
   );
+  const refresh =
+    dockerfile
+      .split(
+        'FROM node@sha256:cf8b3006b7a76f12dee020c7937e045a55cb9080456a26b480e2f536968eb1b5 AS pkg-refresh\n',
+      )[1]
+      ?.split('\nFROM ${RUNTIME_IMAGE} AS runtime')[0] ?? '';
+  const paths = [
+    'usr/lib/x86_64-linux-gnu/',
+    'var/lib/dpkg/status.d/',
+    'usr/share/doc/libssl3t64/',
+    'usr/share/doc/libc6/',
+  ];
+  add(
+    name + ' refresh uses pinned Debian builder and signed exact amd64 packages',
+    refresh.includes('test "$(dpkg --print-architecture)" = amd64') &&
+      refresh.includes(
+        'apt-get -o APT::Update::Error-Mode=any -o Acquire::AllowInsecureRepositories=false update;',
+      ) &&
+      refresh.includes(
+        'apt-get -o APT::Get::AllowUnauthenticated=false download libssl3t64=3.5.10-1~deb13u1;',
+      ) &&
+      refresh.includes(
+        'apt-get -o APT::Get::AllowUnauthenticated=false download libc6=2.41-12+deb13u6;',
+      ) &&
+      !/--allow-unauthenticated|AllowInsecureRepositories=true|AllowUnauthenticated=true|trusted=yes|--force-yes/u.test(
+        refresh,
+      ),
+  );
+  add(
+    name + ' refresh validates both extracted packages before recording exact versions',
+    occurrences(refresh, /dpkg-deb -x /gu) === 2 &&
+      occurrences(refresh, /dpkg-deb -e /gu) === 2 &&
+      occurrences(refresh, /md5sum --quiet -c ctl\/md5sums;/gu) === 2 &&
+      refresh.includes(
+        "grep -qx 'Version: 3.5.10-1~deb13u1' ctl/control; cp ctl/control var/lib/dpkg/status.d/libssl3t64; cp ctl/md5sums var/lib/dpkg/status.d/libssl3t64.md5sums;",
+      ) &&
+      refresh.includes(
+        "grep -qx 'Version: 2.41-12+deb13u6' ctl/control; cp ctl/control /refresh/var/lib/dpkg/status.d/libc6; cp ctl/md5sums /refresh/var/lib/dpkg/status.d/libc6.md5sums;",
+      ) &&
+      refresh.includes('cp -a usr/lib/x86_64-linux-gnu/. /refresh/usr/lib/x86_64-linux-gnu/;') &&
+      refresh.includes('cp -a usr/share/doc/libc6 /refresh/usr/share/doc/libc6;'),
+  );
+  add(
+    name + ' runtime copies exactly four verified package paths as root',
+    paths.every((path) =>
+      runtime.includes('COPY --from=pkg-refresh --chown=0:0 /refresh/' + path + ' /' + path),
+    ) && occurrences(runtime, /^COPY --from=pkg-refresh /gmu) === paths.length,
+  );
   add(
     name + ' no runtime shell or package installation',
     !/^\s*RUN\s/mu.test(runtime) && !/apt-get|groupadd|useradd|CMD-SHELL/u.test(runtime),

@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 // does not certify the explicitly selected Node 22 production runtime.
 const common = String.raw`
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { userInfo } from 'node:os';
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -23,6 +24,43 @@ assert.match(readFileSync('/etc/os-release','utf8'), /VERSION_ID="?13"?/);
 for (const path of ['/bin/sh','/bin/bash','/usr/bin/sh','/usr/bin/bash','/busybox/sh','/usr/bin/apt-get','/usr/bin/dpkg','/usr/bin/perl','/usr/local/bin/npm','/usr/local/bin/npx','/usr/local/bin/corepack','/nodejs/bin/npm','/nodejs/bin/npx','/nodejs/bin/corepack']) {
   assert.equal(existsSync(path), false, 'unexpected runtime utility: '+path);
 }
+// Verify actual copied library/doc bytes as the non-root runtime user, not just scanner metadata.
+assert.equal(process.arch, 'x64');
+const checked = new Set();
+for (const [pkg,version] of [['libssl3t64','3.5.10-1~deb13u1'],['libc6','2.41-12+deb13u6']]) {
+  const statusPath = '/var/lib/dpkg/status.d/'+pkg;
+  const control = readFileSync(statusPath,'utf8');
+  assert.ok(control.split('\n').includes('Package: '+pkg));
+  assert.ok(control.split('\n').includes('Architecture: amd64'));
+  assert.ok(control.split('\n').includes('Version: '+version));
+  const sumsPath = statusPath+'.md5sums';
+  for (const path of [statusPath,sumsPath]) {
+    const info = statSync(path);
+    assert.equal(info.uid,0);
+    assert.equal(info.gid,0);
+    assert.equal(info.mode & 0o022,0);
+  }
+  let count=0;
+  for (const line of readFileSync(sumsPath,'utf8').trim().split('\n')) {
+    const match=/^([a-f0-9]{32})\s+(\S+)$/u.exec(line);
+    assert.ok(match,'malformed package checksum record');
+    const [,expected,relative]=match;
+    if (!(relative.startsWith('usr/lib/x86_64-linux-gnu/') || relative.startsWith('usr/share/doc/'+pkg+'/'))) continue;
+    assert.ok(!relative.split('/').includes('..'));
+    const path='/'+relative;
+    const info=statSync(path);
+    assert.equal(info.uid,0);
+    assert.equal(info.gid,0);
+    assert.equal(info.mode & 0o022,0);
+    assert.equal(createHash('md5').update(readFileSync(path)).digest('hex'),expected,'refresh byte mismatch: '+relative);
+    checked.add(relative);
+    count++;
+  }
+  assert.ok(count>0,'no refreshed payload files verified');
+  console.log('Verified runtime package '+pkg+' '+version+' ('+count+' copied files)');
+}
+for (const lib of ['libc.so.6','ld-linux-x86-64.so.2','libcrypto.so.3','libssl.so.3'])
+  assert.ok(checked.has('usr/lib/x86_64-linux-gnu/'+lib),'required refreshed library missing: '+lib);
 async function serve(script, env, url) {
   const child = spawn(process.execPath, [script], { env: {...process.env,...env}, stdio:['ignore','inherit','inherit'] });
   let exited = false;

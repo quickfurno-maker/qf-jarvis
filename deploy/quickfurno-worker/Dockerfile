@@ -29,7 +29,19 @@ RUN find packages apps/api apps/proactive-worker apps/worker apps/quickfurno-gat
 RUN printf 'root:x:0:0:root:/root:/nonexistent\nworker:x:10003:10002:worker:/nonexistent:/nonexistent\nnobody:x:65534:65534:nobody:/nonexistent:/nonexistent\n' > /tmp/qfj-passwd \
  && printf 'root:x:0:\nworker:x:10002:\nnobody:x:65534:\n' > /tmp/qfj-group
 
+# Temporary Debian security overlay; mirror Core #735 (4fb05f5).
+# Verify signed apt metadata, exact package versions and every extracted file.
+# amd64 only: fail closed rather than copy the wrong architecture's libraries.
+FROM node@sha256:cf8b3006b7a76f12dee020c7937e045a55cb9080456a26b480e2f536968eb1b5 AS pkg-refresh
+RUN test "$(dpkg --print-architecture)" = amd64
+RUN set -eu; apt-get -o APT::Update::Error-Mode=any -o Acquire::AllowInsecureRepositories=false update; cd /tmp; apt-get -o APT::Get::AllowUnauthenticated=false download libssl3t64=3.5.10-1~deb13u1; deb=libssl3t64_3.5.10-1~deb13u1_amd64.deb; mkdir -p /refresh/ctl /refresh/var/lib/dpkg/status.d; dpkg-deb -x "$deb" /refresh; dpkg-deb -e "$deb" /refresh/ctl; cd /refresh; md5sum --quiet -c ctl/md5sums; grep -qx 'Version: 3.5.10-1~deb13u1' ctl/control; cp ctl/control var/lib/dpkg/status.d/libssl3t64; cp ctl/md5sums var/lib/dpkg/status.d/libssl3t64.md5sums; rm -rf ctl
+RUN set -eu; cd /tmp; apt-get -o APT::Get::AllowUnauthenticated=false download libc6=2.41-12+deb13u6; deb=libc6_2.41-12+deb13u6_amd64.deb; mkdir -p /libc-refresh/ctl; dpkg-deb -x "$deb" /libc-refresh; dpkg-deb -e "$deb" /libc-refresh/ctl; cd /libc-refresh; md5sum --quiet -c ctl/md5sums; grep -qx 'Version: 2.41-12+deb13u6' ctl/control; cp ctl/control /refresh/var/lib/dpkg/status.d/libc6; cp ctl/md5sums /refresh/var/lib/dpkg/status.d/libc6.md5sums; cp -a usr/lib/x86_64-linux-gnu/. /refresh/usr/lib/x86_64-linux-gnu/; mkdir -p /refresh/usr/share/doc; cp -a usr/share/doc/libc6 /refresh/usr/share/doc/libc6; cd /; rm -rf /libc-refresh
+
 FROM ${RUNTIME_IMAGE} AS runtime
+COPY --from=pkg-refresh --chown=0:0 /refresh/usr/lib/x86_64-linux-gnu/ /usr/lib/x86_64-linux-gnu/
+COPY --from=pkg-refresh --chown=0:0 /refresh/var/lib/dpkg/status.d/ /var/lib/dpkg/status.d/
+COPY --from=pkg-refresh --chown=0:0 /refresh/usr/share/doc/libssl3t64/ /usr/share/doc/libssl3t64/
+COPY --from=pkg-refresh --chown=0:0 /refresh/usr/share/doc/libc6/ /usr/share/doc/libc6/
 
 # Clear inherited node-only ENTRYPOINT to preserve explicit Compose/operator argv.
 ENTRYPOINT []
