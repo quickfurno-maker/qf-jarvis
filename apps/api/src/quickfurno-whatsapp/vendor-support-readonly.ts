@@ -1,3 +1,4 @@
+import { anishaLeadPolicyAnswer } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import type {
   ReadType,
   SupportAction,
@@ -358,6 +359,14 @@ export async function planRegisteredWhatsAppReadOnly(input: {
 }): Promise<Plan> {
   const { core, material, binding, deadline, key, clock } = input;
   const text = material.inbound.normalizedText;
+  if (binding.channel === 'WHATSAPP') {
+    const policy = anishaLeadPolicyAnswer(text);
+    if (policy !== null)
+      return {
+        actions: [],
+        reply: { kind: 'TEXT', text: policy.text, citations: policy.citations, readReceiptIds: [] },
+      };
+  }
   const intent = classify(text);
   if (intent === null || binding.channel !== 'WHATSAPP') return handover(text, key);
   const readDeadline = deadline - 3500;
