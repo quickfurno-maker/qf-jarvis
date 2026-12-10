@@ -1,5 +1,7 @@
 # Anisha vendor support v1 — installation handoff (candidate)
 
+**Signing prerequisite (10 Dec):** the vendor-support worker now requires a dedicated request signer and the gateway's public signing identity. Follow [the dedicated-signer handoff](anisha-dedicated-request-signer-20261210.md); do not reuse the ordinary QuickFurno signer. Existing Riya and gateway keys are preserved.
+
 **For the 11 December 2026 launch, follow the current Anisha Day 1 companion installation note. Its owner work order supersedes earlier ticket-first WhatsApp and commercial guidance. Do not enable prior behaviour or an old image instead of the combined reviewed release.**
 
 Do not enable either channel before full CI, image signing, and Core/JARVIS end-to-end acceptance. The binding owner policy dated 8 December 2026 is enforced in ticket summaries: no refunds, only reviewed replacement enquiry for approved bad leads, no pausing after pack purchase, no expiry or guaranteed delivery dates, and no request for login codes, passwords or card details. Core renders the fixed ticket receipt without adding financial or delivery promises. The current implementation is guarded ticket-first support, with a deterministic signed recent-leads lookup. Release B additionally supplies the exact accepted vendor Help Centre corpus and independent publication/activation binding; see the companion Anisha knowledge lane installation instructions. Keep TICKET_ONLY until the real stored FAQ evaluation, independent review and activation are complete. Do not use the Riya active knowledge pointer for vendor content.
@@ -27,6 +29,14 @@ Worker config: omit `vendorSupport` until a held install is verified. For the is
 {
   "vendorSupport": {
     "mode": "TICKET_ONLY",
+    "requestKey": {
+      "keyId": "REPLACE_JARVIS_WORKER_REQUEST_KEY_ID",
+      "privateKeyFile": "/run/secrets/vendor-support-request.key"
+    },
+    "gatewaySigningIdentity": {
+      "keyId": "REPLACE_JARVIS_GATEWAY_RESPONSE_KEY_ID",
+      "spkiSha256": "REPLACE_WITH_ACTUAL_LOWERCASE_SHA256"
+    },
     "coreResponseKeys": [
       {
         "keyId": "REPLACE_CORE_RESPONSE_KEY_ID",
@@ -37,7 +47,7 @@ Worker config: omit `vendorSupport` until a held install is verified. For the is
 }
 ```
 
-Mount the Core response **public** key read-only with the existing secret-file mechanism; no private Core key on JARVIS. Preserve the existing worker request signing key and gateway admission keys. Match actual image revision and existing model seal before held start.
+Mount the Core response **public** key read-only with the existing secret-file mechanism; no private Core key on JARVIS. Preserve the existing ordinary QuickFurno worker signer and gateway admission keys; use the new dedicated signer for vendor-support requests only. Match actual image revision and existing model seal before held start.
 
 ## Contract tests before live enable
 

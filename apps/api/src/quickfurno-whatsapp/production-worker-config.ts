@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { isAbsolute } from 'node:path';
 
 import {
@@ -215,6 +216,16 @@ const schema = z
       .strictObject({
         mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ']).default('TICKET_ONLY'),
         launchGuidance: z.literal('OWNER_20261209').optional(),
+        requestKey: z.strictObject({
+          keyId: z.string().regex(KEY_ID),
+          privateKeyFile: absolutePath,
+        }),
+        // Public-only binding to the gateway response signer; the host verifies it
+        // against the actual gateway configuration before installing the worker.
+        gatewaySigningIdentity: z.strictObject({
+          keyId: z.string().regex(KEY_ID),
+          spkiSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+        }),
         knowledge: z
           .strictObject({
             revision: z.string().regex(/^knowledge\.quickfurno\.anisha\.owner\.v1\.[0-9]{8}$/u),
@@ -318,6 +329,11 @@ const schema = z
         (value.vendorSupport.knowledge !== undefined) ||
         value.turnStore?.mode !== 'POSTGRES' ||
         !value.agentLanes.includes('ANISHA') ||
+        value.vendorSupport.requestKey.keyId === value.quickfurno.keyId ||
+        value.vendorSupport.requestKey.keyId === value.vendorSupport.gatewaySigningIdentity.keyId ||
+        value.vendorSupport.coreResponseKeys.some(
+          (k) => k.keyId === value.vendorSupport?.requestKey.keyId,
+        ) ||
         value.agentLanes.includes('AAROHI') ||
         new Set(value.vendorSupport.coreResponseKeys.map((k) => k.keyId)).size !==
           value.vendorSupport.coreResponseKeys.length)
@@ -499,6 +515,8 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ';
     launchGuidance?: 'OWNER_20261209';
+    requestKey: Readonly<{ keyId: string; privateKeyPem: string }>;
+    gatewaySigningIdentity: Readonly<{ keyId: string; spkiSha256: string }>;
     knowledge?: Readonly<{
       revision: string;
       corpusSha256: string;
@@ -627,6 +645,15 @@ function secretText(path: string, maxBytes: number): string {
   return value;
 }
 
+function signingSpkiSha256(key: KeyObject): string {
+  if (key.asymmetricKeyType !== 'ed25519') throw new Error('production-worker-config-invalid');
+  const publicKey = key.type === 'private' ? createPublicKey(key) : key;
+  if (publicKey.type !== 'public') throw new Error('production-worker-config-invalid');
+  return createHash('sha256')
+    .update(publicKey.export({ type: 'spki', format: 'der' }))
+    .digest('hex');
+}
+
 function parseJsonFile(path: string, maxBytes: number): unknown {
   try {
     return JSON.parse(boundedFile(path, maxBytes).toString('utf8'));
@@ -648,6 +675,44 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
     privateKeyPem = secretText(input.quickfurno.privateKeyFile, MAX_PRIVATE_KEY_BYTES);
   } catch {
     throw new Error('production-worker-config-invalid');
+  }
+
+  let vendorSupport: QuickFurnoWhatsAppProductionWorkerConfig['vendorSupport'];
+  if (input.vendorSupport !== undefined) {
+    try {
+      const support = input.vendorSupport;
+      const requestPem = secretText(support.requestKey.privateKeyFile, MAX_PRIVATE_KEY_BYTES);
+      const requestFingerprint = signingSpkiSha256(createPrivateKey(requestPem));
+      const legacyFingerprint = signingSpkiSha256(createPrivateKey(privateKeyPem));
+      const responseKeys = support.coreResponseKeys.map((k) => {
+        const publicKeyPem = boundedFile(k.publicKeyFile, MAX_PRIVATE_KEY_BYTES).toString('utf8');
+        if (!publicKeyPem.trim().startsWith('-----BEGIN PUBLIC KEY-----'))
+          throw new Error('production-worker-config-invalid');
+        const fingerprint = signingSpkiSha256(createPublicKey(publicKeyPem));
+        if (k.keyId === support.requestKey.keyId || fingerprint === requestFingerprint)
+          throw new Error('production-worker-config-invalid');
+        return Object.freeze({ keyId: k.keyId, publicKeyPem });
+      });
+      if (
+        support.requestKey.keyId === input.quickfurno.keyId ||
+        support.requestKey.keyId === support.gatewaySigningIdentity.keyId ||
+        requestFingerprint === legacyFingerprint ||
+        requestFingerprint === support.gatewaySigningIdentity.spkiSha256
+      )
+        throw new Error('production-worker-config-invalid');
+      vendorSupport = Object.freeze({
+        mode: support.mode,
+        ...(support.launchGuidance === undefined ? {} : { launchGuidance: support.launchGuidance }),
+        ...(support.knowledge === undefined
+          ? {}
+          : { knowledge: Object.freeze({ ...support.knowledge }) }),
+        requestKey: Object.freeze({ keyId: support.requestKey.keyId, privateKeyPem: requestPem }),
+        gatewaySigningIdentity: Object.freeze({ ...support.gatewaySigningIdentity }),
+        coreResponseKeys: Object.freeze(responseKeys),
+      });
+    } catch {
+      throw new Error('production-worker-config-invalid');
+    }
   }
 
   let agniCaseEscalation: QuickFurnoWhatsAppProductionWorkerConfig['agniCaseEscalation'];
@@ -819,29 +884,7 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
             ),
           }),
         }),
-    ...(input.vendorSupport === undefined
-      ? {}
-      : {
-          vendorSupport: Object.freeze({
-            mode: input.vendorSupport.mode,
-            ...(input.vendorSupport.launchGuidance === undefined
-              ? {}
-              : { launchGuidance: input.vendorSupport.launchGuidance }),
-            ...(input.vendorSupport.knowledge === undefined
-              ? {}
-              : { knowledge: Object.freeze({ ...input.vendorSupport.knowledge }) }),
-            coreResponseKeys: Object.freeze(
-              input.vendorSupport.coreResponseKeys.map((k) =>
-                Object.freeze({
-                  keyId: k.keyId,
-                  publicKeyPem: boundedFile(k.publicKeyFile, MAX_PRIVATE_KEY_BYTES).toString(
-                    'utf8',
-                  ),
-                }),
-              ),
-            ),
-          }),
-        }),
+    ...(vendorSupport === undefined ? {} : { vendorSupport }),
     anishaMemoryPurgeMode: input.anishaMemoryPurgeMode,
     anishaMemory: input.anishaMemory,
 
