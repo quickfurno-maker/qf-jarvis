@@ -21,6 +21,10 @@
       "types": "./dist/anisha-preregistration-contract.d.ts",
       "default": "./dist/anisha-preregistration-contract.js"
     },
+    "./riya-lead-rescue-contract": {
+      "types": "./dist/riya-lead-rescue-contract.d.ts",
+      "default": "./dist/riya-lead-rescue-contract.js"
+    },
     "./vendor-support-contract": {
       "types": "./dist/vendor-support-contract.d.ts",
       "default": "./dist/vendor-support-contract.js"

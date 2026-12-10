@@ -40,6 +40,11 @@ import {
   admitPreregistration,
 } from './anisha-preregistration-contract.js';
 import {
+  RIYA_LEAD_RESCUE_PATH,
+  RIYA_LEAD_RESCUE_MAX_BYTES,
+  admitLeadRescue,
+} from './riya-lead-rescue-contract.js';
+import {
   WHATSAPP_TURN_METHOD,
   WHATSAPP_TURN_PATH,
   WHATSAPP_TURN_PROTOCOL,
@@ -206,13 +211,15 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
     const metricRoute =
       pathname === WHATSAPP_TURN_PATH
         ? 'whatsapp-turn'
-        : pathname === ANISHA_PREREGISTRATION_PATH
-          ? 'anisha-preregistration'
-          : pathname === HANDSHAKE_PATH
-            ? 'handshake'
-            : pathname === '/healthz'
-              ? 'healthz'
-              : 'other';
+        : pathname === RIYA_LEAD_RESCUE_PATH
+          ? 'riya-lead-rescue'
+          : pathname === ANISHA_PREREGISTRATION_PATH
+            ? 'anisha-preregistration'
+            : pathname === HANDSHAKE_PATH
+              ? 'handshake'
+              : pathname === '/healthz'
+                ? 'healthz'
+                : 'other';
     const parent = extractRemoteContext(request.headers);
     void withSpan(
       'jarvis.gateway',
@@ -231,6 +238,44 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
 
           if (request.method === 'GET' && url.pathname === '/healthz') {
             writeJson(response, 200, { status: 'ok', service: 'qf-jarvis-gateway', version: 1 });
+            return;
+          }
+
+          if (request.method === 'POST' && url.pathname === RIYA_LEAD_RESCUE_PATH) {
+            if (!contentTypeAllowed(request)) {
+              writeJson(response, 415, { error: 'invalid_request' });
+              return;
+            }
+            const raw = await readBoundedBody(request, RIYA_LEAD_RESCUE_MAX_BYTES);
+            if (raw === null) {
+              writeJson(response, 413, { error: 'invalid_request' });
+              return;
+            }
+            const rawText = Buffer.from(raw).toString('utf8');
+            if (!Buffer.from(rawText, 'utf8').equals(Buffer.from(raw))) {
+              writeJson(response, 400, { error: 'invalid_request' });
+              return;
+            }
+            const admitted = admitLeadRescue({
+              raw: rawText,
+              headers: {
+                'x-qfj-key-id': singleHeader(request, 'x-qfj-key-id') ?? '',
+                'x-qfj-signature': singleHeader(request, 'x-qfj-signature') ?? '',
+              },
+              config: dependencies.config,
+              replayGuard,
+              now: now(),
+              clock: now,
+            });
+            response.writeHead(admitted.status, {
+              'content-type': JSON_TYPE,
+              'cache-control': 'no-store',
+              'x-content-type-options': 'nosniff',
+              'referrer-policy': 'no-referrer',
+              'content-length': Buffer.byteLength(admitted.raw, 'utf8'),
+              ...admitted.headers,
+            });
+            response.end(admitted.raw);
             return;
           }
 
