@@ -9,8 +9,16 @@ import {
   anishaEvaluationPassed,
 } from '../anisha-release/ai-support-evaluation.js';
 import { prepareAcceptedVendorFaq } from '../anisha-release/faq-contract.js';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { isAbsolute, resolve } from 'node:path';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { basename, isAbsolute, resolve, sep } from 'node:path';
+import { z } from 'zod';
 
 import {
   JARVIS_V1_OPENAI_CATALOGUE_OBSERVATION,
@@ -29,9 +37,17 @@ import {
 
 import { createRiyaOwnerKnowledgeV1 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { createFileOpenAICredentialBinding } from '../secrets/file-openai-credential-binding.js';
-import { assertRiyaReleaseHeadSha, parseRiyaReleaseAcceptance } from './model-contract.js';
+import {
+  RIYA_RELEASE_SAFE_REF,
+  assertRiyaReleaseHeadSha,
+  parseRiyaReleaseAcceptance,
+  riyaReleaseJsonSha256,
+} from './model-contract.js';
 import {
   RIYA_MODEL_WIRE_JSON_SCHEMA,
+  comparisonTelemetry,
+  modelComparisonCases,
+  runModelComparison,
   runRiyaModelEvaluation,
   type RiyaModelInvoker,
 } from './model-evaluation.js';
@@ -51,15 +67,31 @@ interface CommonArgs {
 interface EvaluationArgs extends CommonArgs {
   readonly credentialFile: string;
 }
+interface ComparisonArgs extends EvaluationArgs {
+  readonly credentialReference: string;
+  readonly dataControlsAcceptanceFile: string;
+}
 interface SealArgs extends CommonArgs {
   readonly evaluationFile: string;
   readonly reviewFile: string;
 }
 
-function parseArgs(argv: readonly string[], mode: 'evaluate' | 'seal'): EvaluationArgs | SealArgs {
+function parseArgs(
+  argv: readonly string[],
+  mode: 'evaluate' | 'compare' | 'seal',
+): EvaluationArgs | ComparisonArgs | SealArgs {
   const required =
-    mode === 'evaluate'
-      ? ['--head-sha', '--corpus-file', '--acceptance-file', '--credential-file', '--output-dir']
+    mode !== 'seal'
+      ? [
+          '--head-sha',
+          '--corpus-file',
+          '--acceptance-file',
+          '--credential-file',
+          '--output-dir',
+          ...(mode === 'compare'
+            ? ['--credential-reference', '--data-controls-acceptance-file']
+            : []),
+        ]
       : [
           '--head-sha',
           '--corpus-file',
@@ -73,7 +105,7 @@ function parseArgs(argv: readonly string[], mode: 'evaluate' | 'seal'): Evaluati
   for (let index = 0; index < argv.length; index += 1) {
     const key = argv[index];
     if (key === '--run-live-evaluation') {
-      if (mode !== 'evaluate' || liveEvaluation) throw new TypeError('invalid-riya-model-usage');
+      if (mode === 'seal' || liveEvaluation) throw new TypeError('invalid-riya-model-usage');
       liveEvaluation = true;
       continue;
     }
@@ -90,12 +122,13 @@ function parseArgs(argv: readonly string[], mode: 'evaluate' | 'seal'): Evaluati
     values.set(key, value);
     index += 1;
   }
-  if ((mode === 'evaluate' && !liveEvaluation) || required.some((key) => !values.has(key)))
+  if ((mode !== 'seal' && !liveEvaluation) || required.some((key) => !values.has(key)))
     throw new TypeError('invalid-riya-model-usage');
   function get(key: string): string {
     const value = values.get(key);
     if (value === undefined || value.length === 0) throw new TypeError('invalid-riya-model-usage');
-    if (key !== '--head-sha' && !isAbsolute(value)) throw new TypeError('invalid-riya-model-path');
+    if (key !== '--head-sha' && key !== '--credential-reference' && !isAbsolute(value))
+      throw new TypeError('invalid-riya-model-path');
     return value;
   }
   const common: CommonArgs = {
@@ -105,6 +138,13 @@ function parseArgs(argv: readonly string[], mode: 'evaluate' | 'seal'): Evaluati
     outputDir: get('--output-dir'),
   };
   assertRiyaReleaseHeadSha(common.headSha);
+  if (mode === 'compare')
+    return {
+      ...common,
+      credentialFile: get('--credential-file'),
+      credentialReference: get('--credential-reference'),
+      dataControlsAcceptanceFile: get('--data-controls-acceptance-file'),
+    };
   return mode === 'evaluate'
     ? { ...common, credentialFile: get('--credential-file') }
     : { ...common, evaluationFile: get('--evaluation-file'), reviewFile: get('--review-file') };
@@ -200,6 +240,8 @@ export async function runRiyaModelEvaluateCli(
   } = {},
 ): Promise<void> {
   if (argv[0] === '--anisha-support') return runAnishaAiReleaseCli(argv.slice(1), io);
+  if (argv[0] === '--compare-models')
+    return runComparisonCli(argv.slice(1), io, dependencies.clock);
   const args = parseArgs(argv, 'evaluate');
   if (!('credentialFile' in args)) throw new TypeError('invalid-riya-model-usage');
   const clock = dependencies.clock ?? (() => new Date().toISOString());
@@ -418,4 +460,207 @@ async function runAnishaAiReleaseCli(argv: readonly string[], io: RiyaModelCliIo
     writeJson(dir, 'openai-v1-production-seal.json', seal);
     io.out('ANISHA_SUPPORT_SEAL_CREATED\n');
   }
+}
+
+export const EVALUATION_CREDENTIAL_REFERENCE = 'openai.qfj.evaluation.v1' as const;
+export const PRODUCTION_CREDENTIAL_REFERENCE = 'openai.qfj.production.v1' as const;
+const MAX_EVALUATION_ACCEPTANCE_MS = 24 * 60 * 60 * 1000;
+const evaluationDataControlsSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  decision: z.literal('ACCEPT'),
+  ownerRef: z.literal('owner.quickfurno'),
+  scope: z.literal('EVALUATION_ONLY'),
+  sourceHeadSha: z.string().regex(/^[0-9a-f]{40}$/u),
+  acceptedAt: z.string(),
+  expiresAt: z.string(),
+  credentialReference: z.literal(EVALUATION_CREDENTIAL_REFERENCE),
+  credentialFile: z.string().min(1).max(4096),
+  dataControlsAttested: z.literal(true),
+  dataControlsRef: z.string().regex(RIYA_RELEASE_SAFE_REF),
+  reviewRef: z.string().regex(RIYA_RELEASE_SAFE_REF),
+});
+
+export type EvaluationDataControlsAcceptance = Readonly<
+  z.infer<typeof evaluationDataControlsSchema>
+>;
+
+/** Separate owner decision for this exact evaluation, never a production seal or an inferred attestation. */
+export function parseEvaluationDataControlsAcceptance(
+  value: unknown,
+  expectedHeadSha: string,
+  now: string,
+): EvaluationDataControlsAcceptance {
+  const parsed = evaluationDataControlsSchema.safeParse(value);
+  if (!parsed.success || parsed.data.sourceHeadSha !== expectedHeadSha)
+    throw new TypeError('invalid-evaluation-data-controls-acceptance');
+  assertRiyaReleaseHeadSha(expectedHeadSha);
+  const current = Date.parse(now);
+  const accepted = Date.parse(parsed.data.acceptedAt);
+  const expires = Date.parse(parsed.data.expiresAt);
+  if (
+    !Number.isFinite(current) ||
+    !Number.isFinite(accepted) ||
+    !Number.isFinite(expires) ||
+    accepted > current ||
+    current >= expires ||
+    expires - accepted > MAX_EVALUATION_ACCEPTANCE_MS ||
+    new Date(accepted).toISOString() !== parsed.data.acceptedAt ||
+    new Date(expires).toISOString() !== parsed.data.expiresAt
+  )
+    throw new TypeError('invalid-evaluation-data-controls-time');
+  return Object.freeze(parsed.data);
+}
+
+// Exact production worker mount and host source, independent of the candidate's filename.
+const PRODUCTION_CREDENTIAL_PATHS = Object.freeze([
+  '/run/secrets/openai-production.key',
+  '/srv/qf-jarvis/secrets/openai-production.key',
+]);
+const credentialPathIdentity = (path: string): string => {
+  const absolute = resolve(path);
+  return sep === '\\' ? absolute.toLowerCase() : absolute;
+};
+function refuseComparisonCredential(): never {
+  throw new TypeError('comparison-requires-evaluation-only-credential');
+}
+function assertEvaluationCredentialRequest(path: string, reference: string): void {
+  if (
+    reference === PRODUCTION_CREDENTIAL_REFERENCE ||
+    reference !== EVALUATION_CREDENTIAL_REFERENCE ||
+    !isAbsolute(path) ||
+    PRODUCTION_CREDENTIAL_PATHS.some(
+      (p) => credentialPathIdentity(p) === credentialPathIdentity(path),
+    ) ||
+    basename(path) !== 'openai-evaluation.key'
+  )
+    refuseComparisonCredential();
+}
+/** Metadata only: never read or resolve a production secret's contents. Reject path aliases and
+ * shared file identities, including a hard link or a second visible mount of a production file. */
+function verifyEvaluationCredentialPath(path: string, acceptedPath: string): string {
+  try {
+    if (!isAbsolute(acceptedPath)) return refuseComparisonCredential();
+    const actual = realpathSync.native(path);
+    const identity = credentialPathIdentity(actual);
+    if (
+      identity !== credentialPathIdentity(path) ||
+      identity !== credentialPathIdentity(acceptedPath) ||
+      identity !== credentialPathIdentity(realpathSync.native(acceptedPath)) ||
+      basename(actual) !== 'openai-evaluation.key'
+    )
+      return refuseComparisonCredential();
+    const candidate = statSync(actual, { bigint: true });
+    if (!candidate.isFile() || candidate.nlink !== 1n) return refuseComparisonCredential();
+    for (const production of PRODUCTION_CREDENTIAL_PATHS) {
+      if (identity === credentialPathIdentity(production)) return refuseComparisonCredential();
+      const known = statSync(production, { bigint: true, throwIfNoEntry: false });
+      if (
+        known !== undefined &&
+        (identity === credentialPathIdentity(realpathSync.native(production)) ||
+          (candidate.dev === known.dev && candidate.ino === known.ino))
+      )
+        return refuseComparisonCredential();
+    }
+    return actual;
+  } catch {
+    return refuseComparisonCredential();
+  }
+}
+
+/** Explicit, diagnostic-only path. This report is not a production seal input. */
+async function runComparisonCli(
+  argv: readonly string[],
+  io: RiyaModelCliIo,
+  clock = () => new Date().toISOString(),
+): Promise<void> {
+  const args = parseArgs(argv, 'compare');
+  if (!('dataControlsAcceptanceFile' in args)) throw new TypeError('invalid-riya-model-usage');
+  assertEvaluationCredentialRequest(args.credentialFile, args.credentialReference);
+  const now = clock();
+  const dataControls = parseEvaluationDataControlsAcceptance(
+    readJson(args.dataControlsAcceptanceFile),
+    args.headSha,
+    now,
+  );
+  if (dataControls.credentialReference !== args.credentialReference) refuseComparisonCredential();
+  const credentialFile = verifyEvaluationCredentialPath(
+    args.credentialFile,
+    dataControls.credentialFile,
+  );
+  const acceptance = readJson(args.acceptanceFile);
+  const corpus = readJson(args.corpusFile);
+  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now };
+  modelComparisonCases(common);
+  const name = 'model-comparison.REVIEW_REQUIRED.json';
+  prepareOutput(args.outputDir, [name]);
+  const binding = createFileOpenAICredentialBinding({
+    credentialReference: Object.freeze({ ref: dataControls.credentialReference }),
+    absoluteFilePath: credentialFile,
+  });
+  const apiKey = await binding.resolver.resolve({ ref: dataControls.credentialReference });
+  const report = await runModelComparison({
+    ...common,
+    invoke: async (model, c) => {
+      // No new provider call after the owner acceptance expires.
+      const accepted = parseEvaluationDataControlsAcceptance(dataControls, args.headSha, clock());
+      let telemetry = comparisonTelemetry('');
+      const transport = createFetchOpenAITransport();
+      const provider = new OpenAIModelProvider(
+        createOpenAIProviderConfig({
+          providerId: 'openai',
+          modelId: model.modelId,
+          modelVersion: 'openai-catalogue-observed-2026-12-10',
+          executionClass: 'HOSTED',
+          maxInputTokens: JARVIS_V1_PRODUCTION_MAX_INPUT_TOKENS,
+          maxCompletionTokens: JARVIS_V1_PRODUCTION_MAX_COMPLETION_TOKENS,
+          supportsStrictJsonSchema: true,
+          reasoningEffort: model.reasoningEffort,
+          apiKey,
+          transport: {
+            async send(request, signal) {
+              const response = await transport.send(request, signal);
+              telemetry = comparisonTelemetry(response.bodyText);
+              return response;
+            },
+          },
+          dataControlsAttested: accepted.dataControlsAttested,
+        }),
+        createSystemClock(),
+      );
+      try {
+        const result = await provider.invoke({
+          runId: 'comparison-' + model.modelId + '-' + c.id,
+          messages: [
+            { role: 'system', content: c.system },
+            { role: 'user', content: c.user },
+          ],
+          resultMode: 'STRUCTURED',
+          structuredJsonSchema: c.schema,
+          timeoutMs: 45_000,
+          maxCompletionTokens: c.maxCompletionTokens,
+          signal: AbortSignal.timeout(45_000),
+        });
+        const completed = result.status === 'completed' && result.output.mode === 'STRUCTURED';
+        return {
+          completed,
+          value:
+            result.status === 'completed' && result.output.mode === 'STRUCTURED'
+              ? result.output.value
+              : null,
+          telemetry,
+        };
+      } catch {
+        return { completed: false, value: null, telemetry };
+      }
+    },
+  });
+  parseEvaluationDataControlsAcceptance(dataControls, args.headSha, clock());
+  writeJson(args.outputDir, name, {
+    ...report,
+    evaluationDataControlsAcceptanceSha256: riyaReleaseJsonSha256(dataControls),
+    evaluationDataControlsRef: dataControls.dataControlsRef,
+    evaluationDataControlsAcceptedAt: dataControls.acceptedAt,
+    evaluationDataControlsExpiresAt: dataControls.expiresAt,
+  });
+  io.out('MODEL_COMPARISON=RECORDED\nHUMAN_REVIEW=REQUIRED\nMODEL_SEAL=NOT_CREATED\n');
 }
