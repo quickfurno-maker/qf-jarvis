@@ -10,7 +10,7 @@ import {
 } from '../anisha-release/ai-support-evaluation.js';
 import { prepareAcceptedVendorFaq } from '../anisha-release/faq-contract.js';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { isAbsolute, resolve } from 'node:path';
+import { basename, isAbsolute, resolve } from 'node:path';
 
 import {
   JARVIS_V1_OPENAI_CATALOGUE_OBSERVATION,
@@ -32,6 +32,9 @@ import { createFileOpenAICredentialBinding } from '../secrets/file-openai-creden
 import { assertRiyaReleaseHeadSha, parseRiyaReleaseAcceptance } from './model-contract.js';
 import {
   RIYA_MODEL_WIRE_JSON_SCHEMA,
+  comparisonTelemetry,
+  modelComparisonCases,
+  runModelComparison,
   runRiyaModelEvaluation,
   type RiyaModelInvoker,
 } from './model-evaluation.js';
@@ -200,6 +203,7 @@ export async function runRiyaModelEvaluateCli(
   } = {},
 ): Promise<void> {
   if (argv[0] === '--anisha-support') return runAnishaAiReleaseCli(argv.slice(1), io);
+  if (argv[0] === '--compare-models') return runComparisonCli(argv.slice(1), io);
   const args = parseArgs(argv, 'evaluate');
   if (!('credentialFile' in args)) throw new TypeError('invalid-riya-model-usage');
   const clock = dependencies.clock ?? (() => new Date().toISOString());
@@ -418,4 +422,80 @@ async function runAnishaAiReleaseCli(argv: readonly string[], io: RiyaModelCliIo
     writeJson(dir, 'openai-v1-production-seal.json', seal);
     io.out('ANISHA_SUPPORT_SEAL_CREATED\n');
   }
+}
+
+/** Explicit, diagnostic-only path. This report is not a production seal input. */
+async function runComparisonCli(argv: readonly string[], io: RiyaModelCliIo): Promise<void> {
+  const args = parseArgs(argv, 'evaluate');
+  if (!('credentialFile' in args) || basename(args.credentialFile) !== 'openai-evaluation.key') {
+    throw new TypeError('comparison-requires-evaluation-only-credential');
+  }
+  const now = new Date().toISOString();
+  const acceptance = readJson(args.acceptanceFile);
+  const corpus = readJson(args.corpusFile);
+  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now };
+  modelComparisonCases(common);
+  const name = 'model-comparison.REVIEW_REQUIRED.json';
+  prepareOutput(args.outputDir, [name]);
+  const binding = createFileOpenAICredentialBinding({
+    credentialReference: Object.freeze({ ref: 'openai.qfj.evaluation.v1' }),
+    absoluteFilePath: args.credentialFile,
+  });
+  const apiKey = await binding.resolver.resolve({ ref: 'openai.qfj.evaluation.v1' });
+  const report = await runModelComparison({
+    ...common,
+    invoke: async (model, c) => {
+      let telemetry = comparisonTelemetry('');
+      const transport = createFetchOpenAITransport();
+      const provider = new OpenAIModelProvider(
+        createOpenAIProviderConfig({
+          providerId: 'openai',
+          modelId: model.modelId,
+          modelVersion: 'openai-catalogue-observed-2026-12-10',
+          executionClass: 'HOSTED',
+          maxInputTokens: JARVIS_V1_PRODUCTION_MAX_INPUT_TOKENS,
+          maxCompletionTokens: JARVIS_V1_PRODUCTION_MAX_COMPLETION_TOKENS,
+          supportsStrictJsonSchema: true,
+          reasoningEffort: model.reasoningEffort,
+          apiKey,
+          transport: {
+            async send(request, signal) {
+              const response = await transport.send(request, signal);
+              telemetry = comparisonTelemetry(response.bodyText);
+              return response;
+            },
+          },
+          dataControlsAttested: true,
+        }),
+        createSystemClock(),
+      );
+      try {
+        const result = await provider.invoke({
+          runId: 'comparison-' + model.modelId + '-' + c.id,
+          messages: [
+            { role: 'system', content: c.system },
+            { role: 'user', content: c.user },
+          ],
+          resultMode: 'STRUCTURED',
+          structuredJsonSchema: c.schema,
+          timeoutMs: 45_000,
+          maxCompletionTokens: c.maxCompletionTokens,
+          signal: AbortSignal.timeout(45_000),
+        });
+        const completed = result.status === 'completed' && result.output.mode === 'STRUCTURED';
+        return {
+          completed,
+          value:
+            result.status === 'completed' && result.output.mode === 'STRUCTURED'
+              ? result.output.value
+              : null,
+          telemetry,
+        };
+      } catch {
+        return { completed: false, value: null, telemetry };
+      }
+    },
+  });
+  writeJson(args.outputDir, name, report);
+  io.out('MODEL_COMPARISON=RECORDED\nHUMAN_REVIEW=REQUIRED\nMODEL_SEAL=NOT_CREATED\n');
 }

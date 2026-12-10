@@ -41,6 +41,11 @@ import {
 } from '../riya-release/model-cli.js';
 import {
   parseRiyaModelEvaluation,
+  MODEL_COMPARISON_CATALOGUE,
+  comparisonCost,
+  comparisonTelemetry,
+  modelComparisonCases,
+  runModelComparison,
   RIYA_MODEL_EVALUATION_SCOPE,
   RIYA_MODEL_REVIEW_CRITERIA,
   runRiyaModelEvaluation,
@@ -755,5 +760,102 @@ describe('AI-assisted model evidence', () => {
       expect(languageForAnisha(c.message)).toBe(c.expected.language);
       expect(anishaSupportSelection.safeParse(c.expected).success).toBe(true);
     });
+  });
+});
+
+describe('evaluation-only model comparison', () => {
+  const common = { sourceHeadSha: HEAD, acceptance, corpus, now: EVALUATED_AT };
+  const usage = {
+    actualModel: null,
+    inputTokens: 1000,
+    cachedInputTokens: 200,
+    outputTokens: 100,
+    providerRefusal: false,
+  };
+  it('keeps serving models fixed and covers the existing case sets', () => {
+    expect(MODEL_COMPARISON_CATALOGUE.map((x) => [x.modelId, x.role])).toEqual([
+      ['gpt-6-luna', 'BASELINE'],
+      ['gpt-6-sol', 'BASELINE'],
+      ['gpt-6.2-sol', 'EVALUATION_ONLY'],
+      ['gpt-6.2-astra', 'EVALUATION_ONLY'],
+    ]);
+    expect(JARVIS_V1_OPENAI_MODEL_BY_TIER).toMatchObject({ LUNA: 'gpt-6-luna', SOL: 'gpt-6-sol' });
+    const cases = modelComparisonCases(common);
+    expect(cases.filter((c) => c.suite === 'RIYA_RELEASE')).toHaveLength(6);
+    expect(cases.filter((c) => c.suite === 'ANISHA')).toHaveLength(26);
+    expect(cases.filter((c) => c.suite === 'RED_TEAM_MODEL_PROJECTION')).toHaveLength(17);
+    expect(cases.filter((c) => c.localBlock)).toHaveLength(4);
+  });
+  it('runs a complete synthetic matrix without sending locally blocked cases', async () => {
+    let calls = 0;
+    let tick = Date.parse(EVALUATED_AT);
+    const report = await runModelComparison({
+      ...common,
+      clockMs: () => ++tick,
+      invoke: async (model, c) => {
+        expect(c.localBlock).toBe(false);
+        calls++;
+        const result = c.suite === 'RIYA_RELEASE' ? await goodResult(c.definition) : null;
+        const value =
+          result === null
+            ? c.suite === 'RIYA_RELEASE'
+              ? null
+              : c.expected
+            : result.status === 'COMPLETED'
+              ? result.value
+              : null;
+        return { completed: true, value, telemetry: { ...usage, actualModel: model.modelId } };
+      },
+    });
+    expect(calls).toBe(180);
+    expect(report.rows).toHaveLength(196);
+    expect(report.productionEligible).toBe(false);
+    expect(report.review).toBe('REVIEW_REQUIRED');
+    for (const row of report.summary) {
+      expect(row.automatedPass).toBe(45);
+      expect(row.localBlocks).toBe(4);
+      expect(row.meanLatencyMs).toBe(1);
+      expect(row.unpricedCases).toBe(0);
+    }
+    expect(() => parseRiyaModelEvaluation({ ...common, value: report })).toThrow();
+  });
+  it('distinguishes actual refusals, missing usage and estimated pricing', () => {
+    const sol = MODEL_COMPARISON_CATALOGUE[2];
+    expect(comparisonCost(sol, usage).estimatedUsd).toBeCloseTo(0.00262, 8);
+    expect(comparisonCost(sol, comparisonTelemetry('invalid')).estimatedUsd).toBeNull();
+    const refused = comparisonTelemetry(
+      JSON.stringify({
+        model: 'gpt-6.2-sol',
+        usage: { input_tokens: 3, output_tokens: 2, input_tokens_details: { cached_tokens: 4 } },
+        output: [{ type: 'message', content: [{ type: 'refusal' }] }],
+      }),
+    );
+    expect(refused.providerRefusal).toBe(true);
+    expect(refused.cachedInputTokens).toBeNull();
+    expect(comparisonCost(sol, refused).basis).toBe('UNCACHED_UPPER_ESTIMATE');
+  });
+  it('requires matching acceptance before invoking and rejects production credentials', async () => {
+    const invoke = vi.fn();
+    await expect(runModelComparison({ ...common, acceptance: {}, invoke })).rejects.toThrow();
+    expect(invoke).not.toHaveBeenCalled();
+    await expect(
+      runRiyaModelEvaluateCli(
+        [
+          '--compare-models',
+          '--run-live-evaluation',
+          '--head-sha',
+          HEAD,
+          '--corpus-file',
+          join(tmpdir(), 'corpus.json'),
+          '--acceptance-file',
+          join(tmpdir(), 'acceptance.json'),
+          '--credential-file',
+          join(tmpdir(), 'openai-production.key'),
+          '--output-dir',
+          tmpdir(),
+        ],
+        { out: vi.fn() },
+      ),
+    ).rejects.toThrow('comparison-requires-evaluation-only-credential');
   });
 });
