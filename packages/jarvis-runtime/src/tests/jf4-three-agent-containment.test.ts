@@ -556,7 +556,7 @@ describe('JF-4 correction: there is ONE governed RAG, not three', () => {
     }
   });
 
-  it('(§17) the migration ledger is exactly 0001-0020, in order, with no gap', () => {
+  it('(§17) the migration ledger is exactly 0001-0022, in order, with no gap', () => {
     const dir = repoPath('packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
       .filter((name) => name.endsWith('.sql'))
@@ -583,6 +583,7 @@ describe('JF-4 correction: there is ONE governed RAG, not three', () => {
       '0019',
       '0020',
       '0021',
+      '0022',
     ]);
     expect(sql[13]).toBe('0014_conversation_prospect_party_type.sql');
     expect(sql[14]).toBe('0015_correlation_timeline_projection.sql');

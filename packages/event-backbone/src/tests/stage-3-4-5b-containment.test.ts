@@ -163,7 +163,7 @@ describe('migrations are bounded at 0001–0012 with no 0014', () => {
     const files = readdirSync(MIGRATIONS_DIR).filter((name) => name.endsWith('.sql'));
     // RWC-P8 (ADR-0104): the bound moves to 0012, the ONE owner-authorized addition. The lock
     // still says exactly what it said -- no unauthorized migration exists.
-    const beyond = files.filter((name) => Number.parseInt(name.slice(0, 4), 10) > 21);
+    const beyond = files.filter((name) => Number.parseInt(name.slice(0, 4), 10) > 22);
     expect(beyond).toEqual([]);
   });
 });

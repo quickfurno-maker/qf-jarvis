@@ -95,7 +95,7 @@ describe('migration 0012 is the ONE authorized addition, and it is not a transcr
       .sort();
     expect(sql).toHaveLength(22);
     expect(sql[11]).toBe('0012_riya_logical_turn_idempotency.sql');
-    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 21)).toBe(false);
+    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 22)).toBe(false);
     expect(
       createHash('sha256')
         .update(readFileSync(join(MIGRATIONS_DIR, '0011_riya_conversation_continuity.sql')))
