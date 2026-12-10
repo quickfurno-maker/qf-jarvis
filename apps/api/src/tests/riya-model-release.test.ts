@@ -39,13 +39,13 @@ import {
 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { bindOpenAIV1SealForProduction } from '../quickfurno-whatsapp/openai-production-seal-binding.js';
 import {
-  EVALUATION_CREDENTIAL_REFERENCE,
-  PRODUCTION_CREDENTIAL_REFERENCE,
-  parseEvaluationDataControlsAcceptance,
   parseRiyaReleaseAcceptance,
   riyaReleaseJsonSha256,
 } from '../riya-release/model-contract.js';
 import {
+  EVALUATION_CREDENTIAL_REFERENCE,
+  PRODUCTION_CREDENTIAL_REFERENCE,
+  parseEvaluationDataControlsAcceptance,
   RIYA_MODEL_EVALUATION_FILENAME,
   RIYA_MODEL_REVIEW_TEMPLATE_FILENAME,
   RIYA_MODEL_SEAL_FILENAME,

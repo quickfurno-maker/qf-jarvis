@@ -17,7 +17,8 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
-import { basename, isAbsolute, resolve } from 'node:path';
+import { basename, isAbsolute, resolve, sep } from 'node:path';
+import { z } from 'zod';
 
 import {
   JARVIS_V1_OPENAI_CATALOGUE_OBSERVATION,
@@ -37,10 +38,8 @@ import {
 import { createRiyaOwnerKnowledgeV1 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { createFileOpenAICredentialBinding } from '../secrets/file-openai-credential-binding.js';
 import {
-  EVALUATION_CREDENTIAL_REFERENCE,
-  PRODUCTION_CREDENTIAL_REFERENCE,
+  RIYA_RELEASE_SAFE_REF,
   assertRiyaReleaseHeadSha,
-  parseEvaluationDataControlsAcceptance,
   parseRiyaReleaseAcceptance,
   riyaReleaseJsonSha256,
 } from './model-contract.js';
@@ -463,6 +462,55 @@ async function runAnishaAiReleaseCli(argv: readonly string[], io: RiyaModelCliIo
   }
 }
 
+export const EVALUATION_CREDENTIAL_REFERENCE = 'openai.qfj.evaluation.v1' as const;
+export const PRODUCTION_CREDENTIAL_REFERENCE = 'openai.qfj.production.v1' as const;
+const MAX_EVALUATION_ACCEPTANCE_MS = 24 * 60 * 60 * 1000;
+const evaluationDataControlsSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  decision: z.literal('ACCEPT'),
+  ownerRef: z.literal('owner.quickfurno'),
+  scope: z.literal('EVALUATION_ONLY'),
+  sourceHeadSha: z.string().regex(/^[0-9a-f]{40}$/u),
+  acceptedAt: z.string(),
+  expiresAt: z.string(),
+  credentialReference: z.literal(EVALUATION_CREDENTIAL_REFERENCE),
+  credentialFile: z.string().min(1).max(4096),
+  dataControlsAttested: z.literal(true),
+  dataControlsRef: z.string().regex(RIYA_RELEASE_SAFE_REF),
+  reviewRef: z.string().regex(RIYA_RELEASE_SAFE_REF),
+});
+
+export type EvaluationDataControlsAcceptance = Readonly<
+  z.infer<typeof evaluationDataControlsSchema>
+>;
+
+/** Separate owner decision for this exact evaluation, never a production seal or an inferred attestation. */
+export function parseEvaluationDataControlsAcceptance(
+  value: unknown,
+  expectedHeadSha: string,
+  now: string,
+): EvaluationDataControlsAcceptance {
+  const parsed = evaluationDataControlsSchema.safeParse(value);
+  if (!parsed.success || parsed.data.sourceHeadSha !== expectedHeadSha)
+    throw new TypeError('invalid-evaluation-data-controls-acceptance');
+  assertRiyaReleaseHeadSha(expectedHeadSha);
+  const current = Date.parse(now);
+  const accepted = Date.parse(parsed.data.acceptedAt);
+  const expires = Date.parse(parsed.data.expiresAt);
+  if (
+    !Number.isFinite(current) ||
+    !Number.isFinite(accepted) ||
+    !Number.isFinite(expires) ||
+    accepted > current ||
+    current >= expires ||
+    expires - accepted > MAX_EVALUATION_ACCEPTANCE_MS ||
+    new Date(accepted).toISOString() !== parsed.data.acceptedAt ||
+    new Date(expires).toISOString() !== parsed.data.expiresAt
+  )
+    throw new TypeError('invalid-evaluation-data-controls-time');
+  return Object.freeze(parsed.data);
+}
+
 // Exact production worker mount and host source, independent of the candidate's filename.
 const PRODUCTION_CREDENTIAL_PATHS = Object.freeze([
   '/run/secrets/openai-production.key',
@@ -470,7 +518,7 @@ const PRODUCTION_CREDENTIAL_PATHS = Object.freeze([
 ]);
 const credentialPathIdentity = (path: string): string => {
   const absolute = resolve(path);
-  return process.platform === 'win32' ? absolute.toLowerCase() : absolute;
+  return sep === '\\' ? absolute.toLowerCase() : absolute;
 };
 function refuseComparisonCredential(): never {
   throw new TypeError('comparison-requires-evaluation-only-credential');
