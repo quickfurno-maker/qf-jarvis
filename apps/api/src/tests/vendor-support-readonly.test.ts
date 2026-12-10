@@ -852,6 +852,17 @@ describe('10 Dec signed own-vendor details addendum', () => {
     const { nextCursor: _cursor, ...missing } = page.data;
     expect(supportResponses.read.safeParse({ ...page, data: missing }).success).toBe(false);
   });
+  it.each([{ tenantId: 'foreign' }, { actor: 'RIYA' }])(
+    'refuses a receipt with a foreign tenant or actor before rendering',
+    async (foreign) => {
+      const f = fixture('Show my vendor profile');
+      const poisoned = { ...readReceipt('READ_VENDOR_PROFILE'), ...foreign };
+      expect(supportResponses.read.safeParse(poisoned).success).toBe(false);
+      // Simulate a malformed injected Core port without weakening the real wire type.
+      f.read.mockResolvedValue(poisoned as unknown as SupportRead);
+      await expectHandover(f);
+    },
+  );
   it('refuses a claim receipt exceeding the requested page size', async () => {
     const f = fixture('Show my lead claims');
     f.read.mockResolvedValue({
@@ -859,7 +870,7 @@ describe('10 Dec signed own-vendor details addendum', () => {
       data: {
         readType: 'READ_LEAD_CLAIMS',
         items: Array.from({ length: 11 }, (_, i) => ({
-          assignmentRef: 'example-' + i,
+          assignmentRef: 'example-' + String(i),
           service: 'Example service',
           area: null,
           reason: 'NOT_REACHABLE' as const,

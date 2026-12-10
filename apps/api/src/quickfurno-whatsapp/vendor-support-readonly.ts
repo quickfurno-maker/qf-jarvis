@@ -491,14 +491,12 @@ function render(intent: ReadIntent, receipt: SupportRead): string | null {
               HINGLISH:
                 'Agar signup adhura hai, vendor site par complete karein. Proof maanga jaye toh office ya GST proof wahin upload karein. Submit hai toh team verification aur owner review ka wait karein.',
             }[intent.language]
-          : data.status === 'APPROVED'
-            ? {
-                EN: 'Use your vendor dashboard for current lead-pack options and eligible leads.',
-                HI: 'मौजूदा लीड पैक और पात्र लीड के लिए वेंडर डैशबोर्ड देखें।',
-                HINGLISH:
-                  'Current lead-pack options aur eligible leads ke liye vendor dashboard dekhein.',
-              }[intent.language]
-            : '';
+          : {
+              EN: 'Use your vendor dashboard for current lead-pack options and eligible leads.',
+              HI: 'मौजूदा लीड पैक और पात्र लीड के लिए वेंडर डैशबोर्ड देखें।',
+              HINGLISH:
+                'Current lead-pack options aur eligible leads ke liye vendor dashboard dekhein.',
+            }[intent.language];
       return (
         c.application +
         applicationLabels[intent.language][data.status] +
@@ -627,12 +625,12 @@ export async function planRegisteredWhatsAppReadOnly(input: {
     );
     // Validate even a substituted/injected port response: strict schemas reject
     // extra sensitive fields, malformed times and inconsistent signed stage pairs.
+    // Parsing enforces the same literal tenant (quickfurno) and actor (ANISHA)
+    // as the authenticated TurnBinding; the checks below bind the variable fields.
     const receipt = supportResponses.read.parse(rawReceipt);
     // The signed transport verifies this binding too; keep the planner fail-closed
     // for stale or incorrectly scoped injected port implementations.
     if (
-      receipt.tenantId !== binding.tenantId ||
-      receipt.actor !== binding.actor ||
       receipt.caller !== 'quickfurno-core' ||
       receipt.audience !== 'qf-jarvis' ||
       receipt.vendorId !== binding.vendorId ||
