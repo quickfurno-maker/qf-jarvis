@@ -152,6 +152,7 @@ describe('migrations are bounded at 0001–0012 with no 0014', () => {
       '0019_scale_phase12_horizontal_worker_ordering.sql',
       '0020_scale_phase14_trace_context.sql',
       '0021_vendor_support_turn_binding.sql',
+      '0022_core_tools_client_lead_binding.sql',
     ]);
   });
 
@@ -162,7 +163,7 @@ describe('migrations are bounded at 0001–0012 with no 0014', () => {
     const files = readdirSync(MIGRATIONS_DIR).filter((name) => name.endsWith('.sql'));
     // RWC-P8 (ADR-0104): the bound moves to 0012, the ONE owner-authorized addition. The lock
     // still says exactly what it said -- no unauthorized migration exists.
-    const beyond = files.filter((name) => Number.parseInt(name.slice(0, 4), 10) > 21);
+    const beyond = files.filter((name) => Number.parseInt(name.slice(0, 4), 10) > 22);
     expect(beyond).toEqual([]);
   });
 });

@@ -17,6 +17,7 @@ import type {
 } from '../quickfurno-whatsapp/contracts.js';
 import {
   createQuickFurnoWhatsAppTurnProcessor,
+  type QuickFurnoWhatsAppTurnProcessorConfig,
   type QuickFurnoWhatsAppTurnQueue,
   type QuickFurnoWhatsAppTurnReference,
 } from '../quickfurno-whatsapp/turn-processor.js';
@@ -171,6 +172,7 @@ function fixture(
     omitTraceSink?: boolean;
     onCompletedNoReply?: (observation: QuickFurnoWhatsAppCompletedNoReplyObservation) => void;
     turnRef?: QuickFurnoWhatsAppTurnReference;
+    coreSelection?: QuickFurnoWhatsAppTurnProcessorConfig['coreSelection'];
   } = {},
 ) {
   const claimedRef = over.turnRef ?? ref;
@@ -221,6 +223,7 @@ function fixture(
   );
   const processor = createQuickFurnoWhatsAppTurnProcessor({
     queue,
+    ...(over.coreSelection === undefined ? {} : { coreSelection: over.coreSelection }),
     materialReader: { read },
     conversationContextReader: { read: contextRead as never },
     specialistRuntime: { process },
@@ -257,6 +260,61 @@ function fixture(
   };
 }
 describe('QuickFurno WhatsApp turn processor', () => {
+  it('uses verified Core facts only through the bound selector port', async () => {
+    const lead = '66666666-6666-4666-8666-666666666666';
+    const signedRef = { ...ref, clientLeadId: lead };
+    const invoke = vi.fn(() =>
+      Promise.resolve({ kind: 'FACT' as const, text: 'Your enquiry has been received.' }),
+    );
+    const forRiyaTurn = vi.fn(() => ({
+      available: ['READ_CLIENT_ENQUIRY_STATUS' as const],
+      invoke,
+    }));
+    const select = vi.fn(() =>
+      Promise.resolve({ toolId: 'READ_CLIENT_ENQUIRY_STATUS', parameters: {} }),
+    );
+    const f = fixture({
+      turnRef: signedRef,
+      coreSelection: {
+        caller: { forRiyaTurn, forVendorTurn: () => undefined },
+        select,
+        clock: () => 1000,
+      },
+    });
+    expect(await f.processor.processOne()).toBe('completed-queued');
+    expect(forRiyaTurn).toHaveBeenCalledWith(signedRef);
+    expect(select).toHaveBeenCalledOnce();
+    expect(JSON.stringify(select.mock.calls)).not.toContain(lead);
+    expect(invoke).toHaveBeenCalledWith(
+      { toolId: 'READ_CLIENT_ENQUIRY_STATUS', parameters: {} },
+      16000,
+    );
+    expect(f.process).not.toHaveBeenCalled();
+    expect(f.write.mock.calls[0]).toMatchObject([
+      {
+        proposal: {
+          body: 'Your enquiry has been received.',
+          boundRevision: ref.conversationRevision,
+        },
+      },
+    ]);
+  });
+  it('does not invoke the selector during takeover', async () => {
+    const forRiyaTurn = vi.fn(() => undefined);
+    const select = vi.fn(() => Promise.resolve(null));
+    const f = fixture({
+      turnRef: { ...ref, clientLeadId: '66666666-6666-4666-8666-666666666666' },
+      materialRead: () => Promise.resolve({ ...material, humanTakeover: true }),
+      coreSelection: {
+        caller: { forRiyaTurn, forVendorTurn: () => undefined },
+        select,
+        clock: () => 1000,
+      },
+    });
+    await f.processor.processOne();
+    expect(forRiyaTurn).not.toHaveBeenCalled();
+    expect(select).not.toHaveBeenCalled();
+  });
   it('keeps the phase 5 match endpoint unused even if READY material arrives', async () => {
     const matchRequest = vi.fn<QuickFurnoClientMatchRequestWriter['request']>();
     const f = fixture({

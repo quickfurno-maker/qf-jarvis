@@ -114,6 +114,7 @@ if (role === 'os') {
   await import('./apps/api/dist/riya-release/knowledge-cli.js');
   await import('./apps/api/dist/riya-release/model-cli.js');
   assert.ok(existsSync('./packages/event-backbone/dist/persistence/migrations/0021_vendor_support_turn_binding.sql'));
+  assert.ok(existsSync('./packages/event-backbone/dist/persistence/migrations/0022_core_tools_client_lead_binding.sql'));
 } else throw new Error('unknown smoke role');
 console.log('Distroless runtime PASS: '+role+' '+process.version+' '+uid+':'+gid);
 `;

@@ -37,6 +37,7 @@ const SOURCE_FILES = [
   'docs/contracts/vendor-support-v1/signed-fixtures.json',
   'apps/quickfurno-gateway/src/vendor-support-contract.ts',
   'packages/event-backbone/src/persistence/migrations/0021_vendor_support_turn_binding.sql',
+  'packages/event-backbone/src/persistence/migrations/0022_core_tools_client_lead_binding.sql',
 ];
 export const CONTROLLER_CLOSURE = [
   'deploy/phase15',

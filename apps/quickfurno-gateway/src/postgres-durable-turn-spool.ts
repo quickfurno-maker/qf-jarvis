@@ -23,6 +23,7 @@ interface TurnRow {
   readonly subject_type: DurableTurnRecordV1['subjectType'];
   readonly turn_purpose: 'lead_qualification' | null;
   readonly qualification_request_id: string | null;
+  readonly client_lead_id: string | null;
   readonly accepted_at: Date | string;
   readonly support_vendor_id: string | null;
   readonly support_channel: string | null;
@@ -98,6 +99,7 @@ function record(row: TurnRow): DurableTurnRecordV1 {
         }
       : {}),
     acceptedAt: instant(row.accepted_at),
+    ...(row.client_lead_id == null ? {} : { clientLeadId: row.client_lead_id }),
     ...(support === undefined ? {} : { vendorSupport: support }),
   });
 }
@@ -112,6 +114,7 @@ function sameIdentity(a: DurableTurnRecordV1, b: DurableTurnRecordV1): boolean {
     a.subjectType === b.subjectType &&
     a.turnPurpose === b.turnPurpose &&
     a.qualificationRequestId === b.qualificationRequestId &&
+    a.clientLeadId === b.clientLeadId &&
     a.vendorSupport?.vendorId === b.vendorSupport?.vendorId &&
     a.vendorSupport?.channel === b.vendorSupport?.channel &&
     a.vendorSupport?.deadlineAt === b.vendorSupport?.deadlineAt
@@ -145,6 +148,7 @@ function candidateRecord(
         }
       : {}),
     acceptedAt,
+    ...(turn.clientLeadId === undefined ? {} : { clientLeadId: turn.clientLeadId }),
     ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
   });
 }
@@ -171,6 +175,12 @@ export async function createPostgresDurableTurnSpool(
       "AND attname IN ('support_vendor_id','support_channel','support_deadline_at') ORDER BY attname",
   );
   const columns = shape.rows;
+  const clientShape = await pool.query<{ type: string }>(
+    "SELECT pg_catalog.format_type(atttypid,atttypmod) AS type FROM pg_catalog.pg_attribute WHERE attrelid='qf_jarvis.quickfurno_turn_spool'::regclass AND attnum>0 AND NOT attisdropped AND attname='client_lead_id'",
+  );
+  const hasClientLead = clientShape.rows.length === 1 && clientShape.rows[0]?.type === 'uuid';
+  if (clientShape.rows.length !== 0 && !hasClientLead)
+    throw new Error('turn_spool_client_lead_schema_invalid');
   const hasSupportColumns =
     columns.length === 3 &&
     columns[0]?.name === 'support_channel' &&
@@ -188,16 +198,20 @@ export async function createPostgresDurableTurnSpool(
     ', NULL::uuid AS support_vendor_id, NULL::varchar AS support_channel, NULL::timestamptz AS support_deadline_at';
   const returning =
     RETURNING +
-    (hasSupportColumns ? ', support_vendor_id, support_channel, support_deadline_at' : absent);
+    (hasSupportColumns ? ', support_vendor_id, support_channel, support_deadline_at' : absent) +
+    (hasClientLead ? ', client_lead_id' : ', NULL::uuid AS client_lead_id');
   const returningTurn =
     RETURNING_TURN +
     (hasSupportColumns
       ? ', turn.support_vendor_id, turn.support_channel, turn.support_deadline_at'
-      : absent);
+      : absent) +
+    (hasClientLead ? ', turn.client_lead_id' : ', NULL::uuid AS client_lead_id');
   const supportInsert = hasSupportColumns
     ? ', support_vendor_id, support_channel, support_deadline_at'
     : '';
   const supportValues = hasSupportColumns ? ',$13,$14,$15' : '';
+  const leadInsert = hasClientLead ? ', client_lead_id' : '';
+  const leadValue = hasClientLead ? (hasSupportColumns ? ',$16' : ',$13') : '';
   // An OFF worker must not claim/recover/finalize vendor-support turns on a migrated
   // database. Older pending turns still participate in conversation ordering.
   const legacyOnly = hasSupportColumns && !vendorEnabled ? ' AND support_vendor_id IS NULL' : '';
@@ -211,13 +225,14 @@ export async function createPostgresDurableTurnSpool(
       traceContext?: DurableTraceContextV1,
     ): Promise<TurnAcceptResult> {
       if (turn.vendorSupport !== undefined && !vendorEnabled) return { outcome: 'conflict' };
+      if (turn.clientLeadId !== undefined && !hasClientLead) return { outcome: 'conflict' };
       const expected = candidateRecord(turn, acceptedAt, traceContext);
       const inserted = await pool.query<TurnRow>(
         `INSERT INTO ${TABLE}
           (request_id, traceparent, tracestate, conversation_id, conversation_revision,
            inbound_message_id, received_at, assigned_actor, subject_type, turn_purpose,
-           qualification_request_id, accepted_at${supportInsert})
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12${supportValues})
+           qualification_request_id, accepted_at${supportInsert}${leadInsert})
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12${supportValues}${leadValue})
          ON CONFLICT DO NOTHING
          RETURNING ${returning}`,
         [
@@ -240,6 +255,7 @@ export async function createPostgresDurableTurnSpool(
                 turn.vendorSupport?.deadlineAt ?? null,
               ]
             : []),
+          ...(hasClientLead ? [turn.clientLeadId ?? null] : []),
         ],
       );
       if (inserted.rowCount === 1 && inserted.rows[0] !== undefined) {

@@ -169,6 +169,7 @@ describe('migration 0006 applies with 0001–0005 unchanged', () => {
       '0019_scale_phase12_horizontal_worker_ordering.sql',
       '0020_scale_phase14_trace_context.sql',
       '0021_vendor_support_turn_binding.sql',
+      '0022_core_tools_client_lead_binding.sql',
     ]);
     for (const row of rows) {
       const known = IMMUTABLE_CHECKSUMS[row.filename];

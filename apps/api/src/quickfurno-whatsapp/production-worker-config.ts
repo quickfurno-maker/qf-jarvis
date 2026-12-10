@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { closeSync, constants, fstatSync, openSync, readFileSync } from 'node:fs';
 import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'node:crypto';
 import { isAbsolute } from 'node:path';
 
@@ -13,6 +13,13 @@ import {
 import type { AgentHybridKnowledgeSearchPolicy } from '@qf-jarvis/jarvis-runtime';
 import { createTypeSafeApiKey, type TypeSafeApiKey } from '@qf-jarvis/jev-decision-adapter';
 import { z } from 'zod';
+import {
+  assertCallerKeySeparation,
+  publicIdentity,
+  type CoreToolsCallerConfig,
+  type CoreToolsFlags,
+  type CoreToolsMode,
+} from '../core-tools-v1-client/caller.js';
 
 const MAX_CONFIG_BYTES = 256 * 1024;
 const MAX_SEAL_BYTES = 512 * 1024;
@@ -202,6 +209,52 @@ const knowledgeSchema = z.union([
     .strict(),
 ]);
 
+const coreSelectionFlags = z
+  .strictObject({
+    READ_CLIENT_ENQUIRY_STATUS: z.boolean().default(false),
+    READ_CLIENT_CALL_WINDOW: z.boolean().default(false),
+    OPEN_SUPPORT_TICKET: z.boolean().default(false),
+  })
+  .default({
+    READ_CLIENT_ENQUIRY_STATUS: false,
+    READ_CLIENT_CALL_WINDOW: false,
+    OPEN_SUPPORT_TICKET: false,
+  });
+const coreSelectionConfig = z.strictObject({
+  JARVIS_CORE_TOOLS_MODE: z.enum(['OFF', 'local', 'staging', 'production']).default('OFF'),
+  flags: coreSelectionFlags,
+  requestKey: z
+    .strictObject({
+      keyId: z.string().regex(KEY_ID),
+      privateKeyFile: z.literal('/run/secrets/core-tools-v1-request.key'),
+    })
+    .optional(),
+  responseKeysFile: z.literal('/run/secrets/core-tools-v1-response-keys.json').optional(),
+  gatewayRolesFile: z.literal('/run/secrets/core-tools-v1-gateway-roles.json').optional(),
+});
+const coreResponseKeyFileSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  keys: z
+    .array(
+      z.strictObject({
+        keyId: z.string().regex(KEY_ID),
+        publicKeyPem: z.string().min(1).max(MAX_PRIVATE_KEY_BYTES),
+      }),
+    )
+    .min(1)
+    .max(4),
+});
+const roleIdentitySchema = z.strictObject({
+  keyId: z.string().regex(KEY_ID),
+  spkiSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+});
+const gatewayRolesSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  environment: z.enum(['local', 'staging', 'production']),
+  signer: roleIdentitySchema,
+  inbound: z.array(roleIdentitySchema).min(1).max(4),
+});
+
 const schema = z
   .object({
     schemaVersion: z.literal(1),
@@ -212,6 +265,7 @@ const schema = z
     agentLanes: agentLanesSchema,
     // AN-A3: staged Core vendor facts are never production-enabled by default.
     anishaCoreContextMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
+    coreToolsV1: coreSelectionConfig.optional(),
     vendorSupport: z
       .strictObject({
         mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ', 'AI_ASSISTED']).default('TICKET_ONLY'),
@@ -513,6 +567,11 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly deploymentMode: 'SINGLE_OWNER' | 'MULTI_REPLICA';
   readonly agentLanes: readonly ('RIYA' | 'ANISHA' | 'AAROHI')[];
   readonly anishaCoreContextMode: 'DISABLED' | 'STAGING_ONLY';
+  readonly coreSelection?: Readonly<{
+    mode: CoreToolsMode;
+    flags: CoreToolsFlags;
+    credentials: NonNullable<CoreToolsCallerConfig['credentials']>;
+  }>;
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ' | 'AI_ASSISTED';
     launchGuidance?: 'OWNER_20261209';
@@ -655,6 +714,28 @@ function signingSpkiSha256(key: KeyObject): string {
     .digest('hex');
 }
 
+// Dedicated fixed mount paths only; never open a new credential while the master is OFF.
+// No symlinks, bounded metadata/read, exact private-file permissions.
+function coreSelectionFile(path: string, maxBytes: number, privateFile = false): Buffer {
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const st = fstatSync(fd);
+    if (
+      !st.isFile() ||
+      st.size < 2 ||
+      st.size > maxBytes ||
+      (privateFile ? (st.mode & 0o777) !== 0o400 : (st.mode & 0o022) !== 0)
+    )
+      throw new Error('production-worker-config-invalid');
+    const raw = readFileSync(fd);
+    if (raw.length < 2 || raw.length > maxBytes)
+      throw new Error('production-worker-config-invalid');
+    return raw;
+  } finally {
+    closeSync(fd);
+  }
+}
+
 function parseJsonFile(path: string, maxBytes: number): unknown {
   try {
     return JSON.parse(boundedFile(path, maxBytes).toString('utf8'));
@@ -724,6 +805,97 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
         keyId: input.agniCaseEscalation.keyId,
         privateKeyPem: secretText(input.agniCaseEscalation.privateKeyFile, MAX_PRIVATE_KEY_BYTES),
         timeoutMs: input.agniCaseEscalation.timeoutMs,
+      });
+    } catch {
+      throw new Error('production-worker-config-invalid');
+    }
+  }
+
+  let coreSelection: QuickFurnoWhatsAppProductionWorkerConfig['coreSelection'];
+  const candidate = input.coreToolsV1;
+  if (
+    candidate?.JARVIS_CORE_TOOLS_MODE === input.environment &&
+    Object.values(candidate.flags).some(Boolean)
+  ) {
+    try {
+      if (
+        candidate.requestKey === undefined ||
+        candidate.responseKeysFile === undefined ||
+        candidate.gatewayRolesFile === undefined
+      )
+        throw new Error('production-worker-config-invalid');
+      const gateway = gatewayRolesSchema.parse(
+        JSON.parse(
+          coreSelectionFile(candidate.gatewayRolesFile, MAX_CONFIG_BYTES).toString('utf8'),
+        ) as unknown,
+      );
+      if (gateway.environment !== input.environment)
+        throw new Error('production-worker-config-invalid');
+      if (
+        vendorSupport !== undefined &&
+        (gateway.signer.keyId !== vendorSupport.gatewaySigningIdentity.keyId ||
+          gateway.signer.spkiSha256 !== vendorSupport.gatewaySigningIdentity.spkiSha256)
+      )
+        throw new Error('production-worker-config-invalid');
+      const otherRoles = [
+        gateway.signer,
+        ...gateway.inbound,
+        publicIdentity(input.quickfurno.keyId, createPrivateKey(privateKeyPem)),
+        ...(vendorSupport === undefined
+          ? []
+          : [
+              publicIdentity(
+                vendorSupport.requestKey.keyId,
+                createPrivateKey(vendorSupport.requestKey.privateKeyPem),
+              ),
+              ...vendorSupport.coreResponseKeys.map((entry) =>
+                publicIdentity(entry.keyId, createPublicKey(entry.publicKeyPem)),
+              ),
+            ]),
+        ...(agniCaseEscalation === undefined
+          ? []
+          : [
+              publicIdentity(
+                agniCaseEscalation.keyId,
+                createPrivateKey(agniCaseEscalation.privateKeyPem),
+              ),
+            ]),
+        ...(input.riyaLocation?.coreResponseKeys ?? []).map((entry) =>
+          publicIdentity(
+            entry.keyId,
+            createPublicKey(
+              boundedFile(entry.publicKeyFile, MAX_PRIVATE_KEY_BYTES).toString('utf8'),
+            ),
+          ),
+        ),
+      ];
+      const requestKey = Object.freeze({
+        keyId: candidate.requestKey.keyId,
+        key: createPrivateKey(
+          coreSelectionFile(candidate.requestKey.privateKeyFile, MAX_PRIVATE_KEY_BYTES, true),
+        ),
+      });
+      const responseFile = coreResponseKeyFileSchema.parse(
+        JSON.parse(
+          coreSelectionFile(candidate.responseKeysFile, MAX_CONFIG_BYTES).toString('utf8'),
+        ) as unknown,
+      );
+      const responseKeys = Object.freeze(
+        responseFile.keys.map((entry) => {
+          if (!entry.publicKeyPem.trim().startsWith('-----BEGIN PUBLIC KEY-----'))
+            throw new Error('production-worker-config-invalid');
+          return Object.freeze({ keyId: entry.keyId, key: createPublicKey(entry.publicKeyPem) });
+        }),
+      );
+      assertCallerKeySeparation(requestKey, responseKeys, otherRoles);
+      coreSelection = Object.freeze({
+        mode: candidate.JARVIS_CORE_TOOLS_MODE,
+        flags: Object.freeze(candidate.flags),
+        credentials: Object.freeze({
+          requestKey,
+          responseKeys,
+          otherRoles: Object.freeze(otherRoles),
+        }),
       });
     } catch {
       throw new Error('production-worker-config-invalid');
@@ -886,6 +1058,7 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
           }),
         }),
     ...(vendorSupport === undefined ? {} : { vendorSupport }),
+    ...(coreSelection === undefined ? {} : { coreSelection }),
     anishaMemoryPurgeMode: input.anishaMemoryPurgeMode,
     anishaMemory: input.anishaMemory,
 

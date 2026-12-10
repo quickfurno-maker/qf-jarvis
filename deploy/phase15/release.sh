@@ -424,6 +424,12 @@ NODE
     [[ "$(node "$ROOT/deploy/quickfurno-worker/vendor-support-key.mjs" check-binding)" == "ON" ]] || return 1
     WORKER_ARGS+=(-f "$WORKER_VENDOR_SUPPORT")
   fi
+  local core_tools_mode
+  core_tools_mode="$(node -e 'const c=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));const v=c.coreToolsV1;process.stdout.write(v&&v.JARVIS_CORE_TOOLS_MODE===c.environment&&Object.values(v.flags??{}).some(x=>x===true)?"ON":"OFF");' "$WORKER_CONFIG")" || return 1
+  if [[ "$core_tools_mode" == "ON" ]]; then
+    [[ "$(node "$ROOT/deploy/quickfurno-worker/core-tools-v1-key.mjs" check-binding)" == "ON" ]] || return 1
+    WORKER_ARGS+=(-f "$ROOT/deploy/quickfurno-worker/compose.core-tools-v1.yml")
+  fi
   case "$WORKER_JEV_MODE" in
     DISABLED) ;;
     SHADOW) WORKER_ARGS+=(-f "$WORKER_JEV") ;;

@@ -9,6 +9,7 @@ import { hasAnishaSupportSeal } from '../anisha-release/ai-support-evaluation.js
 import { createAnishaSupportModel } from '../anisha-release/ai-support-model.js';
 import { createSealedVendorKnowledge } from './vendor-support-knowledge.js';
 import { createVendorSupportCore } from './vendor-support-core.js';
+import { createCoreToolsCaller, type CoreToolsSelector } from '../core-tools-v1-client/caller.js';
 import {
   createVendorSupportProcessor,
   type SupportNoReplyDiagnostic,
@@ -108,6 +109,7 @@ import {
   quickFurnoWorkerAgniCaseHttpPost,
   quickFurnoWorkerHttpPost,
   vendorSupportWorkerPost,
+  coreSelectionWorkerPost,
 } from './production-network.js';
 import { createAdaptiveQuickFurnoWhatsAppSpecialistRuntime } from './adaptive-specialist-runtime.js';
 import { createQuickFurnoWhatsAppAuthorityStatePort } from './authority-state-port.js';
@@ -306,6 +308,8 @@ function adaptiveTextSignals(text: string) {
 }
 
 export interface QuickFurnoWhatsAppProductionWorkerHooks {
+  /** A separately accepted model-selection adapter only; absent in the current production entrypoint. */
+  readonly selectCoreTool?: CoreToolsSelector;
   readonly onVendorSupportNoReply?: (
     diagnostic: SupportNoReplyDiagnostic,
     queueOutcome: 'COMPLETED' | 'FAILED',
@@ -319,6 +323,8 @@ export async function createQuickFurnoWhatsAppProductionWorker(
   config: QuickFurnoWhatsAppProductionWorkerConfig,
   hooks: QuickFurnoWhatsAppProductionWorkerHooks = {},
 ): Promise<QuickFurnoWhatsAppProductionWorker> {
+  if (config.coreSelection !== undefined && hooks.selectCoreTool === undefined)
+    throw new Error('core-tools-selector-not-certified');
   // Seal verification happens before credential resolution, database I/O or spool claims.
   // Knowledge is part of the certified binding only when this deployment actually enables it.
   const expectedKnowledgeRevision =
@@ -1034,11 +1040,26 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             };
           })()
         : undefined;
+    const coreSelection =
+      config.coreSelection === undefined || hooks.selectCoreTool === undefined
+        ? undefined
+        : Object.freeze({
+            caller: createCoreToolsCaller({
+              ...config.coreSelection,
+              environment: config.environment,
+              baseUrl: config.quickfurno.baseUrl,
+              post: coreSelectionWorkerPost,
+              clock: Date.now,
+            }),
+            select: hooks.selectCoreTool,
+            clock: Date.now,
+          });
     const vendorSupportProcessor =
       config.vendorSupport === undefined
         ? undefined
         : createVendorSupportProcessor({
             registeredWhatsAppReadOnly: true,
+            ...(coreSelection === undefined ? {} : { coreSelection }),
             ...(aiAssisted === undefined ? {} : { aiAssisted }),
             core: createVendorSupportCore({
               baseUrl: config.quickfurno.baseUrl,
@@ -1061,6 +1082,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               : { launchGuidance: config.vendorSupport.launchGuidance }),
           });
     const processor = createQuickFurnoWhatsAppTurnProcessor({
+      ...(coreSelection === undefined ? {} : { coreSelection }),
       ...(vendorSupportProcessor === undefined ? {} : { vendorSupportProcessor }),
       onVendorSupportNoReply(event, queueOutcome) {
         try {

@@ -169,10 +169,10 @@ describe('JF-3 containment', () => {
     const sql = readdirSync(dir)
       .filter((n) => n.endsWith('.sql'))
       .sort();
-    expect(sql).toHaveLength(21);
+    expect(sql).toHaveLength(22);
     expect(sql[0]).toBe('0001_event_log.sql');
     expect(sql[12]).toBe('0013_communication_state_projection.sql');
-    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(sql.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
     // And this package still owns no schema of its own, in any form.
     for (const file of productionFiles()) {
       expect(readFileSync(file, 'utf8')).not.toMatch(/CREATE\s+(TABLE|INDEX|SCHEMA)/i);

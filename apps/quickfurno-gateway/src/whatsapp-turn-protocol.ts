@@ -28,6 +28,7 @@ export interface WhatsAppTurnV1 {
   readonly receivedAt: string;
   readonly assignedActor: 'AAROHI' | 'ANISHA' | 'RIYA';
   readonly subjectType: 'unknown' | 'prospect' | 'client' | 'vendor';
+  readonly clientLeadId?: string;
   readonly turnPurpose?: 'conversation' | 'lead_qualification';
   readonly qualificationRequestId?: string;
   readonly normalizedText?: string;
@@ -53,7 +54,13 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
     'assignedActor',
     'subjectType',
   ];
-  const allowed = [...required, 'turnPurpose', 'qualificationRequestId', 'normalizedText'];
+  const allowed = [
+    ...required,
+    'turnPurpose',
+    'qualificationRequestId',
+    'normalizedText',
+    'clientLeadId',
+  ];
   if (
     !Object.keys(value).every((key) => allowed.includes(key)) ||
     !required.every((key) => key in value)
@@ -75,6 +82,7 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
   const turnPurpose = value['turnPurpose'];
   const qualificationRequestId = value['qualificationRequestId'];
   const normalizedText = value['normalizedText'];
+  const clientLeadId = value['clientLeadId'];
 
   if (
     protocol !== WHATSAPP_TURN_PROTOCOL ||
@@ -109,6 +117,14 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
   if (
     typeof subjectType !== 'string' ||
     !['unknown', 'prospect', 'client', 'vendor'].includes(subjectType)
+  )
+    return null;
+  if (
+    Object.hasOwn(value, 'clientLeadId') &&
+    (assignedActor !== 'RIYA' ||
+      subjectType !== 'client' ||
+      typeof clientLeadId !== 'string' ||
+      !UUID.test(clientLeadId))
   )
     return null;
   const purpose = turnPurpose === undefined ? 'conversation' : turnPurpose;
@@ -146,6 +162,7 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
       ? {}
       : { qualificationRequestId: validatedQualificationRequestId }),
     ...(normalizedText === undefined ? {} : { normalizedText }),
+    ...(typeof clientLeadId === 'string' ? { clientLeadId } : {}),
   });
 }
 function digest(rawBody: Uint8Array): string {

@@ -15,6 +15,12 @@ import {
   type VendorSupportCore,
 } from './vendor-support-core.js';
 
+import {
+  selectCoreFact,
+  safeCoreToolsReply,
+  type CoreToolsCaller,
+  type CoreToolsSelector,
+} from '../core-tools-v1-client/caller.js';
 import { vendorPolicyKeys, vendorPolicyNotice } from './vendor-support-owner-policy.js';
 import { launchGuidanceAnswer } from './vendor-support-launch-guidance.js';
 import { planRegisteredWhatsAppReadOnly } from './vendor-support-readonly.js';
@@ -59,6 +65,7 @@ export type SupportTurnOutcome =
   'completed-queued' | 'completed-no-reply' | 'failed-indeterminate' | 'retryable';
 export interface SupportProcessorConfig {
   readonly core: VendorSupportCore;
+  readonly coreSelection?: Readonly<{ caller: CoreToolsCaller; select: CoreToolsSelector }>;
   readonly clock: () => number;
   readonly knowledge?: VendorSupportKnowledge;
   readonly launchGuidance?: 'OWNER_20261209';
@@ -252,6 +259,29 @@ async function plan(
   deadline: number,
   key: string,
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
+  const scoped = config.coreSelection;
+  if (scoped !== undefined) {
+    const result = await selectCoreFact(
+      scoped.caller.forVendorTurn(binding),
+      scoped.select,
+      'ANISHA',
+      material.inbound.normalizedText,
+      deadline - 2500,
+    );
+    if (result !== undefined) {
+      // A pending proposal is not a ticket receipt. Use the existing delivery slot with no actions.
+      // Never fall through to the legacy ticket commit after a refused new-channel attempt.
+      return {
+        actions: [],
+        reply: {
+          kind: 'TEXT',
+          text: safeCoreToolsReply(result),
+          citations: [],
+          readReceiptIds: [],
+        },
+      };
+    }
+  }
   if (binding.channel === 'WHATSAPP' && config.registeredWhatsAppReadOnly === true) {
     if (config.aiAssisted !== undefined) {
       const assisted = await planAiAssisted(config, material, binding, deadline, key);

@@ -91,6 +91,9 @@ importers:
       '@qf-jarvis/core-service-availability-read':
         specifier: workspace:*
         version: link:../../packages/core-service-availability-read
+      '@qf-jarvis/core-tools-v1':
+        specifier: workspace:*
+        version: link:../../packages/core-tools-v1
       '@qf-jarvis/cross-system-scale-contract':
         specifier: workspace:*
         version: link:../../packages/cross-system-scale-contract

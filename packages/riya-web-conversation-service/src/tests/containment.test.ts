@@ -249,11 +249,11 @@ describe('RWC-P2D containment', () => {
     const sql = readdirSync(dir)
       .filter((n) => n.endsWith('.sql'))
       .sort();
-    expect(sql).toHaveLength(21);
+    expect(sql).toHaveLength(22);
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition -- durable
     // logical-turn idempotency, repository and LOCAL/CI only. The bound moves to 0013, so the
     // lock still says what it always said: no unauthorized migration exists.
-    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(sql.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
     // The RWC-P2B hash, unchanged: P2D needs no schema at all.
     expect(
       createHash('sha256')
@@ -661,6 +661,8 @@ describe('(50, 53-57) the repository invariants this slice must not move', () =>
         'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
       '0021_vendor_support_turn_binding.sql':
         '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
+      '0022_core_tools_client_lead_binding.sql':
+        '3e4e3256c45222b7831a41c7a218f9dda01e1598a717caef49e738c784765a92',
     };
     const dir = join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
@@ -676,7 +678,7 @@ describe('(50, 53-57) the repository invariants this slice must not move', () =>
       ).toBe(hash);
     }
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition.
-    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 21)).toBe(false);
+    expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 22)).toBe(false);
   });
 
   it('(54, 55) the two channel vocabularies are exactly as JRW-0B left them', () => {

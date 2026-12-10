@@ -116,6 +116,12 @@ if [[ "$support_mode" == "ON" ]]; then
   compose_args+=(-f "$BUILD_CTX/deploy/quickfurno-worker/compose.vendor-support.yml")
 fi
 
+core_tools_mode="$(node -e 'const c=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));const v=c.coreToolsV1;process.stdout.write(v&&v.JARVIS_CORE_TOOLS_MODE===c.environment&&Object.values(v.flags??{}).some(x=>x===true)?"ON":"OFF");' "$CONFIG")" || die "Core tools configuration invalid"
+if [[ "$core_tools_mode" == "ON" ]]; then
+  [[ "$(node "$BUILD_CTX/deploy/quickfurno-worker/core-tools-v1-key.mjs" check-binding)" == "ON" ]] || die "Core tools signing binding invalid"
+  compose_args+=(-f "$BUILD_CTX/deploy/quickfurno-worker/compose.core-tools-v1.yml")
+fi
+
 if [[ "$KNOWLEDGE_MODE" == "HYBRID" ]]; then
   compose_args+=(-f "$KNOWLEDGE_OVERRIDE")
 fi

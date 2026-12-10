@@ -396,8 +396,8 @@ describe('a prompt definition reaches nothing', () => {
     )
       .filter((name) => name.endsWith('.sql'))
       .sort();
-    expect(migrations).toHaveLength(21);
-    expect(migrations.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(migrations).toHaveLength(22);
+    expect(migrations.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
   });
 });
 
