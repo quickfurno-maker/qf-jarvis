@@ -94,6 +94,9 @@ export function inspectVendorSupportBinding(directory, ownerUid = 10003, ownerGi
   if (config.serviceId !== 'qf-jarvis.whatsapp-worker' || config.schemaVersion !== 1) refuse();
   const support = config.vendorSupport;
   if (support === undefined) return 'OFF';
+  if (!['TICKET_ONLY', 'SEALED_FAQ', 'AI_ASSISTED'].includes(support.mode ?? 'TICKET_ONLY'))
+    refuse();
+
   const gateway = checkedGateway(directory);
   const binding = support.gatewaySigningIdentity;
   if (

@@ -23,6 +23,8 @@ const SOURCE_FILES = [
   'docs/operations/phase15-held-worker-install.md',
   'docs/operations/anisha-vendor-support-install.md',
   'docs/operations/anisha-day1-launch-install.md',
+  'docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json',
+  'docs/operations/anisha-ai-assisted-release-20261210.md',
   'apps/api/src/quickfurno-whatsapp/vendor-support-launch-guidance.ts',
   'docs/operations/anisha-knowledge-lane-install.md',
   VENDOR_CORPUS_FILE,

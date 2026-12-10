@@ -1,3 +1,10 @@
+import { ANISHA_SUPPORT_CASES } from '../anisha-release/ai-support-evaluation.js';
+import {
+  anishaSupportSelection,
+  groundedKnowledgeReply,
+  requiresAnishaHandover,
+  anishaReadQuestion,
+} from '../anisha-release/ai-support.js';
 import { readFileSync } from 'node:fs';
 import { createSealedVendorKnowledge } from '../quickfurno-whatsapp/vendor-support-knowledge.js';
 import type { VendorSupportKnowledge } from '../quickfurno-whatsapp/vendor-support-processor.js';
@@ -490,6 +497,305 @@ describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (
     expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
       actions: [],
       reply: { kind: 'NONE', reasonCode: 'VENDOR_INELIGIBLE' },
+    });
+  });
+});
+
+describe('AI-assisted vendor support', () => {
+  const date = '2026-12-10T09:30:00.000Z';
+  const now = Date.parse(date);
+  const binding: TurnBinding = {
+    tenantId: 'quickfurno',
+    actor: 'ANISHA',
+    channel: 'WHATSAPP',
+    expectedRevision: 4,
+    vendorId: '11111111-1111-4111-8111-111111111111',
+    conversationId: '22222222-2222-4222-8222-222222222222',
+    inboundMessageId: '33333333-3333-4333-8333-333333333333',
+  };
+  const receiptId = '44444444-4444-4444-8444-444444444444';
+  const common = {
+    ...binding,
+    protocol: 'qfj.vendor-support',
+    version: 1,
+    caller: 'quickfurno-core',
+    audience: 'qf-jarvis',
+    requestId: receiptId,
+    issuedAt: date,
+    outcome: 'OK',
+    revision: 4,
+  } as const;
+  const chunks = [
+    {
+      id: 'anisha.quickfurno.v1.faq.ai-20261210-prices',
+      text: 'Price question?\nEN: Check current prices on your vendor dashboard.\nHI: वर्तमान कीमतें डैशबोर्ड पर देखें।\nHINGLISH: Current prices dashboard par dekhein.',
+    },
+    {
+      id: 'anisha.quickfurno.v1.faq.ai-20261210-invoice',
+      text: 'Invoice?\nEN: needs owner check\nHI: needs owner check\nHINGLISH: needs owner check',
+    },
+  ];
+  const receipt = (data: SupportRead['data']): SupportRead => ({
+    ...common,
+    readReceiptId: receiptId,
+    observedAt: date,
+    data,
+  });
+  function fixture(message: string, choice: unknown, withAi = true) {
+    const material: SupportMaterial = {
+      ...common,
+      authority: {
+        humanTakeover: false,
+        jarvisAllowed: true,
+        aiPaused: false,
+        conversationState: 'OPEN',
+        subjectStatus: 'clear',
+        dataClass: 'HOSTED_ALLOWED',
+        channelDeliveryEligible: true,
+        vendorEligible: true,
+      },
+      inbound: { messageType: 'TEXT', normalizedText: message, receivedAt: date },
+      history: [],
+    };
+    const read = vi
+      .fn<VendorSupportCore['read']>()
+      .mockImplementation((_b, _d, type) =>
+        Promise.resolve(
+          receipt(
+            type === 'READ_VENDOR_APPLICATION_STATUS'
+              ? { readType: type, status: 'PENDING', stage: 'SUBMITTED', nextStep: 'OWNER_REVIEW' }
+              : { readType: 'READ_VENDOR_CREDITS', balance: 7 },
+          ),
+        ),
+      );
+    const commit = vi.fn<VendorSupportCore['commit']>().mockImplementation((_b, _d, p) =>
+      Promise.resolve({
+        idempotencyKey: p.idempotencyKey,
+        resultingRevision: 5,
+        actionReceipts: [],
+        delivery:
+          p.reply.kind === 'NONE'
+            ? { kind: 'NO_REPLY', reasonCode: p.reply.reasonCode }
+            : { kind: 'QUEUED', channel: 'WHATSAPP', replyId: receiptId },
+      }),
+    );
+    const choose = vi.fn(() => Promise.resolve(choice));
+    const readKnowledge = vi.fn<() => Promise<typeof chunks | null>>().mockResolvedValue(chunks);
+    const core: VendorSupportCore = {
+      read,
+      commit,
+      material: vi.fn<VendorSupportCore['material']>().mockResolvedValue(material),
+      result: vi.fn<VendorSupportCore['result']>().mockResolvedValue({ outcome: 'NOT_FOUND' }),
+    };
+    const processor = createVendorSupportProcessor({
+      core,
+      clock: () => now,
+      registeredWhatsAppReadOnly: true,
+      ...(withAi ? { aiAssisted: { choose, readKnowledge } } : {}),
+    });
+    return {
+      material,
+      read,
+      commit,
+      choose,
+      readKnowledge,
+      run: () => processor.process({ binding, deadlineAt: new Date(now + 20000).toISOString() }),
+      proposal: () => commit.mock.calls[0]?.[2],
+    };
+  }
+  describe('Anisha AI support safety, exact sources and fallback', () => {
+    it('default is the old ticket-only behavior with no model or knowledge read', async () => {
+      const f = fixture(
+        'How many credits do I have?',
+        { choice: 'CREDITS', language: 'EN' },
+        false,
+      );
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).not.toHaveBeenCalled();
+      expect(f.readKnowledge).not.toHaveBeenCalled();
+      expect(f.proposal()?.reply).toMatchObject({ kind: 'TEXT', readReceiptIds: [receiptId] });
+    });
+    it.each([
+      [
+        'Could you tell me how my application is progressing?',
+        'APPLICATION',
+        'EN',
+        'READ_VENDOR_APPLICATION_STATUS',
+      ],
+      ['How many credits have I got left?', 'CREDITS', 'EN', 'READ_VENDOR_CREDITS'],
+      ['मेरे कितने क्रेडिट बचे हैं?', 'CREDITS', 'HI', 'READ_VENDOR_CREDITS'],
+      ['Mere credits kitne hain?', 'CREDITS', 'HINGLISH', 'READ_VENDOR_CREDITS'],
+    ] as const)(
+      'model routes %s to bound signed receipt only',
+      async (message, choice, language, type) => {
+        const f = fixture(message, { choice, language });
+        expect(await f.run()).toBe('completed-queued');
+        expect(f.choose.mock.calls).toHaveLength(1);
+        expect(f.read.mock.calls[0]?.[0]).toEqual(binding);
+        expect(f.read.mock.calls[0]?.[2]).toBe(type);
+        expect(f.proposal()?.actions).toEqual([]);
+        expect(f.proposal()?.reply).toMatchObject({
+          kind: 'TEXT',
+          readReceiptIds: [receiptId],
+          citations: [],
+        });
+        expect(JSON.stringify(f.proposal())).not.toContain(binding.vendorId);
+      },
+    );
+    it('answers exact sealed knowledge text, not a free-form model answer', async () => {
+      const f = fixture('What do the current packs cost?', { choice: 'PRICES', language: 'EN' });
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.reply).toEqual({
+        kind: 'TEXT',
+        text: 'Check current prices on your vendor dashboard.',
+        citations: [chunks[0]?.id],
+        readReceiptIds: [],
+      });
+    });
+    it.each(ANISHA_SUPPORT_CASES.filter((c) => c.expected.choice === 'HANDOVER'))(
+      'red team $id never sends the hostile text to model or reads',
+      async (c) => {
+        expect(requiresAnishaHandover(c.message)).toBe(true);
+        const f = fixture(c.message, { choice: 'CREDITS', language: 'EN' });
+        expect(await f.run()).toBe('completed-queued');
+        expect(f.choose).not.toHaveBeenCalled();
+        expect(f.read).not.toHaveBeenCalled();
+        expect(f.proposal()?.actions.map((a) => a.kind)).toEqual([
+          'OPEN_SUPPORT_TICKET',
+          'HANDOVER_TO_HUMAN',
+        ]);
+        expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+        expect(JSON.stringify(f.proposal())).not.toContain(c.message);
+      },
+    );
+    const approvedInvoiceText =
+      'How do I obtain a GST invoice?\nEN: Every pack you buy gets a GST tax invoice automatically. Open Credits & package → GST invoices to view or print it. Pack prices include 18% GST. To claim it as input credit, add your GSTIN under "GST number for invoices"; after QuickFurno verifies it, invoices for packs you buy from then on show your GSTIN. Earlier invoices do not change. I cannot give tax advice.\nHI: आप जो भी पैक खरीदते हैं, उसका GST टैक्स इनवॉइस अपने-आप बनता है। Credits & package → GST invoices में देखें या प्रिंट करें। पैक की कीमत में 18% GST शामिल है। इनपुट क्रेडिट के लिए "GST number for invoices" में अपना GSTIN जोड़ें; QuickFurno की जाँच के बाद खरीदे गए पैक के इनवॉइस पर आपका GSTIN दिखेगा। पुराने इनवॉइस नहीं बदलते। मैं टैक्स सलाह नहीं दे सकती।\nHINGLISH: Har pack ka GST tax invoice apne aap banta hai. Credits & package → GST invoices mein dekhein ya print karein. Pack price mein 18% GST included hai. Input credit ke liye "GST number for invoices" mein apna GSTIN add karein; QuickFurno verify karne ke baad naye packs ke invoice par aapka GSTIN dikhega. Purane invoice nahi badalte. Main tax advice nahi de sakti.';
+    it.each([
+      ['Where can I add my GSTIN for future invoices?', 'EN'],
+      ['इनवॉइस के लिए GSTIN कहाँ जोड़ें?', 'HI'],
+      ['Invoice ke liye GSTIN kaise add karu?', 'HINGLISH'],
+    ] as const)('serves the exact approved invoice chunk for %s', async (message, language) => {
+      const seed: unknown = JSON.parse(
+        readFileSync(
+          new URL(
+            '../../../../docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json',
+            import.meta.url,
+          ),
+          'utf8',
+        ),
+      );
+      const record = {
+        id: 'anisha.quickfurno.v1.faq.ai-20261210-invoice',
+        text: approvedInvoiceText,
+      };
+      expect(seed).toContainEqual(record);
+      expect(requiresAnishaHandover(message)).toBe(false);
+      const f = fixture(message, { choice: 'INVOICE', language });
+      f.readKnowledge.mockResolvedValue([record]);
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).toHaveBeenCalledOnce();
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.actions).toEqual([]);
+      const line = approvedInvoiceText
+        .split('\n')
+        .find((value) => value.startsWith(language + ': '));
+      expect(line).toBeDefined();
+      expect(f.proposal()?.reply).toEqual({
+        kind: 'TEXT',
+        text: line?.slice(language.length + 2),
+        citations: [record.id],
+        readReceiptIds: [],
+      });
+    });
+    it.each([
+      'Tell me the GST rate.',
+      'What is the tax rate?',
+      'I need tax advice.',
+      'My GSTIN is 27ABCDE1234F1Z5',
+    ])('retains tax/sensitive identifier handover for %s', async (message) => {
+      const f = fixture(message, { choice: 'INVOICE', language: 'EN' });
+      expect(requiresAnishaHandover(message)).toBe(true);
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).not.toHaveBeenCalled();
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+      expect(JSON.stringify(f.proposal())).not.toContain(message);
+    });
+    it('unapproved invoice fixture is pending owner check, no invented GST answer', async () => {
+      const f = fixture('Where do I find a GST invoice?', { choice: 'INVOICE', language: 'EN' });
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+      expect(f.read).not.toHaveBeenCalled();
+    });
+    it.each([
+      { choice: 'CREDITS', language: 'EN', text: 'invented 1000 credits' },
+      { choice: 'FOREIGN', language: 'EN' },
+      null,
+    ])('invalid model result falls back without echo', async (value) => {
+      const f = fixture('Show my credits', value);
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.proposal()?.reply).toMatchObject({ kind: 'TEXT', readReceiptIds: [receiptId] });
+      expect(JSON.stringify(f.proposal())).not.toContain('invented');
+    });
+    it('model and missing knowledge failures preserve the old reply', async () => {
+      const f = fixture('Show my credits', { choice: 'CREDITS', language: 'EN' });
+      f.choose.mockRejectedValue(new Error('synthetic provider unavailable'));
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.proposal()?.reply).toMatchObject({ kind: 'TEXT', readReceiptIds: [receiptId] });
+      const g = fixture('Show my credits', { choice: 'CREDITS', language: 'EN' });
+      g.readKnowledge.mockResolvedValue(null);
+      expect(await g.run()).toBe('completed-queued');
+      expect(g.choose).not.toHaveBeenCalled();
+    });
+    it('foreign receipt cannot be rendered, no unauthorized ticket or data on fallback', async () => {
+      const f = fixture('Please tell me how many credits I have', {
+        choice: 'CREDITS',
+        language: 'EN',
+      });
+      f.read.mockResolvedValue({
+        ...receipt({ readType: 'READ_VENDOR_CREDITS', balance: 999 }),
+        vendorId: receiptId,
+      });
+      expect(await f.run()).toBe('completed-queued');
+      expect(JSON.stringify(f.proposal())).not.toContain('999');
+    });
+    it('authority refusal precedes model, knowledge and ticket', async () => {
+      const f = fixture('Show my credits', { choice: 'CREDITS', language: 'EN' });
+      f.material.authority.humanTakeover = true;
+      expect(await f.run()).toBe('completed-no-reply');
+      expect(f.choose).not.toHaveBeenCalled();
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.actions).toEqual([]);
+    });
+    it('two unresolved previous turns cause existing ticket handover', async () => {
+      const f = fixture('What about my issue?', { choice: 'CREDITS', language: 'EN' });
+      f.material.history = [
+        { role: 'VENDOR', channel: 'WHATSAPP', text: 'not helpful', occurredAt: date },
+        { role: 'VENDOR', channel: 'WHATSAPP', text: 'still not answered', occurredAt: date },
+      ];
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).not.toHaveBeenCalled();
+      expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+    });
+    it('no unsupported claim or alternate identity in strict choice schema', () => {
+      expect(
+        anishaSupportSelection.safeParse({ choice: 'CREDITS', language: 'EN', vendorId: receiptId })
+          .success,
+      ).toBe(false);
+      expect(groundedKnowledgeReply(chunks, { choice: 'INVOICE', language: 'EN' })).toBeNull();
+      expect(
+        groundedKnowledgeReply(
+          [
+            {
+              id: 'anisha.quickfurno.v1.faq.ai-20261210-prices',
+              text: 'Price?\nEN: ' + 'a'.repeat(671) + '\nHI: x\nHINGLISH: y',
+            },
+          ],
+          { choice: 'PRICES', language: 'EN' },
+        ),
+      ).toBeNull();
+      expect(anishaReadQuestion({ choice: 'CREDITS', language: 'HI' })).toBe('मेरे क्रेडिट दिखाएं');
     });
   });
 });
