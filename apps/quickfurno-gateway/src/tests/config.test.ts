@@ -66,6 +66,7 @@ describe('Phase 13 gateway deployment config', () => {
     ['wrong environment', { environment: 'unknown' }],
     ['wrong service identity', { serviceId: 'qf-jarvis.other' }],
     ['invalid support switch', { vendorSupportEnabled: 'true' }],
+    ['invalid Riya rescue switch', { riyaLeadRescueEnabled: 'true' }],
     ['invalid preregistration switch', { anishaPreregistrationEnabled: 'true' }],
     ['catalog path injection', { vendorCatalogBaseUrl: 'https://core.example.test/path' }],
     ['catalog insecure production origin', { vendorCatalogBaseUrl: 'http://localhost' }],
@@ -99,6 +100,19 @@ describe('Phase 13 gateway deployment config', () => {
     expect(loadGatewayConfig(path).vendorSupportEnabled).toBe(false);
     writeFileSync(path, JSON.stringify(config({ anishaPreregistrationEnabled: false })));
     expect(loadGatewayConfig(path).anishaPreregistrationEnabled).toBe(false);
+  });
+
+  it('requires explicit Riya rescue opt-in independently of vendor lanes', () => {
+    const path = join(root(), 'gateway.json');
+    writeFileSync(
+      path,
+      JSON.stringify(config({ anishaPreregistrationEnabled: true, vendorSupportEnabled: true })),
+    );
+    expect(loadGatewayConfig(path).riyaLeadRescueEnabled).toBeUndefined();
+    writeFileSync(path, JSON.stringify(config({ riyaLeadRescueEnabled: false })));
+    expect(loadGatewayConfig(path).riyaLeadRescueEnabled).toBe(false);
+    writeFileSync(path, JSON.stringify(config({ riyaLeadRescueEnabled: true })));
+    expect(loadGatewayConfig(path).riyaLeadRescueEnabled).toBe(true);
   });
 
   it('allows a trusted HTTPS catalog origin without enabling the lane', () => {
