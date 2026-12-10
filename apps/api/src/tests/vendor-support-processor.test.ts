@@ -317,6 +317,8 @@ const approvedRecords = ownerFile.records.map(({ id, text }) => ({ id, text }));
 const supersededFaqIds = new Set([
   'anisha.quickfurno.v1.faq.which-packs-can-i-buy',
   'anisha.quickfurno.v1.faq.is-there-a-free-trial',
+  'anisha.quickfurno.v1.faq.how-quickly-should-i-contact-a-client',
+  'anisha.quickfurno.v1.faq.how-do-i-update-a-lead',
 ]);
 const ticketIds = new Map<string, string>([
   ['anisha.quickfurno.v1.faq.why-haven-t-i-received-leads-this-week', 'OTHER'],
