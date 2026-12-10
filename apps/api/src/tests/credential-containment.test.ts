@@ -167,7 +167,16 @@ const RIYA_RELEASE_FS_PRIMITIVES: Readonly<Record<string, readonly string[]>> = 
     'writeFileSync',
   ],
   // Explicit evaluation/seal commands: bounded inputs and exclusive-create private evidence outputs.
-  [RIYA_MODEL_CLI]: ['existsSync', 'mkdirSync', 'readFileSync', 'statSync', 'writeFileSync'],
+  // The comparison operator also checks canonical file identity using metadata only;
+  // no additional secret reader or serving-path filesystem access is authorized.
+  [RIYA_MODEL_CLI]: [
+    'existsSync',
+    'mkdirSync',
+    'readFileSync',
+    'realpathSync',
+    'statSync',
+    'writeFileSync',
+  ],
   // Offline candidate generation only; no install, pool, provider or active-pointer authority.
   [RIYA_WORKER_CONFIG]: ['mkdirSync', 'readFileSync', 'writeFileSync'],
 });

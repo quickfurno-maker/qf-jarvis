@@ -15,7 +15,17 @@ import {
 import { createAnishaSupportModel } from '../anisha-release/ai-support-model.js';
 import { createRiyaModelReleaseTestFixture } from './fixtures/riya-model-release-fixture.js';
 import type { ModelGatewayInvoker } from '@qf-jarvis/model-reply-adapter';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  linkSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -29,6 +39,9 @@ import {
 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
 import { bindOpenAIV1SealForProduction } from '../quickfurno-whatsapp/openai-production-seal-binding.js';
 import {
+  EVALUATION_CREDENTIAL_REFERENCE,
+  PRODUCTION_CREDENTIAL_REFERENCE,
+  parseEvaluationDataControlsAcceptance,
   parseRiyaReleaseAcceptance,
   riyaReleaseJsonSha256,
 } from '../riya-release/model-contract.js';
@@ -834,28 +847,222 @@ describe('evaluation-only model comparison', () => {
     expect(refused.cachedInputTokens).toBeNull();
     expect(comparisonCost(sol, refused).basis).toBe('UNCACHED_UPPER_ESTIMATE');
   });
-  it('requires matching acceptance before invoking and rejects production credentials', async () => {
+  it('requires matching knowledge acceptance before invoking', async () => {
     const invoke = vi.fn();
     await expect(runModelComparison({ ...common, acceptance: {}, invoke })).rejects.toThrow();
     expect(invoke).not.toHaveBeenCalled();
-    await expect(
-      runRiyaModelEvaluateCli(
-        [
-          '--compare-models',
-          '--run-live-evaluation',
-          '--head-sha',
-          HEAD,
-          '--corpus-file',
-          join(tmpdir(), 'corpus.json'),
-          '--acceptance-file',
-          join(tmpdir(), 'acceptance.json'),
-          '--credential-file',
-          join(tmpdir(), 'openai-production.key'),
-          '--output-dir',
-          tmpdir(),
-        ],
-        { out: vi.fn() },
-      ),
-    ).rejects.toThrow('comparison-requires-evaluation-only-credential');
+  });
+
+  const EXPIRES_AT = '2026-12-08T09:00:00.000Z';
+  function comparisonFiles() {
+    const f = files();
+    const directory = realpathSync.native(f.directory);
+    const credentialFile = join(directory, 'openai-evaluation.key');
+    const dataControlsAcceptanceFile = join(directory, 'evaluation-data-controls.json');
+    const outputDir = join(directory, 'comparison-output');
+    const decision = {
+      schemaVersion: 1,
+      decision: 'ACCEPT',
+      ownerRef: 'owner.quickfurno',
+      scope: 'EVALUATION_ONLY',
+      sourceHeadSha: HEAD,
+      acceptedAt: ACCEPTED_AT,
+      expiresAt: EXPIRES_AT,
+      credentialReference: EVALUATION_CREDENTIAL_REFERENCE,
+      credentialFile,
+      dataControlsAttested: true,
+      dataControlsRef: 'fixture.evaluation.controls',
+      reviewRef: 'fixture://synthetic-evaluation-approval',
+    };
+    // Non-secret test string; every test below intercepts transport before it can reach a provider.
+    writeFileSync(credentialFile, 'synthetic-evaluation-fixture', { mode: 0o600 });
+    writeFileSync(dataControlsAcceptanceFile, JSON.stringify(decision), { mode: 0o600 });
+    const args = (
+      override: {
+        credentialFile?: string;
+        credentialReference?: string;
+        dataControlsAcceptanceFile?: string;
+      } = {},
+    ) => [
+      '--compare-models',
+      '--run-live-evaluation',
+      '--head-sha',
+      HEAD,
+      '--corpus-file',
+      f.corpusFile,
+      '--acceptance-file',
+      f.acceptanceFile,
+      '--credential-file',
+      override.credentialFile ?? credentialFile,
+      '--credential-reference',
+      override.credentialReference ?? EVALUATION_CREDENTIAL_REFERENCE,
+      '--data-controls-acceptance-file',
+      override.dataControlsAcceptanceFile ?? dataControlsAcceptanceFile,
+      '--output-dir',
+      outputDir,
+    ];
+    return { directory, credentialFile, dataControlsAcceptanceFile, outputDir, decision, args };
+  }
+  async function expectComparisonRefused(
+    f: ReturnType<typeof comparisonFiles>,
+    args: string[],
+    message?: string,
+  ) {
+    const transport = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValue(new Error('fixture blocked transport'));
+    const out = vi.fn();
+    try {
+      const run = runRiyaModelEvaluateCli(args, { out }, { clock: () => EVALUATED_AT });
+      if (message) await expect(run).rejects.toThrow(message);
+      else await expect(run).rejects.toThrow();
+      expect(transport).not.toHaveBeenCalled();
+      expect(out).not.toHaveBeenCalled();
+      expect(existsSync(f.outputDir)).toBe(false);
+    } finally {
+      transport.mockRestore();
+    }
+  }
+  it.each([
+    { decision: 'REVIEW_REQUIRED' },
+    { ownerRef: 'owner.other' },
+    { scope: 'PRODUCTION' },
+    { sourceHeadSha: 'b'.repeat(40) },
+    { dataControlsAttested: false },
+    { dataControlsAttested: undefined },
+    { credentialReference: PRODUCTION_CREDENTIAL_REFERENCE },
+    { credentialReference: 'openai.qfj.other.v1' },
+    { reviewRef: '' },
+    { dataControlsRef: '' },
+    { acceptedAt: REVIEWED_AT },
+    { acceptedAt: '2026-12-08T08:00:00Z' },
+    { acceptedAt: '2026-12-06T08:00:00.000Z' },
+    { expiresAt: EVALUATED_AT },
+    { expiresAt: '2026-12-08T08:09:59.999Z' },
+    { expiresAt: '2026-12-09T08:00:00.001Z' },
+    { unexpected: true },
+  ])('rejects invalid owner evaluation decision %j before transport or output', async (over) => {
+    const f = comparisonFiles();
+    writeFileSync(f.dataControlsAcceptanceFile, JSON.stringify({ ...f.decision, ...over }));
+    await expectComparisonRefused(f, f.args(), 'invalid-evaluation-data-controls');
+  });
+  it('requires a separate owner data-controls file; missing, malformed and old CLI calls refuse', async () => {
+    const f = comparisonFiles();
+    const args = f.args();
+    const index = args.indexOf('--data-controls-acceptance-file');
+    await expectComparisonRefused(
+      f,
+      args.filter((_, i) => i !== index && i !== index + 1),
+      'invalid-riya-model-usage',
+    );
+    await expectComparisonRefused(
+      f,
+      f.args({ dataControlsAcceptanceFile: join(f.directory, 'absent.json') }),
+    );
+    writeFileSync(f.dataControlsAcceptanceFile, '{malformed');
+    await expectComparisonRefused(f, f.args());
+    writeFileSync(f.dataControlsAcceptanceFile, JSON.stringify(acceptance));
+    await expectComparisonRefused(f, f.args(), 'invalid-evaluation-data-controls-acceptance');
+  });
+  it('rejects the production reference even with an evaluation filename and valid acceptance', async () => {
+    const f = comparisonFiles();
+    await expectComparisonRefused(
+      f,
+      f.args({ credentialReference: PRODUCTION_CREDENTIAL_REFERENCE }),
+      'comparison-requires-evaluation-only-credential',
+    );
+  });
+  it.each(['/run/secrets/openai-production.key', '/srv/qf-jarvis/secrets/openai-production.key'])(
+    'refuses known production path %s without reading it',
+    async (credentialFile) => {
+      const f = comparisonFiles();
+      await expectComparisonRefused(
+        f,
+        f.args({ credentialFile }),
+        'comparison-requires-evaluation-only-credential',
+      );
+    },
+  );
+  it('rejects a different canonical evaluation path despite the correct filename and reference', async () => {
+    const f = comparisonFiles();
+    const other = join(f.directory, 'other');
+    mkdirSync(other);
+    const credentialFile = join(other, 'openai-evaluation.key');
+    writeFileSync(credentialFile, 'synthetic-other-file', { mode: 0o600 });
+    await expectComparisonRefused(
+      f,
+      f.args({ credentialFile }),
+      'comparison-requires-evaluation-only-credential',
+    );
+  });
+  it('rejects an evaluation-named hard link to a production-named fixture', async () => {
+    const f = comparisonFiles();
+    const productionFixture = join(f.directory, 'openai-production.key');
+    linkSync(f.credentialFile, productionFixture);
+    await expectComparisonRefused(f, f.args(), 'comparison-requires-evaluation-only-credential');
+  });
+  it('rejects a parent-directory alias even if the owner record names the alias', async () => {
+    const f = comparisonFiles();
+    const actual = join(f.directory, 'actual');
+    const alias = join(f.directory, 'alias');
+    mkdirSync(actual);
+    writeFileSync(join(actual, 'openai-evaluation.key'), 'synthetic-alias-fixture', {
+      mode: 0o600,
+    });
+    symlinkSync(actual, alias, process.platform === 'win32' ? 'junction' : 'dir');
+    const credentialFile = join(alias, 'openai-evaluation.key');
+    writeFileSync(f.dataControlsAcceptanceFile, JSON.stringify({ ...f.decision, credentialFile }));
+    await expectComparisonRefused(
+      f,
+      f.args({ credentialFile }),
+      'comparison-requires-evaluation-only-credential',
+    );
+  });
+  it('uses the accepted controls on the exact bound file, with mocked transport only', async () => {
+    const f = comparisonFiles();
+    const parsed = parseEvaluationDataControlsAcceptance(f.decision, HEAD, EVALUATED_AT);
+    expect(parsed.dataControlsAttested).toBe(true);
+    const transport = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => new Response('{}', { status: 400 }));
+    try {
+      await runRiyaModelEvaluateCli(f.args(), { out: vi.fn() }, { clock: () => EVALUATED_AT });
+      expect(transport).toHaveBeenCalledTimes(180);
+      const result = JSON.parse(
+        readFileSync(join(f.outputDir, 'model-comparison.REVIEW_REQUIRED.json'), 'utf8'),
+      ) as unknown;
+      expect(result).toMatchObject({
+        productionEligible: false,
+        evaluationDataControlsAcceptanceSha256: riyaReleaseJsonSha256(parsed),
+        evaluationDataControlsRef: f.decision.dataControlsRef,
+        evaluationDataControlsAcceptedAt: ACCEPTED_AT,
+        evaluationDataControlsExpiresAt: EXPIRES_AT,
+      });
+      expect(JSON.stringify(result)).not.toContain(f.credentialFile);
+    } finally {
+      transport.mockRestore();
+    }
+  });
+  it('stops provider dispatch and refuses evidence when acceptance expires mid-run', async () => {
+    const f = comparisonFiles();
+    const transport = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => new Response('{}', { status: 400 }));
+    let checks = 0;
+    try {
+      await expect(
+        runRiyaModelEvaluateCli(
+          f.args(),
+          { out: vi.fn() },
+          {
+            clock: () => (++checks <= 2 ? EVALUATED_AT : EXPIRES_AT),
+          },
+        ),
+      ).rejects.toThrow('invalid-evaluation-data-controls-time');
+      expect(transport).toHaveBeenCalledOnce();
+      expect(existsSync(join(f.outputDir, 'model-comparison.REVIEW_REQUIRED.json'))).toBe(false);
+    } finally {
+      transport.mockRestore();
+    }
   });
 });
