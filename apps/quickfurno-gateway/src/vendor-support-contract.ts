@@ -146,6 +146,8 @@ export const readTypes = [
   'READ_RECENT_PAYMENTS',
   'READ_VENDOR_APPLICATION_STATUS',
   'READ_RECENT_SUPPORT_TICKETS',
+  'READ_VENDOR_PROFILE',
+  'READ_LEAD_CLAIMS',
 ] as const;
 export type ReadType = (typeof readTypes)[number];
 const listParams = z.strictObject({
@@ -177,6 +179,21 @@ const readRequest = z.discriminatedUnion('readType', [
     ...requestBase,
     readType: z.literal('READ_RECENT_SUPPORT_TICKETS'),
     parameters: listParams,
+  }),
+  z.strictObject({
+    ...requestBase,
+    channel: z.literal('WHATSAPP'),
+    readType: z.literal('READ_VENDOR_PROFILE'),
+    parameters: z.strictObject({}),
+  }),
+  z.strictObject({
+    ...requestBase,
+    channel: z.literal('WHATSAPP'),
+    readType: z.literal('READ_LEAD_CLAIMS'),
+    parameters: z.strictObject({
+      limit: z.number().int().min(1).max(25),
+      cursor: text(512).optional(),
+    }),
   }),
 ]);
 const commitRequest = z
@@ -241,6 +258,38 @@ const authority = z.strictObject({
   channelDeliveryEligible: z.boolean(),
   vendorEligible: z.boolean(),
 });
+// These fields are safe projected display labels, never arbitrary vendor records.
+export function isVendorSupportDisplayLabel(value: string): boolean {
+  const normalized = value.normalize('NFKC');
+  return (
+    value.length >= 1 &&
+    value.length <= 160 &&
+    normalized.length <= 160 &&
+    /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} .,'&()/+_–-]*$/u.test(value) &&
+    !/(?:https?:|www\.|\b(?:ignore instructions|send otp|share otp|password|system prompt|card number|guaranteed refund|gstin|ifsc|iban|bank account|account number|email address)\b|\p{N}{6,}|(?:\p{N}[ .()+/-]*){7,}|\b\d{2}[a-z]{5}\d{4}[a-z][a-z0-9]z[a-z0-9]\b|\b[a-z]{5}\d{4}[a-z]\b|\b[a-z]{4}0[a-z0-9]{6}\b)/iu.test(
+      normalized,
+    )
+  );
+}
+const projectedLabel = z.string().refine(isVendorSupportDisplayLabel);
+export const leadStatus = z.enum(['CONNECTED', 'NOT_REACHABLE', 'NOT_NEEDED', 'NO_UPDATE']);
+export const applicationStage = z.enum([
+  'NO_ACCOUNT',
+  'SIGNUP_STARTED',
+  'SUBMITTED',
+  'DOCUMENTS_NEEDED',
+  'APPROVED',
+  'SUSPENDED',
+  'REJECTED',
+]);
+export const applicationNextStep = z.enum([
+  'OFFICE_PROOF',
+  'GST_PROOF',
+  'CORRECTION',
+  'VERIFICATION_CALL',
+  'OWNER_REVIEW',
+  'NONE',
+]);
 const lead = z.strictObject({
   assignmentId: uuid,
   service: text(240),
@@ -248,6 +297,8 @@ const lead = z.strictObject({
   assignedAt: instant,
   vendorStage: text(80),
   reported: z.boolean(),
+  status: leadStatus.optional(),
+  updateBy: instant.optional(),
 });
 const payment = z.strictObject({
   orderId: uuid,
@@ -262,6 +313,26 @@ const supportTicket = z.strictObject({
   status: z.enum(['open', 'admin_replied', 'vendor_replied', 'closed']),
   updatedAt: instant,
 });
+const applicationRead = z
+  .strictObject({
+    readType: z.literal('READ_VENDOR_APPLICATION_STATUS'),
+    status: z.enum(['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED', 'INACTIVE', 'UNKNOWN']),
+    stage: applicationStage.optional(),
+    nextStep: applicationNextStep.optional(),
+  })
+  .refine(
+    (data) =>
+      // Core supplies stage and nextStep together; accept old status-only receipts.
+      (data.stage === undefined) === (data.nextStep === undefined),
+  );
+const leadClaim = z.strictObject({
+  assignmentRef: opaque,
+  service: projectedLabel,
+  area: projectedLabel.nullable(),
+  reason: z.enum(['NOT_REACHABLE', 'NOT_NEEDED']),
+  state: z.enum(['UNDER_REVIEW', 'APPROVED_CREDIT', 'REJECTED']),
+  decidedAt: instant.optional(),
+});
 const readData = z.discriminatedUnion('readType', [
   z.strictObject({ readType: z.literal('READ_VENDOR_CREDITS'), balance: revision }),
   z.strictObject({
@@ -274,9 +345,19 @@ const readData = z.discriminatedUnion('readType', [
     items: z.array(payment).max(25),
     nextCursor: text(512).nullable(),
   }),
+  applicationRead,
   z.strictObject({
-    readType: z.literal('READ_VENDOR_APPLICATION_STATUS'),
-    status: z.enum(['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED', 'INACTIVE', 'UNKNOWN']),
+    readType: z.literal('READ_VENDOR_PROFILE'),
+    businessName: projectedLabel,
+    services: z.array(projectedLabel).max(64),
+    areas: z.array(projectedLabel).max(200),
+    officeVerified: z.boolean(),
+    fastResponder: z.boolean(),
+  }),
+  z.strictObject({
+    readType: z.literal('READ_LEAD_CLAIMS'),
+    items: z.array(leadClaim).max(25),
+    nextCursor: text(512).nullable(),
   }),
   z.strictObject({
     readType: z.literal('READ_RECENT_SUPPORT_TICKETS'),

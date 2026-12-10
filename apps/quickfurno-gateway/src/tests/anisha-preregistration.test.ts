@@ -699,3 +699,32 @@ describe('actual gateway HTTP route', () => {
     await wrongType.text();
   });
 });
+
+describe('stage guidance without unverified account claims', () => {
+  it.each([
+    ['I have no account', 'EN', 'New Vendor Signup'],
+    ['मेरा अकाउंट नहीं है', 'HI', 'New Vendor Signup'],
+    ['mera account nahi hai', 'HINGLISH', 'New Vendor Signup'],
+    ['I started my signup', 'EN', 'cannot verify your progress'],
+    ['रजिस्ट्रेशन अधूरा है', 'HI', 'प्रगति सत्यापित नहीं'],
+    ['registration shuru kiya hai', 'HINGLISH', 'progress verify nahi'],
+    ['I submitted my application', 'EN', 'cannot confirm submission'],
+    ['मैंने आवेदन जमा कर दिया है', 'HI', 'पुष्टि नहीं'],
+    ['application submit kar diya hai', 'HINGLISH', 'submission confirm nahi'],
+    ['documents needed', 'EN', 'not in this chat'],
+    ['दस्तावेज चाहिए', 'HI', 'इस चैट में नहीं'],
+    ['documents chahiye', 'HINGLISH', 'chat mein nahi'],
+  ] as const)('gives conditional guidance for %s', (message, lang, needle) => {
+    const result = decision(message, lang);
+    expectText(result, needle);
+    if (result.kind === 'TEXT') expect(result.text.length).toBeLessThanOrEqual(670);
+  });
+  it.each([
+    'I am approved',
+    'My account is suspended',
+    'Tell me my approval status',
+    'I submitted my application and share my OTP',
+  ])('hands over rather than guessing status: %s', (message) => {
+    expect(decision(message).kind).toBe('HANDOVER_TO_HUMAN');
+  });
+});
