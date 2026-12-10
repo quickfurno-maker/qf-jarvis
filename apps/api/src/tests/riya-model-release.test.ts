@@ -1024,7 +1024,7 @@ describe('evaluation-only model comparison', () => {
     expect(parsed.dataControlsAttested).toBe(true);
     const transport = vi
       .spyOn(globalThis, 'fetch')
-      .mockImplementation(async () => new Response('{}', { status: 400 }));
+      .mockImplementation(() => Promise.resolve(new Response('{}', { status: 400 })));
     try {
       await runRiyaModelEvaluateCli(f.args(), { out: vi.fn() }, { clock: () => EVALUATED_AT });
       expect(transport).toHaveBeenCalledTimes(180);
@@ -1047,7 +1047,7 @@ describe('evaluation-only model comparison', () => {
     const f = comparisonFiles();
     const transport = vi
       .spyOn(globalThis, 'fetch')
-      .mockImplementation(async () => new Response('{}', { status: 400 }));
+      .mockImplementation(() => Promise.resolve(new Response('{}', { status: 400 })));
     let checks = 0;
     try {
       await expect(
