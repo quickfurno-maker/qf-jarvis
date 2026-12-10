@@ -768,6 +768,12 @@ test('Node host JSON checks preserve each release gate and refuse malformed or n
     assert.notEqual(refused.status, 0, op + ' must fail');
     assert.match(refused.stderr, /QFJ_RELEASE_JSON_REFUSED/u);
   }
+  // Non-object vendor support must never be interpreted as default TICKET_ONLY.
+  for (const vendorSupport of ['TICKET_ONLY', [], 0, true]) {
+    const invalid = { ...config, vendorSupport };
+    assert.notEqual(call('baseline', invalid, goodHead, rev).status, 0);
+    assert.notEqual(call('anisha-baseline', invalid).status, 0);
+  }
   writeFileSync(path, '{not json');
   assert.notEqual(shell('release_json "$@"', ['source', path]).status, 0);
   const pipe = shell(

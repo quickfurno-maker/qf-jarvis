@@ -92,10 +92,10 @@ try {
     case "baseline":
       check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes) &&
         j.openai?.sealFile==="/run/secrets/openai-v1-production-seal.json" &&
-        (j.vendorSupport==null || (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY"));break;
+        (j.vendorSupport==null || (typeof j.vendorSupport==="object" && !Array.isArray(j.vendorSupport) && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY")));break;
     case "seal-source":check(j.sourceHeadSha===a);break;
     case "anisha-baseline":
-      check(j.vendorSupport!=null && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY" &&
+      check(j.vendorSupport!=null && typeof j.vendorSupport==="object" && !Array.isArray(j.vendorSupport) && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY" &&
         !Object.hasOwn(j.vendorSupport,"knowledge"));break;
     case "owner":
       check(j.schemaVersion===1 && j.decision==="ACCEPT" && j.ownerRef==="owner.quickfurno" &&
