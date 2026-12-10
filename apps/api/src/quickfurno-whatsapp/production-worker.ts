@@ -1,5 +1,12 @@
+import { JARVIS_V1_OPENAI_DATA_CONTROLS_REF } from '@qf-jarvis/jarvis-v1-production-profile';
+import { JARVIS_V1_OPENAI_MODEL_BY_TIER } from '@qf-jarvis/jarvis-v1-production-profile';
 import { createPrivateKey, createPublicKey, randomUUID } from 'node:crypto';
-import { readVendorLane } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import {
+  readVendorLane,
+  vendorStoredDigest,
+} from '@qf-jarvis/postgres-knowledge-index/vendor-release';
+import { hasAnishaSupportSeal } from '../anisha-release/ai-support-evaluation.js';
+import { createAnishaSupportModel } from '../anisha-release/ai-support-model.js';
 import { createSealedVendorKnowledge } from './vendor-support-knowledge.js';
 import { createVendorSupportCore } from './vendor-support-core.js';
 import {
@@ -980,11 +987,59 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               () => readVendorLane(pool),
             );
           })();
+    // A separately reviewed Anisha section is required in the existing Luna/Sol
+    // seal. Its absence or mismatch leaves the original ticket-only serving path.
+    const aiPin =
+      config.vendorSupport?.mode === 'AI_ASSISTED' ? config.vendorSupport.knowledge : undefined;
+    const anishaLunaStack = runtimeStacks.find((stack) => stack.tier === 'LUNA');
+    const anishaPromptBinding = anishaLunaStack?.promptBindings.VENDOR;
+    const aiAssisted =
+      aiPin !== undefined &&
+      pool !== undefined &&
+      anishaLunaStack !== undefined &&
+      anishaPromptBinding !== undefined &&
+      config.modelProvider.mode === 'OPENAI_LUNA_SOL' &&
+      hasAnishaSupportSeal(config.modelProvider.seal, config.revision, aiPin, systemInstant(), {
+        modelByTier: JARVIS_V1_OPENAI_MODEL_BY_TIER,
+        dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
+      })
+        ? (() => {
+            const vendorPool = pool;
+            return {
+              choose: createAnishaSupportModel({
+                release: anishaLunaStack.release,
+                capabilityProfileRef: anishaLunaStack.capabilityProfileRef,
+                binding: anishaPromptBinding,
+                gateway: observedGatewayInvoker(anishaLunaStack.baseGatewayInvoker),
+                policyRevision: config.policyRevision,
+              }),
+              async readKnowledge() {
+                const snapshot = await readVendorLane(vendorPool);
+                const active = snapshot.active;
+                if (
+                  snapshot.role !== 'qf_jarvis_runtime' ||
+                  snapshot.releaseState !== 'SEALED' ||
+                  active?.sourceHeadSha !== config.revision ||
+                  active.revision !== aiPin.revision ||
+                  active.corpusSha256 !== aiPin.corpusSha256 ||
+                  active.storedSha256 !== aiPin.storedSha256 ||
+                  active.sealSha256 !== aiPin.sealSha256 ||
+                  snapshot.documentCount !== 20 ||
+                  snapshot.records.length !== 20 ||
+                  vendorStoredDigest(snapshot.records) !== aiPin.storedSha256
+                )
+                  return null;
+                return snapshot.records;
+              },
+            };
+          })()
+        : undefined;
     const vendorSupportProcessor =
       config.vendorSupport === undefined
         ? undefined
         : createVendorSupportProcessor({
             registeredWhatsAppReadOnly: true,
+            ...(aiAssisted === undefined ? {} : { aiAssisted }),
             core: createVendorSupportCore({
               baseUrl: config.quickfurno.baseUrl,
               requestKey: {

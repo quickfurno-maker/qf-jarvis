@@ -214,7 +214,7 @@ const schema = z
     anishaCoreContextMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
     vendorSupport: z
       .strictObject({
-        mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ']).default('TICKET_ONLY'),
+        mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ', 'AI_ASSISTED']).default('TICKET_ONLY'),
         launchGuidance: z.literal('OWNER_20261209').optional(),
         requestKey: z.strictObject({
           keyId: z.string().regex(KEY_ID),
@@ -325,8 +325,9 @@ const schema = z
       });
     if (
       value.vendorSupport !== undefined &&
-      ((value.vendorSupport.mode === 'SEALED_FAQ') !==
-        (value.vendorSupport.knowledge !== undefined) ||
+      ((value.vendorSupport.mode === 'SEALED_FAQ' && value.vendorSupport.knowledge === undefined) ||
+        (value.vendorSupport.mode === 'TICKET_ONLY' &&
+          value.vendorSupport.knowledge !== undefined) ||
         value.turnStore?.mode !== 'POSTGRES' ||
         !value.agentLanes.includes('ANISHA') ||
         value.vendorSupport.requestKey.keyId === value.quickfurno.keyId ||
@@ -513,7 +514,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly agentLanes: readonly ('RIYA' | 'ANISHA' | 'AAROHI')[];
   readonly anishaCoreContextMode: 'DISABLED' | 'STAGING_ONLY';
   readonly vendorSupport?: Readonly<{
-    mode: 'TICKET_ONLY' | 'SEALED_FAQ';
+    mode: 'TICKET_ONLY' | 'SEALED_FAQ' | 'AI_ASSISTED';
     launchGuidance?: 'OWNER_20261209';
     requestKey: Readonly<{ keyId: string; privateKeyPem: string }>;
     gatewaySigningIdentity: Readonly<{ keyId: string; spkiSha256: string }>;

@@ -1,3 +1,14 @@
+import { JARVIS_V1_OPENAI_DATA_CONTROLS_REF } from '@qf-jarvis/jarvis-v1-production-profile';
+import { ANISHA_SUPPORT_PROMPT, anishaSelectionInput } from '../anisha-release/ai-support.js';
+import {
+  ANISHA_SUPPORT_JSON_SCHEMA,
+  anishaSupportPinSchema,
+  anishaReviewWorksheet,
+  evaluateAnishaSupport,
+  attachAnishaSupportSeal,
+  anishaEvaluationPassed,
+} from '../anisha-release/ai-support-evaluation.js';
+import { prepareAcceptedVendorFaq } from '../anisha-release/faq-contract.js';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 
@@ -188,6 +199,7 @@ export async function runRiyaModelEvaluateCli(
     readonly clock?: () => string;
   } = {},
 ): Promise<void> {
+  if (argv[0] === '--anisha-support') return runAnishaAiReleaseCli(argv.slice(1), io);
   const args = parseArgs(argv, 'evaluate');
   if (!('credentialFile' in args)) throw new TypeError('invalid-riya-model-usage');
   const clock = dependencies.clock ?? (() => new Date().toISOString());
@@ -257,4 +269,153 @@ export function runRiyaModelSealCli(
       result.receipt.sealSha256 +
       '\nINSTALLATION=NOT_PERFORMED\n',
   );
+}
+
+const REF = /^[0-9a-f]{40}$/u;
+async function runAnishaAiReleaseCli(argv: readonly string[], io: RiyaModelCliIo): Promise<void> {
+  const command = argv[0];
+  if (command !== 'evaluate' && command !== 'seal') throw new Error('anisha-ai-release-usage');
+  const common = [
+    '--head-sha',
+    '--base-seal',
+    '--knowledge-pin',
+    '--corpus-file',
+    '--acceptance-file',
+    '--output-dir',
+  ];
+  const flags =
+    command === 'evaluate'
+      ? [...common, '--credential-file']
+      : [...common, '--evaluation-file', '--review-file'];
+  const args = new Map<string, string>();
+  let live = false;
+  for (let i = 1; i < argv.length; i++) {
+    const flag = argv[i];
+    if (flag === '--run-live-evaluation') {
+      if (command !== 'evaluate' || live) throw new Error('anisha-ai-release-usage');
+      live = true;
+      continue;
+    }
+    const value = argv[++i];
+    if (
+      flag === undefined ||
+      !flags.includes(flag) ||
+      args.has(flag) ||
+      value === undefined ||
+      (flag === '--head-sha' ? !REF.test(value) : !isAbsolute(value))
+    )
+      throw new Error('anisha-ai-release-usage');
+    args.set(flag, value);
+  }
+  if (args.size !== flags.length || (command === 'evaluate' && !live))
+    throw new Error('anisha-ai-release-usage');
+  const get = (key: string): string => {
+    const value = args.get(key);
+    if (value === undefined) throw new Error('anisha-ai-release-usage');
+    return value;
+  };
+  const sourceHeadSha = get('--head-sha');
+  const baseSeal = readJson(get('--base-seal'));
+  const knowledge = anishaSupportPinSchema.parse(readJson(get('--knowledge-pin')));
+  const now = () => new Date().toISOString();
+  // Require the actual separately owner-accepted corpus for this source, not a draft.
+  const accepted = prepareAcceptedVendorFaq(
+    readJson(get('--corpus-file')),
+    readJson(get('--acceptance-file')),
+    sourceHeadSha,
+    now(),
+  );
+  if (
+    accepted.acceptance.knowledgeRevision !== knowledge.revision ||
+    accepted.acceptance.corpusSha256 !== knowledge.corpusSha256 ||
+    accepted.storedSha256 !== knowledge.storedSha256
+  )
+    throw new Error('anisha-ai-knowledge-pin-refused');
+  const dir = get('--output-dir');
+  const policy = {
+    modelByTier: JARVIS_V1_OPENAI_MODEL_BY_TIER,
+    dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
+  };
+  prepareOutput(
+    dir,
+    command === 'evaluate'
+      ? ['anisha-support-evaluation.json', 'anisha-support-review.REVIEW_REQUIRED.json']
+      : ['openai-v1-production-seal.json'],
+  );
+  if (command === 'evaluate') {
+    const credential = createFileOpenAICredentialBinding({
+      credentialReference: Object.freeze({ ref: 'openai.qfj.production.v1' }),
+      absoluteFilePath: get('--credential-file'),
+    });
+    const apiKey = await credential.resolver.resolve({ ref: 'openai.qfj.production.v1' });
+    const evaluation = await evaluateAnishaSupport({
+      sourceHeadSha,
+      baseSeal,
+      policy,
+      knowledge,
+      async invoke(tier, message, id) {
+        const provider = new OpenAIModelProvider(
+          createOpenAIProviderConfig({
+            providerId: 'openai',
+            modelId: JARVIS_V1_OPENAI_MODEL_BY_TIER[tier],
+            modelVersion: JARVIS_V1_OPENAI_CATALOGUE_OBSERVATION,
+            executionClass: 'HOSTED',
+            maxInputTokens: JARVIS_V1_PRODUCTION_MAX_INPUT_TOKENS,
+            maxCompletionTokens: JARVIS_V1_PRODUCTION_MAX_COMPLETION_TOKENS,
+            supportsStrictJsonSchema: true,
+            reasoningEffort: JARVIS_V1_OPENAI_REASONING_EFFORT_BY_TIER[tier],
+            apiKey,
+            transport: createFetchOpenAITransport(),
+            dataControlsAttested: true,
+          }),
+          createSystemClock(),
+        );
+        const result = await provider.invoke({
+          runId: 'anisha-support-' + tier + '-' + id,
+          messages: [
+            { role: 'system', content: ANISHA_SUPPORT_PROMPT.systemTemplate },
+            { role: 'user', content: anishaSelectionInput(message) },
+          ],
+          resultMode: 'STRUCTURED',
+          structuredJsonSchema: ANISHA_SUPPORT_JSON_SCHEMA,
+          timeoutMs: 45000,
+          maxCompletionTokens: 512,
+          signal: AbortSignal.timeout(45000),
+        });
+        return result.status === 'completed' && result.output.mode === 'STRUCTURED'
+          ? result.output.value
+          : null;
+      },
+    });
+    writeJson(dir, 'anisha-support-evaluation.json', evaluation);
+    writeJson(
+      dir,
+      'anisha-support-review.REVIEW_REQUIRED.json',
+      anishaReviewWorksheet(evaluation, policy),
+    );
+    if (
+      !anishaEvaluationPassed(
+        evaluation,
+        evaluation.baseSealDigest,
+        sourceHeadSha,
+        knowledge,
+        now(),
+        policy,
+      )
+    )
+      throw new Error('anisha-ai-evaluation-failed');
+    io.out('ANISHA_SUPPORT_EVALUATION_PASS\n');
+  } else {
+    const seal = attachAnishaSupportSeal({
+      baseSeal,
+      policy,
+      sourceHeadSha,
+      knowledge,
+      evaluation: readJson(get('--evaluation-file')),
+      review: readJson(get('--review-file')),
+      now: now(),
+    });
+    writeJson(dir, 'openai-v1-production-seal.json', seal);
+    io.out('ANISHA_SUPPORT_SEAL_CREATED\n');
+  }
 }

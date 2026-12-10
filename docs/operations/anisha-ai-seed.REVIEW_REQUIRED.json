@@ -1,0 +1,82 @@
+[
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-packs",
+    "text": "How do lead packs work?\nEN: Lead packs are paid. The introductory 5-lead pack is available once per vendor; purchased packs do not expire. Check the vendor dashboard for current options. No lead quantity or delivery time is guaranteed.\nHI: लीड पैक सशुल्क हैं। शुरुआती 5-लीड पैक प्रत्येक वेंडर को एक बार मिलता है; खरीदे पैक समाप्त नहीं होते। वर्तमान विकल्प डैशबोर्ड पर देखें। लीड की संख्या या समय की गारंटी नहीं है।\nHINGLISH: Lead packs paid hain. Intro 5-lead pack ek vendor ko ek baar milta hai; purchased packs expire nahi hote. Current options dashboard par dekhein. Lead count ya timing guaranteed nahi hai."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-prices",
+    "text": "Where can I check current pack prices?\nEN: Use your vendor dashboard to see current pack options and prices. I cannot quote an unverified amount or guarantee lead delivery.\nHI: मौजूदा पैक विकल्प और कीमतें वेंडर डैशबोर्ड पर देखें। मैं अपुष्ट राशि या लीड मिलने की गारंटी नहीं दे सकती।\nHINGLISH: Current pack options aur prices vendor dashboard par dekhein. Main unverified amount ya lead delivery ka promise nahi kar sakti."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-lead-rules",
+    "text": "When should I contact a customer and record the lead status?\nEN: Call now between 9 am and 9 pm IST every day. Within 4 working hours, open the lead and tap Connected, Not reachable yet or Doesn't need it. Status moves forward only. The latter two open an investigation.\nHI: सातों दिन सुबह 9 से रात 9 बजे IST के बीच कॉल करें। 4 कार्य घंटों में लीड खोलकर Connected, Not reachable yet या Doesn't need it चुनें। स्थिति केवल आगे बढ़ती है। अंतिम दो विकल्प जाँच शुरू करते हैं।\nHINGLISH: Saaton din 9 am–9 pm IST mein call karein. 4 working hours mein Connected, Not reachable yet ya Doesn't need it tap karein. Status sirf aage badhta hai. Last do options se investigation khulti hai."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-claim-rules",
+    "text": "How are lead investigations decided?\nEN: Not reachable yet or Doesn't need it opens an investigation. Only the owner approves. If approved, the remedy is one replacement credit, never money. I cannot change status or promise a credit.\nHI: Not reachable yet या Doesn't need it पर जाँच शुरू होती है। केवल मालिक मंज़ूरी देते हैं। मंज़ूरी पर एक रिप्लेसमेंट क्रेडिट मिलता है, पैसे वापस नहीं। मैं स्थिति नहीं बदल सकती या क्रेडिट का वादा नहीं कर सकती।\nHINGLISH: Not reachable yet ya Doesn't need it se investigation khulti hai. Sirf owner approve karte hain. Approve hone par ek replacement credit milta hai, money nahi. Main status change ya credit ka promise nahi kar sakti."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-joining",
+    "text": "How do I join QuickFurno?\nEN: Go to https://quickfurno.in/vendor and choose New Vendor Signup. Enter your WhatsApp code only on the website. Complete business details, Google office location from suggestions, service areas and one office or GST proof. The team verifies; only the owner approves.\nHI: https://quickfurno.in/vendor पर New Vendor Signup चुनें। WhatsApp कोड केवल वेबसाइट पर डालें। बिज़नेस जानकारी, Google सुझावों से ऑफिस, काम के इलाके और ऑफिस या GST का एक प्रमाण भरें। टीम जाँचती है; केवल मालिक मंज़ूरी देते हैं।\nHINGLISH: https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karein. Business details, Google office suggestions, service areas aur office ya GST ka ek proof complete karein. Team verify karti hai; sirf owner approve karte hain."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-verification",
+    "text": "How does vendor verification work?\nEN: Upload the requested office or GST proof on the vendor website, not in chat. The team checks the proof and may make a verification call. Only the owner approves; there is no fixed approval time.\nHI: माँगा गया ऑफिस या GST प्रमाण वेंडर वेबसाइट पर अपलोड करें, चैट में नहीं। टीम प्रमाण जाँचती है और सत्यापन कॉल कर सकती है। केवल मालिक मंज़ूरी देते हैं; कोई निश्चित समय नहीं है।\nHINGLISH: Requested office ya GST proof vendor website par upload karein, chat mein nahi. Team proof check karti hai aur verification call kar sakti hai. Sirf owner approve karte hain; fixed time nahi hai."
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-invoice",
+    "text": "How do I obtain a GST invoice?\nEN: needs owner check — GST invoice changes pending. Do not serve this answer.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-no-leads",
+    "text": "Why have I received no leads?\nEN: needs owner check — current cause requires Core evidence or owner review.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-payments",
+    "text": "Which payments are recorded?\nEN: needs owner check — use signed own-vendor payment history, not public knowledge.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-credits",
+    "text": "How many credits remain?\nEN: needs owner check — use signed own-vendor balance.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-areas",
+    "text": "How can I change my service areas?\nEN: needs owner check — exact current dashboard procedure not verified.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-phone-change",
+    "text": "How do I change my registered number?\nEN: needs owner check — human handover only; do not ask for credentials.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-gst-change",
+    "text": "How do I correct GST details?\nEN: needs owner check — pending invoice changes and human review.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-documents",
+    "text": "What specific documents are missing?\nEN: needs owner check — use signed own-vendor nextStep only.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-registration-stage",
+    "text": "What is my registration stage?\nEN: needs owner check — use signed stage and nextStep only.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-tickets",
+    "text": "How do I check support tickets?\nEN: needs owner check — use signed own-vendor ticket facts.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-profile",
+    "text": "What is in my vendor profile?\nEN: needs owner check — use signed own-vendor profile facts.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-tax",
+    "text": "What is my tax liability?\nEN: needs owner check — no tax or legal advice; human handover.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-suspension",
+    "text": "Why was I suspended or rejected?\nEN: needs owner check — neutral human handover, no status reason.\nHI: needs owner check\nHINGLISH: needs owner check"
+  },
+  {
+    "id": "anisha.quickfurno.v1.faq.ai-20261210-catalog",
+    "text": "What exact services and locations are available?\nEN: needs owner check — live Core catalog, no invented service or area.\nHI: needs owner check\nHINGLISH: needs owner check"
+  }
+]
