@@ -210,7 +210,9 @@ describe('registered WhatsApp read-only signed facts', () => {
     expect(proposal.reply.text).toContain('Connected');
     expect(proposal.reply.text).toContain('Not reachable yet');
     expect(proposal.reply.text).toContain("Doesn't need it");
-    expect(proposal.reply.text).toContain('Fast responder');
+    expect(proposal.reply.text).not.toMatch(/Fast responder|1 working hour/iu);
+    if (message === 'What is Fast responder?')
+      expect(proposal.reply.text).toContain('does not currently offer a response-speed badge');
     expect(proposal.reply.text).not.toMatch(
       /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
     );
