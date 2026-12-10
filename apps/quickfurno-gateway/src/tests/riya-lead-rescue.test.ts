@@ -155,6 +155,36 @@ describe('lead rescue pure multilingual decisions', () => {
       handover: true,
     });
   });
+  it.each([
+    ['Yes we spoke', 'EN', 'spoke', false, undefined],
+    ['हाँ बात हो गई', 'HI', 'spoke', false, undefined],
+    ['haan humne baat ki', 'HINGLISH', 'spoke', false, undefined],
+    ['Please call tomorrow morning', 'EN', 'book_call', false, 'tomorrow_morning'],
+    ['कृपया कल सुबह कॉल करें', 'HI', 'book_call', false, 'tomorrow_morning'],
+    ['please kal subah call karo', 'HINGLISH', 'book_call', false, 'tomorrow_morning'],
+    ['Not needed now', 'EN', 'not_needed', false, undefined],
+    ['अभी जरूरत नहीं है', 'HI', 'not_needed', false, undefined],
+    ['abhi zarurat nahi hai', 'HINGLISH', 'not_needed', false, undefined],
+    ['STOP messaging me', 'EN', 'stop', true, undefined],
+    ["don't message me", 'EN', 'stop', true, undefined],
+    ['मुझे संदेश मत भेजो', 'HI', 'stop', true, undefined],
+    ['mujhe message mat karo', 'HINGLISH', 'stop', true, undefined],
+  ] as const)(
+    'handles Core-observed wording %s in pure and signed lane',
+    (message, languageHint, intent, handover, slot) => {
+      const decision = decideLeadRescue({ message, languageHint, nowIst: request.nowIst });
+      expect(decision).toMatchObject({ intent, handover });
+      if (slot) expect(decision).toMatchObject({ slot });
+      else expect(decision).not.toHaveProperty('slot');
+      const body = { ...request, message, languageHint };
+      const signedCase = signLeadRescueRequest(body, key);
+      const result = run(signedCase);
+      expect(result.status).toBe(200);
+      const response = verify(result, body, signedCase.raw);
+      expect(response).toMatchObject({ outcome: 'DECISION', intent, handover });
+      if (slot) expect(response).toMatchObject({ slot });
+    },
+  );
   it('honors STOP even with complaint', () => {
     expect(
       decideLeadRescue({
