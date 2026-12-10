@@ -582,3 +582,209 @@ test('actual Anisha model gate refuses before seal creation if reviewer declines
   assert.match(r.stdout, /REVIEW:\/synthetic\/anisha-model-review.json/);
   assert.doesNotMatch(r.stdout, /--anisha-support seal/);
 });
+
+test('release host preflight needs only the nine agreed commands and no jq', () => {
+  const source = readFileSync(script, 'utf8');
+  assert.doesNotMatch(source, /jq/u);
+  assert.match(
+    source,
+    /for c in bash docker node sha256sum tar awk flock stat realpath; do command -v/u,
+  );
+});
+test('Node host JSON checks preserve each release gate and refuse malformed or negative evidence', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'qfj-host-json-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, 'evidence.json');
+  const goodHead = 'a'.repeat(40),
+    sum = 'b'.repeat(64),
+    rev = 'knowledge.quickfurno.riya.owner.v1.20261207',
+    time = '2026-12-10T12:00:00.000Z';
+  const call = (op, value, ...args) => {
+    writeFileSync(path, JSON.stringify(value));
+    return shell('release_json "$@"', [op, path, ...args]);
+  };
+  const manifest = {
+    system: 'JARVIS',
+    sourceSha: goodHead,
+    images: ['jarvis-gateway', 'jarvis-os', 'jarvis-worker'].map((role, i) => ({
+      role,
+      sourceSha: goodHead,
+      ref: 'ghcr.io/quickfurno-maker/qf-' + role + '@sha256:' + String(i + 1).repeat(64),
+    })),
+  };
+  const gate = {
+    decision: 'ACCEPT',
+    sourceHeadSha: goodHead,
+    gate: 'config-reviewed',
+    evidenceSha256: sum,
+    reviewRef: 'review-fixture',
+    acceptedAt: time,
+    checks: { one: true, two: true },
+  };
+  const packageData = {
+    sourceHeadSha: goodHead,
+    controllerChecksumsSha256: sum,
+    files: [
+      { path: 'docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json' },
+      { path: 'deploy/phase15/anisha-release-evidence.mjs' },
+    ],
+  };
+  const config = {
+    revision: goodHead,
+    knowledge: { mode: 'HYBRID', revision: rev },
+    agentLanes: ['RIYA', 'ANISHA'],
+    openai: { sealFile: '/run/secrets/openai-v1-production-seal.json' },
+    vendorSupport: { mode: 'TICKET_ONLY' },
+  };
+  const owner = {
+    schemaVersion: 1,
+    decision: 'ACCEPT',
+    ownerRef: 'owner.quickfurno',
+    sourceHeadSha: goodHead,
+    knowledgeRevision: rev,
+    corpusSha256: sum,
+    reviewRef: 'fixture',
+    acceptedAt: time,
+  };
+  const receipt = {
+    sourceHeadSha: goodHead,
+    databaseRole: 'qf_jarvis_runtime',
+    result: 'VERIFIED',
+    knowledgeRevision: rev,
+    corpusSha256: sum,
+    releaseState: 'SEALED',
+    activeRevisionBefore: rev,
+    activeRevisionAfter: rev,
+    documents: 11,
+    schemaChecksum: sum,
+    workerStarted: false,
+    chunks: 11,
+    acceptedAt: time,
+    acceptanceSha256: null,
+    embeddingModelRef: 'text-embedding-3-small',
+    embeddingDimension: 1536,
+  };
+  const mounts = [
+    '/var/run/qfj-control',
+    '/run/secrets/qf-jarvis-whatsapp-worker.json',
+    '/run/secrets/openai-v1-production-seal.json',
+  ].map((Destination) => ({ Destination, RW: false }));
+  const checks = [
+    ['manifest', manifest, { ...manifest, images: manifest.images.slice(1) }, [goodHead]],
+    [
+      'manifest',
+      manifest,
+      {
+        ...manifest,
+        images: [
+          ...manifest.images.slice(0, 2),
+          { ...manifest.images[2], sourceSha: 'c'.repeat(40) },
+        ],
+      },
+      [goodHead],
+    ],
+    [
+      'gate',
+      gate,
+      { ...gate, checks: { one: true, two: false } },
+      [goodHead, 'config-reviewed', sum, 'one', 'two'],
+    ],
+    [
+      'gate',
+      gate,
+      { ...gate, acceptedAt: 'invalid' },
+      [goodHead, 'config-reviewed', sum, 'one', 'two'],
+    ],
+    [
+      'bundle',
+      { mediaType: 'application/vnd.dev.sigstore.bundle.v0.3+json' },
+      { mediaType: 'other' },
+      [],
+    ],
+    ['package', packageData, { ...packageData, controllerChecksumsSha256: 'x' }, [goodHead]],
+    ['closure', packageData, { controllerChecksumsSha256: null }, []],
+    [
+      'image',
+      manifest,
+      { ...manifest, images: [...manifest.images, manifest.images[2]] },
+      ['jarvis-worker'],
+    ],
+    ['images', manifest, { images: [] }, []],
+    ['anisha-package', packageData, { files: [] }, []],
+    ['slot', { activeSlot: 'blue' }, { activeSlot: 'red' }, []],
+    ['source', manifest, { sourceSha: 'bad' }, []],
+    ['baseline', config, { ...config, vendorSupport: { mode: 'AI_ASSISTED' } }, [goodHead, rev]],
+    ['seal-source', { sourceHeadSha: goodHead }, { sourceHeadSha: 'wrong' }, [goodHead]],
+    [
+      'anisha-baseline',
+      config,
+      { ...config, vendorSupport: { ...config.vendorSupport, knowledge: null } },
+      [],
+    ],
+    ['owner', owner, { ...owner, decision: 'REVIEW_REQUIRED' }, [goodHead, rev, sum]],
+    [
+      'vendor-revision',
+      { revision: 'knowledge.quickfurno.anisha.owner.v1.20261210' },
+      { revision: rev },
+      [],
+    ],
+    ['vendor-pointer', { vendorActiveRevisionAfter: null }, { vendorActiveRevisionAfter: 123 }, []],
+    ['operator-config', { sourceHeadSha: 'old', private: 'synthetic' }, null, [goodHead]],
+    [
+      'riya-receipt',
+      receipt,
+      { ...receipt, activeRevisionAfter: 'other' },
+      [goodHead, rev, sum, 'qf_jarvis_runtime', 'VERIFIED', time],
+    ],
+    [
+      'riya-receipt',
+      receipt,
+      { ...receipt, embeddingDimension: 1 },
+      [goodHead, rev, sum, 'qf_jarvis_runtime', 'VERIFIED', time],
+    ],
+    ['schema-checksum', receipt, { schemaChecksum: 'bad' }, []],
+    ['candidate', config, { ...config, agentLanes: ['RIYA', 'ANISHA', 'AAROHI'] }, [goodHead, rev]],
+    [
+      'capabilities',
+      {
+        automaticWorkerActivation: false,
+        heldCommands: ['promote-held', 'rollback-held', 'restore-current-held'],
+      },
+      { automaticWorkerActivation: true, heldCommands: [] },
+      [],
+    ],
+    [
+      'mounts',
+      mounts,
+      [...mounts, { Destination: '/run/secrets/knowledge-ingestor.json', RW: false }],
+      [],
+    ],
+    ['mounts', mounts, mounts.map((x) => ({ ...x, RW: true })), []],
+    ['original-approval', owner, { ...owner, corpusSha256: 'wrong' }, [rev, sum]],
+  ];
+  for (const [op, yes, no, args] of checks) {
+    assert.equal(call(op, yes, ...args).status, 0, op);
+    const refused = call(op, no, ...args);
+    assert.notEqual(refused.status, 0, op + ' must fail');
+    assert.match(refused.stderr, /QFJ_RELEASE_JSON_REFUSED/u);
+  }
+  writeFileSync(path, '{not json');
+  assert.notEqual(shell('release_json "$@"', ['source', path]).status, 0);
+  const pipe = shell(
+    'release_json capabilities -',
+    [],
+    JSON.stringify({
+      automaticWorkerActivation: false,
+      heldCommands: ['promote-held', 'rollback-held', 'restore-current-held'],
+    }),
+  );
+  assert.equal(pipe.status, 0, pipe.stderr);
+  assert.equal(call('vendor-pointer', { vendorActiveRevisionAfter: null }).stdout.trim(), 'NONE');
+  assert.equal(call('image', manifest, 'jarvis-worker').stdout.trim(), manifest.images[2].ref);
+  assert.equal(
+    JSON.parse(
+      call('operator-config', { sourceHeadSha: 'old', private: 'synthetic' }, goodHead).stdout,
+    ).sourceHeadSha,
+    goodHead,
+  );
+});
