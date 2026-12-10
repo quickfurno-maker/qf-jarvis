@@ -74,9 +74,9 @@ const escalation =
 const stop =
   /^(?:stop(?: all)?(?: messages| calls| contacting me)?|unsubscribe|opt out|do not (?:contact|message|call) me(?: again)?|don't (?:contact|message|call) me(?: again)?|no more (?:messages|calls)|(?:message|call|messages|calls) (?:mat karo|band karo|band karein)|mujhe (?:message|call) mat karo|मैसेज बंद करो|संदेश बंद करें|मुझे (?:कॉल|मैसेज|संदेश) मत (?:करो|करें)|बंद करो)(?:[,;.!?।]+\s*.*)?$/u;
 const spoke =
-  /^(?:already (?:spoke|talked)(?: to (?:the )?vendor)?|(?:i )?(?:spoke|talked)(?: to (?:the )?vendor)? already|(?:i )?have (?:already )?spoken(?: to (?:the )?vendor)?|(?:yes )?(?:i )?(?:spoke|talked) to (?:the )?vendor|baat ho gayi(?: hai)?|vendor se baat ho gayi(?: hai)?|haan baat hui|बात हो गई(?: है)?|वेंडर से बात हो गई(?: है)?|हाँ बात हुई)$/u;
+  /^(?:yes[,]? (?:we|i) (?:spoke|talked)|haan (?:humne )?baat (?:ki|ho gayi(?: hai)?)|हाँ बात हो गई(?: है)?|already (?:spoke|talked)(?: to (?:the )?vendor)?|(?:i )?(?:spoke|talked)(?: to (?:the )?vendor)? already|(?:i )?have (?:already )?spoken(?: to (?:the )?vendor)?|(?:yes )?(?:i )?(?:spoke|talked) to (?:the )?vendor|baat ho gayi(?: hai)?|vendor se baat ho gayi(?: hai)?|haan baat hui|बात हो गई(?: है)?|वेंडर से बात हो गई(?: है)?|हाँ बात हुई)$/u;
 const notNeeded =
-  /^(?:not needed(?: anymore)?|no longer need it|(?:i )?do not need it(?: anymore)?|(?:i )?don't need it(?: anymore)?|cancel (?:my |the )?request|no need(?: now)?|ab nahi chahiye|zarurat nahi(?: hai)?|ab zarurat nahi(?: hai)?|अब नहीं चाहिए|ज़रूरत नहीं(?: है)?|जरूरत नहीं(?: है)?|अब जरूरत नहीं है|मेरा अनुरोध रद्द करें)$/u;
+  /^(?:not needed(?: anymore| now)?|abhi zarurat nahi(?: hai)?|अभी (?:ज़रूरत|जरूरत) नहीं(?: है)?|no longer need it|(?:i )?do not need it(?: anymore)?|(?:i )?don't need it(?: anymore)?|cancel (?:my |the )?request|no need(?: now)?|ab nahi chahiye|zarurat nahi(?: hai)?|ab zarurat nahi(?: hai)?|अब नहीं चाहिए|ज़रूरत नहीं(?: है)?|जरूरत नहीं(?: है)?|अब जरूरत नहीं है|मेरा अनुरोध रद्द करें)$/u;
 const messageFirst =
   /^(?:message (?:me )?first|text (?:me )?first|whatsapp (?:me )?first|please (?:message|text) me first|pehle message (?:karo|karein)|pehle whatsapp karo|पहले मैसेज (?:करो|करें)|पहले संदेश भेजें)$/u;
 const remind =
@@ -84,7 +84,7 @@ const remind =
 const question =
   /^(?:who (?:is this|are you)|who is riya|why (?:are you messaging me|did you message me)|what is quickfurno|aap kaun hain|aap kaun ho|ye kaun hai|kaun hai|आप कौन हैं|आप कौन हो|कौन है|यह कौन है)$/u;
 const morning =
-  /^(?:call (?:me )?tomorrow morning|tomorrow morning(?: please)?|kal subah (?:call|phone) (?:karo|karein)|कल सुबह (?:कॉल|फोन) (?:करो|करें))$/u;
+  /^(?:(?:please )?call (?:me )?tomorrow morning|please kal subah (?:call|phone) (?:karo|karein)|कृपया कल सुबह (?:कॉल|फोन) करें|tomorrow morning(?: please)?|kal subah (?:call|phone) (?:karo|karein)|कल सुबह (?:कॉल|फोन) (?:करो|करें))$/u;
 const tomorrowEvening =
   /^(?:call (?:me )?tomorrow evening|tomorrow evening(?: please)?|kal shaam (?:call|phone) (?:karo|karein)|कल शाम (?:कॉल|फोन) (?:करो|करें))$/u;
 const evening =
@@ -104,6 +104,13 @@ export function decideLeadRescue(input: {
     intent: Exclude<RescueIntent, 'book_call'>,
     handover = false,
   ): RescueDecision => ({ intent, replyText: replies[intent][lang], handover });
+  // Explicit directed messaging opt-outs require handover even without a complaint.
+  if (
+    /^(?:(?:please )?stop messaging me|(?:please )?(?:do not|don't) message me(?: again)?|mujhe (?:message|msg) mat (?:karo|bhejo)|मुझे (?:मैसेज|मेसेज|संदेश) मत (?:करो|भेजो))(?:[,;.!?।]+\s*.*)?$/u.test(
+      msg,
+    )
+  )
+    return simple('stop', true);
   if (stop.test(msg)) return simple('stop', sensitive);
   if (sensitive) return simple('unclear', true);
   if (spoke.test(msg)) return simple('spoke');
