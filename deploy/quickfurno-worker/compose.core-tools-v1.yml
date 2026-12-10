@@ -1,0 +1,22 @@
+# Optional only after a separate reviewed selector and role preflight; never part of the default worker.
+services:
+  quickfurno-worker:
+    volumes:
+      - type: bind
+        source: /srv/qf-jarvis/secrets/core-tools-v1-request.key
+        target: /run/secrets/core-tools-v1-request.key
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/qf-jarvis/secrets/core-tools-v1-response-keys.json
+        target: /run/secrets/core-tools-v1-response-keys.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /srv/qf-jarvis/secrets/core-tools-v1-gateway-roles.json
+        target: /run/secrets/core-tools-v1-gateway-roles.json
+        read_only: true
+        bind:
+          create_host_path: false

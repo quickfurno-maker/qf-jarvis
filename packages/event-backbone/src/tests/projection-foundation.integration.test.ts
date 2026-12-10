@@ -79,6 +79,8 @@ const KNOWN_CHECKSUMS: Readonly<Record<string, string>> = {
     'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
   '0021_vendor_support_turn_binding.sql':
     '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
+  '0022_core_tools_client_lead_binding.sql':
+    '3e4e3256c45222b7831a41c7a218f9dda01e1598a717caef49e738c784765a92',
 };
 
 async function tablePrivilege(role: string, table: string, priv: string): Promise<boolean> {
@@ -171,6 +173,7 @@ describe('migrations apply in order, idempotently, with 0001–0007 unchanged', 
       '0019_scale_phase12_horizontal_worker_ordering.sql',
       '0020_scale_phase14_trace_context.sql',
       '0021_vendor_support_turn_binding.sql',
+      '0022_core_tools_client_lead_binding.sql',
     ]);
     // RWC-P8 (ADR-0104) added 0012; QFJ-P09 D5 (ADR-0142) added 0013; the JF-4B/C/D owner correction
     // (ADR-0150 §34) adds 0014, the party CHECK widened to hold PROSPECT. One authorized addition each.
@@ -198,7 +201,7 @@ describe('migrations apply in order, idempotently, with 0001–0007 unchanged', 
     // 0016 (Client-OS v2 bounded client lifetime projection), 0017 (Phase 05 QuickFurno durable turn spool),
     // 0018 (SCALE-P09 reviewed data lifecycle), 0019 (SCALE-P12 shared ordering fence), and
     // 0020 (Phase 14 durable W3C trace context). Repository and LOCAL/CI only.
-    expect(count).toBe(21);
+    expect(count).toBe(22);
   });
 
   it('records the EXACT reviewed 0004 and 0005 checksums in the migration history', async () => {

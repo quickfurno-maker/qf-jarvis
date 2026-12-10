@@ -444,7 +444,12 @@ describe('(68) node:fs is confined to one designated adapter', () => {
         continue;
       }
       if (isJf7File(file, [JF7_CONFIG])) {
-        expect(code, file).toMatch(/import \{ readFileSync \} from 'node:fs'/);
+        expect(code, file).toMatch(
+          /import \{ closeSync, constants, fstatSync, openSync, readFileSync \} from 'node:fs'/,
+        );
+        expect(code, file).not.toMatch(
+          /writeFile|appendFile|createWriteStream|unlinkSync|chmodSync/,
+        );
         continue;
       }
       if (isJf7File(file, [JF7_KILL_SWITCH])) {
@@ -1037,6 +1042,7 @@ describe('the staging smoke stays out of the production boundary', () => {
       // credential or Core mutation authority.
       '@qf-jarvis/core-riya-intake',
       '@qf-jarvis/core-service-availability-read',
+      '@qf-jarvis/core-tools-v1',
       // SCALE-P11: the shared QuickFurno↔Jarvis transport contract owns only signed metadata,
       // bounded HTTP, deadlines and fail-fast isolation. It contributes no credential source,
       // database access, business state or execution authority.
@@ -1414,6 +1420,8 @@ describe('(78, 79, 80, 81) repository invariants', () => {
         'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
       '0021_vendor_support_turn_binding.sql':
         '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
+      '0022_core_tools_client_lead_binding.sql':
+        '3e4e3256c45222b7831a41c7a218f9dda01e1598a717caef49e738c784765a92',
     };
     const dir = join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
@@ -1429,7 +1437,7 @@ describe('(78, 79, 80, 81) repository invariants', () => {
     }
     // SCALE-P09 explicitly authorizes 0018 and pins its exact bytes above. The exact-set
     // equality remains fail-closed: any 0019 or unreviewed migration still fails this test.
-    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(sql.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
   });
 
   it('(80) no source references the protected reconciliation directory', () => {

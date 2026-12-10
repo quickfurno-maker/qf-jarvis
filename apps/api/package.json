@@ -31,6 +31,7 @@
     "@qf-jarvis/core-decision-http-transport": "workspace:*",
     "@qf-jarvis/core-riya-intake": "workspace:*",
     "@qf-jarvis/core-service-availability-read": "workspace:*",
+    "@qf-jarvis/core-tools-v1": "workspace:*",
     "@qf-jarvis/cross-system-scale-contract": "workspace:*",
     "@qf-jarvis/durable-orchestration-contracts": "workspace:*",
     "@qf-jarvis/event-backbone": "workspace:*",

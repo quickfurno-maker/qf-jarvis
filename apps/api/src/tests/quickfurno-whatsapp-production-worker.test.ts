@@ -520,6 +520,35 @@ describe('QuickFurno WhatsApp production worker configuration', () => {
     }
   });
 
+  it('keeps Core selections off when absent, master off, mismatched or all flags off', () => {
+    const root = tempRoot();
+    const path = join(root, 'core-tools-off.json');
+    const base = validConfig(root);
+    for (const coreToolsV1 of [
+      undefined,
+      {},
+      { JARVIS_CORE_TOOLS_MODE: 'OFF', flags: { OPEN_SUPPORT_TICKET: true } },
+      { JARVIS_CORE_TOOLS_MODE: 'staging', flags: { READ_CLIENT_ENQUIRY_STATUS: true } },
+      { JARVIS_CORE_TOOLS_MODE: 'production' },
+    ]) {
+      writeFileSync(
+        path,
+        JSON.stringify({ ...base, ...(coreToolsV1 === undefined ? {} : { coreToolsV1 }) }),
+      );
+      expect(loadQuickFurnoWhatsAppProductionWorkerConfig(path).coreSelection).toBeUndefined();
+    }
+    writeFileSync(
+      path,
+      JSON.stringify({
+        ...base,
+        coreToolsV1: { JARVIS_CORE_TOOLS_MODE: 'production', flags: { OPEN_SUPPORT_TICKET: true } },
+      }),
+    );
+    expect(() => loadQuickFurnoWhatsAppProductionWorkerConfig(path)).toThrow(
+      'production-worker-config-invalid',
+    );
+  });
+
   it('loads only an absolute bounded config and validates database policy', () => {
     const root = tempRoot();
     const path = join(root, 'worker.json');

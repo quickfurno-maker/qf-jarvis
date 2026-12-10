@@ -84,7 +84,10 @@ function protocolAllowed(url: URL): boolean {
 export function boundedNodeHttpPost(
   urlText: string,
   init: Parameters<QfjScaleHttpPost>[1],
+  maxResponseBytes = 65_536,
 ): Promise<QfjScaleHttpResponse> {
+  if (!Number.isSafeInteger(maxResponseBytes) || maxResponseBytes < 1 || maxResponseBytes > 524_288)
+    return Promise.reject(new QfjIsolationFailure('QFJ_CONTRACT_INVALID', false));
   let url: URL;
   try {
     url = new URL(urlText);
@@ -116,7 +119,7 @@ export function boundedNodeHttpPost(
           if (failed) return;
           const value = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, 'utf8');
           bytes += value.length;
-          if (bytes > 65_536) {
+          if (bytes > maxResponseBytes) {
             failed = true;
             request.destroy(new QfjIsolationFailure('QFJ_INVALID_RESPONSE', false));
             return;

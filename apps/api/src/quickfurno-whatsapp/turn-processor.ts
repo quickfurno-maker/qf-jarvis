@@ -7,6 +7,13 @@ import {
 } from '@qf-jarvis/agent-flow-trace-contract';
 
 import type { SupportAdmission } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import { randomUUID } from 'node:crypto';
+import {
+  selectCoreFact,
+  safeCoreToolsReply,
+  type CoreToolsCaller,
+  type CoreToolsSelector,
+} from '../core-tools-v1-client/caller.js';
 import type {
   createVendorSupportProcessor,
   SupportNoReplyDiagnostic,
@@ -41,6 +48,7 @@ export interface QuickFurnoWhatsAppTurnReference {
   readonly subjectType: 'unknown' | 'prospect' | 'client' | 'vendor';
   readonly turnPurpose?: 'lead_qualification';
   readonly qualificationRequestId?: string;
+  readonly clientLeadId?: string;
   readonly vendorSupport?: SupportAdmission;
 }
 
@@ -76,6 +84,11 @@ export interface QuickFurnoWhatsAppTurnProcessor {
 export interface QuickFurnoWhatsAppTurnProcessorConfig {
   readonly queue: QuickFurnoWhatsAppTurnQueue;
   readonly vendorSupportProcessor?: ReturnType<typeof createVendorSupportProcessor>;
+  readonly coreSelection?: Readonly<{
+    caller: CoreToolsCaller;
+    select: CoreToolsSelector;
+    clock: () => number;
+  }>;
   readonly onVendorSupportNoReply?: (
     diagnostic: SupportNoReplyDiagnostic,
     queueOutcome: 'COMPLETED' | 'FAILED',
@@ -460,30 +473,61 @@ export function createQuickFurnoWhatsAppTurnProcessor(
 
     let proposal;
     try {
-      proposal = await traceNode(
-        traceNodeId('agent.specialist-runtime'),
-        () =>
-          config.specialistRuntime.process(material, conversationContext, (observation) => {
-            const normalized = normalizeSpecialistNoReplyObservation(observation);
-            if (normalized !== undefined) {
-              noReplyObservation = normalized;
-              return;
-            }
-            try {
-              if (observation.kind === 'MODEL_ROUTE_SELECTED') {
-                emitTrace(
-                  'NODE_OBSERVED',
-                  'OBSERVED',
-                  traceNodeId('agent.specialist-runtime'),
-                  `model-route:${observation.complexity}:${observation.releaseId}`,
-                );
-              }
-            } catch {
-              // Malformed observations from an injected runtime cannot affect a customer turn.
-            }
-          }),
-        (value) => (value === null ? 'no-reply' : 'proposal'),
-      );
+      const selection = config.coreSelection;
+      const factualReply =
+        selection !== undefined &&
+        ref.assignedActor === 'RIYA' &&
+        ref.subjectType === 'client' &&
+        ref.turnPurpose === undefined &&
+        !('purpose' in material) &&
+        material.subjectType === 'client' &&
+        material.conversationState === 'OPEN' &&
+        material.jarvisAllowed &&
+        material.dataClass === 'HOSTED_ALLOWED' &&
+        material.subjectStatus === 'clear' &&
+        !material.humanTakeover &&
+        !material.aiPaused &&
+        !material.cancelled
+          ? await selectCoreFact(
+              selection.caller.forRiyaTurn(ref),
+              selection.select,
+              'RIYA',
+              material.inbound.normalizedText,
+              selection.clock() + 15_000,
+            )
+          : undefined;
+      proposal =
+        factualReply === undefined
+          ? await traceNode(
+              traceNodeId('agent.specialist-runtime'),
+              () =>
+                config.specialistRuntime.process(material, conversationContext, (observation) => {
+                  const normalized = normalizeSpecialistNoReplyObservation(observation);
+                  if (normalized !== undefined) {
+                    noReplyObservation = normalized;
+                    return;
+                  }
+                  try {
+                    if (observation.kind === 'MODEL_ROUTE_SELECTED') {
+                      emitTrace(
+                        'NODE_OBSERVED',
+                        'OBSERVED',
+                        traceNodeId('agent.specialist-runtime'),
+                        `model-route:${observation.complexity}:${observation.releaseId}`,
+                      );
+                    }
+                  } catch {
+                    // Malformed observations from an injected runtime cannot affect a customer turn.
+                  }
+                }),
+              (value) => (value === null ? 'no-reply' : 'proposal'),
+            )
+          : {
+              actor: 'RIYA' as const,
+              proposalId: randomUUID(),
+              boundRevision: ref.conversationRevision,
+              body: safeCoreToolsReply(factualReply),
+            };
     } catch {
       await config.queue.fail(ref.inboundMessageId);
       return finish('failed-indeterminate');

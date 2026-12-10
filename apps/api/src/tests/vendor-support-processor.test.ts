@@ -15,7 +15,10 @@ import type {
   SupportRead,
   TurnBinding,
 } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
-import { createVendorSupportProcessor } from '../quickfurno-whatsapp/vendor-support-processor.js';
+import {
+  createVendorSupportProcessor,
+  type SupportProcessorConfig,
+} from '../quickfurno-whatsapp/vendor-support-processor.js';
 import {
   VendorSupportCoreError,
   vendorSupportTurnKey,
@@ -34,6 +37,7 @@ function fixture(
   text = 'Hello',
   knowledge?: VendorSupportKnowledge,
   launchGuidance?: 'OWNER_20261209',
+  coreSelection?: SupportProcessorConfig['coreSelection'],
 ) {
   const binding: TurnBinding = {
     tenantId: 'quickfurno',
@@ -130,6 +134,7 @@ function fixture(
   const noReply = vi.fn();
   const processor = createVendorSupportProcessor({
     core,
+    ...(coreSelection === undefined ? {} : { coreSelection }),
     clock: () => now,
     ...(launchGuidance === undefined
       ? { knowledge: knowledge ?? { answer } }
@@ -150,6 +155,46 @@ function fixture(
   };
 }
 describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)('vendor support %s', (channel) => {
+  it('delivers a verified pending proposal without a legacy ticket creation action', async () => {
+    const invoke = vi.fn(() =>
+      Promise.resolve({
+        kind: 'PENDING' as const,
+        text: "I've passed this to the team for review.",
+      }),
+    );
+    const forVendorTurn = vi.fn(() => ({ available: ['OPEN_SUPPORT_TICKET' as const], invoke }));
+    const select = vi.fn(() =>
+      Promise.resolve({ toolId: 'OPEN_SUPPORT_TICKET', parameters: { topic: 'BAD_LEAD' } }),
+    );
+    const f = fixture(channel, 'Please pass my problem to the team', undefined, undefined, {
+      caller: { forVendorTurn, forRiyaTurn: () => undefined },
+      select,
+    });
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(forVendorTurn).toHaveBeenCalledWith(f.binding);
+    expect(JSON.stringify(select.mock.calls)).not.toContain(vendor);
+    expect(f.readFn).not.toHaveBeenCalled();
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({
+      actions: [],
+      reply: { kind: 'TEXT', text: "I've passed this to the team for review." },
+    });
+  });
+  it('does not fall through to the legacy ticket action on a refused proposal', async () => {
+    const invoke = vi.fn(() =>
+      Promise.resolve({ kind: 'REFUSED' as const, code: 'POLICY_REFUSED' }),
+    );
+    const f = fixture(channel, 'Please pass my problem to the team', undefined, undefined, {
+      caller: {
+        forVendorTurn: () => ({ available: ['OPEN_SUPPORT_TICKET' as const], invoke }),
+        forRiyaTurn: () => undefined,
+      },
+      select: () =>
+        Promise.resolve({ toolId: 'OPEN_SUPPORT_TICKET', parameters: { topic: 'BAD_LEAD' } }),
+    });
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.commitFn.mock.calls[0]?.[2]).toMatchObject({ actions: [], reply: { kind: 'TEXT' } });
+    expect(JSON.stringify(f.commitFn.mock.calls[0]?.[2])).not.toContain('ticket created');
+  });
   it('returns grounded text on the original channel with no action', async () => {
     const f = fixture(channel);
     expect(await f.processor.process(f.ref)).toBe('completed-queued');

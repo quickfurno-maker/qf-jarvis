@@ -304,7 +304,7 @@ describe('migration 0012 is the ONE authorized addition', () => {
     const sql = readdirSync(dir)
       .filter((name) => name.endsWith('.sql'))
       .sort();
-    expect(sql).toHaveLength(21);
+    expect(sql).toHaveLength(22);
     expect(sql.some((name) => Number.parseInt(name.slice(0, 4), 10) > 21)).toBe(false);
     expect(
       createHash('sha256')

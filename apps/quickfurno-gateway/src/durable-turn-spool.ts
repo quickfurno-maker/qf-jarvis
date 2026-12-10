@@ -21,6 +21,7 @@ export interface DurableTurnRecordV1 {
   readonly subjectType: 'unknown' | 'prospect' | 'client' | 'vendor';
   readonly turnPurpose?: 'lead_qualification';
   readonly qualificationRequestId?: string;
+  readonly clientLeadId?: string;
   readonly acceptedAt: string;
   readonly vendorSupport?: SupportAdmission;
 }
@@ -110,6 +111,7 @@ function stableRecord(
         }
       : {}),
     acceptedAt,
+    ...(turn.clientLeadId === undefined ? {} : { clientLeadId: turn.clientLeadId }),
     ...(turn.vendorSupport === undefined ? {} : { vendorSupport: turn.vendorSupport }),
   });
 }
@@ -124,6 +126,7 @@ function sameIdentity(a: DurableTurnRecordV1, b: DurableTurnRecordV1): boolean {
     a.subjectType === b.subjectType &&
     a.turnPurpose === b.turnPurpose &&
     a.qualificationRequestId === b.qualificationRequestId &&
+    a.clientLeadId === b.clientLeadId &&
     a.vendorSupport?.vendorId === b.vendorSupport?.vendorId &&
     a.vendorSupport?.channel === b.vendorSupport?.channel &&
     a.vendorSupport?.deadlineAt === b.vendorSupport?.deadlineAt
@@ -150,6 +153,7 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
     'tracestate',
     'turnPurpose',
     'qualificationRequestId',
+    'clientLeadId',
     'vendorSupport',
   ]);
   const actualKeys = Object.keys(r);
@@ -170,6 +174,7 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
   const subjectType = r['subjectType'];
   const turnPurpose = r['turnPurpose'];
   const qualificationRequestId = r['qualificationRequestId'];
+  const clientLeadId = r['clientLeadId'];
   const acceptedAt = r['acceptedAt'];
   const support =
     r['vendorSupport'] === undefined
@@ -216,6 +221,14 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
     return null;
   if (turnPurpose === undefined && qualificationRequestId !== undefined) return null;
   if (
+    Object.hasOwn(r, 'clientLeadId') &&
+    (assignedActor !== 'RIYA' ||
+      subjectType !== 'client' ||
+      typeof clientLeadId !== 'string' ||
+      !UUID.test(clientLeadId))
+  )
+    return null;
+  if (
     support !== undefined &&
     (!support.success ||
       assignedActor !== 'ANISHA' ||
@@ -241,6 +254,7 @@ function parseRecord(value: unknown): DurableTurnRecordV1 | null {
         }
       : {}),
     acceptedAt,
+    ...(typeof clientLeadId === 'string' ? { clientLeadId } : {}),
     ...(support?.success === true ? { vendorSupport: support.data } : {}),
   });
 }

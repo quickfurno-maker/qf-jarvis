@@ -639,10 +639,11 @@ describe('the migration set is exactly 0001-0011', () => {
       '0019_scale_phase12_horizontal_worker_ordering.sql',
       '0020_scale_phase14_trace_context.sql',
       '0021_vendor_support_turn_binding.sql',
+      '0022_core_tools_client_lead_binding.sql',
     ]);
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition -- durable
     // logical-turn idempotency, repository and LOCAL/CI only. The bound moves to 0013, so the
     // lock still says what it always said: no unauthorized migration exists.
-    expect(files.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(files.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
   });
 });

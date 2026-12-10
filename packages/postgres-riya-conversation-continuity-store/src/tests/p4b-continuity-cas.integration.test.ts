@@ -517,11 +517,11 @@ describe('this slice needed no schema', () => {
       .filter((name) => name.endsWith('.sql'))
       .sort();
     // RWC-P8 (ADR-0104): 0012 is the ONE owner-authorized addition, repository and LOCAL/CI only.
-    expect(files).toHaveLength(21);
+    expect(files).toHaveLength(22);
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition -- durable
     // logical-turn idempotency, repository and LOCAL/CI only. The bound moves to 0013, so the
     // lock still says what it always said: no unauthorized migration exists.
-    expect(files.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(files.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
     expect(
       createHash('sha256')
         .update(readFileSync(join(MIGRATIONS_DIR, '0011_riya_conversation_continuity.sql')))

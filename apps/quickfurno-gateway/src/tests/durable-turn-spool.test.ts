@@ -36,6 +36,20 @@ function turn(over: Partial<WhatsAppTurnV1> = {}): WhatsAppTurnV1 {
   };
 }
 describe('durable WhatsApp turn spool', () => {
+  it('persists signed client lead and rejects replacement on replay', async () => {
+    const spool = await createFileDurableTurnSpool(await spoolRoot());
+    const lead = '66666666-6666-4666-8666-666666666666';
+    const at = '2026-09-18T12:00:01.000Z';
+    const item = turn({ clientLeadId: lead });
+    expect((await spool.accept(item, at)).outcome).toBe('accepted');
+    expect((await spool.accept(item, at)).outcome).toBe('replay');
+    expect(
+      (await spool.accept(turn({ clientLeadId: '77777777-7777-4777-8777-777777777777' }), at))
+        .outcome,
+    ).toBe('conflict');
+    expect((await spool.claimNext())?.clientLeadId).toBe(lead);
+  });
+
   it('fsync-backed record contains only opaque turn references and routing facts', async () => {
     const root = await spoolRoot();
     const spool = await createFileDurableTurnSpool(root);

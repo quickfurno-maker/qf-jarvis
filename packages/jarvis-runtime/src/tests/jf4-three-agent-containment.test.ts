@@ -314,8 +314,8 @@ describe('JF-4B/C/D repository boundaries', () => {
     const sql = readdirSync(dir)
       .filter((n) => n.endsWith('.sql'))
       .sort();
-    expect(sql).toHaveLength(21);
-    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(sql).toHaveLength(22);
+    expect(sql.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
   });
 
   it('(J91,J92) D5 is neither activated nor granted new permissions by this lane', () => {

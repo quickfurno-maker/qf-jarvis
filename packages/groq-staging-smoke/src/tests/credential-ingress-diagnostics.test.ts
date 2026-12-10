@@ -626,6 +626,8 @@ describe('(22-27) package, repository, and hygiene invariants', () => {
         'ea34c690b4298b82348a722f4f250bd723b76ccd0133252fa88af0fa417b52ab',
       '0021_vendor_support_turn_binding.sql':
         '0da82e50128a6aae40ee845b4778a3507f08cff93eeb9c83299fff1acfa68da2',
+      '0022_core_tools_client_lead_binding.sql':
+        '3e4e3256c45222b7831a41c7a218f9dda01e1598a717caef49e738c784765a92',
     };
     const dir = join(REPO_ROOT, 'packages/event-backbone/src/persistence/migrations');
     const sql = readdirSync(dir)
@@ -642,7 +644,7 @@ describe('(22-27) package, repository, and hygiene invariants', () => {
     // RWC-P8 (ADR-0104) RESTATED, not relaxed: 0012 is the ONE owner-authorized addition -- durable
     // logical-turn idempotency, repository and LOCAL/CI only. The bound moves to 0013, so the
     // lock still says what it always said: no unauthorized migration exists.
-    expect(sql.at(-1)).toBe('0021_vendor_support_turn_binding.sql');
+    expect(sql.at(-1)).toBe('0022_core_tools_client_lead_binding.sql');
   });
 
   it('(26) no S1D-E source references the protected reconciliation directory', () => {
