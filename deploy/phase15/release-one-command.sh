@@ -42,14 +42,97 @@ stop_worker(){
   if [[ "$(worker --format '{{.State.Running}}')" == true ]]; then docker stop --time 120 qf-jarvis-whatsapp-worker >/dev/null; fi
   [[ "$(worker --format '{{.State.Running}}')" == false ]]
 }
+# Fixed JSON operations, using the host's existing Node binary. No dynamic code
+# or expression from a release file is executed; failed checks exit nonzero.
+release_json(){
+  node -e '
+const fs = require("node:fs");
+const [op, path, ...args] = process.argv.slice(1);
+const [a,b,c,d,e,f] = args;
+const sha = x => typeof x === "string" && /^[0-9a-f]{64}$/.test(x);
+const head = x => typeof x === "string" && /^[0-9a-f]{40}$/.test(x);
+const nonempty = x => typeof x === "string" && x.length > 0;
+const roles = ["jarvis-gateway","jarvis-os","jarvis-worker"];
+const lanes = x => Array.isArray(x) && JSON.stringify([...x].sort()) === "[\"ANISHA\",\"RIYA\"]";
+const check = x => { if (x !== true) throw new Error("check"); };
+const out = x => { check(nonempty(x) && !/[\r\n]/.test(x)); process.stdout.write(x + "\n"); };
+try {
+  const j = JSON.parse(fs.readFileSync(path === "-" ? 0 : path,"utf8"));
+  switch(op) {
+    case "manifest":
+      check(j.system==="JARVIS" && j.sourceSha===a && Array.isArray(j.images) &&
+        j.images.length===3 && JSON.stringify(j.images.map(x=>x.role).sort())===JSON.stringify(roles) &&
+        j.images.every(x=>x.sourceSha===a && typeof x.ref==="string" &&
+          roles.includes(x.role) && new RegExp("^ghcr[.]io/quickfurno-maker/qf-"+x.role+"@sha256:[0-9a-f]{64}$").test(x.ref)) &&
+        new Set(j.images.map(x=>x.ref)).size===3);
+      break;
+    case "gate":
+      check(j.decision==="ACCEPT" && j.sourceHeadSha===a && j.gate===b && j.evidenceSha256===c &&
+        nonempty(j.reviewRef) && typeof j.acceptedAt==="string" &&
+        /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(j.acceptedAt) &&
+        args.slice(3).every(k=>j.checks?.[k]===true));
+      break;
+    case "bundle":
+      check(typeof j.mediaType==="string" && j.mediaType.startsWith("application/vnd.dev.sigstore.bundle")); break;
+    case "package":
+      check(j.sourceHeadSha===a && sha(j.controllerChecksumsSha256)); break;
+    case "closure": check(sha(j.controllerChecksumsSha256)); out(j.controllerChecksumsSha256); break;
+    case "image": {
+      const matches=j.images.filter(x=>x.role===a);check(matches.length===1);out(matches[0].ref);break;
+    }
+    case "images":
+      check(Array.isArray(j.images) && j.images.length===3);
+      for(const x of j.images)out(x.ref); break;
+    case "anisha-package":
+      check(Array.isArray(j.files) &&
+        j.files.some(x=>x.path==="docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json") &&
+        j.files.some(x=>x.path==="deploy/phase15/anisha-release-evidence.mjs"));break;
+    case "slot":check(j.activeSlot==="blue"||j.activeSlot==="green");out(j.activeSlot);break;
+    case "source":check(head(j.sourceSha));out(j.sourceSha);break;
+    case "baseline":
+      check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes) &&
+        j.openai?.sealFile==="/run/secrets/openai-v1-production-seal.json" &&
+        (j.vendorSupport==null || (typeof j.vendorSupport==="object" && !Array.isArray(j.vendorSupport) && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY")));break;
+    case "seal-source":check(j.sourceHeadSha===a);break;
+    case "anisha-baseline":
+      check(j.vendorSupport!=null && typeof j.vendorSupport==="object" && !Array.isArray(j.vendorSupport) && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY" &&
+        !Object.hasOwn(j.vendorSupport,"knowledge"));break;
+    case "owner":
+      check(j.schemaVersion===1 && j.decision==="ACCEPT" && j.ownerRef==="owner.quickfurno" &&
+        j.sourceHeadSha===a && j.knowledgeRevision===b && j.corpusSha256===c && nonempty(j.reviewRef));break;
+    case "vendor-revision":check(/^knowledge\.quickfurno\.anisha\.owner\.v1\.[0-9]{8}$/.test(j.revision));out(j.revision);break;
+    case "vendor-pointer":out(j.vendorActiveRevisionAfter??"NONE");break;
+    case "operator-config":
+      check(j!==null && typeof j==="object" && !Array.isArray(j) && head(a));
+      process.stdout.write(JSON.stringify({...j,sourceHeadSha:a},null,2)+"\n");break;
+    case "riya-receipt":
+      check(j.sourceHeadSha===a && j.databaseRole===d && j.result===e &&
+        j.knowledgeRevision===b && j.corpusSha256===c && j.releaseState==="SEALED" &&
+        j.activeRevisionBefore===b && j.activeRevisionAfter===b && j.documents===11 &&
+        sha(j.schemaChecksum) && j.workerStarted===false &&
+        (e!=="VERIFIED" || (j.chunks===11 && j.acceptedAt===f && j.acceptanceSha256===null &&
+          j.embeddingModelRef==="text-embedding-3-small" && j.embeddingDimension===1536)));break;
+    case "schema-checksum":check(sha(j.schemaChecksum));out(j.schemaChecksum);break;
+    case "candidate":
+      check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes));break;
+    case "capabilities":
+      check(j.automaticWorkerActivation===false && Array.isArray(j.heldCommands) &&
+        ["promote-held","rollback-held","restore-current-held"].every(x=>j.heldCommands.includes(x)));break;
+    case "mounts":
+      check(Array.isArray(j) && ["/var/run/qfj-control","/run/secrets/qf-jarvis-whatsapp-worker.json",
+        "/run/secrets/openai-v1-production-seal.json"].every(p=>j.some(x=>x.Destination===p&&x.RW===false)) &&
+        j.every(x=>typeof x.Destination==="string"&&!x.Destination.includes("knowledge-ingestor")));break;
+    case "original-approval":
+      check(j.decision==="ACCEPT" && j.ownerRef==="owner.quickfurno" && j.knowledgeRevision===a && j.corpusSha256===b);
+      out(j.acceptedAt);break;
+    default:throw new Error("operation");
+  }
+} catch { process.stderr.write("QFJ_RELEASE_JSON_REFUSED\n"); process.exitCode=1; }
+' "$@"
+}
 verify_manifest(){
   local path="$1" expected="$2"
-  jq -e --arg sha "$expected" '
-    .system=="JARVIS" and .sourceSha==$sha and
-    (.images|length)==3 and
-    ([.images[].role]|sort)==["jarvis-gateway","jarvis-os","jarvis-worker"] and
-    all(.images[]; .sourceSha==$sha and (.role as $role | .ref | test("^ghcr\\.io/quickfurno-maker/qf-"+$role+"@sha256:[0-9a-f]{64}$"))) and ([.images[].ref]|unique|length)==3
-  ' "$path" >/dev/null
+  release_json manifest "$path" "$expected"
 }
 # External facts cannot be generated by a local release program. Each review
 # requires an actual evidence file and an explicit terminal confirmation.
@@ -67,13 +150,7 @@ gate(){
   wait_file "$file" "Required reviewed evidence: $name; evidence SHA256=$evidence"
   install -m 0400 "$file" "$AUDIT/$name.json"
   file="$AUDIT/$name.json"
-  jq -e --arg source "$SOURCE_SHA" --arg name "$name" --arg digest "$evidence" '
-    .decision=="ACCEPT" and .sourceHeadSha==$source and .gate==$name and
-    .evidenceSha256==$digest and (.reviewRef|type=="string" and length>0) and
-    (.acceptedAt|type=="string" and test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"))
-  ' "$file" >/dev/null
-  local check
-  for check in "$@"; do jq -e --arg check "$check" '.checks[$check]==true' "$file" >/dev/null; done
+  release_json gate "$file" "$SOURCE_SHA" "$name" "$evidence" "$@"
   node -e 'const j=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));const t=Date.parse(j.acceptedAt);if(!Number.isFinite(t)||t>Date.now()||t<Number(process.argv[2]))process.exit(1)' "$file" "$STARTED_MS"
 }
 # Select native v3 only after checking its actual version; otherwise use an immutable
@@ -124,7 +201,7 @@ verify_packet(){
   setup_cosign
   (
     cd "$AUDIT/download"
-    jq -e '.mediaType|startswith("application/vnd.dev.sigstore.bundle")' riya-release-package.sigstore.json >/dev/null
+    release_json bundle riya-release-package.sigstore.json
     cosign_run verify-blob --bundle riya-release-package.sigstore.json --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" riya-release-package.tar.gz >/dev/null
     [[ "$(wc -l < riya-release-package.sha256)" -eq 1 ]]
     grep -Eq '^[0-9a-f]{64}  riya-release-package\.tar\.gz$' riya-release-package.sha256
@@ -139,11 +216,11 @@ verify_packet(){
   (cd "$PACKAGE" && sha256sum -c SHA256SUMS >/dev/null)
   [[ "$(cat "$PACKAGE/SOURCE_SHA")" == "$SOURCE_SHA" ]]
   [[ "$(sha "$SCRIPT_PATH")" == "$(sha "$PACKAGE/deploy/phase15/release-one-command.sh")" ]] || die "orchestrator does not match verified packet"
-  jq -e --arg sha "$SOURCE_SHA" '.sourceHeadSha==$sha and (.controllerChecksumsSha256|test("^[0-9a-f]{64}$"))' "$PACKAGE/package-manifest.json" >/dev/null
+  release_json package "$PACKAGE/package-manifest.json" "$SOURCE_SHA"
   verify_manifest "$PACKAGE/phase15-release.json" "$SOURCE_SHA"
-  CLOSURE_SHA="$(jq -r .controllerChecksumsSha256 "$PACKAGE/package-manifest.json")"
+  CLOSURE_SHA="$(release_json closure "$PACKAGE/package-manifest.json")"
   [[ "$(sha "$PACKAGE/phase15-controller.sha256")" == "$CLOSURE_SHA" ]]
-  WORKER_REF="$(jq -er '.images[]|select(.role=="jarvis-worker")|.ref' "$PACKAGE/phase15-release.json")"
+  WORKER_REF="$(release_json image "$PACKAGE/phase15-release.json" jarvis-worker)"
   # Only the signed public package is visible in the one-shot container.
   find "$PACKAGE" -type d -exec chmod 0755 {} +
   find "$PACKAGE" -type f -exec chmod 0644 {} +
@@ -152,30 +229,31 @@ verify_packet(){
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then
     ANISHA_SEED="$PACKAGE/docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json"
     regular "$ANISHA_SEED" || die "AI-assisted source and signed seed not included"
-    jq -e 'any(.files[];.path=="docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json") and any(.files[];.path=="deploy/phase15/anisha-release-evidence.mjs")' "$PACKAGE/package-manifest.json" >/dev/null
+    release_json anisha-package "$PACKAGE/package-manifest.json"
     ANISHA_SCHEMA_SHA="$(sha "$PACKAGE/packages/postgres-knowledge-index/src/vendor-migrations/0001_vendor_active_release.sql")"
   fi
 }
 verify_images(){
-  local ref
+  local ref refs
+  refs="$(release_json images "$PACKAGE/phase15-release.json")"
   while IFS= read -r ref; do
     cosign_run verify --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" "$ref" >/dev/null
     cosign_run verify-attestation --type 'https://quickfurno.in/attestations/qf.release.phase15.v1' --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" "$ref" >/dev/null
     cosign_run verify-attestation --type 'https://quickfurno.in/attestations/qfj.riya-release-package.v1' --certificate-identity "$IDENTITY" --certificate-oidc-issuer "$ISSUER" "$ref" >/dev/null
     docker pull "$ref" >/dev/null
     [[ "$(docker image inspect "$ref" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" == "$SOURCE_SHA" ]]
-  done < <(jq -r '.images[].ref' "$PACKAGE/phase15-release.json")
+  done <<< "$refs"
 }
 verify_runtime(){
   local manifest="$1" expected="$2" slot role name ref
-  slot="$(jq -er '.activeSlot|select(.=="blue" or .=="green")' "$STATE/state.json")" || return 1
+  slot="$(release_json slot "$STATE/state.json")" || return 1
   for role in jarvis-os jarvis-gateway jarvis-worker; do
     case "$role" in
       jarvis-os) name="qf-jarvis-os-$slot";;
       jarvis-gateway) name=qf-jarvis-gateway;;
       jarvis-worker) name=qf-jarvis-whatsapp-worker;;
     esac
-    ref="$(jq -er --arg role "$role" '.images[]|select(.role==$role)|.ref' "$manifest")" || return 1
+    ref="$(release_json image "$manifest" "$role")" || return 1
     [[ "$(docker inspect "$name" --format '{{.Config.Image}}')" == "$ref" ]] || return 1
     [[ "$(docker inspect "$name" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" == "$expected" ]] || return 1
     [[ "$(docker inspect "$name" --format '{{.State.Running}}')" == true ]] || return 1
@@ -185,15 +263,15 @@ verify_runtime(){
 }
 capture_baseline(){
   regular "$STATE/current-manifest.json"; regular "$STATE/state.json"; regular "$CONFIG"; regular "$SEAL"
-  BASE_SHA="$(jq -er '.sourceSha|select(test("^[0-9a-f]{40}$"))' "$STATE/current-manifest.json")"
+  BASE_SHA="$(release_json source "$STATE/current-manifest.json")"
   [[ "$BASE_SHA" != "$SOURCE_SHA" ]]
   verify_manifest "$STATE/current-manifest.json" "$BASE_SHA"
   verify_runtime "$STATE/current-manifest.json" "$BASE_SHA"
   # This orchestrator deliberately refuses a different knowledge or AI mode.
-  jq -e --arg sha "$BASE_SHA" --arg rev "$REVISION" '.revision==$sha and .knowledge.mode=="HYBRID" and .knowledge.revision==$rev and (.agentLanes|sort)==["ANISHA","RIYA"] and (.openai.sealFile=="/run/secrets/openai-v1-production-seal.json") and (.vendorSupport==null or (.vendorSupport.mode//"TICKET_ONLY")=="TICKET_ONLY")' "$CONFIG" >/dev/null
-  jq -e --arg sha "$BASE_SHA" '.sourceHeadSha==$sha' "$SEAL" >/dev/null
+  release_json baseline "$CONFIG" "$BASE_SHA" "$REVISION"
+  release_json seal-source "$SEAL" "$BASE_SHA"
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then
-    jq -e '.vendorSupport!=null and (.vendorSupport.mode//"TICKET_ONLY")=="TICKET_ONLY" and (.vendorSupport|has("knowledge")|not)' "$CONFIG" >/dev/null
+    release_json anisha-baseline "$CONFIG"
     [[ "$(node "$PACKAGE/deploy/quickfurno-worker/vendor-support-key.mjs" check-binding)" == ON ]] || die "existing vendor support key separation not verified"
   fi
   local f
@@ -213,7 +291,7 @@ capture_baseline(){
 accept_owner(){
   install -o 10003 -g 10002 -m 0600 "$PACKAGE/owner-acceptance.REVIEW_REQUIRED.json" "$WORK/owner-acceptance.REVIEW_REQUIRED.json"
   wait_file "$WORK/owner-acceptance.json" 'Keshav must actually accept the signed source and corpus; do not modify the worksheet to simulate approval.'
-  jq -e --arg sha "$SOURCE_SHA" --arg rev "$REVISION" --arg digest "$CORPUS_SHA" '.schemaVersion==1 and .decision=="ACCEPT" and .ownerRef=="owner.quickfurno" and .sourceHeadSha==$sha and .knowledgeRevision==$rev and .corpusSha256==$digest and (.reviewRef|type=="string" and length>0)' "$WORK/owner-acceptance.json" >/dev/null
+  release_json owner "$WORK/owner-acceptance.json" "$SOURCE_SHA" "$REVISION" "$CORPUS_SHA"
   node -e 'const j=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));const t=Date.parse(j.acceptedAt);if(!Number.isFinite(t)||new Date(t).toISOString()!==j.acceptedAt||t>Date.now()||t<Number(process.argv[2]))process.exit(1)' "$WORK/owner-acceptance.json" "$STARTED_MS"
   chown 10003:10002 "$WORK/owner-acceptance.json"
   chmod 0400 "$WORK/owner-acceptance.json"
@@ -226,7 +304,7 @@ accept_anisha_owner(){
   wait_file "$WORK/anisha-owner-acceptance.json" 'Review the exact signed separate Anisha corpus and choose a fresh immutable vendor revision. Genuine owner acceptance required.'
   install -m 0400 "$WORK/anisha-owner-acceptance.json" "$AUDIT/anisha-owner-acceptance.json"
   node "$ANISHA_HELPER" accept "$ANISHA_SEED" "$AUDIT/anisha-owner-acceptance.json" "$SOURCE_SHA" "$STARTED_MS" "$AUDIT/anisha-plan.json"
-  ANISHA_REVISION="$(jq -er .revision "$AUDIT/anisha-plan.json")"
+  ANISHA_REVISION="$(release_json vendor-revision "$AUDIT/anisha-plan.json")"
   install -o 10003 -g 10002 -m 0400 "$AUDIT/anisha-owner-acceptance.json" "$WORK/anisha-owner-acceptance.json"
 }
 hold_worker(){
@@ -270,7 +348,7 @@ anisha_preflight(){
   require_hold
   anisha_knowledge_cli ingestor preflight --output-dir /work/anisha-preflight-ingestor
   anisha_knowledge_cli runtime preflight --output-dir /work/anisha-preflight-runtime
-  ANISHA_PRIOR="$(jq -er '.vendorActiveRevisionAfter // "NONE"' "$WORK/anisha-preflight-ingestor/anisha-knowledge-preflight.json")"
+  ANISHA_PRIOR="$(release_json vendor-pointer "$WORK/anisha-preflight-ingestor/anisha-knowledge-preflight.json")"
   vendor_receipt anisha-preflight-ingestor ingestor preflight "$ANISHA_PRIOR" "$ANISHA_PRIOR"
   vendor_receipt anisha-preflight-runtime runtime preflight "$ANISHA_PRIOR" "$ANISHA_PRIOR"
   [[ "$ANISHA_PRIOR" != "$ANISHA_REVISION" ]] || die "Anisha new release must not rewrite active revision"
@@ -319,19 +397,13 @@ prepare_operator_configs(){
   for role in ingestor runtime; do
     src="$BASE/secrets/riya-knowledge-$role.json"
     regular "$src"
-    jq --arg sha "$SOURCE_SHA" '.sourceHeadSha=$sha' "$src" > "$AUDIT/$role.json"
+    release_json operator-config "$src" "$SOURCE_SHA" > "$AUDIT/$role.json"
     install -o 10003 -g 10002 -m 0400 "$AUDIT/$role.json" "$WORK/$role.json"
   done
 }
 check_knowledge_receipt(){
   local file="$1" role="$2" expected="$3"
-  jq -e --arg sha "$SOURCE_SHA" --arg rev "$REVISION" --arg digest "$CORPUS_SHA" --arg role "$role" --arg result "$expected" --arg approved "$ORIGINAL_APPROVAL" '
-    .sourceHeadSha==$sha and .databaseRole==$role and .result==$result and
-    .knowledgeRevision==$rev and .corpusSha256==$digest and .releaseState=="SEALED" and
-    .activeRevisionBefore==$rev and .activeRevisionAfter==$rev and .documents==11 and
-    (.schemaChecksum|test("^[0-9a-f]{64}$")) and .workerStarted==false and
-    (if $result=="VERIFIED" then .chunks==11 and .acceptedAt==$approved and .acceptanceSha256==null and .embeddingModelRef=="text-embedding-3-small" and .embeddingDimension==1536 else true end)
-  ' "$file" >/dev/null
+  release_json riya-receipt "$file" "$SOURCE_SHA" "$REVISION" "$CORPUS_SHA" "$role" "$expected" "$ORIGINAL_APPROVAL"
 }
 preflight_roles(){
   require_hold
@@ -351,9 +423,9 @@ verify_knowledge(){
   check_knowledge_receipt "$WORK/verify-ingestor/riya-knowledge-verify.json" qf_jarvis_knowledge_ingestor VERIFIED
   check_knowledge_receipt "$WORK/verify-runtime/riya-knowledge-verify.json" qf_jarvis_runtime VERIFIED
   local checksum f
-  checksum="$(jq -er .schemaChecksum "$WORK/preflight-ingestor/riya-knowledge-preflight.json")"
+  checksum="$(release_json schema-checksum "$WORK/preflight-ingestor/riya-knowledge-preflight.json")"
   for f in "$WORK/preflight-runtime/riya-knowledge-preflight.json" "$WORK/verify-ingestor/riya-knowledge-verify.json" "$WORK/verify-runtime/riya-knowledge-verify.json"; do
-    [[ "$(jq -er .schemaChecksum "$f")" == "$checksum" ]]
+    [[ "$(release_json schema-checksum "$f")" == "$checksum" ]]
   done
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then publish_anisha_knowledge; fi
 }
@@ -414,7 +486,7 @@ candidate_config(){
     checks+=(anishaModeAndPinReviewed anishaModelSealReviewed)
   fi
   local candidate="$WORK/$CANDIDATE_CONFIG_REL"
-  jq -e --arg sha "$SOURCE_SHA" --arg rev "$REVISION" '.revision==$sha and .knowledge.mode=="HYBRID" and .knowledge.revision==$rev and (.agentLanes|sort)==["ANISHA","RIYA"]' "$candidate" >/dev/null
+  release_json candidate "$candidate" "$SOURCE_SHA" "$REVISION"
   node "$ANISHA_HELPER" diff "$CONFIG" "$candidate" "$RELEASE_VENDOR_MODE" "$pin"
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then verify_ai_candidate; fi
   (cd "$WORK" && sha256sum worker-config/qf-jarvis-whatsapp-worker.json worker-config/riya-worker-config-receipt.json "$CANDIDATE_SEAL_REL" "${extra[@]}") > "$AUDIT/candidate.sha256"
@@ -472,7 +544,7 @@ install_candidate(){
   install -o 10003 -g 10002 -m 0400 "$WORK/$CANDIDATE_SEAL_REL" "$SEAL.next"
   mv -- "$CONFIG.next" "$CONFIG"; mv -- "$SEAL.next" "$SEAL"
   bash "$PACKAGE/deploy/phase15/install-held-controller.sh" "$SOURCE_SHA" "$CLOSURE_SHA"
-  "$CONTROLLER" capabilities | jq -e '.automaticWorkerActivation==false and (.heldCommands|index("promote-held"))!=null and (.heldCommands|index("rollback-held"))!=null and (.heldCommands|index("restore-current-held"))!=null' >/dev/null
+  "$CONTROLLER" capabilities | release_json capabilities -
 }
 promote_held(){
   require_hold
@@ -501,7 +573,7 @@ verify_held(){
   verify_runtime "$PACKAGE/phase15-release.json" "$SOURCE_SHA"
   [[ "$(sha "$CONFIG")" == "$(sha "$WORK/$CANDIDATE_CONFIG_REL")" ]]
   [[ "$(sha "$SEAL")" == "$(sha "$WORK/$CANDIDATE_SEAL_REL")" ]]
-  worker --format '{{json .Mounts}}' | jq -e 'any(.[];.Destination=="/var/run/qfj-control" and .RW==false) and any(.[];.Destination=="/run/secrets/qf-jarvis-whatsapp-worker.json" and .RW==false) and any(.[];.Destination=="/run/secrets/openai-v1-production-seal.json" and .RW==false) and all(.[];(.Destination|contains("knowledge-ingestor")|not))' >/dev/null
+  worker --format '{{json .Mounts}}' | release_json mounts -
   observation DISABLED "$STARTED_MS" >/dev/null
   local -a checks=(heldImagesVerified exactKnowledgeVerified intendedMountsVerified aosFresh agniBridgeReviewed noUnexpectedProviderOrSenderActivity coreTestRecipientScope)
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then
@@ -554,7 +626,7 @@ rollback(){
   cp -a "$AUDIT/baseline-seal.json" "$SEAL.rollback" || return 1
   mv -- "$CONFIG.rollback" "$CONFIG" && mv -- "$SEAL.rollback" "$SEAL" || return 1
   local current
-  current="$(jq -er .sourceSha "$STATE/current-manifest.json")" || return 1
+  current="$(release_json source "$STATE/current-manifest.json")" || return 1
   if [[ "$current" == "$SOURCE_SHA" ]]; then
     "$CONTROLLER" rollback-held HYBRID || return 1
   elif [[ "$current" == "$BASE_SHA" ]]; then
@@ -570,7 +642,7 @@ rollback(){
     # the real pointer is either the prior or newly reviewed revision, and leave held.
     anisha_knowledge_cli runtime preflight --output-dir /work/anisha-recovery-pointer || return 1
     local actual_prior
-    actual_prior="$(jq -er '.vendorActiveRevisionAfter // "NONE"' "$WORK/anisha-recovery-pointer/anisha-knowledge-preflight.json")" || return 1
+    actual_prior="$(release_json vendor-pointer "$WORK/anisha-recovery-pointer/anisha-knowledge-preflight.json")" || return 1
     [[ "$actual_prior" == "$ANISHA_PRIOR" || "$actual_prior" == "$ANISHA_REVISION" ]] || return 1
     vendor_receipt anisha-recovery-pointer runtime preflight "$actual_prior" "$actual_prior" || return 1
     printf '%s\n' "$actual_prior" > "$AUDIT/anisha-recovery-pointer.txt" || return 1
@@ -611,10 +683,10 @@ main(){
   parse_release_args "$@"
   [[ "$(id -u)" == 0 && -t 0 ]] || die "root and interactive operator required"
   for p in "$BASE" "$BASE/secrets" "$BASE/seals" "$CONTROL" "$STATE"; do [[ -d "$p" && ! -L "$p" ]] || die "unsafe host directory"; done
-  for c in jq docker node sha256sum tar awk flock stat realpath; do command -v "$c" >/dev/null || die "required command unavailable"; done
+  for c in bash docker node sha256sum tar awk flock stat realpath; do command -v "$c" >/dev/null || die "required command unavailable"; done
   SCRIPT_PATH="$(realpath "$0")"
   SOURCE_SHA="$2"; DOWNLOADS="$3"; regular "$4"
-  ORIGINAL_APPROVAL="$(jq -er --arg rev "$REVISION" --arg digest "$CORPUS_SHA" 'select(.decision=="ACCEPT" and .ownerRef=="owner.quickfurno" and .knowledgeRevision==$rev and .corpusSha256==$digest)|.acceptedAt' "$4")"
+  ORIGINAL_APPROVAL="$(release_json original-approval "$4" "$REVISION" "$CORPUS_SHA")"
   [[ "$ORIGINAL_APPROVAL" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T ]]
   [[ -d "$BASE/certification" && ! -L "$BASE/certification" ]]
   exec 8>"$BASE/certification/one-command-release.lock"; flock -n 8 || die "another orchestrator active"
