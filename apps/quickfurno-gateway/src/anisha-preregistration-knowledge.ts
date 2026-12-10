@@ -3,6 +3,11 @@
  * tools, account access or provider sends. Complete-clause matching is intentional:
  * an unrecognized clause (including an instruction) hands the whole turn to Core.
  */
+import {
+  anishaLeadPolicyAnswer,
+  leadPolicyText,
+  LEAD_POLICY_CITATION,
+} from './anisha-lead-policy.js';
 import type { VendorCatalog } from './vendor-catalog.js';
 
 export type PreregistrationLanguage = 'EN' | 'HI' | 'HINGLISH' | 'UNKNOWN';
@@ -295,12 +300,7 @@ const topics: readonly Topic[] = [
         /^(?:refund policy kya hai|bad lead report approve hone par kya hota hai|money refund hota hai kya)$/u,
       ],
     },
-    answers: {
-      EN: 'QuickFurno does not offer money refunds. If a bad-lead report is approved, you receive one replacement lead credit. Nothing is promised before review.',
-      HI: 'QuickFurno पैसे वापस नहीं करता। खराब लीड की रिपोर्ट मंज़ूर होने पर एक रिप्लेसमेंट लीड क्रेडिट मिलता है। समीक्षा से पहले कोई वादा नहीं है।',
-      HINGLISH:
-        'QuickFurno money refund nahi deta. Bad lead report approve hone par ek replacement lead credit milta hai. Review se pehle koi promise nahi hai.',
-    },
+    answers: leadPolicyText,
     citations: [owner + 'replacement-policy'],
   },
   {
@@ -379,6 +379,7 @@ export const preregistrationCitations = Object.freeze([
     ...topics.flatMap((topic) => topic.citations),
     CATALOG_LIVE_CITATION,
     CATALOG_FALLBACK_CITATION,
+    LEAD_POLICY_CITATION,
   ]),
 ]);
 const languages: readonly Language[] = ['EN', 'HI', 'HINGLISH'];
@@ -593,6 +594,11 @@ export function decidePreregistration(
   // payloads and long turns. Never reflect user or history content in a response.
   if (message.length > 600 || /[\p{Cc}\p{Cf}@:/\\#=<>{}[\]]|\p{N}{6}/u.test(message))
     return handover(message);
+  const leadPolicy = anishaLeadPolicyAnswer(
+    message,
+    input.languageHint === 'UNKNOWN' ? undefined : input.languageHint,
+  );
+  if (leadPolicy !== null) return { kind: 'TEXT', ...leadPolicy };
   // Only an entire question or independently recognized question clauses qualify.
   // An unrecognized part escalates the entire turn; no partial answer to injections.
   const clauses = message

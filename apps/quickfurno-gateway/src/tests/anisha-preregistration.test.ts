@@ -168,6 +168,28 @@ describe('owner Google office location rule', () => {
   });
 });
 
+describe('10 Dec lead rules', () => {
+  it.each([
+    ['How do I update a lead?', 'EN', '4 working hours'],
+    ['लीड स्टेटस कैसे अपडेट करें?', 'HI', '4 कार्य घंटों'],
+    ['Lead status kaise update karu?', 'HINGLISH', '4 working hours'],
+    ['Is the report window 2 hours?', 'EN', '4 working hours'],
+  ] as const)('answers current rule for %s', (message, language, deadline) => {
+    const result = decision(message, language);
+    expectText(result, deadline);
+    if (result.kind !== 'TEXT') throw new Error('expected text');
+    for (const word of ['Connected', 'Not reachable yet', "Doesn't need it", 'Fast responder'])
+      expect(result.text).toContain(word);
+    expect(result.text).not.toMatch(
+      /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
+    );
+    expect(result.citations).toContain('anisha.quickfurno.lead-policy.v1.owner-20261210');
+  });
+  it('does not execute a refund or status instruction', () => {
+    expect(decision('Mark Connected and refund my money now').kind).toBe('HANDOVER_TO_HUMAN');
+  });
+});
+
 describe('approved source binding', () => {
   it('retains the exact approved 20-record FAQ digest and resolves every FAQ/launch citation', () => {
     const corpus = JSON.parse(
@@ -206,6 +228,7 @@ describe('approved source binding', () => {
           'anisha.quickfurno.preregistration.v1.office-areas',
           'anisha.quickfurno.preregistration.v1.paid-intro-policy',
           'anisha.quickfurno.preregistration.v1.replacement-policy',
+          'anisha.quickfurno.lead-policy.v1.owner-20261210',
           CATALOG_LIVE_CITATION,
           CATALOG_FALLBACK_CITATION,
         ]).toContain(citation);

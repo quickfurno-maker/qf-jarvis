@@ -195,6 +195,29 @@ async function expectHandover(f: ReturnType<typeof fixture>) {
 }
 describe('registered WhatsApp read-only signed facts', () => {
   it.each([
+    'How do I update a lead?',
+    'लीड स्टेटस कैसे अपडेट करें?',
+    'Lead status kaise update karu?',
+    'What is Fast responder?',
+    'Is the report window 2 hours?',
+  ])('answers public owner lead rules without an account read: %s', async (message) => {
+    const f = fixture(message);
+    expect(await f.process()).toBe('completed-queued');
+    expect(f.read).not.toHaveBeenCalled();
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain('Connected');
+    expect(proposal.reply.text).toContain('Not reachable yet');
+    expect(proposal.reply.text).toContain("Doesn't need it");
+    expect(proposal.reply.text).toContain('Fast responder');
+    expect(proposal.reply.text).not.toMatch(
+      /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
+    );
+    expect(proposal.reply.readReceiptIds).toEqual([]);
+  });
+
+  it.each([
     ['What is my credit balance?', 'READ_VENDOR_CREDITS', 'Your available credits: 7'],
     ['मेरे कितने क्रेडिट बचे हैं?', 'READ_VENDOR_CREDITS', 'आपके उपलब्ध क्रेडिट: 7'],
     ['Mere credits kitne bache hain?', 'READ_VENDOR_CREDITS', 'Aapke available credits: 7'],

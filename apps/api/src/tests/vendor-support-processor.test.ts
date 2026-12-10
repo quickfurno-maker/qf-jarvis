@@ -317,6 +317,8 @@ const approvedRecords = ownerFile.records.map(({ id, text }) => ({ id, text }));
 const supersededFaqIds = new Set([
   'anisha.quickfurno.v1.faq.which-packs-can-i-buy',
   'anisha.quickfurno.v1.faq.is-there-a-free-trial',
+  'anisha.quickfurno.v1.faq.how-quickly-should-i-contact-a-client',
+  'anisha.quickfurno.v1.faq.how-do-i-update-a-lead',
 ]);
 const ticketIds = new Map<string, string>([
   ['anisha.quickfurno.v1.faq.why-haven-t-i-received-leads-this-week', 'OTHER'],
@@ -425,6 +427,7 @@ describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (
     ['Can I get a refund?', 'refund', 'does not offer money refunds'],
     ['Can I pause leads?', 'pause', 'cannot be paused'],
     ['How do I report a bad lead?', 'bad-lead', 'only if approved'],
+    ['How do I update a lead?', 'LEAD_POLICY', '4 working hours'],
   ] as const)('answers the reviewed phrase %s locally', async (text, id, needle) => {
     const f = fixture(channel, text, undefined, 'OWNER_20261209');
     expect(await f.processor.process(f.ref)).toBe('completed-queued');
@@ -434,7 +437,11 @@ describe.each(['WHATSAPP', 'VENDOR_DASHBOARD'] as const)('launch guidance %s', (
     expect(p?.actions).toEqual([]);
     expect(p?.reply).toMatchObject({
       kind: 'TEXT',
-      citations: ['anisha.quickfurno.launch.v1.' + id],
+      citations: [
+        id === 'LEAD_POLICY'
+          ? 'anisha.quickfurno.lead-policy.v1.owner-20261210'
+          : 'anisha.quickfurno.launch.v1.' + id,
+      ],
       readReceiptIds: [],
     });
     if (p?.reply.kind !== 'TEXT') throw new Error('expected text');
