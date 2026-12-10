@@ -238,7 +238,7 @@ export function createCoreToolsCaller(config: CoreToolsCallerConfig): CoreToolsC
   const enabled =
     config.mode !== 'OFF' &&
     config.mode === config.environment &&
-    Object.values(config.flags).some((flag) => flag === true);
+    Object.values(config.flags).some(Boolean);
   const credentials = config.credentials;
   let endpoint = '';
   if (enabled) {
@@ -347,11 +347,10 @@ export function createCoreToolsCaller(config: CoreToolsCallerConfig): CoreToolsC
       );
     },
     forVendorTurn(binding: TurnBinding) {
-      if (binding.actor !== 'ANISHA' || binding.tenantId !== 'quickfurno') return undefined;
       return scope(
         {
           tenantId: binding.tenantId,
-          actor: 'ANISHA',
+          actor: binding.actor,
           subject: { kind: 'VENDOR', vendorId: binding.vendorId },
           conversationId: binding.conversationId,
           inboundMessageId: binding.inboundMessageId,
@@ -387,7 +386,7 @@ export async function selectCoreFact(
   if (
     !screened.trim() ||
     screened.length > 600 ||
-    /[\p{Cc}\p{Cf}@:#=<>{}\[\]\\]|(?:\p{N}[ .()+/-]*){7,}|https?:\/\/|www\.|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/iu.test(
+    /[\p{Cc}\p{Cf}@:#=<>{}[\]\\]|(?:\p{N}[ .()+/-]*){7,}|https?:\/\/|www\.|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/iu.test(
       screened,
     )
   )
@@ -402,7 +401,7 @@ export async function selectCoreFact(
       }),
     );
     if (selection === null || selection === undefined) return undefined;
-    return scope.invoke(selection, deadline);
+    return await scope.invoke(selection, deadline);
   } catch {
     return noData('SELECTION_REFUSED');
   }

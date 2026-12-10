@@ -304,6 +304,7 @@ describe('closed per-turn selection and signed caller', () => {
       available: ['READ_CLIENT_ENQUIRY_STATUS', 'READ_CLIENT_CALL_WINDOW'],
     });
     expect(JSON.stringify(select.mock.calls)).not.toContain(t.conversationId);
+    if (t.clientLeadId === undefined) throw Error('fixture');
     const unsafe = vi.fn(() => Promise.resolve(statusSelection));
     expect(
       await selectCoreFact(

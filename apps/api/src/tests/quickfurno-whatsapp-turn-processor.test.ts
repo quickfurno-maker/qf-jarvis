@@ -290,14 +290,14 @@ describe('QuickFurno WhatsApp turn processor', () => {
       16000,
     );
     expect(f.process).not.toHaveBeenCalled();
-    expect(f.write).toHaveBeenCalledWith(
-      expect.objectContaining({
-        proposal: expect.objectContaining({
+    expect(f.write.mock.calls[0]).toMatchObject([
+      {
+        proposal: {
           body: 'Your enquiry has been received.',
           boundRevision: ref.conversationRevision,
-        }),
-      }),
-    );
+        },
+      },
+    ]);
   });
   it('does not invoke the selector during takeover', async () => {
     const forRiyaTurn = vi.fn(() => undefined);

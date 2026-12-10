@@ -814,9 +814,8 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
   let coreSelection: QuickFurnoWhatsAppProductionWorkerConfig['coreSelection'];
   const candidate = input.coreToolsV1;
   if (
-    candidate !== undefined &&
-    candidate.JARVIS_CORE_TOOLS_MODE === input.environment &&
-    Object.values(candidate.flags).some((flag) => flag === true)
+    candidate?.JARVIS_CORE_TOOLS_MODE === input.environment &&
+    Object.values(candidate.flags).some(Boolean)
   ) {
     try {
       if (
