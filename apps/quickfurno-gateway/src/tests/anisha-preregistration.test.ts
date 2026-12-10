@@ -178,8 +178,9 @@ describe('10 Dec lead rules', () => {
     const result = decision(message, language);
     expectText(result, deadline);
     if (result.kind !== 'TEXT') throw new Error('expected text');
-    for (const word of ['Connected', 'Not reachable yet', "Doesn't need it", 'Fast responder'])
+    for (const word of ['Connected', 'Not reachable yet', "Doesn't need it"])
       expect(result.text).toContain(word);
+    expect(result.text).not.toMatch(/Fast responder|1 working hour/iu);
     expect(result.text).not.toMatch(
       /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
     );
