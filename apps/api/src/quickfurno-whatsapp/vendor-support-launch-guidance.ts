@@ -1,3 +1,7 @@
+import {
+  anishaLeadPolicyAnswer,
+  leadPolicyText,
+} from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 /** Source-reviewed public Day 1 guidance, separate from the sealed FAQ corpus.
  * Facts from the owner-approved 9 Dec launch plan and existing 8 Dec policies.
  * No account lookup, model call, new corpus approval or execution authority.
@@ -188,11 +192,7 @@ const guidance = [
     en: ['Can I get a refund', 'Are refunds allowed', 'What is the refund policy'],
     hi: ['क्या पैसे वापस मिलेंगे', 'रिफंड पॉलिसी क्या है'],
     hinglish: ['Refund milta hai kya', 'Paise wapas milenge kya'],
-    answer: [
-      'QuickFurno does not offer money refunds. If staff approve a bad-lead report, the only remedy is one lead credit back for a replacement enquiry. Nothing is guaranteed before review.',
-      'QuickFurno पैसे वापस नहीं करता। गलत लीड की रिपोर्ट टीम मंज़ूर करती है तो सिर्फ एक लीड क्रेडिट वापस मिलता है, जिससे दूसरी पूछताछ मिलेगी। समीक्षा से पहले कोई गारंटी नहीं है।',
-      'QuickFurno money refund nahi deta. Bad lead report staff approve kare toh sirf ek lead credit wapas milta hai replacement enquiry ke liye. Review se pehle guarantee nahi hai.',
-    ],
+    answer: [leadPolicyText.EN, leadPolicyText.HI, leadPolicyText.HINGLISH],
   },
   {
     id: 'bad-lead',
@@ -203,11 +203,7 @@ const guidance = [
     ],
     hi: ['खराब लीड की रिपोर्ट कैसे करें', 'गलत लीड का नियम क्या है'],
     hinglish: ['Bad lead report kaise karu', 'Fake lead report kaise karein'],
-    answer: [
-      'Report a bad lead from its lead card or raise a ticket. Staff review the report; only if approved, one lead credit is returned for a replacement enquiry. No money refund or replacement is promised before review.',
-      'लीड कार्ड से खराब लीड की रिपोर्ट करें या टिकट बनाएं। टीम समीक्षा करेगी; मंज़ूरी मिलने पर ही दूसरी पूछताछ के लिए एक लीड क्रेडिट लौटाया जाता है। समीक्षा से पहले पैसे वापस या रिप्लेसमेंट का वादा नहीं है।',
-      'Lead card se bad lead report karein ya ticket raise karein. Staff review karegi; approve hone par hi ek lead credit wapas milta hai replacement enquiry ke liye. Review se pehle refund ya replacement ka promise nahi hai.',
-    ],
+    answer: [leadPolicyText.EN, leadPolicyText.HI, leadPolicyText.HINGLISH],
   },
   {
     id: 'pause',
@@ -239,7 +235,7 @@ export function launchGuidanceAnswer(
   text: string,
 ): { readonly text: string; readonly citations: readonly string[] } | null {
   // No fragments, credentials, multi-question inference, or model-generated policy.
-  if (text.length > 240 || /[\p{N}\p{Cc}\p{Cf}@:/\\#=<>]/u.test(text)) return null;
+  if (text.length > 240 || /[\p{Cc}\p{Cf}@:/\\#=<>]/u.test(text)) return null;
   const q = normalizeQuestion(text);
   for (const row of guidance) {
     const index = [row.en, row.hi, row.hinglish].findIndex((aliases) =>
@@ -249,5 +245,5 @@ export function launchGuidanceAnswer(
     if (index >= 0 && answer !== undefined)
       return { text: answer, citations: ['anisha.quickfurno.launch.v1.' + row.id] };
   }
-  return null;
+  return anishaLeadPolicyAnswer(text);
 }
