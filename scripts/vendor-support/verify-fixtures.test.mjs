@@ -26,7 +26,11 @@ const keys = new Map(
 const digest = (raw) => createHash('sha256').update(raw, 'utf8').digest('base64url');
 test('fixture keys are public, unique and fixture-only', () => {
   assert.equal(fixture.fixtureOnly, true);
-  assert.equal(keys.size, 4);
+  assert.equal(keys.size, fixture.publicVerificationKeys.length);
+  assert.equal(keys.size, 6);
+  assert.ok(keys.has('FIXTURE_ADDENDUM_JARVIS_REQUEST_ONLY'));
+  assert.ok(keys.has('FIXTURE_ADDENDUM_CORE_RESPONSE_ONLY'));
+  assert.equal(fixture.cases.filter((c) => c.name.startsWith('addendum-20261210-')).length, 34);
   for (const { keyId, key } of keys.values()) {
     assert.match(keyId, /^FIXTURE_/u);
     assert.equal(key.type, 'public');

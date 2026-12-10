@@ -5,6 +5,10 @@
   "type": "module",
   "description": "Dedicated machine-to-machine ingress for QuickFurno Core -> Jarvis. Verifies signed, bounded requests; owns no business authority and no provider credentials.",
   "exports": {
+    "./anisha-lead-policy": {
+      "types": "./dist/anisha-lead-policy.d.ts",
+      "default": "./dist/anisha-lead-policy.js"
+    },
     "./durable-turn-spool": {
       "types": "./dist/durable-turn-spool.d.ts",
       "default": "./dist/durable-turn-spool.js"
@@ -16,6 +20,10 @@
     "./anisha-preregistration-contract": {
       "types": "./dist/anisha-preregistration-contract.d.ts",
       "default": "./dist/anisha-preregistration-contract.js"
+    },
+    "./riya-lead-rescue-contract": {
+      "types": "./dist/riya-lead-rescue-contract.d.ts",
+      "default": "./dist/riya-lead-rescue-contract.js"
     },
     "./vendor-support-contract": {
       "types": "./dist/vendor-support-contract.d.ts",

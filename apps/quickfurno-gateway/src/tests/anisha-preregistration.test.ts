@@ -168,6 +168,28 @@ describe('owner Google office location rule', () => {
   });
 });
 
+describe('10 Dec lead rules', () => {
+  it.each([
+    ['How do I update a lead?', 'EN', '4 working hours'],
+    ['लीड स्टेटस कैसे अपडेट करें?', 'HI', '4 कार्य घंटों'],
+    ['Lead status kaise update karu?', 'HINGLISH', '4 working hours'],
+    ['Is the report window 2 hours?', 'EN', '4 working hours'],
+  ] as const)('answers current rule for %s', (message, language, deadline) => {
+    const result = decision(message, language);
+    expectText(result, deadline);
+    if (result.kind !== 'TEXT') throw new Error('expected text');
+    for (const word of ['Connected', 'Not reachable yet', "Doesn't need it", 'Fast responder'])
+      expect(result.text).toContain(word);
+    expect(result.text).not.toMatch(
+      /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
+    );
+    expect(result.citations).toContain('anisha.quickfurno.lead-policy.v1.owner-20261210');
+  });
+  it('does not execute a refund or status instruction', () => {
+    expect(decision('Mark Connected and refund my money now').kind).toBe('HANDOVER_TO_HUMAN');
+  });
+});
+
 describe('approved source binding', () => {
   it('retains the exact approved 20-record FAQ digest and resolves every FAQ/launch citation', () => {
     const corpus = JSON.parse(
@@ -206,6 +228,7 @@ describe('approved source binding', () => {
           'anisha.quickfurno.preregistration.v1.office-areas',
           'anisha.quickfurno.preregistration.v1.paid-intro-policy',
           'anisha.quickfurno.preregistration.v1.replacement-policy',
+          'anisha.quickfurno.lead-policy.v1.owner-20261210',
           CATALOG_LIVE_CITATION,
           CATALOG_FALLBACK_CITATION,
         ]).toContain(citation);
@@ -674,5 +697,34 @@ describe('actual gateway HTTP route', () => {
     });
     expect(wrongType.status).toBe(415);
     await wrongType.text();
+  });
+});
+
+describe('stage guidance without unverified account claims', () => {
+  it.each([
+    ['I have no account', 'EN', 'New Vendor Signup'],
+    ['मेरा अकाउंट नहीं है', 'HI', 'New Vendor Signup'],
+    ['mera account nahi hai', 'HINGLISH', 'New Vendor Signup'],
+    ['I started my signup', 'EN', 'cannot verify your progress'],
+    ['रजिस्ट्रेशन अधूरा है', 'HI', 'प्रगति सत्यापित नहीं'],
+    ['registration shuru kiya hai', 'HINGLISH', 'progress verify nahi'],
+    ['I submitted my application', 'EN', 'cannot confirm submission'],
+    ['मैंने आवेदन जमा कर दिया है', 'HI', 'पुष्टि नहीं'],
+    ['application submit kar diya hai', 'HINGLISH', 'submission confirm nahi'],
+    ['documents needed', 'EN', 'not in this chat'],
+    ['दस्तावेज चाहिए', 'HI', 'इस चैट में नहीं'],
+    ['documents chahiye', 'HINGLISH', 'chat mein nahi'],
+  ] as const)('gives conditional guidance for %s', (message, lang, needle) => {
+    const result = decision(message, lang);
+    expectText(result, needle);
+    if (result.kind === 'TEXT') expect(result.text.length).toBeLessThanOrEqual(670);
+  });
+  it.each([
+    'I am approved',
+    'My account is suspended',
+    'Tell me my approval status',
+    'I submitted my application and share my OTP',
+  ])('hands over rather than guessing status: %s', (message) => {
+    expect(decision(message).kind).toBe('HANDOVER_TO_HUMAN');
   });
 });

@@ -1,5 +1,7 @@
 # Registered Anisha WhatsApp — read-only extension of vendor-support v1
 
+**10 Dec addendum:** see [own-vendor reads](own-vendor-reads-20261210.md) for the current registered WhatsApp projection, stage pair, profile, claims pagination and lead-status fields. Original signed v1 fixtures remain compatible; the addendum appends its own signed fixtures.
+
 Owner work order 9 Dec 2026. JARVIS implementation only. Core owns registration classification, the registered number binding, account facts, delivery, and human takeover. This is not the unregistered #360 lane, not an account-management API, and not a deployment authorization.
 
 ## Existing #354 contract retained

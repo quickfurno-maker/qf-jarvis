@@ -16,8 +16,7 @@ const informationalIds = new Set(
   [
     'how-do-leads-reach-me',
     'how-many-professionals-get-the-same-lead',
-    'how-quickly-should-i-contact-a-client',
-    'how-do-i-update-a-lead',
+    // Superseded by owner 10 Dec lead rules; preserve sealed bytes, never serve old answers.
     'what-is-a-credit',
     // Superseded commercial records remain in the immutable seal, but are never served.
     'do-packs-expire',

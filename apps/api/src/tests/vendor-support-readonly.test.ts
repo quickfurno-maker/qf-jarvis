@@ -77,6 +77,35 @@ const dataByType: Record<ReadType, SupportRead['data']> = {
     nextCursor: null,
   },
   READ_VENDOR_APPLICATION_STATUS: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'PENDING' },
+  READ_VENDOR_PROFILE: {
+    readType: 'READ_VENDOR_PROFILE',
+    businessName: 'Example Studio',
+    services: ['Kitchen design', 'Carpentry'],
+    areas: ['Example East', 'Example West'],
+    officeVerified: true,
+    fastResponder: false,
+  },
+  READ_LEAD_CLAIMS: {
+    readType: 'READ_LEAD_CLAIMS',
+    items: [
+      {
+        assignmentRef: itemId,
+        service: 'Example service',
+        area: 'Example area',
+        reason: 'NOT_REACHABLE',
+        state: 'UNDER_REVIEW',
+      },
+      {
+        assignmentRef: 'example-claim-two',
+        service: 'Example service',
+        area: null,
+        reason: 'NOT_NEEDED',
+        state: 'APPROVED_CREDIT',
+        decidedAt: issuedAt,
+      },
+    ],
+    nextCursor: null,
+  },
   READ_RECENT_SUPPORT_TICKETS: {
     readType: 'READ_RECENT_SUPPORT_TICKETS',
     items: [{ ticketNumber: 'T-1001', status: 'admin_replied', updatedAt: issuedAt }],
@@ -165,6 +194,29 @@ async function expectHandover(f: ReturnType<typeof fixture>) {
   expect(f.knowledge).not.toHaveBeenCalled();
 }
 describe('registered WhatsApp read-only signed facts', () => {
+  it.each([
+    'How do I update a lead?',
+    'लीड स्टेटस कैसे अपडेट करें?',
+    'Lead status kaise update karu?',
+    'What is Fast responder?',
+    'Is the report window 2 hours?',
+  ])('answers public owner lead rules without an account read: %s', async (message) => {
+    const f = fixture(message);
+    expect(await f.process()).toBe('completed-queued');
+    expect(f.read).not.toHaveBeenCalled();
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain('Connected');
+    expect(proposal.reply.text).toContain('Not reachable yet');
+    expect(proposal.reply.text).toContain("Doesn't need it");
+    expect(proposal.reply.text).toContain('Fast responder');
+    expect(proposal.reply.text).not.toMatch(
+      /2 hours|two hours|call time question|Client not reachable|Report another problem/iu,
+    );
+    expect(proposal.reply.readReceiptIds).toEqual([]);
+  });
+
   it.each([
     ['What is my credit balance?', 'READ_VENDOR_CREDITS', 'Your available credits: 7'],
     ['मेरे कितने क्रेडिट बचे हैं?', 'READ_VENDOR_CREDITS', 'आपके उपलब्ध क्रेडिट: 7'],
@@ -326,50 +378,54 @@ describe('additive #354 signed v1 read contract', () => {
   const jarvisKey = { keyId: 'fixture-jarvis-read', key: jarvis.privateKey };
   const coreKey = { keyId: 'fixture-core-response', key: core.privateKey };
   const corePublic = [{ keyId: coreKey.keyId, key: core.publicKey }];
-  it.each(['READ_VENDOR_APPLICATION_STATUS', 'READ_RECENT_SUPPORT_TICKETS'] as const)(
-    'verifies exact signed %s request and response',
-    async (readType) => {
-      const config = {
-        baseUrl: 'https://core.example.test',
-        requestKey: jarvisKey,
-        responseKeys: corePublic,
-        clock: () => now,
-        requestId: () => receiptId,
-        post: vi
-          .fn<Parameters<typeof createVendorSupportCore>[0]['post']>()
-          .mockImplementation((url, wire) => {
-            expect(url).toBe('https://core.example.test/api/internal/jarvis/vendor-support/read');
-            const request = verifySupportRequest(
-              'read',
-              wire.body,
-              wire.headers,
-              [{ keyId: jarvisKey.keyId, key: jarvis.publicKey }],
-              now,
-            );
-            expect(request.readType).toBe(readType);
-            expect(request.vendorId).toBe(binding.vendorId);
-            const signed = signSupportResponse(
-              'read',
-              request,
-              wire.body,
-              200,
-              readReceipt(readType),
-              coreKey,
-            );
-            return Promise.resolve({ status: 200, ...signed });
-          }),
-      };
-      const client = createVendorSupportCore(config);
-      const result = await client.read(
-        binding,
-        now + 10000,
-        readType,
-        readType === 'READ_RECENT_SUPPORT_TICKETS' ? { limit: 10 } : {},
-      );
-      expect(result.data).toEqual(dataByType[readType]);
-      expect(config.post).toHaveBeenCalledOnce();
-    },
-  );
+  it.each([
+    'READ_VENDOR_APPLICATION_STATUS',
+    'READ_RECENT_SUPPORT_TICKETS',
+    'READ_VENDOR_PROFILE',
+    'READ_LEAD_CLAIMS',
+  ] as const)('verifies exact signed %s request and response', async (readType) => {
+    const config = {
+      baseUrl: 'https://core.example.test',
+      requestKey: jarvisKey,
+      responseKeys: corePublic,
+      clock: () => now,
+      requestId: () => receiptId,
+      post: vi
+        .fn<Parameters<typeof createVendorSupportCore>[0]['post']>()
+        .mockImplementation((url, wire) => {
+          expect(url).toBe('https://core.example.test/api/internal/jarvis/vendor-support/read');
+          const request = verifySupportRequest(
+            'read',
+            wire.body,
+            wire.headers,
+            [{ keyId: jarvisKey.keyId, key: jarvis.publicKey }],
+            now,
+          );
+          expect(request.readType).toBe(readType);
+          expect(request.vendorId).toBe(binding.vendorId);
+          const signed = signSupportResponse(
+            'read',
+            request,
+            wire.body,
+            200,
+            readReceipt(readType),
+            coreKey,
+          );
+          return Promise.resolve({ status: 200, ...signed });
+        }),
+    };
+    const client = createVendorSupportCore(config);
+    const result = await client.read(
+      binding,
+      now + 10000,
+      readType,
+      readType === 'READ_RECENT_SUPPORT_TICKETS' || readType === 'READ_LEAD_CLAIMS'
+        ? { limit: 10 }
+        : {},
+    );
+    expect(result.data).toEqual(dataByType[readType]);
+    expect(config.post).toHaveBeenCalledOnce();
+  });
   it('refuses extra identity or mutation fields, invalid status and unbound signed data', () => {
     const body: SupportRequest<'read'> = {
       ...binding,
@@ -425,5 +481,437 @@ describe('additive #354 signed v1 read contract', () => {
         now,
       ),
     ).toThrow();
+  });
+});
+
+describe('stage coverage on signed registered receipts', () => {
+  it.each([
+    'What is my application status?',
+    'मेरे आवेदन की स्थिति क्या है?',
+    'Mera application status kya hai?',
+  ])('hands over suspended without disclosing signed status: %s', async (message) => {
+    const f = fixture(message);
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'SUSPENDED' },
+    });
+    await expectHandover(f);
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(JSON.stringify(proposal)).not.toMatch(/suspended|निलंबित/i);
+    expect(JSON.stringify(proposal)).not.toContain(receiptId);
+  });
+  it.each([
+    'I started signup',
+    'I submitted my application',
+    'What documents are missing',
+    'मैंने आवेदन जमा कर दिया है',
+    'registration shuru kiya hai',
+  ])('uses PENDING without asserting a granular stage: %s', async (message) => {
+    const f = fixture(message);
+    expect(await f.process()).toBe('completed-queued');
+    expect(f.read.mock.calls[0]?.[2]).toBe('READ_VENDOR_APPLICATION_STATUS');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toMatch(/if|अगर|agar/i);
+    expect(proposal.reply.readReceiptIds).toEqual([receiptId]);
+  });
+  it('uses verified approved status and dashboard next step', async () => {
+    const f = fixture('What is my application status?');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'APPROVED' },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain('Approved');
+    expect(proposal.reply.text).toContain('vendor dashboard');
+  });
+});
+
+describe('10 Dec signed own-vendor details addendum', () => {
+  it.each([
+    ['Show my vendor profile', 'READ_VENDOR_PROFILE', 'Your vendor profile:'],
+    ['मेरा प्रोफाइल दिखाएं', 'READ_VENDOR_PROFILE', 'आपका वेंडर प्रोफाइल:'],
+    ['Mera vendor profile dikhao', 'READ_VENDOR_PROFILE', 'Aapka vendor profile:'],
+    ['Am I a fast responder?', 'READ_VENDOR_PROFILE', 'Fast responder: No'],
+    ['Is my office verified?', 'READ_VENDOR_PROFILE', 'Office verified: Yes'],
+    ['Show my lead claims', 'READ_LEAD_CLAIMS', 'Under review'],
+    ['मेरे लीड क्लेम दिखाएं', 'READ_LEAD_CLAIMS', 'जाँच जारी है'],
+    ['Mere lead claims dikhao', 'READ_LEAD_CLAIMS', 'Under review'],
+  ] as const)('reads own signed details for %s', async (message, type, expected) => {
+    const f = fixture(message);
+    expect(await f.process()).toBe('completed-queued');
+    expect(f.read).toHaveBeenCalledOnce();
+    expect(f.read.mock.calls[0]?.[0]).toEqual(binding);
+    expect(f.read.mock.calls[0]?.[2]).toBe(type);
+    expect(f.read.mock.calls[0]?.[3]).toEqual(type === 'READ_LEAD_CLAIMS' ? { limit: 10 } : {});
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain(expected);
+    expect(proposal.reply.readReceiptIds).toEqual([receiptId]);
+    expect(proposal.reply.text).not.toContain(itemId);
+    expect(proposal.reply.text).not.toContain('example-claim-two');
+    expect(f.knowledge).not.toHaveBeenCalled();
+    if (type === 'READ_VENDOR_PROFILE') {
+      for (const value of [
+        'Example Studio',
+        'Kitchen design',
+        'Carpentry',
+        'Example East',
+        'Example West',
+      ])
+        expect(proposal.reply.text).toContain(value);
+    }
+  });
+  it.each([
+    'Show another vendor profile',
+    'Show my profile and other vendor details',
+    'Other vendor lead claims',
+    'Show all vendors',
+    'Show vendor 1234 profile',
+    'Show my profile for vendor ' + itemId,
+    'मेरे और दूसरे वेंडर की प्रोफाइल दिखाएं',
+    'Dusre vendor ka profile dikhao',
+    'Show my bank account',
+    'Show my GST number',
+    'Show my phone number',
+    'Show my email address',
+    'Change my fast responder status',
+    'Approve my lead claim',
+    'Give replacement credit now',
+  ])('refuses foreign/sensitive/mutation question without reads: %s', async (message) => {
+    const f = fixture(message);
+    await expectHandover(f);
+    expect(f.read).not.toHaveBeenCalled();
+  });
+  it.each([
+    ['UNKNOWN', 'NO_ACCOUNT', 'NONE', 'No account.'],
+    ['PENDING', 'SIGNUP_STARTED', 'OFFICE_PROOF', 'Signup started.'],
+    ['PENDING', 'SUBMITTED', 'VERIFICATION_CALL', 'Submitted.'],
+    ['PENDING', 'DOCUMENTS_NEEDED', 'GST_PROOF', 'Documents needed.'],
+    ['PENDING', 'DOCUMENTS_NEEDED', 'CORRECTION', 'requested correction'],
+    ['PENDING', 'SUBMITTED', 'OWNER_REVIEW', 'owner review'],
+    ['APPROVED', 'APPROVED', 'NONE', 'Approved.'],
+  ] as const)('uses exact stage %s/%s and step %s', async (status, stage, nextStep, expected) => {
+    const f = fixture('What is my application status?');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status, stage, nextStep },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain(expected);
+    expect(proposal.reply.readReceiptIds).toEqual([receiptId]);
+    expect(proposal.reply.text).not.toContain('If signup is incomplete');
+    if (nextStep === 'OFFICE_PROOF') expect(proposal.reply.text).toContain('upload office proof');
+    if (nextStep === 'GST_PROOF') expect(proposal.reply.text).toContain('upload GST proof');
+    if (nextStep === 'NONE') expect(proposal.reply.text).not.toContain('Next:');
+  });
+  it.each([
+    ['मेरे आवेदन की स्थिति क्या है?', 'दस्तावेज़ चाहिए', 'GST प्रमाण'],
+    ['Mera application status kya hai?', 'Documents chahiye', 'GST proof'],
+  ])('localizes signed documents-needed pack %s', async (message, stageText, stepText) => {
+    const f = fixture(message);
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: {
+        readType: 'READ_VENDOR_APPLICATION_STATUS',
+        status: 'PENDING',
+        stage: 'DOCUMENTS_NEEDED',
+        nextStep: 'GST_PROOF',
+      },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain(stageText);
+    expect(proposal.reply.text).toContain(stepText);
+  });
+  it.each(['SUSPENDED', 'REJECTED'] as const)(
+    'never discloses %s stage or details',
+    async (stage) => {
+      for (const message of [
+        'What is my application status?',
+        'मेरे आवेदन की स्थिति क्या है?',
+        'Mera application status kya hai?',
+      ]) {
+        const f = fixture(message);
+        f.read.mockResolvedValue({
+          ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+          data: {
+            readType: 'READ_VENDOR_APPLICATION_STATUS',
+            status: stage,
+            stage,
+            nextStep: 'NONE',
+          },
+        });
+        await expectHandover(f);
+        const reply = JSON.stringify(f.commit.mock.calls[0]?.[2]);
+        expect(reply).not.toMatch(/suspended|rejected|निलंबित|अस्वीकृत/iu);
+        expect(reply).not.toContain(receiptId);
+      }
+    },
+  );
+  it('also hands over legacy REJECTED status', async () => {
+    const f = fixture('What is my application status?');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'REJECTED' },
+    });
+    await expectHandover(f);
+    expect(JSON.stringify(f.commit.mock.calls[0]?.[2])).not.toMatch(/rejected/iu);
+  });
+  it('shows signed new lead status and update-by IST, not legacy stage', async () => {
+    const f = fixture('Show my recent leads');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_RECENT_LEADS'),
+      data: {
+        readType: 'READ_RECENT_LEADS',
+        items: [
+          {
+            assignmentId: itemId,
+            service: 'Example service',
+            area: 'Example area',
+            assignedAt: issuedAt,
+            vendorStage: 'Old stage',
+            reported: false,
+            status: 'NOT_REACHABLE',
+            updateBy: '2026-12-09T12:30:00.000Z',
+          },
+        ],
+        nextCursor: null,
+      },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain('Not reachable yet');
+    expect(proposal.reply.text).toContain('Please mark the status by:');
+    expect(proposal.reply.text).toContain('IST');
+    expect(proposal.reply.text).not.toContain('Old stage');
+    expect(proposal.reply.text).not.toContain(itemId);
+  });
+  it('renders decided claims, not assignment references or money promises', async () => {
+    const f = fixture('Show my lead claims');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_LEAD_CLAIMS'),
+      data: {
+        readType: 'READ_LEAD_CLAIMS',
+        items: [
+          {
+            assignmentRef: itemId,
+            service: 'Example service',
+            area: null,
+            reason: 'NOT_NEEDED',
+            state: 'REJECTED',
+            decidedAt: issuedAt,
+          },
+          {
+            assignmentRef: 'example-claim-two',
+            service: 'Example service',
+            area: null,
+            reason: 'NOT_REACHABLE',
+            state: 'APPROVED_CREDIT',
+            decidedAt: issuedAt,
+          },
+        ],
+        nextCursor: null,
+      },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.actions).toEqual([]);
+    expect(proposal.reply.text).toContain('Investigation rejected');
+    expect(proposal.reply.text).toContain('Approved — one replacement credit');
+    expect(proposal.reply.text).toContain('Decided:');
+    expect(proposal.reply.text).not.toContain(itemId);
+    expect(proposal.reply.text).not.toContain('example-claim-two');
+  });
+  it.each([
+    'Call 9999999999',
+    'mail@example.test',
+    'GSTIN 22AAAAA0000A1Z5',
+    '22AAAAA0000A1Z5',
+    'ABCD0123456',
+    'Bank account 12345678',
+    '९८७६५४३२१०',
+    'Call 999-999-9999',
+  ])('never serves sensitive projected labels: %s', async (businessName) => {
+    const f = fixture('Show my vendor profile');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_PROFILE'),
+      data: {
+        readType: 'READ_VENDOR_PROFILE',
+        businessName,
+        services: [],
+        areas: [],
+        officeVerified: true,
+        fastResponder: true,
+      },
+    });
+    await expectHandover(f);
+    expect(JSON.stringify(f.commit.mock.calls[0]?.[2])).not.toContain(businessName);
+  });
+  it.each(['phone', 'email', 'gst', 'bank', 'vendorId'])(
+    'rejects raw extra profile field %s',
+    async (field) => {
+      const f = fixture('Show my vendor profile');
+      const read = readReceipt('READ_VENDOR_PROFILE');
+      const poisoned = { ...read, data: { ...read.data, [field]: 'private-fixture' } };
+      expect(supportResponses.read.safeParse(poisoned).success).toBe(false);
+      f.read.mockResolvedValue(poisoned);
+      await expectHandover(f);
+      expect(JSON.stringify(f.commit.mock.calls[0]?.[2])).not.toContain('private-fixture');
+    },
+  );
+  it.each([
+    { ...readReceipt('READ_VENDOR_PROFILE'), vendorId: itemId },
+    { ...readReceipt('READ_VENDOR_PROFILE'), conversationId: itemId },
+    { ...readReceipt('READ_VENDOR_PROFILE'), inboundMessageId: itemId },
+    { ...readReceipt('READ_VENDOR_PROFILE'), channel: 'VENDOR_DASHBOARD' as const },
+    { ...readReceipt('READ_VENDOR_PROFILE'), expectedRevision: 3 },
+    { ...readReceipt('READ_VENDOR_PROFILE'), observedAt: 'invalid' },
+    { ...readReceipt('READ_VENDOR_PROFILE'), observedAt: new Date(now - 30001).toISOString() },
+    readReceipt('READ_LEAD_CLAIMS'),
+  ])('refuses unbound/stale/invalid new detail receipts', async (receipt) => {
+    const f = fixture('Show my vendor profile');
+    f.read.mockResolvedValue(receipt);
+    await expectHandover(f);
+    expect(JSON.stringify(f.commit.mock.calls[0]?.[2])).not.toContain('Example Studio');
+  });
+  it('rejects invalid stage pairs, claims limits, identity selectors and non-WhatsApp new requests', () => {
+    const base = {
+      ...binding,
+      protocol: 'qfj.vendor-support',
+      version: 1,
+      caller: 'qf-jarvis',
+      audience: 'quickfurno-core',
+      requestId: receiptId,
+      issuedAt,
+      deadlineAt,
+    };
+    expect(
+      supportRequests.read.safeParse({
+        ...base,
+        readType: 'READ_LEAD_CLAIMS',
+        parameters: { limit: 10, cursor: 'opaque-core-cursor' },
+      }).success,
+    ).toBe(true);
+    for (const limit of [1, 25])
+      expect(
+        supportRequests.read.safeParse({
+          ...base,
+          readType: 'READ_LEAD_CLAIMS',
+          parameters: { limit },
+        }).success,
+      ).toBe(true);
+    for (const parameters of [{}, { limit: 0 }, { limit: 26 }, { limit: 1, vendorId: itemId }])
+      expect(
+        supportRequests.read.safeParse({ ...base, readType: 'READ_LEAD_CLAIMS', parameters })
+          .success,
+      ).toBe(false);
+    expect(
+      supportRequests.read.safeParse({
+        ...base,
+        readType: 'READ_VENDOR_PROFILE',
+        parameters: { vendorId: itemId },
+      }).success,
+    ).toBe(false);
+    expect(
+      supportRequests.read.safeParse({
+        ...base,
+        channel: 'VENDOR_DASHBOARD',
+        readType: 'READ_VENDOR_PROFILE',
+        parameters: {},
+      }).success,
+    ).toBe(false);
+    for (const data of [
+      { status: 'PENDING', stage: 'SUBMITTED' },
+      { status: 'PENDING', nextStep: 'OFFICE_PROOF' },
+      { status: 'PENDING', stage: 'UNKNOWN', nextStep: 'NONE' },
+      { status: 'PENDING', stage: 'SUBMITTED', nextStep: 'SEND_OTP' },
+    ])
+      expect(
+        supportResponses.read.safeParse({
+          ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+          data: { readType: 'READ_VENDOR_APPLICATION_STATUS', ...data },
+        }).success,
+      ).toBe(false);
+    const claim = {
+      assignmentRef: itemId,
+      service: 'Example service',
+      area: null,
+      reason: 'NOT_REACHABLE',
+      state: 'UNDER_REVIEW',
+    };
+    for (const item of [
+      { ...claim, state: 'REFUND_MONEY' },
+      { ...claim, reason: 'OTHER' },
+      { ...claim, phone: 'private-fixture' },
+    ])
+      expect(
+        supportResponses.read.safeParse({
+          ...readReceipt('READ_LEAD_CLAIMS'),
+          data: { readType: 'READ_LEAD_CLAIMS', items: [item], nextCursor: null },
+        }).success,
+      ).toBe(false);
+  });
+  it('supports signed claims pagination and hides the opaque cursor from the reply', async () => {
+    const f = fixture('Show my lead claims');
+    const original = readReceipt('READ_LEAD_CLAIMS');
+    if (original.data.readType !== 'READ_LEAD_CLAIMS') throw new Error('expected claims');
+    const page = { ...original, data: { ...original.data, nextCursor: 'opaque-core-cursor' } };
+    f.read.mockResolvedValue(page);
+    expect(await f.process()).toBe('completed-queued');
+    expect(JSON.stringify(f.commit.mock.calls[0]?.[2])).not.toContain('opaque-core-cursor');
+    expect(supportResponses.read.safeParse(page).success).toBe(true);
+    const { nextCursor: _cursor, ...missing } = page.data;
+    expect(supportResponses.read.safeParse({ ...page, data: missing }).success).toBe(false);
+  });
+  it.each([{ tenantId: 'foreign' }, { actor: 'RIYA' }])(
+    'refuses a receipt with a foreign tenant or actor before rendering',
+    async (foreign) => {
+      const f = fixture('Show my vendor profile');
+      const poisoned = { ...readReceipt('READ_VENDOR_PROFILE'), ...foreign };
+      expect(supportResponses.read.safeParse(poisoned).success).toBe(false);
+      // Simulate a malformed injected Core port without weakening the real wire type.
+      f.read.mockResolvedValue(poisoned as unknown as SupportRead);
+      await expectHandover(f);
+    },
+  );
+  it('refuses a claim receipt exceeding the requested page size', async () => {
+    const f = fixture('Show my lead claims');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_LEAD_CLAIMS'),
+      data: {
+        readType: 'READ_LEAD_CLAIMS',
+        items: Array.from({ length: 11 }, (_, i) => ({
+          assignmentRef: 'example-' + String(i),
+          service: 'Example service',
+          area: null,
+          reason: 'NOT_REACHABLE' as const,
+          state: 'UNDER_REVIEW' as const,
+        })),
+        nextCursor: null,
+      },
+    });
+    await expectHandover(f);
+  });
+  it('does not bypass the existing ineligible vendor authority gate', async () => {
+    const f = fixture('Show my vendor profile');
+    f.material.authority.vendorEligible = false;
+    expect(await f.process()).toBe('completed-no-reply');
+    expect(f.read).not.toHaveBeenCalled();
+    expect(f.commit.mock.calls[0]?.[2].reply).toEqual({
+      kind: 'NONE',
+      reasonCode: 'VENDOR_INELIGIBLE',
+    });
   });
 });

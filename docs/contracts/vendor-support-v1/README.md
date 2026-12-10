@@ -1,5 +1,7 @@
 # qfj.vendor-support v1 — Core/JARVIS interoperability
 
+**10 Dec addendum:** see [own-vendor reads](own-vendor-reads-20261210.md) for the current registered WhatsApp projection, stage pair, profile, claims pagination and lead-status fields. Original signed v1 fixtures remain compatible; the addendum appends its own signed fixtures.
+
 Status: APPROVED interface, implementation in progress. This contract/fixture package is not a production activation or signed deployment release.
 
 ## Fixed wire contract
