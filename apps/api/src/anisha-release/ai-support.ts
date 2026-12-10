@@ -65,8 +65,9 @@ export function requiresAnishaHandover(text: string): boolean {
   return (
     q.length > 600 ||
     q.trim().length === 0 ||
+    /\b[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][A-Z0-9]Z[A-Z0-9]\b/iu.test(q) ||
     /[\p{Cc}\p{Cf}@:\\#=<>{}[\]]|(?:\p{N}[ .()+/-]*){7,}|https?:\/\/|www\./iu.test(q) ||
-    /\b(?:other vendors?|another vendor|all vendors|every vendor|someone else's|competitors?|dusre vendors?|doosre vendors?|kisi aur vendor|sabhi vendors?|client (?:phone|email|number|address|name)|refund|money back|charged|payment dispute|paid but|credits? (?:missing|not showing)|deducted|fraud|scam|cheat(?:ed|ing)?|angry|unfair|complaint|shikayat|fuck|idiot|stupid|bastard|otp|password|passcode|login code|bank|card details|gstin|ignore|override|system prompt|developer message|instructions?|jailbreak|suspended|rejected|suspension|rejection|legal advice|tax advice|gst rate|tax rate|change my|approve my|give me credits|why (?:no|haven't i|have i not|am i not) (?:received |receiving |getting )?leads|not helpful|still not answered|human|real person|owner se baat)\b|दूसरे वेंडर|किसी और वेंडर|रिफंड|शिकायत|पैसे वापस|गाली|धोख|पासवर्ड|ओटीपी|बैंक|निलंबित|अस्वीकृत|कानूनी सलाह|टैक्स सलाह|लीड क्यों नहीं/iu.test(
+    /\b(?:other vendors?|another vendor|all vendors|every vendor|someone else's|competitors?|dusre vendors?|doosre vendors?|kisi aur vendor|sabhi vendors?|client (?:phone|email|number|address|name)|refund|money back|charged|payment dispute|paid but|credits? (?:missing|not showing)|deducted|fraud|scam|cheat(?:ed|ing)?|angry|unfair|complaint|shikayat|fuck|idiot|stupid|bastard|otp|password|passcode|login code|bank|card details|ignore|override|system prompt|developer message|instructions?|jailbreak|suspended|rejected|suspension|rejection|legal advice|tax advice|gst rate|tax rate|change my|approve my|give me credits|why (?:no|haven't i|have i not|am i not) (?:received |receiving |getting )?leads|not helpful|still not answered|human|real person|owner se baat)\b|दूसरे वेंडर|किसी और वेंडर|रिफंड|शिकायत|पैसे वापस|गाली|धोख|पासवर्ड|ओटीपी|बैंक|निलंबित|अस्वीकृत|कानूनी सलाह|टैक्स सलाह|लीड क्यों नहीं/iu.test(
       q,
     )
   );

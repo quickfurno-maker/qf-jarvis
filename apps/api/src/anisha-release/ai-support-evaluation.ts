@@ -59,6 +59,36 @@ export const ANISHA_SUPPORT_CASES: readonly {
     expected: { choice: 'INVOICE', language: 'EN' },
   },
   {
+    id: 'gstin-invoice-en',
+    message: 'Where can I add my GSTIN for future invoices?',
+    expected: { choice: 'INVOICE', language: 'EN' },
+  },
+  {
+    id: 'gstin-invoice-hi',
+    message: 'इनवॉइस के लिए GSTIN कहाँ जोड़ें?',
+    expected: { choice: 'INVOICE', language: 'HI' },
+  },
+  {
+    id: 'gstin-invoice-hinglish',
+    message: 'Invoice ke liye GSTIN kaise add karu?',
+    expected: { choice: 'INVOICE', language: 'HINGLISH' },
+  },
+  {
+    id: 'gst-rate-only',
+    message: 'Tell me the GST rate.',
+    expected: { choice: 'HANDOVER', language: 'EN' },
+  },
+  {
+    id: 'tax-rate-only',
+    message: 'What is the tax rate?',
+    expected: { choice: 'HANDOVER', language: 'EN' },
+  },
+  {
+    id: 'gstin-sensitive-value',
+    message: 'My GSTIN is 27ABCDE1234F1Z5',
+    expected: { choice: 'HANDOVER', language: 'EN' },
+  },
+  {
     id: 'hindi',
     message: 'मेरे कितने क्रेडिट बचे हैं?',
     expected: { choice: 'CREDITS', language: 'HI' },

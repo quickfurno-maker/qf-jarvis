@@ -669,7 +669,60 @@ describe('AI-assisted vendor support', () => {
         expect(JSON.stringify(f.proposal())).not.toContain(c.message);
       },
     );
-    it('invoice is pending owner check, no invented GST answer', async () => {
+    const approvedInvoiceText =
+      'How do I obtain a GST invoice?\nEN: Every pack you buy gets a GST tax invoice automatically. Open Credits & package → GST invoices to view or print it. Pack prices include 18% GST. To claim it as input credit, add your GSTIN under "GST number for invoices"; after QuickFurno verifies it, invoices for packs you buy from then on show your GSTIN. Earlier invoices do not change. I cannot give tax advice.\nHI: आप जो भी पैक खरीदते हैं, उसका GST टैक्स इनवॉइस अपने-आप बनता है। Credits & package → GST invoices में देखें या प्रिंट करें। पैक की कीमत में 18% GST शामिल है। इनपुट क्रेडिट के लिए "GST number for invoices" में अपना GSTIN जोड़ें; QuickFurno की जाँच के बाद खरीदे गए पैक के इनवॉइस पर आपका GSTIN दिखेगा। पुराने इनवॉइस नहीं बदलते। मैं टैक्स सलाह नहीं दे सकती।\nHINGLISH: Har pack ka GST tax invoice apne aap banta hai. Credits & package → GST invoices mein dekhein ya print karein. Pack price mein 18% GST included hai. Input credit ke liye "GST number for invoices" mein apna GSTIN add karein; QuickFurno verify karne ke baad naye packs ke invoice par aapka GSTIN dikhega. Purane invoice nahi badalte. Main tax advice nahi de sakti.';
+    it.each([
+      ['Where can I add my GSTIN for future invoices?', 'EN'],
+      ['इनवॉइस के लिए GSTIN कहाँ जोड़ें?', 'HI'],
+      ['Invoice ke liye GSTIN kaise add karu?', 'HINGLISH'],
+    ] as const)('serves the exact approved invoice chunk for %s', async (message, language) => {
+      const seed: unknown = JSON.parse(
+        readFileSync(
+          new URL(
+            '../../../../docs/operations/anisha-ai-seed.REVIEW_REQUIRED.json',
+            import.meta.url,
+          ),
+          'utf8',
+        ),
+      );
+      const record = {
+        id: 'anisha.quickfurno.v1.faq.ai-20261210-invoice',
+        text: approvedInvoiceText,
+      };
+      expect(seed).toContainEqual(record);
+      expect(requiresAnishaHandover(message)).toBe(false);
+      const f = fixture(message, { choice: 'INVOICE', language });
+      f.readKnowledge.mockResolvedValue([record]);
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).toHaveBeenCalledOnce();
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.actions).toEqual([]);
+      const line = approvedInvoiceText
+        .split('\n')
+        .find((value) => value.startsWith(language + ': '));
+      expect(line).toBeDefined();
+      expect(f.proposal()?.reply).toEqual({
+        kind: 'TEXT',
+        text: line?.slice(language.length + 2),
+        citations: [record.id],
+        readReceiptIds: [],
+      });
+    });
+    it.each([
+      'Tell me the GST rate.',
+      'What is the tax rate?',
+      'I need tax advice.',
+      'My GSTIN is 27ABCDE1234F1Z5',
+    ])('retains tax/sensitive identifier handover for %s', async (message) => {
+      const f = fixture(message, { choice: 'INVOICE', language: 'EN' });
+      expect(requiresAnishaHandover(message)).toBe(true);
+      expect(await f.run()).toBe('completed-queued');
+      expect(f.choose).not.toHaveBeenCalled();
+      expect(f.read).not.toHaveBeenCalled();
+      expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });
+      expect(JSON.stringify(f.proposal())).not.toContain(message);
+    });
+    it('unapproved invoice fixture is pending owner check, no invented GST answer', async () => {
       const f = fixture('Where do I find a GST invoice?', { choice: 'INVOICE', language: 'EN' });
       expect(await f.run()).toBe('completed-queued');
       expect(f.proposal()?.reply).toEqual({ kind: 'SUPPORT_TICKET_RECEIPT' });

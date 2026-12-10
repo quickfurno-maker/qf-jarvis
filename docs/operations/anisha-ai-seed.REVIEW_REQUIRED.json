@@ -25,7 +25,7 @@
   },
   {
     "id": "anisha.quickfurno.v1.faq.ai-20261210-invoice",
-    "text": "How do I obtain a GST invoice?\nEN: needs owner check — GST invoice changes pending. Do not serve this answer.\nHI: needs owner check\nHINGLISH: needs owner check"
+    "text": "How do I obtain a GST invoice?\nEN: Every pack you buy gets a GST tax invoice automatically. Open Credits & package → GST invoices to view or print it. Pack prices include 18% GST. To claim it as input credit, add your GSTIN under \"GST number for invoices\"; after QuickFurno verifies it, invoices for packs you buy from then on show your GSTIN. Earlier invoices do not change. I cannot give tax advice.\nHI: आप जो भी पैक खरीदते हैं, उसका GST टैक्स इनवॉइस अपने-आप बनता है। Credits & package → GST invoices में देखें या प्रिंट करें। पैक की कीमत में 18% GST शामिल है। इनपुट क्रेडिट के लिए \"GST number for invoices\" में अपना GSTIN जोड़ें; QuickFurno की जाँच के बाद खरीदे गए पैक के इनवॉइस पर आपका GSTIN दिखेगा। पुराने इनवॉइस नहीं बदलते। मैं टैक्स सलाह नहीं दे सकती।\nHINGLISH: Har pack ka GST tax invoice apne aap banta hai. Credits & package → GST invoices mein dekhein ya print karein. Pack price mein 18% GST included hai. Input credit ke liye \"GST number for invoices\" mein apna GSTIN add karein; QuickFurno verify karne ke baad naye packs ke invoice par aapka GSTIN dikhega. Purane invoice nahi badalte. Main tax advice nahi de sakti."
   },
   {
     "id": "anisha.quickfurno.v1.faq.ai-20261210-no-leads",
