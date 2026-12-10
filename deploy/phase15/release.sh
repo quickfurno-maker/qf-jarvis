@@ -406,31 +406,24 @@ worker_args(){
     HYBRID) WORKER_ARGS+=(-f "$WORKER_KNOWLEDGE") ;;
     *) die "worker knowledge mode invalid" ;;
   esac
-  # The signed optional overlay mounts only the separately enrolled PUBLIC response key.
-  # Do not expose private credential directories or require this file for Riya-only rollback.
+  # The signed optional overlay mounts only the dedicated worker request key
+  # and the enrolled Core PUBLIC response key. Riya-only rollback is unaffected.
   local support_mode
   support_mode="$(node - "$WORKER_CONFIG" <<'NODE'
 const fs = require("node:fs");
 try {
   const config = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-  if (config.vendorSupport === undefined) process.stdout.write("OFF");
-  else {
-    const keys = config.vendorSupport.coreResponseKeys;
-    if (!Array.isArray(keys) || keys.length !== 1 || keys[0]?.publicKeyFile !== "/run/secrets/core-vendor-support-response-public.pem") throw new Error("binding");
-    const path = "/srv/qf-jarvis/secrets/core-vendor-support-response-public.pem";
-    const st = fs.lstatSync(path);
-    if (!st.isFile() || st.isSymbolicLink() || st.size < 1 || st.size > 16384 || (st.mode & 0o022) !== 0) throw new Error("file");
-    const pem = fs.readFileSync(path, "utf8");
-    if (!pem.trim().startsWith("-----BEGIN PUBLIC KEY-----") || require("node:crypto").createPublicKey(pem).asymmetricKeyType !== "ed25519") throw new Error("public key");
-    process.stdout.write("ON");
-  }
+  process.stdout.write(config.vendorSupport === undefined ? "OFF" : "ON");
 } catch {
-  process.stderr.write("QFJ_PHASE15_CONSUMER_REFUSED: vendor support public key binding invalid\n");
+  process.stderr.write("QFJ_PHASE15_CONSUMER_REFUSED: vendor support configuration invalid\n");
   process.exit(1);
 }
 NODE
 )" || return 1
-  if [[ "$support_mode" == "ON" ]]; then WORKER_ARGS+=(-f "$WORKER_VENDOR_SUPPORT"); fi
+  if [[ "$support_mode" == "ON" ]]; then
+    [[ "$(node "$ROOT/deploy/quickfurno-worker/vendor-support-key.mjs" check-binding)" == "ON" ]] || return 1
+    WORKER_ARGS+=(-f "$WORKER_VENDOR_SUPPORT")
+  fi
   case "$WORKER_JEV_MODE" in
     DISABLED) ;;
     SHADOW) WORKER_ARGS+=(-f "$WORKER_JEV") ;;

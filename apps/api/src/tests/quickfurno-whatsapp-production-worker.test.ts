@@ -1,8 +1,26 @@
+import {
+  createHash,
+  createPrivateKey,
+  createPublicKey,
+  generateKeyPairSync,
+  verify,
+} from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
+import {
+  signSupportResponse,
+  verifySupportRequest,
+  type TurnBinding,
+} from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import { createVendorSupportCore } from '../quickfurno-whatsapp/vendor-support-core.js';
+import { createQuickFurnoWhatsAppAuthorityReader } from '../quickfurno-whatsapp/quickfurno-http.js';
+import {
+  QFJ_WHATSAPP_TURN_MATERIAL_PATH,
+  QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN,
+} from '../quickfurno-whatsapp/contracts.js';
 
 import {
   CANONICAL_AOS_SHADOW_DEPLOYMENT,
@@ -115,6 +133,297 @@ function validConfig(root: string) {
     staleProcessingMs: 300000,
   };
 }
+
+describe('dedicated vendor-support worker request signing identity', () => {
+  function fixture() {
+    const root = tempRoot();
+    const base = validConfig(root);
+    const legacy = generateKeyPairSync('ed25519');
+    const gateway = generateKeyPairSync('ed25519');
+    const request = generateKeyPairSync('ed25519');
+    const core = generateKeyPairSync('ed25519');
+    const pem = (pair: typeof request) =>
+      pair.privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
+    const fingerprint = (pair: typeof request) =>
+      createHash('sha256')
+        .update(pair.publicKey.export({ format: 'der', type: 'spki' }))
+        .digest('hex');
+    const requestFile = join(root, 'vendor-support-request.key');
+    const responseFile = join(root, 'core-response.pem');
+    writeFileSync(base.quickfurno.privateKeyFile, pem(legacy));
+    writeFileSync(requestFile, pem(request));
+    writeFileSync(responseFile, core.publicKey.export({ type: 'spki', format: 'pem' }));
+    const { spoolDirectory: _legacySpool, ...rest } = base;
+    const input = {
+      ...rest,
+      agentLanes: ['RIYA', 'ANISHA'],
+      turnStore: { mode: 'POSTGRES' },
+      vendorSupport: {
+        mode: 'TICKET_ONLY',
+        requestKey: { keyId: 'vendor-request-test', privateKeyFile: requestFile },
+        gatewaySigningIdentity: {
+          keyId: 'gateway-response-test',
+          spkiSha256: fingerprint(gateway),
+        },
+        coreResponseKeys: [{ keyId: 'core-response-test', publicKeyFile: responseFile }],
+      },
+    };
+    const load = (config: unknown = input) => {
+      const path = join(root, 'worker.json');
+      writeFileSync(path, JSON.stringify(config));
+      return loadQuickFurnoWhatsAppProductionWorkerConfig(path);
+    };
+    return {
+      input,
+      load,
+      legacy,
+      gateway,
+      request,
+      core,
+      pem,
+      fingerprint,
+      requestFile,
+      responseFile,
+    };
+  }
+  it('requires an absolute dedicated request key and public gateway identity whenever vendor support is present', () => {
+    const f = fixture();
+    const support = f.input.vendorSupport;
+    const { requestKey: _request, ...missing } = support;
+    const { gatewaySigningIdentity: _gateway, ...missingGateway } = support;
+    for (const vendorSupport of [
+      missing,
+      missingGateway,
+      { ...support, requestKey: { ...support.requestKey, privateKeyFile: 'relative.key' } },
+      { ...support, requestKey: { ...support.requestKey, keyId: 'invalid key id' } },
+      {
+        ...support,
+        gatewaySigningIdentity: { ...support.gatewaySigningIdentity, spkiSha256: 'invalid' },
+      },
+    ])
+      expect(() => f.load({ ...f.input, vendorSupport })).toThrow(
+        'production-worker-config-invalid',
+      );
+    const { vendorSupport: _support, ...withoutSupport } = f.input;
+    expect(f.load(withoutSupport).vendorSupport).toBeUndefined();
+  });
+  it('loads separate signers without changing the ordinary Core signer', () => {
+    const f = fixture();
+    const config = f.load();
+    expect(config.vendorSupport?.requestKey.keyId).toBe('vendor-request-test');
+    expect(config.quickfurno.keyId).toBe(f.input.quickfurno.keyId);
+    expect(
+      createPublicKey(createPrivateKey(config.quickfurno.privateKeyPem)).equals(f.legacy.publicKey),
+    ).toBe(true);
+    const dedicated = config.vendorSupport?.requestKey;
+    if (dedicated === undefined) throw new Error('expected dedicated signer');
+    expect(
+      createPublicKey(createPrivateKey(dedicated.privateKeyPem)).equals(f.request.publicKey),
+    ).toBe(true);
+  });
+  it('refuses reused IDs even when the key bytes differ', () => {
+    const f = fixture();
+    const support = f.input.vendorSupport;
+    for (const keyId of [
+      f.input.quickfurno.keyId,
+      support.gatewaySigningIdentity.keyId,
+      'core-response-test',
+    ]) {
+      expect(() =>
+        f.load({
+          ...f.input,
+          vendorSupport: { ...support, requestKey: { ...support.requestKey, keyId } },
+        }),
+      ).toThrow('production-worker-config-invalid');
+    }
+  });
+  it('refuses reused key material even under new IDs and different PEM whitespace', () => {
+    const f = fixture();
+    for (const pair of [f.legacy, f.gateway, f.core]) {
+      writeFileSync(f.requestFile, f.pem(pair).replace(/\n/gu, '\r\n') + '\n');
+      expect(() => f.load()).toThrow('production-worker-config-invalid');
+    }
+    writeFileSync(f.requestFile, f.pem(f.request));
+    const support = f.input.vendorSupport;
+    const second = join(f.responseFile, '../second.pem');
+    writeFileSync(second, f.request.publicKey.export({ format: 'pem', type: 'spki' }));
+    expect(() =>
+      f.load({
+        ...f.input,
+        vendorSupport: {
+          ...support,
+          coreResponseKeys: [
+            ...support.coreResponseKeys,
+            { keyId: 'second-response', publicKeyFile: second },
+          ],
+        },
+      }),
+    ).toThrow('production-worker-config-invalid');
+  });
+  it('refuses missing, oversized, malformed, public-only and non-Ed25519 private key files', () => {
+    const f = fixture();
+    unlinkSync(f.requestFile);
+    expect(() => f.load()).toThrow('production-worker-config-invalid');
+    for (const bad of [
+      'x'.repeat(32 * 1024 + 1),
+      'malformed',
+      f.request.publicKey.export({ format: 'pem', type: 'spki' }),
+      generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).privateKey.export({
+        format: 'pem',
+        type: 'pkcs8',
+      }),
+    ]) {
+      writeFileSync(f.requestFile, bad);
+      expect(() => f.load()).toThrow('production-worker-config-invalid');
+    }
+  });
+  it('refuses a non-Ed25519 Core verification key', () => {
+    const f = fixture();
+    writeFileSync(
+      f.responseFile,
+      generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).publicKey.export({
+        format: 'pem',
+        type: 'spki',
+      }),
+    );
+    expect(() => f.load()).toThrow('production-worker-config-invalid');
+  });
+  it('proves actual vendor-support and Riya HTTP signatures use the separate configured keys', async () => {
+    const f = fixture();
+    const config = f.load();
+    const support = config.vendorSupport;
+    if (support === undefined) throw new Error('expected vendor support');
+    const now = '2026-12-10T05:00:00.000Z';
+    const clock = () => Date.parse(now);
+    const requestId = '11111111-1111-4111-8111-111111111111';
+    const binding: TurnBinding = {
+      tenantId: 'quickfurno',
+      actor: 'ANISHA',
+      vendorId: '22222222-2222-4222-8222-222222222222',
+      conversationId: '33333333-3333-4333-8333-333333333333',
+      inboundMessageId: '44444444-4444-4444-8444-444444444444',
+      channel: 'WHATSAPP',
+      expectedRevision: 4,
+    };
+    const vendor = createVendorSupportCore({
+      baseUrl: config.quickfurno.baseUrl,
+      requestKey: {
+        keyId: support.requestKey.keyId,
+        key: createPrivateKey(support.requestKey.privateKeyPem),
+      },
+      responseKeys: support.coreResponseKeys.map((k) => ({
+        keyId: k.keyId,
+        key: createPublicKey(k.publicKeyPem),
+      })),
+      clock,
+      requestId: () => requestId,
+      post: (_url, wire) => {
+        expect(wire.headers['x-qfj-key-id']).toBe(support.requestKey.keyId);
+        const request = verifySupportRequest(
+          'read',
+          wire.body,
+          wire.headers,
+          [{ keyId: support.requestKey.keyId, key: f.request.publicKey }],
+          clock(),
+        );
+        expect(() =>
+          verifySupportRequest(
+            'read',
+            wire.body,
+            wire.headers,
+            [{ keyId: support.requestKey.keyId, key: f.legacy.publicKey }],
+            clock(),
+          ),
+        ).toThrow();
+        expect(request.vendorId).toBe(binding.vendorId);
+        const response = signSupportResponse(
+          'read',
+          request,
+          wire.body,
+          200,
+          {
+            protocol: 'qfj.vendor-support',
+            version: 1,
+            caller: 'quickfurno-core',
+            audience: 'qf-jarvis',
+            requestId,
+            issuedAt: now,
+            ...binding,
+            outcome: 'OK',
+            revision: 4,
+            readReceiptId: requestId,
+            observedAt: now,
+            data: { readType: 'READ_VENDOR_CREDITS', balance: 7 },
+          },
+          { keyId: 'core-response-test', key: f.core.privateKey },
+        );
+        return Promise.resolve({ status: 200, ...response });
+      },
+    });
+    expect((await vendor.read(binding, clock() + 10000, 'READ_VENDOR_CREDITS')).data).toEqual({
+      readType: 'READ_VENDOR_CREDITS',
+      balance: 7,
+    });
+    const riya = createQuickFurnoWhatsAppAuthorityReader({
+      ...config.quickfurno,
+      clock: () => now,
+      requestId: () => requestId,
+      httpPost: (_url, wire) => {
+        const signingInput = [
+          QFJ_WHATSAPP_TURN_MATERIAL_SIGNING_DOMAIN,
+          'POST',
+          QFJ_WHATSAPP_TURN_MATERIAL_PATH,
+          'qf-jarvis',
+          'quickfurno-core',
+          requestId,
+          now,
+          config.quickfurno.keyId,
+          createHash('sha256').update(wire.body).digest('base64url'),
+        ].join('\n');
+        expect(wire.headers['x-qfj-key-id']).toBe(config.quickfurno.keyId);
+        const signature = Buffer.from(wire.headers['x-qfj-signature'] ?? '', 'base64url');
+        expect(verify(null, Buffer.from(signingInput), f.legacy.publicKey, signature)).toBe(true);
+        expect(verify(null, Buffer.from(signingInput), f.request.publicKey, signature)).toBe(false);
+        return Promise.resolve({
+          status: 200,
+          text: () =>
+            Promise.resolve(
+              JSON.stringify({
+                protocol: 'qfj.whatsapp.turn-material',
+                version: 2,
+                requestId,
+                tenantId: 'quickfurno',
+                conversationId: binding.conversationId,
+                revision: 7,
+                assignedActor: 'RIYA',
+                subjectType: 'client',
+                partyType: 'CLIENT',
+                conversationState: 'OPEN',
+                jarvisAllowed: true,
+                dataClass: 'HOSTED_ALLOWED',
+                humanTakeover: false,
+                aiPaused: false,
+                cancelled: false,
+                subjectStatus: 'clear',
+                subjectRef: '55555555-5555-4555-8555-555555555555',
+                observedAt: now,
+              }),
+            ),
+        });
+      },
+    });
+    expect(
+      await riya.read({ tenantId: 'quickfurno', conversationId: binding.conversationId }),
+    ).toMatchObject({ assignedActor: 'RIYA' });
+    const worker = source('../quickfurno-whatsapp/production-worker.ts');
+    expect(worker).toContain('keyId: config.vendorSupport.requestKey.keyId');
+    expect(worker).toContain(
+      'key: createPrivateKey(config.vendorSupport.requestKey.privateKeyPem)',
+    );
+    expect(worker).toContain('keyId: config.quickfurno.keyId');
+    expect(worker).toContain('privateKeyPem: config.quickfurno.privateKeyPem');
+  });
+});
 
 describe('QuickFurno WhatsApp production worker configuration', () => {
   it('allows erasure independently of memory reads only in isolated Postgres staging', () => {

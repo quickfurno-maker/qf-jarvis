@@ -7,3 +7,9 @@ services:
         read_only: true
         bind:
           create_host_path: false
+      - type: bind
+        source: /srv/qf-jarvis/secrets/vendor-support-request.key
+        target: /run/secrets/vendor-support-request.key
+        read_only: true
+        bind:
+          create_host_path: false

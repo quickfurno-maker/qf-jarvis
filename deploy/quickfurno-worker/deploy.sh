@@ -110,6 +110,12 @@ fi
 KNOWLEDGE_OVERRIDE="$BUILD_CTX/deploy/quickfurno-worker/compose.knowledge.yml"
 JEV_OVERRIDE="$BUILD_CTX/deploy/quickfurno-worker/compose.jev.yml"
 compose_args=(-p qf-jarvis-whatsapp-worker -f "$BASE")
+support_mode="$(node -e 'try {const c=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(c.vendorSupport===undefined?"OFF":"ON");}catch{process.exit(1)}' "$CONFIG")" || die "vendor support configuration invalid"
+if [[ "$support_mode" == "ON" ]]; then
+  [[ "$(node "$BUILD_CTX/deploy/quickfurno-worker/vendor-support-key.mjs" check-binding)" == "ON" ]] || die "vendor support signing binding invalid"
+  compose_args+=(-f "$BUILD_CTX/deploy/quickfurno-worker/compose.vendor-support.yml")
+fi
+
 if [[ "$KNOWLEDGE_MODE" == "HYBRID" ]]; then
   compose_args+=(-f "$KNOWLEDGE_OVERRIDE")
 fi

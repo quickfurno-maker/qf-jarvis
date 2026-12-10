@@ -1,5 +1,7 @@
 # Anisha Friday launch — held installation by Claude (11 December 2026)
 
+**Signing prerequisite (10 Dec):** the vendor-support worker now requires a dedicated request signer and the gateway's public signing identity. Follow [the dedicated-signer handoff](anisha-dedicated-request-signer-20261210.md); do not reuse the ordinary QuickFurno signer. Existing Riya and gateway keys are preserved.
+
 **Owner work order dated 9 December 2026 supersedes earlier commercial policy and launch notes.** This is a source-reviewed operator checklist, not permission to merge, install, activate, or send messages. ChatGPT prepares PRs only. Claude reviews, merges only after an explicit owner MERGE, installs signed main releases, and conducts live acceptance. Do not install any PR image.
 
 ## Release assembly and prerequisites
@@ -29,6 +31,14 @@ Worker vendorSupport fragment, no live credentials:
 {
   "vendorSupport": {
     "mode": "TICKET_ONLY",
+    "requestKey": {
+      "keyId": "REPLACE_JARVIS_WORKER_REQUEST_KEY_ID",
+      "privateKeyFile": "/run/secrets/vendor-support-request.key"
+    },
+    "gatewaySigningIdentity": {
+      "keyId": "REPLACE_JARVIS_GATEWAY_RESPONSE_KEY_ID",
+      "spkiSha256": "REPLACE_WITH_ACTUAL_LOWERCASE_SHA256"
+    },
     "launchGuidance": "OWNER_20261209",
     "coreResponseKeys": [
       {

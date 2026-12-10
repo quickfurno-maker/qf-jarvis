@@ -988,8 +988,8 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             core: createVendorSupportCore({
               baseUrl: config.quickfurno.baseUrl,
               requestKey: {
-                keyId: config.quickfurno.keyId,
-                key: createPrivateKey(config.quickfurno.privateKeyPem),
+                keyId: config.vendorSupport.requestKey.keyId,
+                key: createPrivateKey(config.vendorSupport.requestKey.privateKeyPem),
               },
               responseKeys: config.vendorSupport.coreResponseKeys.map((k) => ({
                 keyId: k.keyId,
