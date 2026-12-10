@@ -288,7 +288,7 @@ function render(intent: ReadIntent, receipt: SupportRead): string | null {
   switch (data.readType) {
     case 'READ_VENDOR_CREDITS':
       return c.credits + String(data.balance) + '\n' + stamp;
-    case 'READ_VENDOR_APPLICATION_STATUS':
+    case 'READ_VENDOR_APPLICATION_STATUS': {
       if (data.status === 'UNKNOWN' || data.status === 'SUSPENDED') return null;
       const next =
         data.status === 'PENDING'
@@ -315,6 +315,7 @@ function render(intent: ReadIntent, receipt: SupportRead): string | null {
         c.review +
         (next ? '\n' + next : '')
       );
+    }
     case 'READ_RECENT_LEADS': {
       if (
         data.items.some(
