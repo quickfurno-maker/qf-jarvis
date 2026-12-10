@@ -12,7 +12,7 @@ export type RescueIntent =
   | 'question'
   | 'unclear';
 export type RescueDecision =
-  | { intent: 'book_call'; slot: RescueSlot; replyText: string; handover: boolean }
+  | { intent: 'book_call'; slot: RescueSlot; replyText: string; handover: false }
   | { intent: Exclude<RescueIntent, 'book_call'>; replyText: string; handover: boolean };
 const replies = {
   spoke: [
