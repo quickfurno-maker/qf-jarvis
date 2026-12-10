@@ -672,6 +672,12 @@ importers:
 
   packages/coordination-contract: {}
 
+  packages/core-tools-v1:
+    dependencies:
+      zod:
+        specifier: 4.6.6
+        version: 4.6.6
+
   packages/core-data-tools:
     dependencies:
       '@qf-jarvis/core-riya-intake':

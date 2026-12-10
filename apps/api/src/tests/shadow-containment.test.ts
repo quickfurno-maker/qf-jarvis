@@ -773,6 +773,9 @@ describe('(133-148) the declared budget and every prior lock', () => {
       // neither ClientConfirmationV1 nor CommunicationAuthorizationV1.
       'core-riya-intake',
       'core-service-availability-read',
+      // Owner-authorized 2026-12-10 (#375): shared signed Core-tools contract and default-off
+      // client only; no runtime registration or execution authority. Keep the exact-set assertion.
+      'core-tools-v1',
       // SCALE-P11: shared QuickFurno↔Jarvis signed metadata, deadline, bulkhead and circuit-breaker
       // primitives. Authority-neutral: no business state, provider, database, credential source or
       // execution grant; this exact-set lock records the reviewed package addition.
