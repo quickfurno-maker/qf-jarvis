@@ -23,6 +23,7 @@ export interface GatewayConfig {
   readonly replayMaxEntries: number;
   readonly vendorSupportEnabled?: boolean;
   readonly anishaPreregistrationEnabled?: boolean;
+  readonly riyaLeadRescueEnabled?: boolean;
   readonly vendorCatalogBaseUrl?: string;
 }
 
@@ -57,6 +58,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         'schemaVersion',
         'serviceId',
         ...(Object.hasOwn(root, 'vendorCatalogBaseUrl') ? ['vendorCatalogBaseUrl'] : []),
+        ...(Object.hasOwn(root, 'riyaLeadRescueEnabled') ? ['riyaLeadRescueEnabled'] : []),
         ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
         ...(Object.hasOwn(root, 'anishaPreregistrationEnabled')
           ? ['anishaPreregistrationEnabled']
@@ -73,6 +75,9 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     anishaPreregistrationEnabled !== undefined &&
     typeof anishaPreregistrationEnabled !== 'boolean'
   )
+    throw new Error('gateway_config_invalid');
+  const riyaLeadRescueEnabled = root['riyaLeadRescueEnabled'];
+  if (riyaLeadRescueEnabled !== undefined && typeof riyaLeadRescueEnabled !== 'boolean')
     throw new Error('gateway_config_invalid');
   const vendorSupportEnabled = root['vendorSupportEnabled'];
   if (vendorSupportEnabled !== undefined && typeof vendorSupportEnabled !== 'boolean')
@@ -162,6 +167,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     maxClockSkewMs,
     replayTtlMs,
     replayMaxEntries,
+    ...(riyaLeadRescueEnabled === undefined ? {} : { riyaLeadRescueEnabled }),
     ...(vendorSupportEnabled === undefined ? {} : { vendorSupportEnabled }),
     ...(vendorCatalogBaseUrl === undefined ? {} : { vendorCatalogBaseUrl }),
     ...(anishaPreregistrationEnabled === undefined ? {} : { anishaPreregistrationEnabled }),
