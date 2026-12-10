@@ -85,19 +85,19 @@ const rules: readonly IntentRule[] = [
     readType: 'READ_VENDOR_APPLICATION_STATUS',
     language: 'EN',
     pattern:
-      /^(?:what is my (?:application|registration|approval|verification) status|(?:show|check|view) my (?:application|registration|approval|verification) status|is my (?:application|account|profile) approved|has my application been approved|my application status)$/u,
+      /^(?:what is my (?:application|registration|approval|verification) status|(?:show|check|view) my (?:application|registration|approval|verification) status|is my (?:application|account|profile) approved|has my application been approved|my application status|i (?:have )?started (?:my )?(?:signup|registration)|i (?:have )?submitted (?:my )?(?:application|registration|documents)|what documents (?:are missing|do i still need)|what is my signup progress|is my registration complete)$/u,
   },
   {
     readType: 'READ_VENDOR_APPLICATION_STATUS',
     language: 'HI',
     pattern:
-      /^(?:मेरे आवेदन की स्थिति क्या है|मेरा आवेदन मंज़ूर हुआ क्या|मेरा रजिस्ट्रेशन स्टेटस क्या है|मेरा अप्रूवल स्टेटस क्या है)$/u,
+      /^(?:मेरे आवेदन की स्थिति क्या है|मेरा आवेदन मंज़ूर हुआ क्या|मेरा रजिस्ट्रेशन स्टेटस क्या है|मेरा अप्रूवल स्टेटस क्या है|मैंने आवेदन जमा कर दिया है|मैंने रजिस्ट्रेशन शुरू किया है|कौन से दस्तावेज बाकी हैं)$/u,
   },
   {
     readType: 'READ_VENDOR_APPLICATION_STATUS',
     language: 'HINGLISH',
     pattern:
-      /^(?:mera (?:application|approval|registration|verification) status kya hai|mera application approve hua kya|mera account approve hua kya|mera application status batao)$/u,
+      /^(?:mera (?:application|approval|registration|verification) status kya hai|mera application approve hua kya|mera account approve hua kya|mera application status batao|application submit kar diya hai|registration shuru kiya hai|kaunse documents pending hain)$/u,
   },
   {
     readType: 'READ_RECENT_SUPPORT_TICKETS',
@@ -227,7 +227,7 @@ const applicationLabels: Record<
   Record<
     Exclude<
       Extract<SupportRead['data'], { readType: 'READ_VENDOR_APPLICATION_STATUS' }>['status'],
-      'UNKNOWN'
+      'UNKNOWN' | 'SUSPENDED'
     >,
     string
   >
@@ -236,21 +236,18 @@ const applicationLabels: Record<
     PENDING: 'Pending',
     APPROVED: 'Approved',
     REJECTED: 'Rejected',
-    SUSPENDED: 'Suspended',
     INACTIVE: 'Inactive',
   },
   HI: {
     PENDING: 'लंबित',
     APPROVED: 'मंज़ूर',
     REJECTED: 'अस्वीकृत',
-    SUSPENDED: 'निलंबित',
     INACTIVE: 'निष्क्रिय',
   },
   HINGLISH: {
     PENDING: 'Pending',
     APPROVED: 'Approved',
     REJECTED: 'Rejected',
-    SUSPENDED: 'Suspended',
     INACTIVE: 'Inactive',
   },
 };
@@ -292,14 +289,31 @@ function render(intent: ReadIntent, receipt: SupportRead): string | null {
     case 'READ_VENDOR_CREDITS':
       return c.credits + String(data.balance) + '\n' + stamp;
     case 'READ_VENDOR_APPLICATION_STATUS':
-      if (data.status === 'UNKNOWN') return null;
+      if (data.status === 'UNKNOWN' || data.status === 'SUSPENDED') return null;
+      const next =
+        data.status === 'PENDING'
+          ? {
+              EN: 'If signup is incomplete, finish it on the vendor site. If proof is requested, upload office or GST proof there. If submitted, wait for team verification and owner review.',
+              HI: 'अगर साइन-अप अधूरा है तो वेंडर साइट पर पूरा करें। प्रमाण माँगा जाए तो वहीं ऑफिस या GST प्रमाण अपलोड करें। आवेदन जमा है तो टीम सत्यापन और मालिक की समीक्षा की प्रतीक्षा करें।',
+              HINGLISH:
+                'Agar signup adhura hai, vendor site par complete karein. Proof maanga jaye toh office ya GST proof wahin upload karein. Submit hai toh team verification aur owner review ka wait karein.',
+            }[intent.language]
+          : data.status === 'APPROVED'
+            ? {
+                EN: 'Use your vendor dashboard for current lead-pack options and eligible leads.',
+                HI: 'मौजूदा लीड पैक और पात्र लीड के लिए वेंडर डैशबोर्ड देखें।',
+                HINGLISH:
+                  'Current lead-pack options aur eligible leads ke liye vendor dashboard dekhein.',
+              }[intent.language]
+            : '';
       return (
         c.application +
         applicationLabels[intent.language][data.status] +
         '\n' +
         stamp +
         '\n' +
-        c.review
+        c.review +
+        (next ? '\n' + next : '')
       );
     case 'READ_RECENT_LEADS': {
       if (

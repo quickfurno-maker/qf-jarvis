@@ -166,6 +166,51 @@ async function expectHandover(f: ReturnType<typeof fixture>) {
 }
 describe('registered WhatsApp read-only signed facts', () => {
   it.each([
+    'What is my application status?',
+    'मेरे आवेदन की स्थिति क्या है?',
+    'Mera application status kya hai?',
+  ])('hands over suspended without disclosing signed status: %s', async (message) => {
+    const f = fixture(message);
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'SUSPENDED' },
+    });
+    await expectHandover(f);
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(JSON.stringify(proposal)).not.toMatch(/suspended|निलंबित/i);
+    expect(JSON.stringify(proposal)).not.toContain(receiptId);
+  });
+  it.each([
+    'I started signup',
+    'I submitted my application',
+    'What documents are missing',
+    'मैंने आवेदन जमा कर दिया है',
+    'registration shuru kiya hai',
+  ])('uses PENDING without asserting a granular stage: %s', async (message) => {
+    const f = fixture(message);
+    expect(await f.process()).toBe('completed-queued');
+    expect(f.read.mock.calls[0]?.[2]).toBe('READ_VENDOR_APPLICATION_STATUS');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toMatch(/if|अगर|agar/i);
+    expect(proposal.reply.readReceiptIds).toEqual([receiptId]);
+  });
+  it('uses verified approved status and dashboard next step', async () => {
+    const f = fixture('What is my application status?');
+    f.read.mockResolvedValue({
+      ...readReceipt('READ_VENDOR_APPLICATION_STATUS'),
+      data: { readType: 'READ_VENDOR_APPLICATION_STATUS', status: 'APPROVED' },
+    });
+    expect(await f.process()).toBe('completed-queued');
+    const proposal = f.commit.mock.calls[0]?.[2];
+    expect(proposal?.actions).toEqual([]);
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
+    expect(proposal.reply.text).toContain('Approved');
+    expect(proposal.reply.text).toContain('vendor dashboard');
+  });
+
+  it.each([
     ['What is my credit balance?', 'READ_VENDOR_CREDITS', 'Your available credits: 7'],
     ['मेरे कितने क्रेडिट बचे हैं?', 'READ_VENDOR_CREDITS', 'आपके उपलब्ध क्रेडिट: 7'],
     ['Mere credits kitne bache hain?', 'READ_VENDOR_CREDITS', 'Aapke available credits: 7'],

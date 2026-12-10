@@ -46,17 +46,20 @@ const topics: readonly Topic[] = [
     id: 'signup',
     questions: {
       EN: [
+        /^(?:i (?:have no|do not have an|don't have an) (?:vendor )?account|i am not registered|no account yet)$/u,
         /^(?:can i (?:join quickfurno|register as a vendor|sign up as a vendor)|i (?:want|would like) to (?:become a (?:quickfurno )?vendor|join quickfurno as a vendor)|how (?:can|do) i join quickfurno(?: as a vendor)?|where (?:can|do) i register as a vendor|what is the (?:vendor registration|sign-up|signup) (?:link|process)|please send (?:me )?the (?:vendor registration|sign-up|signup) link)$/u,
         /^(?:how (?:do|can|should) i |how to |where (?:do|can) i )?(?:sign up|register|join|enrol|enroll)(?: (?:on|with|for) quickfurno)?(?: as a (?:vendor|professional))?$/u,
         /^(?:how (?:do|can) i |how to )(?:become|get registered as) a (?:quickfurno )?vendor$/u,
         /^(?:i (?:want|would like) to (?:register|join|sign up)(?: (?:as a vendor|on quickfurno|with quickfurno))?|vendor (?:registration|signup|sign up)(?: process| link| steps)?|registration (?:link|process|steps)|where is the (?:registration|sign-up|signup) link)$/u,
       ],
       HI: [
+        /^(?:मेरा अकाउंट नहीं है|मैं रजिस्टर्ड नहीं हूँ|मेरा खाता नहीं है)$/u,
         /^(?:मैं quickfurno पर वेंडर बनना चाहता हूँ|quickfurno पर रजिस्ट्रेशन कैसे करूँ|quickfurno पर registration कैसे करें|वेंडर बनने का तरीका क्या है|रजिस्ट्रेशन लिंक भेजें|पंजीकरण कैसे करें)$/u,
         /^(?:मैं )?(?:quickfurno (?:पर|में) )?(?:वेंडर कैसे बनूँ|वेंडर कैसे बनें|रजिस्टर कैसे करूँ|रजिस्टर कैसे करें|रजिस्ट्रेशन कैसे करें|साइन अप कैसे करें|कैसे जुड़ें|कैसे जुड़ूँ)$/u,
         /^(?:वेंडर )?(?:registration|रजिस्ट्रेशन|पंजीकरण) कैसे (?:करें|करूं|करूँ|होगा)$/u,
       ],
       HINGLISH: [
+        /^(?:mera account nahi hai|main registered nahi hoon|abhi account nahi hai)$/u,
         /^(?:mujhe quickfurno (?:pe|par) vendor banna hai|quickfurno (?:pe|par) registration kaise karna hai|vendor banne ka process kya hai|quickfurno se kaise judein|registration link bhej do)$/u,
         /^(?:quickfurno (?:pe|par|mein) )?(?:vendor kaise ban(?:e|u|un|oon)|(?:registration|register|sign up|signup|join) kaise kar(?:u|un|oon|e|ein)|registration kaise hog[ai])$/u,
         /^(?:mujhe (?:vendor banna hai|register karna hai|join karna hai)|registration (?:ka )?link (?:kya hai|bhejo|do)|vendor registration ka process kya hai)$/u,
@@ -69,6 +72,65 @@ const topics: readonly Topic[] = [
         'Sirf https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karke number verify karein, business details bharein, Google par apna office search karke suggestion se choose karein, areas ya Whole city choose karein aur office ya GST proof upload karein. Staff verification call karegi; approval sirf owner dete hain. OTP share na karein.',
     },
     citations: [launch + 'signup', owner + 'signup-url'],
+  },
+  {
+    id: 'signup-started-help',
+    questions: {
+      EN: [
+        /^(?:i (?:have )?started (?:my )?(?:registration|sign ?up)|i have not finished (?:my )?(?:registration|sign ?up)|how do i (?:continue|finish|resume) (?:my )?(?:registration|sign ?up))$/u,
+      ],
+      HI: [/^(?:मैंने रजिस्ट्रेशन शुरू किया है|रजिस्ट्रेशन अधूरा है|रजिस्ट्रेशन कैसे पूरा करें)$/u],
+      HINGLISH: [
+        /^(?:registration shuru kiya hai|registration adhura hai|registration kaise complete karu|signup kaise continue karu)$/u,
+      ],
+    },
+    answers: {
+      EN: 'If you have started signup, return to https://quickfurno.in/vendor, use your WhatsApp number and enter the code only on the site. Complete business details, select your Google office location from suggestions, choose service areas and upload office or GST proof. I cannot verify your progress here.',
+      HI: 'अगर साइन-अप शुरू किया है, https://quickfurno.in/vendor पर लौटें। WhatsApp कोड केवल साइट पर डालें। बिज़नेस जानकारी भरें, Google सुझावों से ऑफिस चुनें, काम के इलाके चुनें और ऑफिस या GST प्रमाण अपलोड करें। यहाँ आपकी प्रगति सत्यापित नहीं कर सकती।',
+      HINGLISH:
+        'Agar signup shuru kiya hai, https://quickfurno.in/vendor par wapas jayein. WhatsApp code sirf site par enter karein. Business details, Google office suggestions, service areas aur office ya GST proof complete karein. Yahan progress verify nahi kar sakti.',
+    },
+    citations: [owner + 'signup-url', owner + 'proof-upload'],
+  },
+  {
+    id: 'submitted-help',
+    questions: {
+      EN: [
+        /^(?:i (?:have )?submitted (?:my )?(?:application|registration|documents)|what happens after submitting(?: my application)?|i finished (?:my )?registration)$/u,
+      ],
+      HI: [
+        /^(?:मैंने आवेदन जमा कर दिया है|मैंने दस्तावेज जमा कर दिए हैं|आवेदन जमा करने के बाद क्या होगा)$/u,
+      ],
+      HINGLISH: [
+        /^(?:application submit kar diya hai|registration submit kar diya|documents submit kar diye|submit karne ke baad kya hoga)$/u,
+      ],
+    },
+    answers: {
+      EN: 'If you have submitted your application, the team checks your proof and makes a verification call. Only the owner approves. There is no fixed approval time. Use your registered number at the vendor site to check your own status; I cannot confirm submission here.',
+      HI: 'अगर आवेदन जमा किया है, टीम प्रमाण जाँचकर सत्यापन कॉल करेगी। केवल मालिक मंज़ूरी देते हैं। कोई निश्चित समय नहीं है। अपनी स्थिति वेंडर साइट पर रजिस्टर्ड नंबर से देखें; यहाँ आवेदन जमा होने की पुष्टि नहीं कर सकती।',
+      HINGLISH:
+        'Agar application submit ki hai, team proof check karke verification call karegi. Sirf owner approve karte hain; fixed time nahi hai. Vendor site par registered number se status check karein; yahan submission confirm nahi kar sakti.',
+    },
+    citations: [launch + 'call', launch + 'approval-time'],
+  },
+  {
+    id: 'documents-needed-help',
+    questions: {
+      EN: [
+        /^(?:documents (?:are )?needed|i (?:need|have been asked for) (?:more )?documents|what if documents are missing|how do i submit missing documents)$/u,
+      ],
+      HI: [/^(?:दस्तावेज चाहिए|दस्तावेज कम हैं|बाकी दस्तावेज कैसे जमा करें)$/u],
+      HINGLISH: [
+        /^(?:documents chahiye|documents pending hain|missing documents kaise upload karu)$/u,
+      ],
+    },
+    answers: {
+      EN: 'If the signup screen requests proof, upload one office or GST proof there, not in this chat. The team reviews it before owner approval. I cannot confirm which documents are missing for your account.',
+      HI: 'अगर साइन-अप स्क्रीन प्रमाण माँगे तो वहीं ऑफिस या GST का एक प्रमाण अपलोड करें, इस चैट में नहीं। टीम जाँच करेगी और मालिक मंज़ूरी देंगे। आपके खाते में कौन सा दस्तावेज बाकी है, यहाँ पुष्टि नहीं कर सकती।',
+      HINGLISH:
+        'Agar signup screen proof maange, office ya GST ka ek proof wahin upload karein, chat mein nahi. Team check karegi aur owner approve karte hain. Aapke account ka missing document yahan confirm nahi kar sakti.',
+    },
+    citations: [owner + 'proof-upload', launch + 'call'],
   },
   {
     id: 'areas',
