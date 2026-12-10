@@ -4,7 +4,7 @@ Scope: today's already-active Riya owner-v1 HYBRID installation path, with RIYA 
 
 ## Invocation
 
-Only after an owner-authorized merge, download the exact successful signed main artifact and verify its bundle, source and file hashes using section 1 of the current Riya HYBRID installation guide. Use the script from that verified packet, not a PR checkout or a downloaded unsigned script. Requires jq, Docker, Bash, node and the existing held controller. Native Cosign is used only if its reported version is v3. Otherwise, including the reported v2.4.3 host, the script uses the exact pinned Cosign v3.0.6 OCI image below. No host package/version change is made. Preserve the original actual owner acceptance for the already-active corpus.
+Only after an owner-authorized merge, download the exact successful signed main artifact and verify its bundle, source and file hashes using section 1 of the current Riya HYBRID installation guide. Use the script from that verified packet, not a PR checkout or a downloaded unsigned script. Requires Bash, Docker, Node, sha256sum, tar, awk, flock, stat, realpath and the existing held controller. JSON checks use Node; no native JSON CLI is required. Native Cosign is used only if its reported version is v3. Otherwise, including the reported v2.4.3 host, the script uses the exact pinned Cosign v3.0.6 OCI image below. No host package/version change is made. Preserve the original actual owner acceptance for the already-active corpus.
 
 ```bash
 sudo bash "$RELEASE_PACKAGE/deploy/phase15/release-one-command.sh" \
