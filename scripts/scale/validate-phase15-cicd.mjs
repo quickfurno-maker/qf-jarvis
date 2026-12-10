@@ -309,6 +309,7 @@ if (process.platform === 'linux') {
       fileURLToPath(new URL('scripts/scale/phase15-held-controller.test.mjs', root)),
       fileURLToPath(new URL('scripts/scale/phase15-controller-installer.test.mjs', root)),
       fileURLToPath(new URL('scripts/scale/vendor-support-key.test.mjs', root)),
+      fileURLToPath(new URL('scripts/scale/one-command-release.test.mjs', root)),
     ],
     { encoding: 'utf8', timeout: 180000 },
   );
