@@ -172,6 +172,8 @@ describe('db:migrate runs the preflight automatically', () => {
       20,
       // Vendor support: channel and vendor binding on the existing JARVIS spool.
       21,
+      // Core tools v1: signed Riya client lead binding on the JARVIS spool.
+      22,
     ]);
   });
 
