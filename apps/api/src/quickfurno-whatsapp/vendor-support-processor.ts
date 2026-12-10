@@ -18,6 +18,17 @@ import {
 import { vendorPolicyKeys, vendorPolicyNotice } from './vendor-support-owner-policy.js';
 import { launchGuidanceAnswer } from './vendor-support-launch-guidance.js';
 import { planRegisteredWhatsAppReadOnly } from './vendor-support-readonly.js';
+import {
+  anishaSupportSelection,
+  anishaReadQuestion,
+  groundedKnowledgeReply,
+  requiresAnishaHandover,
+  repeatedUnresolvedAnisha,
+  languageForAnisha,
+  ANISHA_SUPPORT_MAX_REPLY,
+  type AnishaSupportModel,
+  type AnishaKnowledgeChunk,
+} from '../anisha-release/ai-support.js';
 
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
@@ -53,6 +64,10 @@ export interface SupportProcessorConfig {
   readonly launchGuidance?: 'OWNER_20261209';
   /** Production composition always sets this: dashboard legacy routing stays separate. */
   readonly registeredWhatsAppReadOnly?: true;
+  readonly aiAssisted?: {
+    readonly choose: AnishaSupportModel;
+    readonly readKnowledge: () => Promise<readonly AnishaKnowledgeChunk[] | null>;
+  };
   readonly onCompletedNoReply?: (diagnostic: SupportNoReplyDiagnostic) => void;
 }
 function report(config: SupportProcessorConfig, binding: TurnBinding, reason: NoReplyCode): void {
@@ -152,6 +167,84 @@ function exactLinkedRecord(text: string, read: SupportRead | null): TicketAction
   }
   return undefined;
 }
+/** The existing v1 ticket/receipt path; no raw message, external write or money decision. */
+function aiHandover(text: string, key: string): { actions: SupportAction[]; reply: SupportReply } {
+  const topic = topicFor(text) ?? 'OTHER';
+  return {
+    actions: [
+      {
+        kind: 'OPEN_SUPPORT_TICKET',
+        actionId: supportStableId(key, 'ticket'),
+        topic,
+        summary:
+          'You asked for help with ' +
+          topicDescription[topic] +
+          '. The owner can review this request.',
+      },
+      {
+        kind: 'HANDOVER_TO_HUMAN',
+        actionId: supportStableId(key, 'handover'),
+        reason: 'UNRESOLVED',
+      },
+    ],
+    reply: { kind: 'SUPPORT_TICKET_RECEIPT' },
+  };
+}
+async function planAiAssisted(
+  config: SupportProcessorConfig,
+  material: SupportMaterial,
+  binding: TurnBinding,
+  deadline: number,
+  key: string,
+): Promise<{ actions: SupportAction[]; reply: SupportReply } | null> {
+  const ai = config.aiAssisted;
+  if (ai === undefined) return null;
+  const text = material.inbound.normalizedText;
+  // Explicit escalation only after the existing authority gate, no call or read.
+  if (requiresAnishaHandover(text) || repeatedUnresolvedAnisha(material))
+    return aiHandover(text, key);
+  try {
+    if (deadline - config.clock() < 7000) return null;
+    const chunks = await ai.readKnowledge();
+    if (chunks === null) return null;
+    const remaining = Math.min(8000, deadline - config.clock() - 6000);
+    if (remaining < 100) return null;
+    const chosen = anishaSupportSelection.safeParse(await ai.choose(text, remaining));
+    if (
+      !chosen.success ||
+      chosen.data.language !== languageForAnisha(text) ||
+      config.clock() >= deadline - 6000
+    )
+      return null;
+    if (chosen.data.choice === 'HANDOVER') return aiHandover(text, key);
+    const question = anishaReadQuestion(chosen.data);
+    if (question !== undefined) {
+      // Only a fixed question token may reach the existing own-vendor renderer.
+      // The model never supplies an identity, cursor, record value or action.
+      const result = await planRegisteredWhatsAppReadOnly({
+        core: config.core,
+        material: { ...material, inbound: { ...material.inbound, normalizedText: question } },
+        binding,
+        deadline,
+        key,
+        clock: config.clock,
+      });
+      if (
+        result.actions.length !== 0 ||
+        result.reply.kind !== 'TEXT' ||
+        result.reply.readReceiptIds.length !== 1 ||
+        result.reply.text.length > ANISHA_SUPPORT_MAX_REPLY
+      )
+        return null;
+      return result;
+    }
+    const reply = groundedKnowledgeReply(chunks, chosen.data);
+    return reply === null ? aiHandover(text, key) : { actions: [], reply };
+  } catch {
+    return null;
+  }
+}
+
 async function plan(
   config: SupportProcessorConfig,
   material: SupportMaterial,
@@ -159,7 +252,11 @@ async function plan(
   deadline: number,
   key: string,
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
-  if (binding.channel === 'WHATSAPP' && config.registeredWhatsAppReadOnly === true)
+  if (binding.channel === 'WHATSAPP' && config.registeredWhatsAppReadOnly === true) {
+    if (config.aiAssisted !== undefined) {
+      const assisted = await planAiAssisted(config, material, binding, deadline, key);
+      if (assisted !== null) return assisted;
+    }
     return planRegisteredWhatsAppReadOnly({
       core: config.core,
       material,
@@ -168,6 +265,7 @@ async function plan(
       key,
       clock: config.clock,
     });
+  }
   const text = material.inbound.normalizedText;
   const rules = vendorPolicyKeys(text);
   let selectedTopic: Topic | null = rules.includes('BAD_LEAD')

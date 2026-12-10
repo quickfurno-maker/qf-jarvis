@@ -19,7 +19,7 @@ on:
       - 'apps/quickfurno-gateway/**'
       - 'apps/api/src/quickfurno-whatsapp/**'
       - 'apps/api/src/tests/jf5b-**'
-      - 'apps/api/src/tests/credential-containment.test.ts'
+      - 'apps/api/src/tests/credential-containment.test.ts apps/api/src/tests/vendor-support-processor.test.ts apps/api/src/tests/riya-model-release.test.ts'
       - '.github/workflows/assurance-drills.yml'
 
 permissions:
@@ -109,5 +109,5 @@ jobs:
           apps/api/src/tests/jf5b-certification-runner.test.ts
           apps/api/src/tests/jf5b-forbidden-claim-matcher.test.ts
           apps/api/src/tests/jf5b-claim-excerpt.test.ts
-          apps/api/src/tests/credential-containment.test.ts
+          apps/api/src/tests/credential-containment.test.ts apps/api/src/tests/vendor-support-processor.test.ts apps/api/src/tests/riya-model-release.test.ts
           apps/api/src/tests/shadow-containment.test.ts

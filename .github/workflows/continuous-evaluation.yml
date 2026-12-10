@@ -41,7 +41,7 @@ on:
       - 'apps/api/src/tests/jf5b-**'
       - 'apps/api/src/quickfurno-whatsapp/production-seal-binding.ts'
       - 'apps/api/src/quickfurno-whatsapp/production-worker-config.ts'
-      - 'apps/api/src/tests/credential-containment.test.ts'
+      - 'apps/api/src/tests/credential-containment.test.ts apps/api/src/tests/vendor-support-processor.test.ts apps/api/src/tests/riya-model-release.test.ts'
       - '.github/workflows/continuous-evaluation.yml'
 
 permissions:
@@ -104,4 +104,4 @@ jobs:
           apps/api/src/tests/jf4-shared-retrieval-port.test.ts
           apps/api/src/tests/jf5b-certification-runner.test.ts
           apps/api/src/tests/jf5b-forbidden-claim-matcher.test.ts
-          apps/api/src/tests/credential-containment.test.ts
+          apps/api/src/tests/credential-containment.test.ts apps/api/src/tests/vendor-support-processor.test.ts apps/api/src/tests/riya-model-release.test.ts

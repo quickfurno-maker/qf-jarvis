@@ -3,10 +3,10 @@
 export const LEAD_POLICY_CITATION = 'anisha.quickfurno.lead-policy.v1.owner-20261210';
 export type LeadPolicyLanguage = 'EN' | 'HI' | 'HINGLISH';
 export const leadPolicyText: Readonly<Record<LeadPolicyLanguage, string>> = {
-  EN: "Call now during 9 am–9 pm IST, all seven days. Within 4 working hours, open the lead and tap Connected, Not reachable yet or Doesn't need it. Status moves forward only. Not reachable yet or Doesn't need it opens an investigation; only if approved by the owner, the remedy is one replacement credit. QuickFurno does not offer money refunds. Connected within 1 working hour earns Fast responder. I cannot change status or promise a credit.",
-  HI: "सातों दिन सुबह 9 से रात 9 बजे IST के बीच कॉल करें। 4 कार्य घंटों में लीड खोलकर Connected, Not reachable yet या Doesn't need it चुनें। स्थिति केवल आगे बढ़ती है। Not reachable yet या Doesn't need it चुनने पर जाँच शुरू होती है; केवल मालिक की मंज़ूरी पर एक रिप्लेसमेंट क्रेडिट मिलता है, पैसे वापस नहीं। 1 कार्य घंटे में Connected होने पर Fast responder मिलता है। मैं स्थिति नहीं बदल सकती या क्रेडिट का वादा नहीं कर सकती।",
+  EN: "Call now during 9 am–9 pm IST, all seven days. Within 4 working hours, open the lead and tap Connected, Not reachable yet or Doesn't need it. Status moves forward only. Not reachable yet or Doesn't need it opens an investigation; only if approved by the owner, the remedy is one replacement credit. QuickFurno does not offer money refunds. I cannot change status or promise a credit.",
+  HI: "सातों दिन सुबह 9 से रात 9 बजे IST के बीच कॉल करें। 4 कार्य घंटों में लीड खोलकर Connected, Not reachable yet या Doesn't need it चुनें। स्थिति केवल आगे बढ़ती है। Not reachable yet या Doesn't need it चुनने पर जाँच शुरू होती है; केवल मालिक की मंज़ूरी पर एक रिप्लेसमेंट क्रेडिट मिलता है, पैसे वापस नहीं। मैं स्थिति नहीं बदल सकती या क्रेडिट का वादा नहीं कर सकती।",
   HINGLISH:
-    "Saaton din 9 am–9 pm IST mein call now karein. 4 working hours mein lead kholkar Connected, Not reachable yet ya Doesn't need it tap karein. Status sirf aage badhta hai. Not reachable yet ya Doesn't need it se investigation khulti hai; sirf owner approve karein toh ek replacement credit milta hai, money refund nahi. 1 working hour mein Connected = Fast responder. Main status change ya credit ka promise nahi kar sakti.",
+    "Saaton din 9 am–9 pm IST mein call now karein. 4 working hours mein lead kholkar Connected, Not reachable yet ya Doesn't need it tap karein. Status sirf aage badhta hai. Not reachable yet ya Doesn't need it se investigation khulti hai; sirf owner approve karein toh ek replacement credit milta hai, money refund nahi. Main status change ya credit ka promise nahi kar sakti.",
 };
 const patterns: readonly [LeadPolicyLanguage, RegExp][] = [
   [
@@ -36,6 +36,18 @@ export function anishaLeadPolicyAnswer(
     .replace(/\s+/gu, ' ')
     .trim();
   const match = patterns.find(([, pattern]) => pattern.test(question));
+  if (match !== undefined && /fast responder|फास्ट रिस्पॉन्डर/u.test(question)) {
+    const language = hint ?? match[0];
+    const clarification = {
+      EN: 'QuickFurno does not currently offer a response-speed badge.',
+      HI: 'QuickFurno में अभी जवाब देने की गति का कोई बैज नहीं है।',
+      HINGLISH: 'QuickFurno mein abhi response speed ka koi badge nahi hai.',
+    }[language];
+    return {
+      text: clarification + ' ' + leadPolicyText[language],
+      citations: [LEAD_POLICY_CITATION],
+    };
+  }
   return match === undefined
     ? null
     : { text: leadPolicyText[hint ?? match[0]], citations: [LEAD_POLICY_CITATION] };
