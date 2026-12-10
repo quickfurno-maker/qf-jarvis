@@ -358,7 +358,7 @@ const ownDetailsLabels = {
     yes: 'Yes',
     no: 'No',
     claims: 'Your lead investigations:',
-    update: 'Update by: ',
+    statusDeadline: 'Please mark the status by: ',
     decision: 'Decided: ',
   },
   HI: {
@@ -371,7 +371,7 @@ const ownDetailsLabels = {
     yes: 'हाँ',
     no: 'नहीं',
     claims: 'आपकी लीड की जाँच:',
-    update: 'अपडेट करने की समय सीमा: ',
+    statusDeadline: 'अपडेट करने की समय सीमा: ',
     decision: 'निर्णय: ',
   },
   HINGLISH: {
@@ -384,7 +384,7 @@ const ownDetailsLabels = {
     yes: 'Haan',
     no: 'Nahi',
     claims: 'Aapki lead investigations:',
-    update: 'Update by: ',
+    statusDeadline: 'Please mark the status by: ',
     decision: 'Decided: ',
   },
 } as const;
@@ -527,7 +527,7 @@ function render(intent: ReadIntent, receipt: SupportRead): string | null {
           item.status === undefined ? item.vendorStage : leadStatusLabels[item.status],
           item.updateBy === undefined
             ? null
-            : details.update + istTime(item.updateBy, intent.language),
+            : details.statusDeadline + istTime(item.updateBy, intent.language),
         ]
           .filter((x) => x !== null)
           .join(' | '),

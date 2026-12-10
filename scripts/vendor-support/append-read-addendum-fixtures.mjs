@@ -70,7 +70,10 @@ function add(name, data, parameters = {}, options = {}) {
     parameters,
     ...options.requestPatch,
   };
-  const { deadlineAt: _deadline, readType: _type, parameters: _params, ...binding } = req;
+  const binding = { ...req };
+  delete binding.deadlineAt;
+  delete binding.readType;
+  delete binding.parameters;
   const response = {
     ...binding,
     caller: 'quickfurno-core',

@@ -669,7 +669,7 @@ describe('10 Dec signed own-vendor details addendum', () => {
     const proposal = f.commit.mock.calls[0]?.[2];
     if (proposal?.reply.kind !== 'TEXT') throw new Error('expected text');
     expect(proposal.reply.text).toContain('Not reachable yet');
-    expect(proposal.reply.text).toContain('Update by:');
+    expect(proposal.reply.text).toContain('Please mark the status by:');
     expect(proposal.reply.text).toContain('IST');
     expect(proposal.reply.text).not.toContain('Old stage');
     expect(proposal.reply.text).not.toContain(itemId);
