@@ -289,7 +289,7 @@ type NextStep = NonNullable<ApplicationRead['nextStep']>;
 // Same #367 registration guidance, selected only by the signed exact stage.
 const stagePacks: Record<DisplayStage, Record<Language, string>> = {
   NO_ACCOUNT: {
-    EN: 'No account. Visit https://quickfurno.in/vendor and select New Vendor Signup. Enter the WhatsApp code only on the site.',
+    EN: 'No account. Visit https://quickfurno.in/vendor and choose New Vendor Signup. Enter the WhatsApp code only on the site.',
     HI: 'अभी अकाउंट नहीं है। https://quickfurno.in/vendor पर New Vendor Signup चुनें। WhatsApp कोड केवल साइट पर डालें।',
     HINGLISH:
       'Abhi account nahi hai. https://quickfurno.in/vendor par New Vendor Signup choose karein. WhatsApp code sirf site par enter karein.',
