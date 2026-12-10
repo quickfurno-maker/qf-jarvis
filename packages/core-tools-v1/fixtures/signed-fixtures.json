@@ -1,0 +1,579 @@
+{
+  "fixtureOnly": true,
+  "protocol": "qfj.core-tools.v1",
+  "path": "/api/internal/jarvis/core-tools/v1/invoke",
+  "requestKeys": [
+    {
+      "keyId": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAOhcXAw5xGH5uOK0lzSZ0ElMF016ZdW+OXxIyQMSIPqY=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "responseKeys": [
+    {
+      "keyId": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAT1UjUIr0HDrlztBZXfi1zZemTu8+usSbL981vWdlJ0U=\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "cases": [
+    {
+      "name": "READ_VENDOR_APPLICATION_STATUS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "7LwCGNN8uo6I_4KM4TN6NpCDNtLsTxao7Y1GPL6Wa3y6NRhUPbGiLr1LIk04oQTGlPdATy6gfhSOsDtK4AieAQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_APPLICATION_STATUS\",\"status\":\"PENDING\",\"stage\":\"DOCUMENTS_NEEDED\",\"nextStep\":\"GST_PROOF\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsf2ud-dZPEtUKes6RmFb3Lv6wvNgBrGnfJDisZqxg4vdt-7WiPyLnJUh7UYXFT9IWRDh3QnuBZ3RCybRpgRCg"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_VENDOR_PROFILE",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"ec602574-8fdf-42a5-858a-b16961fe22bc\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_PROFILE\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "Z8EIx_7Vg1s71-952wkO4YnqKFylyzpeb69eDKZetBI5key91U9WTKVqTi4Jq4zjmxxGJgWw4N4qYtWBob0VCg"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"ec602574-8fdf-42a5-858a-b16961fe22bc\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_PROFILE\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_PROFILE\",\"businessName\":\"Example Studio\",\"services\":[\"Modular kitchen\"],\"areas\":[\"Baner\"],\"officeVerified\":true,\"fastResponder\":false}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "i8gh_n5JlER6hZHr0CMeN09Tq5mPKgfC7zO2-mq6bVC3WOhClncHw_7WEZU5iNEi7APxVAV__m07p0l5kicNCA"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_VENDOR_CREDITS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"f1a2896e-79f6-4bbf-aa97-948c1aed2d68\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_CREDITS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "T99LbpOKbEZdcrccwlM5P4QbB9g7CavLsm9SE_E--Ca0mPQ1SjDEM9O2X6A6GLS6gjeKQvc_EjPq98HYHCLeDg"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"f1a2896e-79f6-4bbf-aa97-948c1aed2d68\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_CREDITS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_CREDITS\",\"balance\":7}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "RPqUN04jg_0CxaqVPb-EQjzqdSPT8fe-0Fwd4d9bjeHS5UCZdyDRE4E1iwdbwAfj0oF4MOLnl2V6Ig7CFRstDQ"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_RECENT_LEADS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"d36c293f-1580-458a-a104-2a77631e751f\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_LEADS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{\"limit\":10}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "qxa_EaZdGhkDnGtpUNqpnp7rF3e1cSQ3wrgpFUK6jW8GWeopVWTKHUCDk0XfTm0DLMfj9gOrrp7NfLDUwDC2BA"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"d36c293f-1580-458a-a104-2a77631e751f\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_LEADS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_RECENT_LEADS\",\"items\":[{\"assignmentId\":\"44444444-4444-4444-8444-444444444444\",\"service\":\"Modular kitchen\",\"area\":\"Baner\",\"assignedAt\":\"2026-12-10T12:00:00.000Z\",\"vendorStage\":\"assigned\",\"reported\":false,\"status\":\"NOT_REACHABLE\",\"updateBy\":\"2026-12-10T13:30:00.000Z\"}],\"nextCursor\":null}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "oAVtsmYDQSlUpeZIMMyjccoqkZzrvSJMsh_aevJdzHxeFPBk1duR2b3ACxZXo22QoCWBQjv-0RYvlebWXF16DA"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_LEAD_CLAIMS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"1adfedf2-51ec-42d1-95dd-137f4e7beebe\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_LEAD_CLAIMS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{\"limit\":1,\"cursor\":\"fixture-cursor\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "l9IiBOGCxvQ2WmkEhGzgZSBzG3j8pqo6C4PGH3CrWmbow9h6f2d3fxXxko3q_Tqni47ptkzqax96hMWG5dfDCg"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"1adfedf2-51ec-42d1-95dd-137f4e7beebe\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_LEAD_CLAIMS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_LEAD_CLAIMS\",\"items\":[{\"assignmentRef\":\"fixture-ref\",\"service\":\"Modular kitchen\",\"area\":\"Baner\",\"reason\":\"NOT_REACHABLE\",\"state\":\"UNDER_REVIEW\"}],\"nextCursor\":null}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsgPlZoj3Er3zoHvSUv5-YBbjf1MiN0DUuwjPPh-6OwRJ5vpljoLvzal2qMEh6qmBxRqrHm9LPiZMh7XVJlaAg"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_RECENT_SUPPORT_TICKETS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"a3c532a2-3f8f-4c81-badd-2a1a8801bccd\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_SUPPORT_TICKETS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{\"limit\":10}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "xRMVunAG0KyvNQQQnZoojpajKpbEH8WWvU-5uGVp9QXM1lO7iot0RqHzNzdoHZQtDf624ar5qom7_JfcFP8kAQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"a3c532a2-3f8f-4c81-badd-2a1a8801bccd\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_SUPPORT_TICKETS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_RECENT_SUPPORT_TICKETS\",\"items\":[{\"ticketNumber\":\"T-1\",\"status\":\"open\",\"updatedAt\":\"2026-12-10T12:00:00.000Z\"}],\"nextCursor\":null}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "X_DAamAu0Z-H3kPhKhQuS_v-ZspkW5j8BZg2OgZ8qwBWnFkhPKwEId8TV__jqZx4qppTL73b8l16aqp9e6ePDg"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_RECENT_PAYMENTS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"8d3bbb28-b93d-4023-823e-8614e2e810b3\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_PAYMENTS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{\"limit\":10}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "KYpkU6CKTX5VYW6a8uRgW8gBh5P_Zf0Jt_gaUBQKkMSoh2XRuZDY8VORGsn7CIq81XpO_v7JTYVj3EVp5emmCw"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"8d3bbb28-b93d-4023-823e-8614e2e810b3\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_RECENT_PAYMENTS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_RECENT_PAYMENTS\",\"items\":[{\"orderId\":\"44444444-4444-4444-8444-444444444444\",\"packName\":\"Example pack\",\"amount\":100,\"currency\":\"INR\",\"status\":\"paid\",\"date\":\"2026-12-10T12:00:00.000Z\"}],\"nextCursor\":null}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "nc559sLL5laWq-SUHVODe63QpGVT-T1uGZn2VMcuvMLL9exdQ6xbJ1CaQpVFzFhBEwGGoy5LtPjAbjy7yQLnCw"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_VENDOR_CATALOG",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"546090ed-008e-4988-b6f1-29fadca109e2\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_CATALOG\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "cMHLXGXMkbJQ45aeBwqdl6gMykZ__OGc3l4GU9akUcNL30XT5y06chiHW9rlvYkLZAbxxgC8R-3YA5-4Tt-yCw"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"546090ed-008e-4988-b6f1-29fadca109e2\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_CATALOG\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_CATALOG\",\"catalog\":{\"version\":1,\"generatedAt\":\"2026-12-10T12:00:00.000Z\",\"packs\":[{\"name\":\"Fixture pack\",\"leads\":5,\"totalInr\":100,\"perLeadInr\":20,\"oncePerVendor\":true,\"deliveryDays\":null}],\"categories\":[],\"cities\":[],\"areas\":[]}}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "3tpQeu2Ted02ThGrwh4VsKJ55K9N8u2lmue3gQEWEoSi8AdSKvINq-iVywTtwSnDOy7EONEEKcECmDr2nXbwAA"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_CLIENT_ENQUIRY_STATUS",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "RIYA",
+        "subject": {
+          "kind": "CLIENT",
+          "leadId": "55555555-5555-4555-8555-555555555555"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"036dc6a4-2c52-4af1-a5bd-64f801a91654\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"RIYA\",\"subject\":{\"kind\":\"CLIENT\",\"leadId\":\"55555555-5555-4555-8555-555555555555\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_CLIENT_ENQUIRY_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "g81EwjEVPxInNPyNa9ImKyLifJeRdtndJJyEBou-CCK8_JlgL_LmihOa7uIPuHTwJT2L9DDzynOw7oCPCq7tCQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"036dc6a4-2c52-4af1-a5bd-64f801a91654\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"RIYA\",\"subject\":{\"kind\":\"CLIENT\",\"leadId\":\"55555555-5555-4555-8555-555555555555\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_CLIENT_ENQUIRY_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_CLIENT_ENQUIRY_STATUS\",\"status\":\"ASSIGNED\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "RI7iUJPoN0Ud-dtW4UhzTn96Up-KmgglPzVSifZQ82HlOMOVR4CV52zY37KAfr8Gp5lA62ZuiXSwz9OaPzIpAw"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "READ_CLIENT_CALL_WINDOW",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "RIYA",
+        "subject": {
+          "kind": "CLIENT",
+          "leadId": "55555555-5555-4555-8555-555555555555"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"35a98524-7507-46fb-bf49-4be05af98b36\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"RIYA\",\"subject\":{\"kind\":\"CLIENT\",\"leadId\":\"55555555-5555-4555-8555-555555555555\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_CLIENT_CALL_WINDOW\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "Jg2ZfXYQEnWp0xv3fC_Ezwvm0f2k0uqpqib89aTY5PU9J8mVGwKfTFbl96-2dnXAUvwA6y_v4IukjOQOB3jYAw"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"35a98524-7507-46fb-bf49-4be05af98b36\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"RIYA\",\"subject\":{\"kind\":\"CLIENT\",\"leadId\":\"55555555-5555-4555-8555-555555555555\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_CLIENT_CALL_WINDOW\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_CLIENT_CALL_WINDOW\",\"timeZone\":\"Asia/Kolkata\",\"window\":{\"startAt\":\"2026-12-10T12:00:00.000Z\",\"endAt\":\"2026-12-10T13:00:00.000Z\"}}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "66BHU-24zUrEK5xDrcp_kfvcpnL2CqWzEWUEwv6-Mx9JCY1IhiYnF3E2k8pdos5ZHAA32yVWN72OpOvilfvLDg"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "OPEN_SUPPORT_TICKET",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"576047e5-3e2f-452b-9005-26f57e9bec5b\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"OPEN_SUPPORT_TICKET\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"PROPOSE\",\"parameters\":{\"topic\":\"OTHER\"},\"idempotencyKey\":\"9e2eb5b9c4fe6959c716de566a27f4126889bd4a7998da2c08930e1621ada893\"}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "453j9hS4Mrjso4UTuW-xQmbtPXtFzzxE59fOPE1dCmIQCs7Ed-YGfRTFz9F8ufNLa0NWUZXk6jxMgVTxU8p3DQ"
+        }
+      },
+      "response": {
+        "status": 202,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"576047e5-3e2f-452b-9005-26f57e9bec5b\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"OPEN_SUPPORT_TICKET\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"PENDING\",\"kind\":\"PROPOSE\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"idempotencyKey\":\"9e2eb5b9c4fe6959c716de566a27f4126889bd4a7998da2c08930e1621ada893\",\"data\":{\"readType\":\"OPEN_SUPPORT_TICKET\",\"state\":\"PENDING\",\"proposalRef\":\"fixture-proposal\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "Bp5SOWEVtiu2P6aFVXsxpUroB1DUSPMgAtsNeT49dA_G58dFNsskzCFR5nOw-4Qr7rjnlGRNTtracFD8cYh_CA"
+        }
+      },
+      "expected": "VALID"
+    },
+    {
+      "name": "foreign-parameter-signed",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{\"vendorId\":\"44444444-4444-4444-8444-444444444444\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "BAxSBjOSNEnpNnJ36z2x2v7vPHmoly8qS6v0ie-KKuw-OyecVaCQrLJ-rLsRWf5tvglYw1yQ7kTa-e_bRBHhBg"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_APPLICATION_STATUS\",\"status\":\"PENDING\",\"stage\":\"DOCUMENTS_NEEDED\",\"nextStep\":\"GST_PROOF\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsf2ud-dZPEtUKes6RmFb3Lv6wvNgBrGnfJDisZqxg4vdt-7WiPyLnJUh7UYXFT9IWRDh3QnuBZ3RCybRpgRCg"
+        }
+      },
+      "expected": "REJECT_REQUEST"
+    },
+    {
+      "name": "tampered-request",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_CREDITS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "7LwCGNN8uo6I_4KM4TN6NpCDNtLsTxao7Y1GPL6Wa3y6NRhUPbGiLr1LIk04oQTGlPdATy6gfhSOsDtK4AieAQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_APPLICATION_STATUS\",\"status\":\"PENDING\",\"stage\":\"DOCUMENTS_NEEDED\",\"nextStep\":\"GST_PROOF\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsf2ud-dZPEtUKes6RmFb3Lv6wvNgBrGnfJDisZqxg4vdt-7WiPyLnJUh7UYXFT9IWRDh3QnuBZ3RCybRpgRCg"
+        }
+      },
+      "expected": "REJECT_REQUEST"
+    },
+    {
+      "name": "tampered-response",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "7LwCGNN8uo6I_4KM4TN6NpCDNtLsTxao7Y1GPL6Wa3y6NRhUPbGiLr1LIk04oQTGlPdATy6gfhSOsDtK4AieAQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_APPLICATION_STATUS\",\"status\":\"PENDING\",\"stage\":\"SUBMITTED\",\"nextStep\":\"GST_PROOF\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsf2ud-dZPEtUKes6RmFb3Lv6wvNgBrGnfJDisZqxg4vdt-7WiPyLnJUh7UYXFT9IWRDh3QnuBZ3RCybRpgRCg"
+        }
+      },
+      "expected": "REJECT_RESPONSE"
+    },
+    {
+      "name": "expired",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:15.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "7LwCGNN8uo6I_4KM4TN6NpCDNtLsTxao7Y1GPL6Wa3y6NRhUPbGiLr1LIk04oQTGlPdATy6gfhSOsDtK4AieAQ"
+        }
+      },
+      "response": {
+        "status": 200,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"OK\",\"kind\":\"READ\",\"revision\":4,\"receiptId\":\"44444444-4444-4444-8444-444444444444\",\"observedAt\":\"2026-12-10T12:00:00.000Z\",\"data\":{\"readType\":\"READ_VENDOR_APPLICATION_STATUS\",\"status\":\"PENDING\",\"stage\":\"DOCUMENTS_NEEDED\",\"nextStep\":\"GST_PROOF\"}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "zsf2ud-dZPEtUKes6RmFb3Lv6wvNgBrGnfJDisZqxg4vdt-7WiPyLnJUh7UYXFT9IWRDh3QnuBZ3RCybRpgRCg"
+        }
+      },
+      "expected": "REJECT_REQUEST"
+    },
+    {
+      "name": "signed-error",
+      "binding": {
+        "tenantId": "quickfurno",
+        "actor": "ANISHA",
+        "subject": {
+          "kind": "VENDOR",
+          "vendorId": "11111111-1111-4111-8111-111111111111"
+        },
+        "conversationId": "22222222-2222-4222-8222-222222222222",
+        "inboundMessageId": "33333333-3333-4333-8333-333333333333",
+        "channel": "WHATSAPP",
+        "expectedRevision": 4
+      },
+      "verificationTime": "2026-12-10T12:00:00.000Z",
+      "request": {
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"qf-jarvis\",\"audience\":\"quickfurno-core\",\"deadlineAt\":\"2026-12-10T12:00:15.000Z\",\"kind\":\"READ\",\"parameters\":{}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_JARVIS_REQUEST",
+          "x-qfj-signature": "7LwCGNN8uo6I_4KM4TN6NpCDNtLsTxao7Y1GPL6Wa3y6NRhUPbGiLr1LIk04oQTGlPdATy6gfhSOsDtK4AieAQ"
+        }
+      },
+      "response": {
+        "status": 403,
+        "raw": "{\"protocol\":\"qfj.core-tools.v1\",\"version\":1,\"requestId\":\"c2fa9f0c-f152-4cfb-862e-7f2fd8336994\",\"issuedAt\":\"2026-12-10T12:00:00.000Z\",\"binding\":{\"tenantId\":\"quickfurno\",\"actor\":\"ANISHA\",\"subject\":{\"kind\":\"VENDOR\",\"vendorId\":\"11111111-1111-4111-8111-111111111111\"},\"conversationId\":\"22222222-2222-4222-8222-222222222222\",\"inboundMessageId\":\"33333333-3333-4333-8333-333333333333\",\"channel\":\"WHATSAPP\",\"expectedRevision\":4},\"toolId\":\"READ_VENDOR_APPLICATION_STATUS\",\"caller\":\"quickfurno-core\",\"audience\":\"qf-jarvis\",\"outcome\":\"ERROR\",\"kind\":\"READ\",\"error\":{\"code\":\"POLICY_REFUSED\",\"retryable\":false}}",
+        "headers": {
+          "content-type": "application/json",
+          "x-qfj-key-id": "FIXTURE_CORE_TOOLS_CORE_RESPONSE",
+          "x-qfj-response-issued-at": "2026-12-10T12:00:00.000Z",
+          "x-qfj-response-signature": "Nj3U1pJuoa3cktZu74U0w24V65UKc7mYSsDvvcUsXuVrW9TTgsjKmault61ripWAoLmkJDDwhIKEnvf5yJ2NCA"
+        }
+      },
+      "expected": "VALID"
+    }
+  ]
+}

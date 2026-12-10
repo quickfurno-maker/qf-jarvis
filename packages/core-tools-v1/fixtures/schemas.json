@@ -1,0 +1,1680 @@
+{
+  "protocol": "qfj.core-tools.v1",
+  "path": "/api/internal/jarvis/core-tools/v1/invoke",
+  "defaultEnabled": false,
+  "binding": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "tenantId": {
+            "type": "string",
+            "const": "quickfurno"
+          },
+          "actor": {
+            "type": "string",
+            "const": "ANISHA"
+          },
+          "subject": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "VENDOR"
+              },
+              "vendorId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["kind", "vendorId"],
+            "additionalProperties": false
+          },
+          "conversationId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "inboundMessageId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "channel": {
+            "type": "string",
+            "enum": ["WHATSAPP", "VENDOR_DASHBOARD"]
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "tenantId",
+          "actor",
+          "subject",
+          "conversationId",
+          "inboundMessageId",
+          "channel",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "tenantId": {
+            "type": "string",
+            "const": "quickfurno"
+          },
+          "actor": {
+            "type": "string",
+            "const": "RIYA"
+          },
+          "subject": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "CLIENT"
+              },
+              "leadId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              }
+            },
+            "required": ["kind", "leadId"],
+            "additionalProperties": false
+          },
+          "conversationId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "inboundMessageId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "channel": {
+            "type": "string",
+            "const": "WHATSAPP"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "tenantId",
+          "actor",
+          "subject",
+          "conversationId",
+          "inboundMessageId",
+          "channel",
+          "expectedRevision"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "selection": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "toolId": {
+        "type": "string",
+        "enum": [
+          "READ_VENDOR_APPLICATION_STATUS",
+          "READ_VENDOR_PROFILE",
+          "READ_VENDOR_CREDITS",
+          "READ_RECENT_LEADS",
+          "READ_LEAD_CLAIMS",
+          "READ_RECENT_SUPPORT_TICKETS",
+          "READ_RECENT_PAYMENTS",
+          "READ_VENDOR_CATALOG",
+          "READ_CLIENT_ENQUIRY_STATUS",
+          "READ_CLIENT_CALL_WINDOW",
+          "OPEN_SUPPORT_TICKET"
+        ]
+      },
+      "parameters": {}
+    },
+    "required": ["toolId", "parameters"],
+    "additionalProperties": false
+  },
+  "request": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "protocol": {
+        "type": "string",
+        "const": "qfj.core-tools.v1"
+      },
+      "version": {
+        "type": "number",
+        "const": 1
+      },
+      "requestId": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "issuedAt": {
+        "type": "string"
+      },
+      "binding": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "tenantId": {
+                "type": "string",
+                "const": "quickfurno"
+              },
+              "actor": {
+                "type": "string",
+                "const": "ANISHA"
+              },
+              "subject": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "VENDOR"
+                  },
+                  "vendorId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": ["kind", "vendorId"],
+                "additionalProperties": false
+              },
+              "conversationId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "inboundMessageId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "channel": {
+                "type": "string",
+                "enum": ["WHATSAPP", "VENDOR_DASHBOARD"]
+              },
+              "expectedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "tenantId",
+              "actor",
+              "subject",
+              "conversationId",
+              "inboundMessageId",
+              "channel",
+              "expectedRevision"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "tenantId": {
+                "type": "string",
+                "const": "quickfurno"
+              },
+              "actor": {
+                "type": "string",
+                "const": "RIYA"
+              },
+              "subject": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "CLIENT"
+                  },
+                  "leadId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  }
+                },
+                "required": ["kind", "leadId"],
+                "additionalProperties": false
+              },
+              "conversationId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "inboundMessageId": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              "channel": {
+                "type": "string",
+                "const": "WHATSAPP"
+              },
+              "expectedRevision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "tenantId",
+              "actor",
+              "subject",
+              "conversationId",
+              "inboundMessageId",
+              "channel",
+              "expectedRevision"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "toolId": {
+        "type": "string",
+        "enum": [
+          "READ_VENDOR_APPLICATION_STATUS",
+          "READ_VENDOR_PROFILE",
+          "READ_VENDOR_CREDITS",
+          "READ_RECENT_LEADS",
+          "READ_LEAD_CLAIMS",
+          "READ_RECENT_SUPPORT_TICKETS",
+          "READ_RECENT_PAYMENTS",
+          "READ_VENDOR_CATALOG",
+          "READ_CLIENT_ENQUIRY_STATUS",
+          "READ_CLIENT_CALL_WINDOW",
+          "OPEN_SUPPORT_TICKET"
+        ]
+      },
+      "caller": {
+        "type": "string",
+        "const": "qf-jarvis"
+      },
+      "audience": {
+        "type": "string",
+        "const": "quickfurno-core"
+      },
+      "deadlineAt": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "enum": ["READ", "PROPOSE"]
+      },
+      "parameters": {},
+      "idempotencyKey": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "required": [
+      "protocol",
+      "version",
+      "requestId",
+      "issuedAt",
+      "binding",
+      "toolId",
+      "caller",
+      "audience",
+      "deadlineAt",
+      "kind",
+      "parameters"
+    ],
+    "additionalProperties": false
+  },
+  "response": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "const": "qfj.core-tools.v1"
+          },
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "ANISHA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "VENDOR"
+                      },
+                      "vendorId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "vendorId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": ["WHATSAPP", "VENDOR_DASHBOARD"]
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "RIYA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "CLIENT"
+                      },
+                      "leadId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "leadId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "const": "WHATSAPP"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "toolId": {
+            "type": "string",
+            "enum": [
+              "READ_VENDOR_APPLICATION_STATUS",
+              "READ_VENDOR_PROFILE",
+              "READ_VENDOR_CREDITS",
+              "READ_RECENT_LEADS",
+              "READ_LEAD_CLAIMS",
+              "READ_RECENT_SUPPORT_TICKETS",
+              "READ_RECENT_PAYMENTS",
+              "READ_VENDOR_CATALOG",
+              "READ_CLIENT_ENQUIRY_STATUS",
+              "READ_CLIENT_CALL_WINDOW",
+              "OPEN_SUPPORT_TICKET"
+            ]
+          },
+          "caller": {
+            "type": "string",
+            "const": "quickfurno-core"
+          },
+          "audience": {
+            "type": "string",
+            "const": "qf-jarvis"
+          },
+          "outcome": {
+            "type": "string",
+            "const": "OK"
+          },
+          "kind": {
+            "type": "string",
+            "const": "READ"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "observedAt": {
+            "type": "string"
+          },
+          "data": {}
+        },
+        "required": [
+          "protocol",
+          "version",
+          "requestId",
+          "issuedAt",
+          "binding",
+          "toolId",
+          "caller",
+          "audience",
+          "outcome",
+          "kind",
+          "revision",
+          "receiptId",
+          "observedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "const": "qfj.core-tools.v1"
+          },
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "ANISHA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "VENDOR"
+                      },
+                      "vendorId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "vendorId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": ["WHATSAPP", "VENDOR_DASHBOARD"]
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "RIYA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "CLIENT"
+                      },
+                      "leadId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "leadId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "const": "WHATSAPP"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "toolId": {
+            "type": "string",
+            "enum": [
+              "READ_VENDOR_APPLICATION_STATUS",
+              "READ_VENDOR_PROFILE",
+              "READ_VENDOR_CREDITS",
+              "READ_RECENT_LEADS",
+              "READ_LEAD_CLAIMS",
+              "READ_RECENT_SUPPORT_TICKETS",
+              "READ_RECENT_PAYMENTS",
+              "READ_VENDOR_CATALOG",
+              "READ_CLIENT_ENQUIRY_STATUS",
+              "READ_CLIENT_CALL_WINDOW",
+              "OPEN_SUPPORT_TICKET"
+            ]
+          },
+          "caller": {
+            "type": "string",
+            "const": "quickfurno-core"
+          },
+          "audience": {
+            "type": "string",
+            "const": "qf-jarvis"
+          },
+          "outcome": {
+            "type": "string",
+            "const": "PENDING"
+          },
+          "kind": {
+            "type": "string",
+            "const": "PROPOSE"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "receiptId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "observedAt": {
+            "type": "string"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "data": {}
+        },
+        "required": [
+          "protocol",
+          "version",
+          "requestId",
+          "issuedAt",
+          "binding",
+          "toolId",
+          "caller",
+          "audience",
+          "outcome",
+          "kind",
+          "revision",
+          "receiptId",
+          "observedAt",
+          "idempotencyKey",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "const": "qfj.core-tools.v1"
+          },
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "binding": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "ANISHA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "VENDOR"
+                      },
+                      "vendorId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "vendorId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": ["WHATSAPP", "VENDOR_DASHBOARD"]
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "tenantId": {
+                    "type": "string",
+                    "const": "quickfurno"
+                  },
+                  "actor": {
+                    "type": "string",
+                    "const": "RIYA"
+                  },
+                  "subject": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "CLIENT"
+                      },
+                      "leadId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                      }
+                    },
+                    "required": ["kind", "leadId"],
+                    "additionalProperties": false
+                  },
+                  "conversationId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "inboundMessageId": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "const": "WHATSAPP"
+                  },
+                  "expectedRevision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "actor",
+                  "subject",
+                  "conversationId",
+                  "inboundMessageId",
+                  "channel",
+                  "expectedRevision"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "toolId": {
+            "type": "string",
+            "enum": [
+              "READ_VENDOR_APPLICATION_STATUS",
+              "READ_VENDOR_PROFILE",
+              "READ_VENDOR_CREDITS",
+              "READ_RECENT_LEADS",
+              "READ_LEAD_CLAIMS",
+              "READ_RECENT_SUPPORT_TICKETS",
+              "READ_RECENT_PAYMENTS",
+              "READ_VENDOR_CATALOG",
+              "READ_CLIENT_ENQUIRY_STATUS",
+              "READ_CLIENT_CALL_WINDOW",
+              "OPEN_SUPPORT_TICKET"
+            ]
+          },
+          "caller": {
+            "type": "string",
+            "const": "quickfurno-core"
+          },
+          "audience": {
+            "type": "string",
+            "const": "qf-jarvis"
+          },
+          "outcome": {
+            "type": "string",
+            "const": "ERROR"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["READ", "PROPOSE"]
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_CONTRACT",
+                  "AUTHENTICATION_FAILED",
+                  "CHANNEL_DISABLED",
+                  "IDENTITY_MISMATCH",
+                  "SUBJECT_BLOCKED",
+                  "STALE_REVISION",
+                  "REQUEST_EXPIRED",
+                  "REPLAY",
+                  "RATE_LIMITED",
+                  "UNAVAILABLE",
+                  "POLICY_REFUSED"
+                ]
+              },
+              "retryable": {
+                "type": "boolean",
+                "const": false
+              }
+            },
+            "required": ["code", "retryable"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "protocol",
+          "version",
+          "requestId",
+          "issuedAt",
+          "binding",
+          "toolId",
+          "caller",
+          "audience",
+          "outcome",
+          "kind",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "tools": {
+    "READ_VENDOR_APPLICATION_STATUS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_VENDOR_APPLICATION_STATUS"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED", "INACTIVE", "UNKNOWN"]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "NO_ACCOUNT",
+              "SIGNUP_STARTED",
+              "SUBMITTED",
+              "DOCUMENTS_NEEDED",
+              "APPROVED",
+              "SUSPENDED",
+              "REJECTED"
+            ]
+          },
+          "nextStep": {
+            "type": "string",
+            "enum": [
+              "OFFICE_PROOF",
+              "GST_PROOF",
+              "CORRECTION",
+              "VERIFICATION_CALL",
+              "OWNER_REVIEW",
+              "NONE"
+            ]
+          }
+        },
+        "required": ["readType", "status"],
+        "additionalProperties": false
+      }
+    },
+    "READ_VENDOR_PROFILE": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_VENDOR_PROFILE"
+          },
+          "businessName": {
+            "type": "string"
+          },
+          "services": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "areas": {
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "officeVerified": {
+            "type": "boolean"
+          },
+          "fastResponder": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "readType",
+          "businessName",
+          "services",
+          "areas",
+          "officeVerified",
+          "fastResponder"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "READ_VENDOR_CREDITS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_VENDOR_CREDITS"
+          },
+          "balance": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["readType", "balance"],
+        "additionalProperties": false
+      }
+    },
+    "READ_RECENT_LEADS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_RECENT_LEADS"
+          },
+          "items": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignmentId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "service": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "area": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 240
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "assignedAt": {
+                  "type": "string"
+                },
+                "vendorStage": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "reported": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["CONNECTED", "NOT_REACHABLE", "NOT_NEEDED", "NO_UPDATE"]
+                },
+                "updateBy": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "assignmentId",
+                "service",
+                "area",
+                "assignedAt",
+                "vendorStage",
+                "reported"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["readType", "items", "nextCursor"],
+        "additionalProperties": false
+      }
+    },
+    "READ_LEAD_CLAIMS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": ["limit"],
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_LEAD_CLAIMS"
+          },
+          "items": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "assignmentRef": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "service": {
+                  "type": "string"
+                },
+                "area": {
+                  "type": ["string", "null"]
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": ["NOT_REACHABLE", "NOT_NEEDED"]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": ["UNDER_REVIEW", "APPROVED_CREDIT", "REJECTED"]
+                },
+                "decidedAt": {
+                  "type": "string"
+                }
+              },
+              "required": ["assignmentRef", "service", "area", "reason", "state"],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["readType", "items", "nextCursor"],
+        "additionalProperties": false
+      }
+    },
+    "READ_RECENT_SUPPORT_TICKETS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_RECENT_SUPPORT_TICKETS"
+          },
+          "items": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ticketNumber": {
+                  "type": "string",
+                  "pattern": "^T-[1-9]\\d{0,15}$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["open", "admin_replied", "vendor_replied", "closed"]
+                },
+                "updatedAt": {
+                  "type": "string"
+                }
+              },
+              "required": ["ticketNumber", "status", "updatedAt"],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["readType", "items", "nextCursor"],
+        "additionalProperties": false
+      }
+    },
+    "READ_RECENT_PAYMENTS": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_RECENT_PAYMENTS"
+          },
+          "items": {
+            "maxItems": 25,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "packName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240
+                },
+                "amount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000
+                },
+                "currency": {
+                  "type": "string",
+                  "const": "INR"
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
+              "required": ["orderId", "packName", "amount", "currency", "status", "date"],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["readType", "items", "nextCursor"],
+        "additionalProperties": false
+      }
+    },
+    "READ_VENDOR_CATALOG": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_VENDOR_CATALOG"
+          },
+          "catalog": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "number",
+                "const": 1
+              },
+              "generatedAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$"
+              },
+              "packs": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                    },
+                    "leads": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10000
+                    },
+                    "totalInr": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9999999
+                    },
+                    "perLeadInr": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9999999
+                    },
+                    "oncePerVendor": {
+                      "type": "boolean"
+                    },
+                    "deliveryDays": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 365
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "leads",
+                    "totalInr",
+                    "perLeadInr",
+                    "oncePerVendor",
+                    "deliveryDays"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "categories": {
+                "maxItems": 40,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                    },
+                    "subcategories": {
+                      "maxItems": 40,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                      }
+                    }
+                  },
+                  "required": ["name", "subcategories"],
+                  "additionalProperties": false
+                }
+              },
+              "cities": {
+                "maxItems": 64,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                }
+              },
+              "areas": {
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                    },
+                    "city": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                    },
+                    "zone": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 64,
+                          "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M} .,'&()/+\\u2013-]*$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["name", "city", "zone"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["version", "generatedAt", "packs", "categories", "cities", "areas"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["readType", "catalog"],
+        "additionalProperties": false
+      }
+    },
+    "READ_CLIENT_ENQUIRY_STATUS": {
+      "kind": "READ",
+      "actor": "RIYA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_CLIENT_ENQUIRY_STATUS"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["RECEIVED", "ASSIGNED", "CLOSED", "UNKNOWN"]
+          }
+        },
+        "required": ["readType", "status"],
+        "additionalProperties": false
+      }
+    },
+    "READ_CLIENT_CALL_WINDOW": {
+      "kind": "READ",
+      "actor": "RIYA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_CLIENT_CALL_WINDOW"
+          },
+          "timeZone": {
+            "type": "string",
+            "const": "Asia/Kolkata"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "startAt": {
+                    "type": "string"
+                  },
+                  "endAt": {
+                    "type": "string"
+                  }
+                },
+                "required": ["startAt", "endAt"],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": ["readType", "timeZone", "window"],
+        "additionalProperties": false
+      }
+    },
+    "OPEN_SUPPORT_TICKET": {
+      "kind": "PROPOSE",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "PAYMENT_CREDITS",
+              "BAD_LEAD",
+              "PROFILE_VERIFICATION",
+              "TECHNICAL_PROBLEM",
+              "OTHER"
+            ]
+          }
+        },
+        "required": ["topic"],
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "OPEN_SUPPORT_TICKET"
+          },
+          "state": {
+            "type": "string",
+            "const": "PENDING"
+          },
+          "proposalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        },
+        "required": ["readType", "state", "proposalRef"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
