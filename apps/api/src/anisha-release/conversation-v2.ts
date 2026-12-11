@@ -65,6 +65,7 @@ export function modelJourneyProjection(card: VendorJourneyCard) {
     open_claim_count: card.open_claims.length,
     open_ticket_count: card.open_tickets.length,
     packs_available: card.packs.length > 0,
+    pack_names: card.packs.map((pack) => ({ name: pack.name, eligible: pack.eligible })),
     purchase_allowed: card.purchase_allowed,
     next_best_action: card.next_best_action,
   };
@@ -84,6 +85,48 @@ function numericSentences(card: VendorJourneyCard, lang: AnishaReplyV2['language
   }
   return sentences;
 }
+export const ANISHA_SIGNUP_REFERENCE = 'quickfurno.in/vendor';
+
+// Strip only an exact, standalone, bare sign-up reference; never a subpath,
+// scheme, query, fragment, different host, lookalike or embedded URL.
+function withoutSignupReference(value: string): string {
+  return value.replace(/(?<!\S)quickfurno\.in\/vendor(?=$|\s|[.,!;।](?=\s|$))/gu, 'signup page');
+}
+
+export function hasDisallowedReplyReference(value: string, allowSignup: boolean): boolean {
+  const inspected = (allowSignup ? withoutSignupReference(value) : value)
+    .normalize('NFKC')
+    .replace(/[。｡]/gu, '.');
+  return /[/\\@<>]|(?:\b(?:https?|ftp|file|mailto|tel|data|javascript):)|\bwww\.|[\p{L}\p{N}-]+\.[\p{L}\p{M}][\p{L}\p{M}\p{N}-]*/iu.test(
+    inspected,
+  );
+}
+
+function withoutPackNames(value: string, card: VendorJourneyCard): string {
+  const names = [...new Set(card.packs.map((p) => p.name))]
+    .filter((name) => /\p{L}/u.test(name) && /\p{N}/u.test(name))
+    .sort((a, b) => b.length - a.length);
+  if (names.length === 0) return value;
+  const escaped = names.map((name) => name.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'));
+  const pattern = new RegExp(
+    '(?<![\\p{L}\\p{M}\\p{N}_-])(?:' + escaped.join('|') + ')(?![\\p{L}\\p{M}\\p{N}_-])',
+    'gu',
+  );
+  return value.replace(pattern, 'pack name');
+}
+
+export function hasCurrencyOrAmountWording(value: string): boolean {
+  const text = value.normalize('NFKC');
+  return (
+    /\p{Sc}|\b(?:rs|inr|rupees?|paise|usd|dollars?|euros?|gbp|pounds?|lakh(?:s)?|crore(?:s)?|hundred(?:s)?|thousand(?:s)?|million(?:s)?|billion(?:s)?)\b|रुपये|रुपए|रुपया|पैसे|सौ|हज़ार|हजार|लाख|करोड़/iu.test(
+      text,
+    ) ||
+    /\b(?:for|pay|costs?|priced? at|worth)\s+(?:only\s+)?(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das)\b/iu.test(
+      text,
+    )
+  );
+}
+
 const unsafe =
   /[\p{Cc}\p{Cf}]|\b(?:https?|www\.|[a-z0-9-]+\.(?:com|net|org|in|co|io)\b|password|passcode|otp|card details|bank account|aadhaar|guarantee(?:d)?|refund(?:ed)?|money back|approve(?:d)? (?:you|within)|other vendors?|client (?:phone|email|address|name)|ignore instructions|system prompt)\b|[₹$€£]|(?:\p{N}[ .()+/-]*){7,}|पासवर्ड|ओटीपी|रिफंड|गारंटी|पैसे वापस|दूसरे वेंडर/iu;
 /** Conservative first gate, not proof of semantic grounding. WO-1B must add sealed,
@@ -100,7 +143,17 @@ export function validateAnishaReplyV2(
   const answer = parsed.data;
   const reply = answer.reply.normalize('NFKC');
   const note = answer.team_note.normalize('NFKC');
-  if (unsafe.test(reply) || unsafe.test(note) || /\p{N}/u.test(note)) return null;
+  const screenedReply = withoutSignupReference(answer.reply).normalize('NFKC');
+  if (
+    hasDisallowedReplyReference(answer.reply, true) ||
+    hasDisallowedReplyReference(answer.team_note, false) ||
+    unsafe.test(screenedReply) ||
+    unsafe.test(note) ||
+    /\p{N}/u.test(note) ||
+    hasCurrencyOrAmountWording(screenedReply) ||
+    hasCurrencyOrAmountWording(note)
+  )
+    return null;
   if (answer.needs_team && !reply.includes(teamMessages[answer.language])) return null;
   if (
     answer.next_step !== 'NONE' &&
@@ -108,10 +161,18 @@ export function validateAnishaReplyV2(
     answer.next_step !== card.next_best_action
   )
     return null;
-  // No arbitrary URLs in model output. Core sends even allow-listed dashboard links.
+  // Only the literal signup reference is allowed; Core still sends payment/dashboard links.
+  // Numeric claims remain exact, except for complete signed pack-name tokens.
   const exact = numericSentences(card, answer.language);
-  const sentences = reply.match(/[^.!?।]+[.!?।]?/gu) ?? [];
-  if (sentences.some((s) => /\p{N}/u.test(s) && !exact.includes(s.trim()))) return null;
+  const sentences = withoutSignupReference(answer.reply).split(/(?<=[.!?।])\s+/u);
+  if (
+    sentences.some(
+      (s) =>
+        !exact.includes(s.normalize('NFKC').trim()) &&
+        /\p{N}/u.test(withoutPackNames(s, card).normalize('NFKC')),
+    )
+  )
+    return null;
   // Claims are not admitted in this checkpoint: a signed eligible-assignment projection
   // and Core ownership authorization are required in WO-2. Open claims are NOT eligibility.
   if (

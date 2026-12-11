@@ -192,3 +192,58 @@ describe('WO-1B inactive unified runtime candidate', () => {
     expect(f.model).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('WO-1B signed pack labels and the bare signup path', () => {
+  const signedPack = {
+    pack_id: 'intro',
+    name: 'Intro 5',
+    credits: 5,
+    price_paise: 50000,
+    eligible: false,
+    once_per_vendor: true,
+  };
+  it('accepts grounded pack guidance and signup for a prospect', async () => {
+    const reply = 'Ask about Intro 5. To register, visit quickfurno.in/vendor.';
+    const f = setup(true, { ...answer, reply });
+    const result = await f.runtime.run({
+      ...turn,
+      lane: 'PROSPECT',
+      journey: { ...prospect, packs: [signedPack] },
+      message: 'How do I join?',
+    });
+    expect(result?.reply).toBe(reply);
+  });
+  it('recommends a signed eligible pack without quoting its price', async () => {
+    const reply = 'Start with Intro 5 if you choose this pack.';
+    const f = setup(true, { ...answer, reply });
+    const result = await f.runtime.run({
+      ...turn,
+      journey: {
+        ...card,
+        stage: 'APPROVED_NO_PACK',
+        credits: { available: 0, intro5_used: false },
+        packs: [{ ...signedPack, eligible: true }],
+        next_best_action: 'VIEW_PACKS',
+      },
+      message: 'Which pack should I start with?',
+    });
+    expect(result?.reply).toBe(reply);
+  });
+  it.each([
+    'Intro 5 for 999.',
+    'Ask about Intro 5. Pay ₹5.',
+    'To register, visit quickfurno.in/vendor/dashboard.',
+    'To register, visit https://quickfurno.in/vendor.',
+    'To register, visit quickfurno.in/vendor?pay=yes.',
+  ])('rejects ungrounded pack or signup replies: %s', async (reply) => {
+    const f = setup(true, { ...answer, reply });
+    expect(
+      await f.runtime.run({
+        ...turn,
+        lane: 'PROSPECT',
+        journey: { ...prospect, packs: [signedPack] },
+        message: 'How do I join?',
+      }),
+    ).toEqual(teamGuidance('EN'));
+  });
+});

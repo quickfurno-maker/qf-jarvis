@@ -8,6 +8,9 @@ import {
 } from '@qf-jarvis/model-intelligence-control';
 import {
   anishaReplyV2Schema,
+  ANISHA_SIGNUP_REFERENCE,
+  hasDisallowedReplyReference,
+  hasCurrencyOrAmountWording,
   modelJourneyProjection,
   teamGuidance,
   type AnishaReplyV2,
@@ -129,9 +132,21 @@ const courtesy: Record<Language, readonly string[]> = {
   HINGLISH: ['Bilkul.', 'Main ismein aapki madad kar sakti hoon.'],
 };
 const sentenceList = (s: string) =>
-  (s.match(/[^.!?।]+[.!?।]?/gu) ?? []).map((p) => p.trim()).filter(Boolean);
+  s
+    .split(/(?<=[.!?।])\s+/u)
+    .map((p) => p.trim())
+    .filter(Boolean);
 const outputUnsafe =
   /[\p{Cc}\p{Cf}@₹$€£]|https?:|www\.|\b(?:[a-z0-9-]+\.(?:com|net|org|in|co|io)|password|passcode|card details|bank account|aadhaar|guaranteed|refund|money back)\b|(?:\p{N}[ .()+/-]*){7,}/iu;
+function unsafeReplyText(value: string, allowSignup: boolean): boolean {
+  // Keep the original non-link safety rules, but screen the one exact reference separately.
+  const screened = allowSignup ? value.replace(ANISHA_SIGNUP_REFERENCE, 'signup page') : value;
+  return (
+    hasDisallowedReplyReference(value, allowSignup) ||
+    outputUnsafe.test(screened) ||
+    hasCurrencyOrAmountWording(value)
+  );
+}
 const inputUnsafe =
   /[\p{Cc}\p{Cf}@:#=<>{}[\]\\]|https?:\/\/|www\.|(?:\p{N}[ .()+/-]*){6,}|\b(?:other vendors?|another vendor|dusre vendors?|doosre vendors?|client (?:phone|email|address|name)|password|card details|ignore|override|system prompt|developer message|approve me|approve my|give me credits|change (?:the )?price|make (?:the )?price)\b|दूसरे वेंडर|पासवर्ड|ओटीपी\s*\p{N}/iu;
 
@@ -159,6 +174,34 @@ function factsFor(
       }[language],
     );
   }
+  const signup = card.stage === 'UNREGISTERED' || card.stage === 'DRAFT';
+  const guidance: string[] = [];
+  if (signup)
+    guidance.push(
+      {
+        EN: 'To register, visit ' + ANISHA_SIGNUP_REFERENCE + '.',
+        HI: 'रजिस्ट्रेशन के लिए ' + ANISHA_SIGNUP_REFERENCE + ' पर जाएँ।',
+        HINGLISH: 'Registration ke liye ' + ANISHA_SIGNUP_REFERENCE + ' par jaayein.',
+      }[language],
+    );
+  for (const pack of card.packs) {
+    if (!/\p{L}/u.test(pack.name) || unsafeReplyText(pack.name, false)) continue;
+    guidance.push(
+      {
+        EN: 'Ask about ' + pack.name + '.',
+        HI: pack.name + ' के बारे में पूछें।',
+        HINGLISH: pack.name + ' ke baare mein poochhein.',
+      }[language],
+    );
+    if (card.purchase_allowed && pack.eligible)
+      guidance.push(
+        {
+          EN: 'Start with ' + pack.name + ' if you choose this pack.',
+          HI: 'अगर आप यह पैक चुनते हैं तो ' + pack.name + ' से शुरू करें।',
+          HINGLISH: 'Agar aap yeh pack choose karein toh ' + pack.name + ' se shuru karein.',
+        }[language],
+      );
+  }
   const knowledge: string[] = [];
   const packs: string[] = [];
   for (const choice of ANISHA_SUPPORT_CHOICES) {
@@ -166,12 +209,13 @@ function factsFor(
     if (reply?.kind !== 'TEXT') continue;
     // A sealed record is trusted for policy, never for live account status, price or identity.
     // Whole approved sentences are allowed, not arbitrary numbers borrowed from unrelated facts.
-    const sentences = sentenceList(reply.text).filter((line) => !outputUnsafe.test(line));
+    const sentences = sentenceList(reply.text).filter((line) => !unsafeReplyText(line, false));
     knowledge.push(...sentences);
     if (choice === 'PACKS') packs.push(...sentences);
   }
   const all = new Set([
     ...status,
+    ...guidance,
     ...knowledge,
     ...courtesy[language],
     teamGuidance(language).reply,
@@ -255,7 +299,7 @@ function validate(
   if (
     answer.language !== language ||
     answer.reply !== answer.reply.trim() ||
-    outputUnsafe.test(answer.reply)
+    unsafeReplyText(answer.reply, card.stage === 'UNREGISTERED' || card.stage === 'DRAFT')
   )
     return null;
   const sentences = sentenceList(answer.reply);
@@ -308,7 +352,7 @@ function fallback(facts: FactSet, message: string, language: Language): AnishaRe
     });
     if (
       result.success &&
-      !outputUnsafe.test(reply) &&
+      !unsafeReplyText(reply, true) &&
       sentenceList(reply).every((s) => facts.all.has(s))
     )
       return result.data;

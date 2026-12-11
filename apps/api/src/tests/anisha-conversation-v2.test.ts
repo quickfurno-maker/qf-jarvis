@@ -112,3 +112,85 @@ describe('Anisha conversational v2 foundation, never activated', () => {
     ).toBeNull();
   });
 });
+
+describe('WO-1B reviewed pack-name and signup-reference exceptions', () => {
+  it.each([
+    'Start with Intro 5 if eligible.',
+    'Ask about Intro 5.',
+    'Intro 5 is an available pack name.',
+    'Start with Intro 5. You have 3 available credits.',
+    'To register, visit quickfurno.in/vendor.',
+    'Visit quickfurno.in/vendor, then follow the signup steps.',
+  ])('allows exact signed name tokens and the one bare signup path: %s', (reply) => {
+    expect(validateAnishaReplyV2({ ...base, reply }, card)).not.toBeNull();
+  });
+  it.each([
+    'Intro 5 for 999.',
+    'Intro 5 for Rs 999.',
+    'Intro 5 for ₹5.',
+    'Intro 5 for five hundred.',
+    'Intro 5 for five.',
+    'Intro 5 costs five.',
+    'Intro 5 for paanch.',
+    'Premium-Intro 5.',
+    'Intro 5-extra.',
+    'Intro 5 for INR five.',
+    'Intro 5 for ५.',
+    'Intro 5 for ５.',
+    'Intro 5 for £5.',
+    'Intro 5 for ¥5.',
+    'Intro 5 for Intro 50.',
+    'Intro 5 for 5.',
+    'Intro 50.',
+    'SuperIntro 5.',
+    'Intro 5x.',
+    'Intro 5.99.',
+    'Intro 5-999.',
+    'Start with intro 5.',
+    'Visit quickfurno.in/vendor/dashboard.',
+    'Visit quickfurno.in/vendor/',
+    'Visit quickfurno.in/vendor?x=1.',
+    'Visit quickfurno.in/vendor#signup.',
+    'Visit quickfurno.in/vendor?x=y.',
+    'Visit quickfurno.in/vendor#x.',
+    'Visit quickfurno.in/vendor.example.',
+    'Visit quickfurno.in/admin.',
+    'Visit https://quickfurno.in/vendor.',
+    'Visit evil.quickfurno.in/vendor.',
+    'Visit quickfurno.in/vendor@evil.xyz.',
+    'Visit quickfurno.in/vendor or evil.xyz.',
+    'Visit ｑｕｉｃｋｆｕｒｎｏ.in/vendor.',
+    'Visit quickfurno.in/vendor%2Fpay.',
+    'Visit example.dev.',
+    'Visit example。dev.',
+    'Visit /vendor.',
+  ])('refuses amounts, other names, path variants and other domains: %s', (reply) => {
+    expect(validateAnishaReplyV2({ ...base, reply }, card)).toBeNull();
+  });
+  it('does not treat a number from another pack or a standalone numeric label as a name token', () => {
+    const other = vendorJourneySchema.parse({
+      ...sample,
+      packs: [{ ...sample.packs[0], name: 'Premium 10' }],
+    });
+    expect(validateAnishaReplyV2({ ...base, reply: 'Start with Intro 5.' }, other)).toBeNull();
+    expect(
+      validateAnishaReplyV2({ ...base, reply: 'Start with Premium 10.' }, other),
+    ).not.toBeNull();
+    const numeric = vendorJourneySchema.parse({
+      ...sample,
+      packs: [{ ...sample.packs[0], name: '999' }],
+    });
+    expect(validateAnishaReplyV2({ ...base, reply: 'Pay 999.' }, numeric)).toBeNull();
+  });
+  it('keeps signup references out of team notes', () => {
+    expect(
+      validateAnishaReplyV2(
+        {
+          ...teamGuidance('EN'),
+          team_note: 'Visit quickfurno.in/vendor.',
+        },
+        card,
+      ),
+    ).toBeNull();
+  });
+});
