@@ -16,6 +16,14 @@ import {
 } from './projections.js';
 
 export { bindingSchema, registry, toolIds };
+export {
+  ANISHA_JOURNEY_STAGES,
+  ANISHA_NEXT_STEPS,
+  VENDOR_JOURNEY_SCHEMA,
+  vendorJourneySchema,
+  verifyJourneyProjection,
+} from './vendor-journey.js';
+export type { VendorJourneyCard } from './vendor-journey.js';
 export type { CoreToolBinding, CoreToolId, CoreToolParameters, CoreToolData };
 export const PROTOCOL = 'qfj.core-tools.v1' as const;
 export const PATH = '/api/internal/jarvis/core-tools/v1/invoke' as const;

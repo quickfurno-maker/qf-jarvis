@@ -364,6 +364,10 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     // *reference* the canonical WhatsApp turn-material TYPE. No outbound
     // messaging, business execution, database pool, shell, or provider transport
     // exception is granted: all other containment invariants still apply.
+    // WO-1A: these two files read the signed projection's whatsapp_verified boolean.
+    // This is a vocabulary-only exception: no transport, provider, tool, or database permission.
+    'src/anisha-release/conversation-v2.ts',
+    'src/tests/anisha-conversation-v2.test.ts',
     'src/quickfurno-whatsapp/anisha-memory-lifecycle.ts',
     'src/quickfurno-whatsapp/anisha-memory-reenrollment.ts',
     'src/quickfurno-whatsapp/anisha-vendor-memory.ts',
