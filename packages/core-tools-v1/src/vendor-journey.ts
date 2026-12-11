@@ -23,6 +23,13 @@ export const ANISHA_NEXT_STEPS = [
   'RENEW_PACK',
   'TEAM_GUIDANCE',
 ] as const;
+export const ANISHA_REGISTRATION_STEPS = [
+  'WHATSAPP_VERIFIED',
+  'BUSINESS_SERVICES',
+  'OFFICE_COVERAGE',
+  'BUSINESS_DETAILS',
+  'REVIEW_SUBMIT',
+] as const;
 const count = z.number().int().min(0).max(1_000_000);
 const code = z.string().regex(/^[A-Z][A-Z0-9_]{0,63}$/u);
 const ref = z.string().regex(/^[A-Za-z0-9_-]{1,80}$/u);
@@ -55,7 +62,7 @@ export const vendorJourneySchema = z
     whatsapp_verified: z.boolean(),
     stage: z.enum(ANISHA_JOURNEY_STAGES),
     registration: z.strictObject({
-      current_step: z.number().int().min(1).max(5).nullable(),
+      current_step: z.enum(ANISHA_REGISTRATION_STEPS).nullable(),
       missing_items: z.array(code).max(20),
       hold_reason: code.nullable(),
       profile_complete: z.boolean(),

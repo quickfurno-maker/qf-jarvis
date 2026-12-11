@@ -82,16 +82,6 @@ function numericSentences(card: VendorJourneyCard, lang: AnishaReplyV2['language
       }[lang],
     );
   }
-  if (card.registration.current_step !== null) {
-    const n = card.registration.current_step;
-    sentences.push(
-      {
-        EN: 'Your registration is at step ' + String(n) + ' of 5.',
-        HI: 'आपका रजिस्ट्रेशन 5 में से चरण ' + String(n) + ' पर है।',
-        HINGLISH: 'Aapka registration 5 mein se step ' + String(n) + ' par hai.',
-      }[lang],
-    );
-  }
   return sentences;
 }
 const unsafe =
