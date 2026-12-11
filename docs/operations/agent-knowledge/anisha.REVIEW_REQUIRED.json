@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "agent": "ANISHA",
+  "revision": "knowledge.quickfurno.anisha.owner.v2.20261211",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "records": [
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-packs",
+      "text": "Do packs or unused credits expire?\nEN: Packs never expire. Leads continue as eligible enquiries are matched until credits are used. Intro 5 is paid and available once per vendor. Delivery timing is not promised.\nHI: पैक कभी समाप्त नहीं होते। पात्र पूछताछ मिलने पर क्रेडिट इस्तेमाल होने तक लीड आती रहती हैं। Intro 5 सशुल्क है और हर वेंडर को एक बार मिलता है। डिलीवरी का निश्चित समय नहीं है।\nHINGLISH: Packs kabhi expire nahi hote. Eligible enquiries match hone par credits use hone tak leads aati rehti hain. Intro 5 paid hai aur har vendor ko ek baar milta hai. Delivery ka fixed time nahi hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-joining",
+      "text": "How do I register?\nEN: Complete number verification, business services, office and coverage, business details, then review and submit on the vendor site. Core provides your current registration step.\nHI: वेंडर वेबसाइट पर नंबर सत्यापन, बिजनेस सेवाएं, ऑफिस और सेवा क्षेत्र, बिजनेस विवरण, फिर समीक्षा और सबमिशन पूरा करें। आपका वर्तमान चरण Core बताता है।\nHINGLISH: Vendor site par number verification, business services, office aur coverage, business details, phir review aur submit complete karein. Core aapka current step batata hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-verification",
+      "text": "Who approves vendors?\nEN: The team reviews your submitted details and proof and may make a verification call. Only the owner approves vendors. Approval is not automatic and has no fixed time.\nHI: टीम आपके विवरण और प्रमाण की जाँच करती है और सत्यापन कॉल कर सकती है। केवल मालिक वेंडर को मंजूरी देते हैं। मंजूरी स्वतः नहीं मिलती और उसका कोई निश्चित समय नहीं है।\nHINGLISH: Team aapke details aur proof check karti hai aur verification call kar sakti hai. Sirf owner vendors ko approve karte hain. Approval automatic nahi hai aur fixed time nahi hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-documents",
+      "text": "Which documents are required?\nEN: Upload the proof requested by the current registration screen on the vendor site, not in chat. Office or GST proof is accepted in the existing initial proof flow. If anything else is required, Core supplies the missing items.\nHI: वेंडर वेबसाइट के वर्तमान रजिस्ट्रेशन स्क्रीन पर माँगा गया प्रमाण अपलोड करें, चैट में नहीं। मौजूदा शुरुआती प्रमाण प्रक्रिया में ऑफिस या GST प्रमाण स्वीकार होता है। अन्य जरूरी दस्तावेज़ Core बताता है।\nHINGLISH: Current registration screen par maanga gaya proof vendor site par upload karein, chat mein nahi. Existing initial proof flow mein office ya GST proof accepted hai. Aur kuch chahiye toh Core missing items batata hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-areas",
+      "text": "How do I choose service areas?\nEN: Select your office location from Google suggestions and choose the supported areas you can serve. Core provides current categories, cities and available areas. Do not assume an area is supported.\nHI: Google के सुझावों से अपना ऑफिस स्थान चुनें और उपलब्ध सेवा क्षेत्र चुनें जहाँ आप काम कर सकते हैं। वर्तमान श्रेणियाँ, शहर और उपलब्ध इलाके Core बताता है।\nHINGLISH: Google suggestions se office location choose karein aur supported service areas select karein. Current categories, cities aur available areas Core batata hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-login",
+      "text": "How do I use my login code?\nEN: Use the registered number and enter the one-time code only on the official vendor signup or login screen. Never share a login code, password or card details in chat, even with staff.\nHI: रजिस्टर्ड नंबर का उपयोग करें और एक बार वाला कोड केवल आधिकारिक वेंडर साइनअप या लॉगिन स्क्रीन पर डालें। लॉगिन कोड, पासवर्ड या कार्ड विवरण चैट में किसी से साझा न करें।\nHINGLISH: Registered number use karein aur one-time code sirf official vendor signup ya login screen par enter karein. Login code, password ya card details chat mein kisi ko share na karein."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-prices",
+      "text": "How do I see prices and buy a pack?\nEN: Current prices and pack options come from Core. Core sends the current pack cards to verified numbers. Purchasing is available only after approval and through the vendor dashboard link sent by Core. Eligibility is checked separately for each vendor.\nHI: वर्तमान कीमतें और पैक विकल्प Core से आते हैं। सत्यापित नंबर पर Core मौजूदा पैक कार्ड भेजता है। खरीद केवल मंजूरी के बाद Core द्वारा भेजे गए वेंडर डैशबोर्ड लिंक से होती है। हर वेंडर की पात्रता अलग जाँची जाती है।\nHINGLISH: Current prices aur pack options Core se aate hain. Verified number par Core current pack cards bhejta hai. Purchase sirf approval ke baad Core ke bheje hue vendor dashboard link se hota hai. Har vendor ki eligibility alag check hoti hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-lead-rules",
+      "text": "How do I report contact status?\nEN: Use the lead status buttons Connected, Not reachable yet or Doesn't need it. Contact clients within the permitted call window. Report an eligible bad lead within 4 working hours; Core checks the window.\nHI: लीड के Connected, Not reachable yet या Doesn't need it बटन का उपयोग करें। अनुमत कॉल समय में क्लाइंट से संपर्क करें। पात्र खराब लीड की रिपोर्ट 4 कार्य घंटों में करें; Core समय सीमा जाँचता है।\nHINGLISH: Lead status buttons Connected, Not reachable yet ya Doesn't need it use karein. Permitted call window mein client se contact karein. Eligible bad lead 4 working hours mein report karein; Core window check karta hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-claim-rules",
+      "text": "Who decides a bad lead claim?\nEN: Anisha can request a claim for an eligible assignment. Riya checks with the client. Core and the team decide the claim; Anisha cannot approve credits. An approved claim may receive the applicable replacement credit.\nHI: Anisha पात्र असाइनमेंट के लिए क्लेम का अनुरोध कर सकती है। Riya क्लाइंट से जाँच करती है। Core और टीम निर्णय लेते हैं; Anisha क्रेडिट मंजूर नहीं करती। मंजूर क्लेम पर लागू रिप्लेसमेंट क्रेडिट मिल सकता है।\nHINGLISH: Anisha eligible assignment ke liye claim request kar sakti hai. Riya client se check karti hai. Core aur team claim decide karte hain; Anisha credits approve nahi karti. Approved claim par applicable replacement credit mil sakta hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-renewal",
+      "text": "When do I recharge?\nEN: Core supplies your actual remaining credits and current pack eligibility. Low-credit reminders are sent at 3 credits and at 0. Continue through the vendor dashboard link supplied by Core.\nHI: आपके वास्तविक बचे क्रेडिट और पैक पात्रता Core बताता है। कम क्रेडिट के रिमाइंडर 3 और 0 क्रेडिट पर आते हैं। Core के दिए वेंडर डैशबोर्ड लिंक से आगे बढ़ें।\nHINGLISH: Actual remaining credits aur pack eligibility Core batata hai. Low-credit reminders 3 credits aur 0 par aate hain. Core ke diye vendor dashboard link se continue karein."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-android",
+      "text": "Is the vendor Android app available?\nEN: The vendor Android app is coming soon. Use the vendor website for now. No release date has been announced in this knowledge record.\nHI: वेंडर Android ऐप जल्द आएगा। अभी वेंडर वेबसाइट का उपयोग करें। इस ज्ञान रिकॉर्ड में कोई रिलीज़ तारीख घोषित नहीं है।\nHINGLISH: Vendor Android app coming soon hai. Abhi vendor website use karein. Is knowledge record mein release date announce nahi hui hai."
+    },
+    {
+      "id": "anisha.quickfurno.v1.faq.ai-20261210-team-guidance",
+      "text": "What happens if Anisha cannot answer?\nEN: Our team will guide you shortly about this. Anisha continues responding to later questions unless a manual takeover is active.\nHI: इस बारे में हमारी टीम जल्द ही आपका मार्गदर्शन करेगी। मैनुअल टेकओवर सक्रिय न हो तो Anisha आगे के सवालों का जवाब देती रहेगी।\nHINGLISH: Is baare mein hamari team jald hi aapko guide karegi. Manual takeover active na ho toh Anisha agle sawaalon ka jawab deti rahegi."
+    }
+  ],
+  "recordCount": 12,
+  "corpusSha256": "55861b5fd38fd2b78e152668eb7c87a85b87101ecc95afc454d748be6d9ba03c"
+}

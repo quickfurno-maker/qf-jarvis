@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "agent": "RIYA",
+  "revision": "knowledge.quickfurno.riya.owner.v1.20261207",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "records": [
+    {
+      "id": "riya.quickfurno.v1.about",
+      "text": "QuickFurno is a marketplace in Pune that connects homeowners with reviewed interior designers and home-service professionals. QuickFurno does not design, manufacture or carry out the work itself. Matched professionals contact you directly with their quotes, and any agreement, pricing and work scope is between you and the professional."
+    },
+    {
+      "id": "riya.quickfurno.v1.pricing",
+      "text": "Sending an enquiry is free for homeowners. QuickFurno does not set or quote prices for the work. Each professional gives you their own quote after understanding your requirement, and you decide whether to go ahead."
+    },
+    {
+      "id": "riya.quickfurno.v1.categories",
+      "text": "Interior Designers, Premium Interiors, Modular Factory, Carpenters, Sofa, Painter, Civil Work, False Ceiling (\"availability depends on who is active at the time\")."
+    },
+    {
+      "id": "riya.quickfurno.v1.how-it-works",
+      "text": "1. Tell us what you need. 2. Get matched with up to 3 relevant reviewed professionals in Pune. 3. Compare, pick and deal with them directly."
+    },
+    {
+      "id": "riya.quickfurno.v1.responsibility",
+      "text": "Professionals are responsible for their business details, work quality and conduct. QuickFurno reviews professionals before their profiles go live, but is not a party to your contract and is not liable for the outcome of work arranged through the platform."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.free-enquiry",
+      "text": "Is it free to send an enquiry?\nYes. QuickFurno does not charge a homeowner fee to submit an enquiry."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.matching",
+      "text": "How does the matching work?\nQuickFurno can assign up to 3 active pros at a time. Category eligibility comes first; approved ranking signals such as geography and fairness determine order when authoritative data is available."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.public-listings",
+      "text": "Which vendors appear publicly?\nOnly approved, active vendors that pass QuickFurno's public-listing controls appear as active listings. Pending, rejected, suspended or hidden profiles are not shown as active public vendors."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.localities",
+      "text": "Which Pune localities can I select?\nThe launch surface lists common Pune-area localities for enquiry context. A listed locality is not a guarantee of matching supply."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.obligation",
+      "text": "Am I obligated to hire someone after enquiring?\nNo. You can review any profiles or quotes you receive and decide whether to proceed. Submitting an enquiry does not obligate you to hire."
+    },
+    {
+      "id": "riya.quickfurno.v1.faq.work-categories",
+      "text": "What kind of work can I enquire about?\nQuickFurno's launch categories include interiors, modular work, carpentry, sofas and upholstery, painting, civil work and false ceilings. Availability varies by marketplace supply and eligibility."
+    }
+  ],
+  "recordCount": 11,
+  "corpusSha256": "f70e9d53ade433fe9e656dbb0377f19dcb809c8bed819812d7caa6152f03d4d9"
+}
