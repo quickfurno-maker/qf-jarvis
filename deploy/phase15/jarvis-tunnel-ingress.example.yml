@@ -1,0 +1,18 @@
+# Ingress EXAMPLE ONLY. Merge into the existing locally managed tunnel, not a full config.
+# Claude supplies the real Access team name and audience tag; neither is a credential.
+# Keep the existing tunnel ID, credentials-file, and unrelated top-level settings unchanged.
+ingress:
+  - hostname: vox.quickfurno.in
+    service: http://127.0.0.1:3325
+    originRequest:
+      httpHostHeader: vox.quickfurno.in
+  - hostname: jarvis.quickfurno.in
+    service: http://127.0.0.1:3201
+    originRequest:
+      httpHostHeader: jarvis.quickfurno.in
+      access:
+        required: true
+        teamName: REPLACE_WITH_ACCESS_TEAM
+        audTag:
+          - REPLACE_WITH_JARVIS_ACCESS_AUDIENCE
+  - service: http_status:404
