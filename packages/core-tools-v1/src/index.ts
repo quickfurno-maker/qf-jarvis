@@ -405,7 +405,8 @@ function assertResponse(
   if ('items' in data && 'limit' in params && data.items.length > (params.limit ?? 10)) fail();
   if (
     data.readType === 'READ_VENDOR_JOURNEY' &&
-    !verifyJourneyProjection(data.journey, request.binding.expectedRevision, now)
+    (data.journey.stage === 'UNREGISTERED' ||
+      !verifyJourneyProjection(data.journey, request.binding.expectedRevision, now))
   )
     fail();
   if (data.readType === 'READ_VENDOR_CATALOG') {
