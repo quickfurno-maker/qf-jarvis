@@ -1,5 +1,6 @@
 import { createHash, createPublicKey, randomUUID, sign, verify, type KeyObject } from 'node:crypto';
 import { z } from 'zod';
+import { verifyJourneyProjection } from './vendor-journey.js';
 import {
   bindingSchema,
   registry,
@@ -16,6 +17,14 @@ import {
 } from './projections.js';
 
 export { bindingSchema, registry, toolIds };
+export {
+  ANISHA_JOURNEY_STAGES,
+  ANISHA_NEXT_STEPS,
+  VENDOR_JOURNEY_SCHEMA,
+  vendorJourneySchema,
+  verifyJourneyProjection,
+} from './vendor-journey.js';
+export type { VendorJourneyCard } from './vendor-journey.js';
 export type { CoreToolBinding, CoreToolId, CoreToolParameters, CoreToolData };
 export const PROTOCOL = 'qfj.core-tools.v1' as const;
 export const PATH = '/api/internal/jarvis/core-tools/v1/invoke' as const;
@@ -73,7 +82,16 @@ export const requestSchema = z
     if (
       x.kind !== t.kind ||
       x.binding.actor !== t.actor ||
-      ((x.toolId === 'READ_VENDOR_PROFILE' || x.toolId === 'READ_LEAD_CLAIMS') &&
+      (x.binding.subject.kind === 'PROSPECT' &&
+        !['READ_VENDOR_JOURNEY', 'REQUEST_PACK_CARDS'].includes(x.toolId)) ||
+      ([
+        'READ_VENDOR_PROFILE',
+        'READ_LEAD_CLAIMS',
+        'READ_VENDOR_JOURNEY',
+        'REQUEST_PACK_CARDS',
+        'REQUEST_TEAM_CALLBACK',
+        'OPEN_LEAD_CLAIM',
+      ].includes(x.toolId) &&
         x.binding.channel !== 'WHATSAPP') ||
       !t.parameters.safeParse(x.parameters).success ||
       (x.kind === 'PROPOSE') !== (x.idempotencyKey !== undefined)
@@ -119,6 +137,8 @@ export const responseSchema = z
     if (
       x.kind !== t.kind ||
       x.binding.actor !== t.actor ||
+      (x.binding.subject.kind === 'PROSPECT' &&
+        !['READ_VENDOR_JOURNEY', 'REQUEST_PACK_CARDS'].includes(x.toolId)) ||
       (x.outcome !== 'ERROR' && !t.data.safeParse(x.data).success)
     )
       ctx.addIssue({ code: 'custom', message: 'result-refused' });
@@ -387,6 +407,22 @@ function assertResponse(
   const data = registry[b.toolId].data.parse(b.data);
   const params = registry[request.toolId].parameters.parse(request.parameters);
   if ('items' in data && 'limit' in params && data.items.length > (params.limit ?? 10)) fail();
+  if (data.readType === 'READ_VENDOR_JOURNEY') {
+    const card = verifyJourneyProjection(data.journey, request.binding.expectedRevision, now);
+    if (card === null) return fail();
+    if (request.binding.subject.kind === 'PROSPECT') {
+      if (
+        !card.whatsapp_verified ||
+        !['UNREGISTERED', 'DRAFT'].includes(card.stage) ||
+        card.credits !== null ||
+        card.recent_leads !== null ||
+        card.open_claims.length !== 0 ||
+        card.open_tickets.length !== 0 ||
+        card.purchase_allowed
+      )
+        fail();
+    } else if (card.stage === 'UNREGISTERED') fail();
+  }
   if (data.readType === 'READ_VENDOR_CATALOG') {
     const generated = Date.parse(data.catalog.generatedAt);
     if (generated > now + 1000 || now - generated >= 60000) fail();
