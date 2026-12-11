@@ -11,6 +11,7 @@ import type { ModelRunProvenance } from './provenance.js';
 /** Bounded, non-identifying token/cost accounting for a run. All fields optional (provider-reported). */
 export interface ModelUsage {
   readonly inputTokens?: number;
+  readonly cachedInputTokens?: number;
   readonly outputTokens?: number;
   readonly totalTokens?: number;
   readonly cost?: number;

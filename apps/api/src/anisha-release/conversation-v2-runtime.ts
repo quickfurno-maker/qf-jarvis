@@ -236,6 +236,7 @@ export interface AnishaV2VerifiedTurn {
 }
 export interface AnishaV2RuntimeConfig {
   readonly enabled?: boolean;
+  readonly promptCachingEnabled?: boolean;
   readonly sourceHeadSha: string;
   readonly clock: () => number;
   /** Must read the exact V2-certified, verified sealed snapshot, not the old choice seal.
@@ -401,12 +402,24 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
           config.model({
             tier: complexity === 'COMPLEX' ? 'SOL' : 'LUNA',
             system: ANISHA_V2_SYSTEM_PROMPT,
-            message: JSON.stringify({
-              approved_sentences: [...facts.all],
-              language,
-              card: modelJourneyProjection(card),
-              message,
-            }),
+            message: JSON.stringify(
+              config.promptCachingEnabled === true
+                ? {
+                    approved_policy_sentences: facts.knowledge,
+                    approved_turn_sentences: [...facts.all].filter(
+                      (sentence) => !facts.knowledge.includes(sentence),
+                    ),
+                    language,
+                    card: modelJourneyProjection(card),
+                    message,
+                  }
+                : {
+                    approved_sentences: [...facts.all],
+                    language,
+                    card: modelJourneyProjection(card),
+                    message,
+                  },
+            ),
             deadlineMs: deadline,
             signal,
           }),
