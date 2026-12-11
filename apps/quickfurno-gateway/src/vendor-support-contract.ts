@@ -52,6 +52,26 @@ export const bindingSchema = z.strictObject({
   expectedRevision: revision,
 });
 export type TurnBinding = z.infer<typeof bindingSchema>;
+// Additive field, covered by the existing full-body signature. The worker also
+// parses the entire journey using qfj.vendor-journey.v1 before model access.
+export const anishaV2TurnContextSchema = z.strictObject({
+  schema: z.literal('qfj.anisha-v2-turn.v1'),
+  binding: z.strictObject({
+    tenantId: z.literal('quickfurno'),
+    actor: z.literal('ANISHA'),
+    subject: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('VENDOR'), vendorId: uuid }),
+      z.strictObject({ kind: z.literal('PROSPECT'), prospectRef: opaque }),
+    ]),
+    channel: z.literal('WHATSAPP'),
+    conversationId: uuid,
+    inboundMessageId: uuid,
+    expectedRevision: revision,
+  }),
+  senderNumberSha256: digest,
+  journey: z.record(z.string(), z.unknown()),
+});
+export type AnishaV2TurnContext = z.infer<typeof anishaV2TurnContextSchema>;
 export const supportAdmissionSchema = z.strictObject({
   vendorId: uuid,
   channel,
@@ -115,6 +135,12 @@ export const SUPPORT_ERROR_CODES = [
   'INTERNAL_ERROR',
 ] as const;
 export const actionSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('REQUEST_TEAM_GUIDANCE'),
+    actionId: uuid,
+    reason: z.literal('UNRESOLVED'),
+    note: z.literal('Team guidance required.'),
+  }),
   z.strictObject({
     kind: z.literal('OPEN_SUPPORT_TICKET'),
     actionId: uuid,
@@ -207,9 +233,15 @@ const commitRequest = z
   .superRefine((value, ctx) => {
     const ticket = value.actions.filter((a) => a.kind === 'OPEN_SUPPORT_TICKET');
     const handover = value.actions.filter((a) => a.kind === 'HANDOVER_TO_HUMAN');
+    const guidance = value.actions.filter((a) => a.kind === 'REQUEST_TEAM_GUIDANCE');
     if (
       ticket.length > 1 ||
       handover.length > 1 ||
+      guidance.length > 1 ||
+      (guidance.length !== 0 &&
+        (value.channel !== 'WHATSAPP' ||
+          value.reply.kind !== 'TEXT' ||
+          value.actions.length !== 1)) ||
       new Set(value.actions.map((a) => a.actionId)).size !== value.actions.length ||
       (value.reply.kind === 'NONE' && value.actions.length !== 0) ||
       (value.reply.kind === 'SUPPORT_TICKET_RECEIPT' && ticket.length !== 1) ||
@@ -367,6 +399,11 @@ const readData = z.discriminatedUnion('readType', [
 ]);
 const receipt = z.discriminatedUnion('kind', [
   z.strictObject({
+    kind: z.literal('REQUEST_TEAM_GUIDANCE'),
+    actionId: uuid,
+    outcome: z.literal('PENDING'),
+  }),
+  z.strictObject({
     kind: z.literal('OPEN_SUPPORT_TICKET'),
     actionId: uuid,
     outcome: z.enum(['CREATED', 'EXISTING']),
@@ -401,6 +438,7 @@ export const supportResponses = {
     authority,
     inbound,
     history,
+    anishaV2: anishaV2TurnContextSchema.optional(),
   }),
   read: z.strictObject({
     ...common,

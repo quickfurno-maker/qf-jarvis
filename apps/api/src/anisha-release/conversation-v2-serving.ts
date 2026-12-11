@@ -1,0 +1,124 @@
+import {
+  anishaV2TurnContextSchema,
+  type AnishaV2TurnContext,
+  type SupportAction,
+  type SupportReply,
+} from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
+import { verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
+import type { AdaptiveComplexitySignals } from '@qf-jarvis/model-intelligence-control';
+import { languageForAnisha } from './ai-support.js';
+import { teamGuidance, type AnishaReplyV2 } from './conversation-v2.js';
+import { createAnishaV2Runtime, type AnishaV2RuntimeConfig } from './conversation-v2-runtime.js';
+import { supportStableId } from '../quickfurno-whatsapp/vendor-support-core.js';
+
+export type AnishaV2Binding = AnishaV2TurnContext['binding'];
+export type AnishaV2ServingDecision =
+  | { readonly kind: 'LEGACY' }
+  | { readonly kind: 'REFUSED' }
+  | { readonly kind: 'V2'; readonly actions: SupportAction[]; readonly reply: SupportReply };
+function sameBinding(a: AnishaV2Binding, b: AnishaV2Binding): boolean {
+  if (
+    a.conversationId !== b.conversationId ||
+    a.inboundMessageId !== b.inboundMessageId ||
+    a.expectedRevision !== b.expectedRevision
+  )
+    return false;
+  return a.subject.kind === 'VENDOR'
+    ? b.subject.kind === 'VENDOR' && a.subject.vendorId === b.subject.vendorId
+    : b.subject.kind === 'PROSPECT' && a.subject.prospectRef === b.subject.prospectRef;
+}
+
+/** Only called AFTER the authenticated transport, Core authority gate, and result reconciliation.
+ * No persisted sender number, model-selected identity, direct send or business mutation.
+ * The prospective ingress adapter must apply the same gates before using this shared planner. */
+export function createAnishaV2Serving(config: {
+  readonly enabled: boolean;
+  readonly testNumberAllowlistEnabled: boolean;
+  readonly testNumberSha256: readonly string[];
+  readonly runtime: AnishaV2RuntimeConfig;
+  readonly clock: () => number;
+  readonly signals: (message: string) => AdaptiveComplexitySignals;
+}) {
+  if (
+    config.enabled &&
+    (!config.testNumberAllowlistEnabled ||
+      config.testNumberSha256.length < 1 ||
+      config.testNumberSha256.length > 20 ||
+      new Set(config.testNumberSha256).size !== config.testNumberSha256.length ||
+      config.testNumberSha256.some((n) => !/^[0-9a-f]{64}$/u.test(n)))
+  )
+    throw new Error('anisha-v2-allowlist-refused');
+  const numbers = new Set(config.testNumberSha256);
+  const runtime = createAnishaV2Runtime({ ...config.runtime, enabled: config.enabled });
+  return Object.freeze({
+    async plan(input: {
+      readonly binding: AnishaV2Binding;
+      readonly context?: unknown;
+      readonly message: string;
+      readonly deadlineMs: number;
+      readonly commitKey: string;
+    }): Promise<AnishaV2ServingDecision> {
+      if (!config.enabled || input.context === undefined) return { kind: 'LEGACY' };
+      const parsed = anishaV2TurnContextSchema.safeParse(input.context);
+      if (!parsed.success || !sameBinding(parsed.data.binding, input.binding))
+        return { kind: 'REFUSED' };
+      if (!numbers.has(parsed.data.senderNumberSha256)) return { kind: 'LEGACY' };
+      const now = config.clock();
+      const card = verifyJourneyProjection(
+        parsed.data.journey,
+        input.binding.expectedRevision,
+        now,
+      );
+      const lane = input.binding.subject.kind;
+      if (
+        card === null ||
+        !card.whatsapp_verified ||
+        (lane === 'VENDOR' && card.stage === 'UNREGISTERED') ||
+        (lane === 'PROSPECT' &&
+          (!['UNREGISTERED', 'DRAFT'].includes(card.stage) ||
+            card.credits !== null ||
+            card.recent_leads !== null ||
+            card.open_claims.length !== 0 ||
+            card.open_tickets.length !== 0 ||
+            card.purchase_allowed))
+      )
+        return { kind: 'REFUSED' };
+      // Reserve the existing commit window; this planner must never switch to the old handover lane.
+      const deadline = input.deadlineMs - 3500;
+      if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
+      let answer: AnishaReplyV2 | null = null;
+      try {
+        answer = await runtime.run({
+          lane,
+          revision: input.binding.expectedRevision,
+          journey: card,
+          message: input.message,
+          deadlineMs: deadline,
+          signals: config.signals(input.message),
+        });
+      } catch {
+        /* no legacy escalation on an admitted V2 turn */
+      }
+      if (config.clock() >= deadline) return { kind: 'REFUSED' };
+      const safe = answer ?? teamGuidance(languageForAnisha(input.message));
+      // WO-2C will attach tool execution; until then do not claim any tool has run.
+      const final = safe.tool_requests.length === 0 ? safe : teamGuidance(safe.language);
+      const actions: SupportAction[] = final.needs_team
+        ? [
+            {
+              kind: 'REQUEST_TEAM_GUIDANCE',
+              actionId: supportStableId(input.commitKey, 'needs-team-v2'),
+              reason: 'UNRESOLVED',
+              note: 'Team guidance required.',
+            },
+          ]
+        : [];
+      return {
+        kind: 'V2',
+        actions,
+        reply: { kind: 'TEXT', text: final.reply, citations: [], readReceiptIds: [] },
+      };
+    },
+  });
+}
+export type AnishaV2Serving = ReturnType<typeof createAnishaV2Serving>;

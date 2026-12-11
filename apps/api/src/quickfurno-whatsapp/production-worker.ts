@@ -45,7 +45,17 @@ import {
   createProductionModelGateway,
   type ProductionApprovalClaim,
 } from '@qf-jarvis/model-gateway-composition';
-import type { ApprovalEvidence, ProviderReleaseRef } from '@qf-jarvis/model-evaluation';
+import {
+  contentDigest,
+  type ApprovalEvidence,
+  type ProviderReleaseRef,
+} from '@qf-jarvis/model-evaluation';
+import { createAnishaV2Serving } from '../anisha-release/conversation-v2-serving.js';
+import { createAnishaV2ModelPort } from '../anisha-release/conversation-v2-model.js';
+import {
+  verifyAnishaV2ServingSeal,
+  type AnishaV2ServingSeal,
+} from '../anisha-release/conversation-v2-seal.js';
 import type {
   ModelGatewayInvoker,
   ModelReplyPromptBinding,
@@ -334,6 +344,18 @@ export async function createQuickFurnoWhatsAppProductionWorker(
   const runtimeStacks: ProductionRuntimeStack[] = [];
   let providerMode: QuickFurnoWhatsAppProductionWorker['providerMode'];
   let verifiedApprovalCount: number;
+  let v2Seal: AnishaV2ServingSeal | undefined;
+  if (
+    config.anishaV2 !== undefined &&
+    (config.modelProvider.mode !== 'OPENAI_LUNA_SOL' ||
+      config.vendorSupport === undefined ||
+      config.turnStore.mode !== 'POSTGRES' ||
+      config.database === undefined ||
+      !config.agentLanes.includes('ANISHA') ||
+      config.agentLanes.includes('AAROHI') ||
+      config.decisionIntelligence.mode !== 'DISABLED')
+  )
+    throw new Error('production-worker-anisha-v2-config-invalid');
 
   if (config.modelProvider.mode === 'GROQ_ONLY') {
     const sealed = bindJf5cSealForProduction(
@@ -406,6 +428,16 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       expectedKnowledgeRevision,
     );
     if (!sealed.ok) throw new Error(`production-seal-refused:${sealed.reason}`);
+    if (config.anishaV2 !== undefined) {
+      v2Seal = verifyAnishaV2ServingSeal(config.anishaV2.seal, {
+        sourceHeadSha: config.revision,
+        baseSeal: config.modelProvider.seal,
+        dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
+        policyRevision: config.policyRevision,
+        tiers: sealed.binding,
+        now: new Date().toISOString(),
+      });
+    }
     const credentialBinding = createFileOpenAICredentialBinding({
       credentialReference: Object.freeze({ ref: config.modelProvider.credentialReference }),
       absoluteFilePath: config.modelProvider.credentialFile,
@@ -416,6 +448,17 @@ export async function createQuickFurnoWhatsAppProductionWorker(
     const concurrency = splitOpenAIConcurrency(config.concurrency.modelGateway);
     for (const tier of ['LUNA', 'SOL'] as const) {
       const binding = sealed.binding[tier];
+      const v2Evidence = v2Seal?.evidence[tier];
+      const v2Approval: ProductionApprovalClaim | undefined =
+        v2Evidence === undefined
+          ? undefined
+          : {
+              evidenceDigest: contentDigest(v2Evidence),
+              evaluationRef: v2Evidence.evaluationRef,
+              approvalTarget: 'ACTIVE_MODEL_RELEASE',
+              release: binding.release,
+              capabilityProfileRef: binding.capabilityProfileRef,
+            };
       const provider = new OpenAIModelProvider(
         createOpenAIProviderConfig({
           providerId: 'openai',
@@ -447,8 +490,14 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         defaultRetryBudget: 0,
         allowFallback: false,
         credentialResolver: credentialBinding.resolver,
-        evaluationEvidence: binding.evaluationEvidence,
-        productionApprovals: binding.productionApprovals,
+        evaluationEvidence:
+          v2Evidence === undefined
+            ? binding.evaluationEvidence
+            : [...binding.evaluationEvidence, v2Evidence],
+        productionApprovals:
+          v2Approval === undefined
+            ? binding.productionApprovals
+            : [...binding.productionApprovals, v2Approval],
       });
       if (
         !production.ok ||
@@ -456,7 +505,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         production.composition.status.providerMode !== 'OPENAI_ONLY' ||
         production.composition.status.fallbackEnabled ||
         production.composition.status.retryBudget !== 0 ||
-        production.composition.status.verifiedApprovalCount !== 3
+        production.composition.status.verifiedApprovalCount !== (v2Evidence === undefined ? 3 : 4)
       )
         throw new Error('production-model-gateway-refused');
       runtimeStacks.push({
@@ -465,7 +514,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       });
     }
     providerMode = 'OPENAI_LUNA_SOL';
-    verifiedApprovalCount = 6;
+    verifiedApprovalCount = v2Seal === undefined ? 6 : 8;
   }
 
   let decisionShadowPort: Parameters<typeof createJarvisRuntime>[0]['decisionShadowPort'];
@@ -1040,6 +1089,43 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             };
           })()
         : undefined;
+    const canary = config.anishaV2;
+    const anishaV2 =
+      canary === undefined || v2Seal === undefined
+        ? undefined
+        : (() => {
+            const seal = v2Seal;
+            const luna = runtimeStacks.find((stack) => stack.tier === 'LUNA');
+            const sol = runtimeStacks.find((stack) => stack.tier === 'SOL');
+            if (luna === undefined || sol === undefined) throw new Error('anisha-v2-tier-missing');
+            return createAnishaV2Serving({
+              enabled: true,
+              testNumberAllowlistEnabled: true,
+              testNumberSha256: canary.testNumberSha256,
+              clock: Date.now,
+              signals: (text) => ({
+                normalizedTextChars: Math.min(4096, text.length),
+                conversationContextChars: 0,
+                knowledgeHitCount: 0,
+                ...adaptiveTextSignals(text),
+              }),
+              runtime: {
+                enabled: true,
+                sourceHeadSha: config.revision,
+                clock: Date.now,
+                readVerifiedSeal: (_deadline, signal) =>
+                  Promise.resolve(signal.aborted ? null : seal),
+                model: createAnishaV2ModelPort({
+                  seal,
+                  clock: Date.now,
+                  gateways: {
+                    LUNA: observedGatewayInvoker(luna.baseGatewayInvoker),
+                    SOL: observedGatewayInvoker(sol.baseGatewayInvoker),
+                  },
+                }),
+              },
+            });
+          })();
     const coreSelection =
       config.coreSelection === undefined || hooks.selectCoreTool === undefined
         ? undefined
@@ -1061,6 +1147,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             registeredWhatsAppReadOnly: true,
             ...(coreSelection === undefined ? {} : { coreSelection }),
             ...(aiAssisted === undefined ? {} : { aiAssisted }),
+            ...(anishaV2 === undefined ? {} : { anishaV2 }),
             core: createVendorSupportCore({
               baseUrl: config.quickfurno.baseUrl,
               requestKey: {

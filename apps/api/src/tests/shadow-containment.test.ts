@@ -373,6 +373,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/tests/anisha-conversation-v2.test.ts',
     // WO-1B checks the same projected channel vocabulary; all other prohibitions remain.
     'src/anisha-release/conversation-v2-runtime.ts',
+    // WO-1C: the exact signed channel/identity planner and synthetic tests name the channel only.
+    'src/anisha-release/conversation-v2-serving.ts',
+    'src/tests/anisha-v2-serving.test.ts',
     'src/tests/anisha-conversation-v2-runtime.test.ts',
     'src/quickfurno-whatsapp/anisha-memory-lifecycle.ts',
     'src/quickfurno-whatsapp/anisha-memory-reenrollment.ts',
