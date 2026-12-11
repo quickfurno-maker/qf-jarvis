@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { runWithinDeadline } from '../core-tools-v1-client/deadline.js';
 import { verifyJourneyProjection, type VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 import {
   classifyAdaptiveComplexity,
@@ -213,30 +214,6 @@ export interface AnishaV2RuntimeConfig {
     }>,
   ) => Promise<unknown>;
 }
-async function withinDeadline<T>(
-  clock: () => number,
-  deadline: number,
-  operation: (signal: AbortSignal) => Promise<T>,
-): Promise<T> {
-  const remaining = deadline - clock();
-  if (!Number.isSafeInteger(remaining) || remaining <= 0 || remaining > 8000)
-    throw new Error('anisha-v2-deadline-refused');
-  const controller = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    return await Promise.race([
-      operation(controller.signal),
-      new Promise<never>((_, reject) => {
-        timer = setTimeout(() => {
-          controller.abort();
-          reject(new Error('anisha-v2-deadline-exceeded'));
-        }, remaining);
-      }),
-    ]);
-  } finally {
-    if (timer !== undefined) clearTimeout(timer);
-  }
-}
 function verifiedForLane(turn: AnishaV2VerifiedTurn, now: number): VendorJourneyCard | null {
   const card = verifyJourneyProjection(turn.journey, turn.revision, now);
   if (!card?.whatsapp_verified) return null;
@@ -361,7 +338,7 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
       if (card === null) return guidance;
       let facts: FactSet;
       try {
-        const seal = await withinDeadline(config.clock, deadline, (signal) =>
+        const seal = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
           config.readVerifiedSeal(deadline, signal),
         );
         if (seal === null || !sealMatches(seal, config.sourceHeadSha) || config.clock() >= deadline)
@@ -376,7 +353,7 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
           ...turn.signals,
           normalizedTextChars: message.length,
         });
-        const raw = await withinDeadline(config.clock, deadline, (signal) =>
+        const raw = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
           config.model({
             tier: complexity === 'COMPLEX' ? 'SOL' : 'LUNA',
             system: ANISHA_V2_SYSTEM_PROMPT,
