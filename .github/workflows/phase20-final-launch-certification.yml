@@ -2,7 +2,7 @@ name: Phase 20 Final Scale Launch Certification
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
     paths:
       - 'contracts/qfj-phase20-launch-cert-v1.json'
       - 'docs/scale/phase-20-final-launch-certification.md'

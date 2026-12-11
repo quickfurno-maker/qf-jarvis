@@ -5,7 +5,7 @@ name: CI
 # See docs/engineering/continuous-integration.md.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
   push:
     branches: [main]
 

@@ -2,7 +2,7 @@ name: Phase 23 API Event Client Compatibility
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
     paths:
       - 'contracts/qfj-phase23-compat-v1.json'
       - 'contracts/qfj-phase23-consumer-fixture-v1.json'

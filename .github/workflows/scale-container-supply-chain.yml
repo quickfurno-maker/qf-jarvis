@@ -2,7 +2,7 @@ name: Scale Container Supply Chain
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
   push:
     branches: [main]
   workflow_dispatch:

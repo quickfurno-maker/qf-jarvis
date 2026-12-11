@@ -2,7 +2,7 @@ name: Continuous evaluation
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
     paths:
       - 'packages/riya-prompts/**'
       - 'packages/anisha-prompts/**'
