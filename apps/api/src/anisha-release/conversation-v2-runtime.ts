@@ -332,6 +332,39 @@ function validate(
     return null;
   return answer;
 }
+
+/** Synthetic diagnostic projection for the comparison operator. No seal is minted and no
+ * provider is called here. Score raw outputs before fallback so a fallback cannot hide a miss. */
+export function prepareAnishaV2ComparisonProjection(
+  turn: AnishaV2VerifiedTurn,
+  records: readonly AnishaKnowledgeChunk[],
+  now: number,
+) {
+  const language = languageForAnisha(turn.message);
+  const message = turn.message.normalize('NFKC').trim();
+  const card = verifiedForLane(turn, now);
+  if (
+    card === null ||
+    !message ||
+    message.length > 600 ||
+    inputUnsafe.test(message) ||
+    !Number.isSafeInteger(turn.deadlineMs) ||
+    turn.deadlineMs <= now
+  )
+    return null;
+  const facts = factsFor(card, records, language);
+  return Object.freeze({
+    system: ANISHA_V2_SYSTEM_PROMPT,
+    user: JSON.stringify({
+      approved_sentences: [...facts.all],
+      language,
+      card: modelJourneyProjection(card),
+      message,
+    }),
+    evaluate: (raw: unknown) => validate(raw, card, facts, turn.lane, language),
+  });
+}
+
 const expiryIntent = /\b(?:expir(?:e|es|y|ation)|validity)\b|एक्सपायर|वैधता/iu;
 const applicationIntent =
   /\b(?:application|registration|approval|status|applied)\b|आवेदन|रजिस्ट्रेशन|स्थिति/iu;
