@@ -2,7 +2,7 @@ name: Phase 21 Supabase Exit Certification
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
     paths:
       - 'contracts/qfj-phase21-supabase-exit-v1.json'
       - 'docs/scale/phase-21-supabase-exit-data-portability.md'

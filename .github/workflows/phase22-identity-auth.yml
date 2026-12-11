@@ -2,7 +2,7 @@ name: Phase 22 Identity Auth Independence
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'chatgpt/**']
     paths:
       - 'contracts/qfj-phase22-identity-auth-v1.json'
       - 'docs/scale/phase-22-identity-auth-provider-independence.md'
