@@ -76,9 +76,9 @@ function numericSentences(card: VendorJourneyCard, lang: AnishaReplyV2['language
     const n = card.credits.available;
     sentences.push(
       {
-        EN: 'You have ' + n + ' available credits.',
-        HI: 'आपके पास ' + n + ' क्रेडिट उपलब्ध हैं।',
-        HINGLISH: 'Aapke paas ' + n + ' credits available hain.',
+        EN: 'You have ' + String(n) + ' available credits.',
+        HI: 'आपके पास ' + String(n) + ' क्रेडिट उपलब्ध हैं।',
+        HINGLISH: 'Aapke paas ' + String(n) + ' credits available hain.',
       }[lang],
     );
   }
@@ -86,9 +86,9 @@ function numericSentences(card: VendorJourneyCard, lang: AnishaReplyV2['language
     const n = card.registration.current_step;
     sentences.push(
       {
-        EN: 'Your registration is at step ' + n + ' of 5.',
-        HI: 'आपका रजिस्ट्रेशन 5 में से चरण ' + n + ' पर है।',
-        HINGLISH: 'Aapka registration 5 mein se step ' + n + ' par hai.',
+        EN: 'Your registration is at step ' + String(n) + ' of 5.',
+        HI: 'आपका रजिस्ट्रेशन 5 में से चरण ' + String(n) + ' पर है।',
+        HINGLISH: 'Aapka registration 5 mein se step ' + String(n) + ' par hai.',
       }[lang],
     );
   }
