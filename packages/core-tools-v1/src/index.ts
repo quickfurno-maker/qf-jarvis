@@ -1,5 +1,6 @@
 import { createHash, createPublicKey, randomUUID, sign, verify, type KeyObject } from 'node:crypto';
 import { z } from 'zod';
+import { verifyJourneyProjection } from './vendor-journey.js';
 import {
   bindingSchema,
   registry,
@@ -81,7 +82,14 @@ export const requestSchema = z
     if (
       x.kind !== t.kind ||
       x.binding.actor !== t.actor ||
-      ((x.toolId === 'READ_VENDOR_PROFILE' || x.toolId === 'READ_LEAD_CLAIMS') &&
+      ([
+        'READ_VENDOR_PROFILE',
+        'READ_LEAD_CLAIMS',
+        'READ_VENDOR_JOURNEY',
+        'REQUEST_PACK_CARDS',
+        'REQUEST_TEAM_CALLBACK',
+        'OPEN_LEAD_CLAIM',
+      ].includes(x.toolId) &&
         x.binding.channel !== 'WHATSAPP') ||
       !t.parameters.safeParse(x.parameters).success ||
       (x.kind === 'PROPOSE') !== (x.idempotencyKey !== undefined)
@@ -395,6 +403,12 @@ function assertResponse(
   const data = registry[b.toolId].data.parse(b.data);
   const params = registry[request.toolId].parameters.parse(request.parameters);
   if ('items' in data && 'limit' in params && data.items.length > (params.limit ?? 10)) fail();
+  if (
+    data.readType === 'READ_VENDOR_JOURNEY' &&
+    (data.journey.stage === 'UNREGISTERED' ||
+      !verifyJourneyProjection(data.journey, request.binding.expectedRevision, now))
+  )
+    fail();
   if (data.readType === 'READ_VENDOR_CATALOG') {
     const generated = Date.parse(data.catalog.generatedAt);
     if (generated > now + 1000 || now - generated >= 60000) fail();
