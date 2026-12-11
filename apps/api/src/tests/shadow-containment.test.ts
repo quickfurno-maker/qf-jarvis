@@ -422,6 +422,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     // prospect-selected continuation destination. These files own no Meta/WhatsApp send authority:
     // Core still authorizes the job and the dedicated QuickFurno lane performs WhatsApp delivery.
     'src/aarohi-phase2/http-json-social-provider.ts',
+    // WO-6: exact dedicated account channel vocabulary; no sender, tool, or database authority.
+    'src/aarohi-phase2/outreach-lane.ts',
+    'src/tests/aarohi-outreach-lane.test.ts',
     'src/aarohi-phase2/social-provider-port.ts',
     'src/aarohi-phase2/worker.ts',
     'src/tests/aarohi-phase2-social-reply.test.ts',
