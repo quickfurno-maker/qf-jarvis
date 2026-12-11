@@ -159,26 +159,34 @@ const catalogData = z.strictObject({
   readType: z.literal('READ_VENDOR_CATALOG'),
   catalog: vendorCatalogSchema,
 });
-export const bindingSchema = z.discriminatedUnion('actor', [
-  z.strictObject({
-    tenantId: z.literal('quickfurno'),
-    actor: z.literal('ANISHA'),
-    subject: z.strictObject({ kind: z.literal('VENDOR'), vendorId: uuid }),
-    conversationId: uuid,
-    inboundMessageId: uuid,
-    channel: z.enum(['WHATSAPP', 'VENDOR_DASHBOARD']),
-    expectedRevision: revision,
-  }),
-  z.strictObject({
-    tenantId: z.literal('quickfurno'),
-    actor: z.literal('RIYA'),
-    subject: z.strictObject({ kind: z.literal('CLIENT'), leadId: uuid }),
-    conversationId: uuid,
-    inboundMessageId: uuid,
-    channel: z.literal('WHATSAPP'),
-    expectedRevision: revision,
-  }),
-]);
+export const bindingSchema = z
+  .discriminatedUnion('actor', [
+    z.strictObject({
+      tenantId: z.literal('quickfurno'),
+      actor: z.literal('ANISHA'),
+      subject: z.discriminatedUnion('kind', [
+        z.strictObject({ kind: z.literal('VENDOR'), vendorId: uuid }),
+        z.strictObject({ kind: z.literal('PROSPECT'), prospectRef: opaque }),
+      ]),
+      conversationId: uuid,
+      inboundMessageId: uuid,
+      channel: z.enum(['WHATSAPP', 'VENDOR_DASHBOARD']),
+      expectedRevision: revision,
+    }),
+    z.strictObject({
+      tenantId: z.literal('quickfurno'),
+      actor: z.literal('RIYA'),
+      subject: z.strictObject({ kind: z.literal('CLIENT'), leadId: uuid }),
+      conversationId: uuid,
+      inboundMessageId: uuid,
+      channel: z.literal('WHATSAPP'),
+      expectedRevision: revision,
+    }),
+  ])
+  .superRefine((b, ctx) => {
+    if (b.actor === 'ANISHA' && b.subject.kind === 'PROSPECT' && b.channel !== 'WHATSAPP')
+      ctx.addIssue({ code: 'custom', message: 'prospect-channel-refused' });
+  });
 export type CoreToolBinding = z.infer<typeof bindingSchema>;
 const ticketTopic = z.enum([
   'PAYMENT_CREDITS',
