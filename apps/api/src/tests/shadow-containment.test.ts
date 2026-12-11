@@ -368,6 +368,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     // This is a vocabulary-only exception: no transport, provider, tool, or database permission.
     'src/anisha-release/conversation-v2.ts',
     'src/tests/anisha-conversation-v2.test.ts',
+    // WO-1B checks the same projected channel vocabulary; all other prohibitions remain.
+    'src/anisha-release/conversation-v2-runtime.ts',
+    'src/tests/anisha-conversation-v2-runtime.test.ts',
     'src/quickfurno-whatsapp/anisha-memory-lifecycle.ts',
     'src/quickfurno-whatsapp/anisha-memory-reenrollment.ts',
     'src/quickfurno-whatsapp/anisha-vendor-memory.ts',

@@ -1706,9 +1706,14 @@
                   "current_step": {
                     "anyOf": [
                       {
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 5
+                        "type": "string",
+                        "enum": [
+                          "WHATSAPP_VERIFIED",
+                          "BUSINESS_SERVICES",
+                          "OFFICE_COVERAGE",
+                          "BUSINESS_DETAILS",
+                          "REVIEW_SUBMIT"
+                        ]
                       },
                       {
                         "type": "null"
