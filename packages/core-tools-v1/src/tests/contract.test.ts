@@ -215,6 +215,15 @@ describe('WO-2A additive registered-vendor-only registry contract', () => {
       { observed_at: new Date(now - 30_001).toISOString() },
       { observed_at: new Date(now + 1001).toISOString() },
       { stage: 'UNREGISTERED' },
+      // A structurally valid prospect card still cannot be carried by a vendor binding.
+      {
+        stage: 'UNREGISTERED',
+        registration: { ...journey.registration, profile_complete: false },
+        credits: null,
+        recent_leads: null,
+        purchase_allowed: false,
+        next_best_action: 'REGISTER',
+      },
     ]) {
       expect(() =>
         signResponse(
