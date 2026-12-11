@@ -91,7 +91,9 @@ export const vendorJourneySchema = z
     next_best_action: z.enum(ANISHA_NEXT_STEPS),
   })
   .superRefine((card, ctx) => {
-    const invalid = () => ctx.addIssue({ code: 'custom', message: 'journey-consistency-refused' });
+    const invalid = () => {
+      ctx.addIssue({ code: 'custom', message: 'journey-consistency-refused' });
+    };
     const approved = ['APPROVED_NO_PACK', 'ACTIVE', 'LOW_CREDIT'].includes(card.stage);
     if (
       (card.stage === 'DRAFT') !== (card.registration.current_step !== null) ||
