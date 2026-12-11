@@ -1,18 +1,22 @@
 import { z } from 'zod';
-import {
-  JARVIS_V1_OPENAI_MODEL_BY_TIER,
-  JARVIS_V1_OPENAI_TIERS,
-  JARVIS_V1_PRODUCTION_AGENTS,
-} from '@qf-jarvis/jarvis-v1-production-profile';
+import { JARVIS_V1_PRODUCTION_AGENTS } from '@qf-jarvis/jarvis-v1-production-profile';
 
 export const MODEL_TURN_USAGE_DEFAULT_ENABLED = false;
 const tokens = z.number().int().min(0).max(10_000_000);
 const count = z.number().int().min(0).max(1_000_000);
 const nanos = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const agent = z.enum(JARVIS_V1_PRODUCTION_AGENTS);
-const tier = z.enum(JARVIS_V1_OPENAI_TIERS);
-const model = z.enum(JARVIS_V1_OPENAI_MODEL_BY_TIER);
-const priceRevision = z.string().regex(/^[A-Za-z0-9._:-]{1,100}$/u);
+const tier = z.enum(['LUNA', 'SOL']);
+const model = z.string().regex(/^[A-Za-z0-9._:-]{1,128}$/u);
+// The reviewed composition must inject the model pins from its existing certified release.
+// The meter owns no provider selection or provider dependency.
+const approvedModelsSchema = z
+  .strictObject({ LUNA: model, SOL: model })
+  .refine((pins) => pins.LUNA !== pins.SOL);
+const priceRevision = z
+  .string()
+  .regex(/^[A-Za-z0-9._:-]{1,100}$/u)
+  .refine((s) => s !== 'UNPRICED');
 const day = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/u)
@@ -32,9 +36,8 @@ const usageSchema = z
   })
   .refine(
     (x) =>
-      x.model === JARVIS_V1_OPENAI_MODEL_BY_TIER[x.tier] &&
-      (x.cachedInputTokens === null ||
-        (x.inputTokens !== null && x.cachedInputTokens <= x.inputTokens)),
+      x.cachedInputTokens === null ||
+      (x.inputTokens !== null && x.cachedInputTokens <= x.inputTokens),
   );
 
 const rate = z
@@ -45,11 +48,7 @@ const rate = z
     cachedNanoUsdPerToken: nanos.max(1_000_000),
     outputNanoUsdPerToken: nanos.max(1_000_000),
   })
-  .refine(
-    (x) =>
-      x.model === JARVIS_V1_OPENAI_MODEL_BY_TIER[x.tier] &&
-      x.cachedNanoUsdPerToken <= x.inputNanoUsdPerToken,
-  );
+  .refine((x) => x.cachedNanoUsdPerToken <= x.inputNanoUsdPerToken);
 const rateCardSchema = z.strictObject({
   revision: priceRevision,
   rates: z
@@ -79,7 +78,6 @@ const turnRow = z
   })
   .refine(
     (r) =>
-      r.model === JARVIS_V1_OPENAI_MODEL_BY_TIER[r.tier] &&
       r.failedInvocations <= r.invocations &&
       r.tokenReportedInvocations <= r.invocations &&
       r.cacheReportedInvocations <= r.tokenReportedInvocations &&
@@ -118,11 +116,16 @@ export interface DailyModelUsageRow extends ModelTurnUsageRow {
 }
 
 /** Pure aggregation. No raw request, reply, subject, run identifier, or provider object is accepted. */
-export function aggregateDailyModelUsage(input: readonly unknown[]): readonly DailyModelUsageRow[] {
+export function aggregateDailyModelUsage(
+  input: readonly unknown[],
+  approvedModels: unknown,
+): readonly DailyModelUsageRow[] {
+  const pins = approvedModelsSchema.parse(approvedModels);
   if (input.length > 100_000) throw new Error('daily-usage-limit');
   const grouped = new Map<string, DailyModelUsageRow>();
   for (const value of input) {
     const row = turnRow.parse(value);
+    if (row.model !== pins[row.tier]) throw new Error('usage-model-pin-refused');
     const key = group(row);
     const old = grouped.get(key);
     grouped.set(
@@ -142,14 +145,18 @@ export function createModelTurnUsage(config: {
   readonly agent: z.infer<typeof agent>;
   readonly startedAt: string;
   readonly rateCard?: unknown;
+  readonly approvedModels: unknown;
 }) {
   if (config.enabled !== true) return undefined;
   const owner = agent.parse(config.agent);
+  const pins = approvedModelsSchema.parse(config.approvedModels);
   const ms = Date.parse(config.startedAt);
   if (!Number.isFinite(ms) || new Date(ms).toISOString() !== config.startedAt)
     throw new Error('usage-start-invalid');
   const dayIst = day.parse(new Date(ms + 330 * 60000).toISOString().slice(0, 10));
   const pricing = config.rateCard === undefined ? undefined : rateCardSchema.parse(config.rateCard);
+  if (pricing?.rates.some((r) => r.model !== pins[r.tier]))
+    throw new Error('usage-rate-model-pin-refused');
   const rows = new Map<string, ModelTurnUsageRow>();
   let recorded = 0;
   let finished = false;
@@ -159,6 +166,7 @@ export function createModelTurnUsage(config: {
       const parsed = usageSchema.safeParse(input);
       if (!parsed.success) return false;
       const u = parsed.data;
+      if (u.model !== pins[u.tier]) return false;
       const rate = pricing?.rates.find((r) => r.tier === u.tier && r.model === u.model);
       const tokenReported = u.inputTokens !== null && u.outputTokens !== null;
       const cached = u.cachedInputTokens ?? 0;

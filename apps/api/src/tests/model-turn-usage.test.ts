@@ -18,7 +18,12 @@ const rates = {
     },
   ],
 };
-const config = { agent: 'ANISHA' as const, startedAt: '2026-12-11T19:00:00.000Z', rateCard: rates };
+const config = {
+  agent: 'ANISHA' as const,
+  startedAt: '2026-12-11T19:00:00.000Z',
+  rateCard: rates,
+  approvedModels: JARVIS_V1_OPENAI_MODEL_BY_TIER,
+};
 const usage = {
   tier: 'LUNA',
   model,
@@ -67,8 +72,18 @@ describe('WO-3 content-free per-turn and daily accounting', () => {
     expect(meter?.finish()).toEqual([]);
   });
   it('does not invent usage or price; aggregates turns without identity', () => {
-    const a = createModelTurnUsage({ agent: 'RIYA', startedAt: config.startedAt, enabled: true });
-    const b = createModelTurnUsage({ agent: 'RIYA', startedAt: config.startedAt, enabled: true });
+    const a = createModelTurnUsage({
+      agent: 'RIYA',
+      startedAt: config.startedAt,
+      enabled: true,
+      approvedModels: JARVIS_V1_OPENAI_MODEL_BY_TIER,
+    });
+    const b = createModelTurnUsage({
+      agent: 'RIYA',
+      startedAt: config.startedAt,
+      enabled: true,
+      approvedModels: JARVIS_V1_OPENAI_MODEL_BY_TIER,
+    });
     expect(
       a?.record({
         ...usage,
@@ -79,7 +94,10 @@ describe('WO-3 content-free per-turn and daily accounting', () => {
       }),
     ).toBe(true);
     expect(b?.record(usage)).toBe(true);
-    const rows = aggregateDailyModelUsage([...(a?.finish() ?? []), ...(b?.finish() ?? [])]);
+    const rows = aggregateDailyModelUsage(
+      [...(a?.finish() ?? []), ...(b?.finish() ?? [])],
+      JARVIS_V1_OPENAI_MODEL_BY_TIER,
+    );
     expect(rows).toMatchObject([
       {
         turns: 2,
@@ -91,6 +109,8 @@ describe('WO-3 content-free per-turn and daily accounting', () => {
       },
     ]);
     expect(JSON.stringify(rows)).not.toContain('message');
-    expect(() => aggregateDailyModelUsage([{ ...rows[0], text: 'private' }])).toThrow();
+    expect(() =>
+      aggregateDailyModelUsage([{ ...rows[0], text: 'private' }], JARVIS_V1_OPENAI_MODEL_BY_TIER),
+    ).toThrow();
   });
 });
