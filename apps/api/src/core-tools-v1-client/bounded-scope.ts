@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { runWithinDeadline } from './deadline.js';
 import {
   bindingSchema,
   registry,
@@ -217,21 +218,15 @@ export function createCoreLoopScope(config: CoreLoopConfig): CoreLoopScope | und
       if (seen.has(token)) return refuse('DUPLICATE');
       seen.add(token);
       busy = true;
-      let timer: ReturnType<typeof setTimeout> | undefined;
       try {
         const remaining = deadline - config.clock();
         if (remaining <= 0) {
           closed = true;
           return refuse('DEADLINE');
         }
-        const result = await Promise.race([
+        const result = await runWithinDeadline(config.clock, deadline, MAX_DEADLINE_MS, () =>
           config.client.invoke(binding, selection, deadline),
-          new Promise<never>((_, reject) => {
-            timer = setTimeout(() => {
-              reject(new Error('core-loop-deadline'));
-            }, remaining);
-          }),
-        ]);
+        );
         if (isClosed() || config.clock() >= deadline) {
           closed = true;
           return refuse('DEADLINE');
@@ -242,7 +237,6 @@ export function createCoreLoopScope(config: CoreLoopConfig): CoreLoopScope | und
         closed = true;
         return refuse('UNAVAILABLE');
       } finally {
-        if (timer !== undefined) clearTimeout(timer);
         busy = false;
       }
     },

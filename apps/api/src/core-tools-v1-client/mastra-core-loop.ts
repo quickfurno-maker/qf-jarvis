@@ -1,5 +1,6 @@
 import { createTool } from '@mastra/core/tools';
 import type { Agent } from '@mastra/core/agent';
+import { runWithinDeadline } from './deadline.js';
 import {
   coreLoopSelectionSchema,
   MAX_CORE_TOOL_STEPS,
@@ -41,44 +42,30 @@ export async function runMastraCoreLoop(input: {
     scope.close();
     return null;
   }
-  const controller = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const result = await Promise.race([
-      (async () => {
-        const [existing, delegates, memory] = await Promise.all([
-          input.agent.listTools(),
-          input.agent.listAgents(),
-          input.agent.getMemory(),
-        ]);
-        if (
-          Object.keys(existing).length !== 0 ||
-          Object.keys(delegates).length !== 0 ||
-          memory !== undefined ||
-          controller.signal.aborted
-        )
-          return null;
-        return input.agent.generate(input.message, {
-          maxSteps: MAX_CORE_TOOL_STEPS,
-          toolsets: { core: { qfj_core_request: createMastraCoreRequest(scope) } },
-          abortSignal: controller.signal,
-          toolChoice: 'auto',
-        });
-      })(),
-      new Promise<null>((resolve) => {
-        timer = setTimeout(() => {
-          controller.abort();
-          scope.close();
-          resolve(null);
-        }, remaining);
-      }),
-    ]);
-    return input.clock() >= scope.deadlineMs ? null : result;
+    return await runWithinDeadline(input.clock, scope.deadlineMs, 15000, async (signal) => {
+      const [existing, delegates, memory] = await Promise.all([
+        input.agent.listTools(),
+        input.agent.listAgents(),
+        input.agent.getMemory(),
+      ]);
+      if (
+        Object.keys(existing).length !== 0 ||
+        Object.keys(delegates).length !== 0 ||
+        memory !== undefined ||
+        signal.aborted
+      )
+        return null;
+      return input.agent.generate(input.message, {
+        maxSteps: MAX_CORE_TOOL_STEPS,
+        toolsets: { core: { qfj_core_request: createMastraCoreRequest(scope) } },
+        abortSignal: signal,
+        toolChoice: 'auto',
+      });
+    });
   } catch {
     return null;
   } finally {
-    if (timer !== undefined) clearTimeout(timer);
-    controller.abort();
     scope.close();
   }
 }
