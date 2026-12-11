@@ -554,3 +554,82 @@ describe('binding, replay, signing roles, proposal and bounded client', () => {
     expect(calls).toBe(1);
   });
 });
+
+describe('WO-2B verified prospect binding', () => {
+  const prospect: CoreToolBinding = {
+    tenantId: 'quickfurno',
+    actor: 'ANISHA',
+    subject: { kind: 'PROSPECT', prospectRef: 'prospect-bound-fixture' },
+    conversationId: vendor.conversationId,
+    inboundMessageId: vendor.inboundMessageId,
+    channel: 'WHATSAPP',
+    expectedRevision: vendor.expectedRevision,
+  };
+  const prospectCard = {
+    ...journey,
+    stage: 'UNREGISTERED',
+    registration: { ...journey.registration, profile_complete: false },
+    credits: null,
+    recent_leads: null,
+    purchase_allowed: false,
+    next_best_action: 'REGISTER',
+  };
+  it('signs a prospect journey and refuses private account facts', () => {
+    const k = keys();
+    const request = buildRequest(
+      prospect,
+      { toolId: 'READ_VENDOR_JOURNEY', parameters: {} },
+      now,
+      now + 15000,
+    );
+    const wire = signRequest(request, k.requestKey);
+    expect(verifyRequest(wire.raw, wire.headers, k.requestKeys, now)).toEqual(request);
+    const result = reply(request, { readType: 'READ_VENDOR_JOURNEY', journey: prospectCard });
+    const signed = signResponse(request, wire.raw, 200, result, k.responseKey, now);
+    expect(
+      verifyResponse(request, wire.raw, 200, signed.raw, signed.headers, k.responseKeys, now),
+    ).toEqual(result);
+    expect(() =>
+      signResponse(
+        request,
+        wire.raw,
+        200,
+        reply(request, { readType: 'READ_VENDOR_JOURNEY', journey }),
+        k.responseKey,
+        now,
+      ),
+    ).toThrow();
+  });
+  it('limits prospects to journey and pack cards on the verified channel', () => {
+    expect(() =>
+      buildRequest(prospect, { toolId: 'REQUEST_PACK_CARDS', parameters: {} }, now, now + 15000),
+    ).not.toThrow();
+    for (const toolId of [
+      'READ_VENDOR_CREDITS',
+      'READ_VENDOR_PROFILE',
+      'READ_VENDOR_CATALOG',
+      'OPEN_SUPPORT_TICKET',
+      'OPEN_LEAD_CLAIM',
+      'REQUEST_TEAM_CALLBACK',
+    ]) {
+      const parameters =
+        toolId === 'OPEN_SUPPORT_TICKET'
+          ? { topic: 'OTHER' }
+          : toolId === 'OPEN_LEAD_CLAIM'
+            ? { assignmentRef: 'fixture', reason: 'NOT_NEEDED' }
+            : toolId === 'REQUEST_TEAM_CALLBACK'
+              ? { reason: 'OTHER' }
+              : {};
+      expect(() => buildRequest(prospect, { toolId, parameters }, now, now + 15000)).toThrow();
+    }
+    expect(bindingSchema.safeParse({ ...prospect, channel: 'VENDOR_DASHBOARD' }).success).toBe(
+      false,
+    );
+    expect(
+      bindingSchema.safeParse({
+        ...prospect,
+        subject: { ...prospect.subject, vendorId: receiptId },
+      }).success,
+    ).toBe(false);
+  });
+});

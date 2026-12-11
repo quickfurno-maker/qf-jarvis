@@ -82,6 +82,8 @@ export const requestSchema = z
     if (
       x.kind !== t.kind ||
       x.binding.actor !== t.actor ||
+      (x.binding.subject.kind === 'PROSPECT' &&
+        !['READ_VENDOR_JOURNEY', 'REQUEST_PACK_CARDS'].includes(x.toolId)) ||
       ([
         'READ_VENDOR_PROFILE',
         'READ_LEAD_CLAIMS',
@@ -135,6 +137,8 @@ export const responseSchema = z
     if (
       x.kind !== t.kind ||
       x.binding.actor !== t.actor ||
+      (x.binding.subject.kind === 'PROSPECT' &&
+        !['READ_VENDOR_JOURNEY', 'REQUEST_PACK_CARDS'].includes(x.toolId)) ||
       (x.outcome !== 'ERROR' && !t.data.safeParse(x.data).success)
     )
       ctx.addIssue({ code: 'custom', message: 'result-refused' });
@@ -403,12 +407,22 @@ function assertResponse(
   const data = registry[b.toolId].data.parse(b.data);
   const params = registry[request.toolId].parameters.parse(request.parameters);
   if ('items' in data && 'limit' in params && data.items.length > (params.limit ?? 10)) fail();
-  if (
-    data.readType === 'READ_VENDOR_JOURNEY' &&
-    (data.journey.stage === 'UNREGISTERED' ||
-      !verifyJourneyProjection(data.journey, request.binding.expectedRevision, now))
-  )
-    fail();
+  if (data.readType === 'READ_VENDOR_JOURNEY') {
+    const card = verifyJourneyProjection(data.journey, request.binding.expectedRevision, now);
+    if (card === null) return fail();
+    if (request.binding.subject.kind === 'PROSPECT') {
+      if (
+        !card.whatsapp_verified ||
+        !['UNREGISTERED', 'DRAFT'].includes(card.stage) ||
+        card.credits !== null ||
+        card.recent_leads !== null ||
+        card.open_claims.length !== 0 ||
+        card.open_tickets.length !== 0 ||
+        card.purchase_allowed
+      )
+        fail();
+    } else if (card.stage === 'UNREGISTERED') fail();
+  }
   if (data.readType === 'READ_VENDOR_CATALOG') {
     const generated = Date.parse(data.catalog.generatedAt);
     if (generated > now + 1000 || now - generated >= 60000) fail();
