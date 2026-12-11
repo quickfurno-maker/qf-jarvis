@@ -240,8 +240,13 @@ export async function runRiyaModelEvaluateCli(
   } = {},
 ): Promise<void> {
   if (argv[0] === '--anisha-support') return runAnishaAiReleaseCli(argv.slice(1), io);
-  if (argv[0] === '--compare-models')
-    return runComparisonCli(argv.slice(1), io, dependencies.clock);
+  if (argv[0] === '--compare-models' || argv[0] === '--compare-models-v2')
+    return runComparisonCli(
+      argv.slice(1),
+      io,
+      dependencies.clock,
+      argv[0] === '--compare-models-v2',
+    );
   const args = parseArgs(argv, 'evaluate');
   if (!('credentialFile' in args)) throw new TypeError('invalid-riya-model-usage');
   const clock = dependencies.clock ?? (() => new Date().toISOString());
@@ -572,6 +577,7 @@ async function runComparisonCli(
   argv: readonly string[],
   io: RiyaModelCliIo,
   clock = () => new Date().toISOString(),
+  includeAnishaV2 = false,
 ): Promise<void> {
   const args = parseArgs(argv, 'compare');
   if (!('dataControlsAcceptanceFile' in args)) throw new TypeError('invalid-riya-model-usage');
@@ -589,7 +595,7 @@ async function runComparisonCli(
   );
   const acceptance = readJson(args.acceptanceFile);
   const corpus = readJson(args.corpusFile);
-  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now };
+  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now, includeAnishaV2 };
   modelComparisonCases(common);
   const name = 'model-comparison.REVIEW_REQUIRED.json';
   prepareOutput(args.outputDir, [name]);

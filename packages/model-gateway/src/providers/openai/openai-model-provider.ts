@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type { ProviderCapabilities } from '../../contracts/capabilities.js';
 import type {
   ModelProvider,
@@ -27,15 +28,28 @@ function buildUsage(
   usage:
     | {
         input_tokens?: number | undefined;
+        input_tokens_details?: unknown;
         output_tokens?: number | undefined;
         total_tokens?: number | undefined;
       }
     | undefined,
+  captureCachedInputTokens: boolean,
 ): ModelUsage {
   if (usage === undefined) {
     return {};
   }
+  const details = z
+    .object({ cached_tokens: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER) })
+    .safeParse(usage.input_tokens_details);
+  const cached =
+    captureCachedInputTokens &&
+    details.success &&
+    usage.input_tokens !== undefined &&
+    details.data.cached_tokens <= usage.input_tokens
+      ? details.data.cached_tokens
+      : undefined;
   return {
+    ...(cached === undefined ? {} : { cachedInputTokens: cached }),
     ...(usage.input_tokens === undefined ? {} : { inputTokens: usage.input_tokens }),
     ...(usage.output_tokens === undefined ? {} : { outputTokens: usage.output_tokens }),
     ...(usage.total_tokens === undefined ? {} : { totalTokens: usage.total_tokens }),
@@ -149,7 +163,7 @@ export class OpenAIModelProvider implements ModelProvider {
         : { status: 'malformed', latencyMs };
     }
 
-    const usage = buildUsage(parsed.data.usage);
+    const usage = buildUsage(parsed.data.usage, this.config.captureCachedInputTokens === true);
     if (input.resultMode === 'STRUCTURED') {
       let value: unknown;
       try {

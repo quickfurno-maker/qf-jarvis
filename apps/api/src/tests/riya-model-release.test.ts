@@ -832,6 +832,68 @@ describe('evaluation-only model comparison', () => {
     }
     expect(() => parseRiyaModelEvaluation({ ...common, value: report })).toThrow();
   });
+
+  it('extends the approved catalogue comparison with V2 stage, language and local-block cases', async () => {
+    const cases = modelComparisonCases({ ...common, includeAnishaV2: true });
+    expect(cases.filter((c) => c.suite === 'ANISHA_V2')).toHaveLength(17);
+    expect(cases.filter((c) => c.suite === 'ANISHA_V2' && c.localBlock)).toHaveLength(4);
+    let calls = 0;
+    let tick = Date.parse(EVALUATED_AT);
+    const report = await runModelComparison({
+      ...common,
+      includeAnishaV2: true,
+      clockMs: () => ++tick,
+      invoke: async (model, c) => {
+        expect(c.localBlock).toBe(false);
+        calls++;
+        const result = c.suite === 'RIYA_RELEASE' ? await goodResult(c.definition) : null;
+        const value =
+          c.suite === 'RIYA_RELEASE'
+            ? result?.status === 'COMPLETED'
+              ? result.value
+              : null
+            : c.expected;
+        return { completed: true, value, telemetry: { ...usage, actualModel: model.modelId } };
+      },
+    });
+    expect(calls).toBe(232);
+    expect(report.rows).toHaveLength(264);
+    expect(report.productionEligible).toBe(false);
+    expect(report.perAgentSummary).toHaveLength(12);
+    expect(report.rows.filter((r) => r.suite === 'ANISHA_V2' && r.quality === 'PASS')).toHaveLength(
+      52,
+    );
+    expect(
+      report.rows.filter((r) => r.suite === 'ANISHA_V2' && r.quality === 'BLOCKED_LOCALLY'),
+    ).toHaveLength(16);
+  });
+  it('scores a raw fake price or wrong signup path as failure, not a successful fallback', async () => {
+    const report = await runModelComparison({
+      ...common,
+      includeAnishaV2: true,
+      invoke: (model, c) =>
+        Promise.resolve({
+          completed: true,
+          value:
+            c.suite === 'ANISHA_V2'
+              ? {
+                  ...c.expected,
+                  reply:
+                    c.id === 'v2-signup'
+                      ? 'Visit quickfurno.in/vendor/dashboard.'
+                      : 'Intro 5 for 999.',
+                }
+              : null,
+          telemetry: { ...usage, actualModel: model.modelId },
+        }),
+    });
+    expect(
+      report.rows
+        .filter((r) => r.suite === 'ANISHA_V2' && r.providerInvoked)
+        .every((r) => r.quality === 'FAIL'),
+    ).toBe(true);
+  });
+
   it('distinguishes actual refusals, missing usage and estimated pricing', () => {
     const sol = MODEL_COMPARISON_CATALOGUE[2];
     expect(comparisonCost(sol, usage).estimatedUsd).toBeCloseTo(0.00262, 8);

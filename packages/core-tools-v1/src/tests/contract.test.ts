@@ -107,6 +107,138 @@ function reply(
     ...patch,
   });
 }
+const newTools = [
+  'READ_VENDOR_JOURNEY',
+  'REQUEST_PACK_CARDS',
+  'REQUEST_TEAM_CALLBACK',
+  'OPEN_LEAD_CLAIM',
+] as const;
+const journey = {
+  schema: 'qfj.vendor-journey.v1',
+  revision: vendor.expectedRevision,
+  observed_at: date,
+  whatsapp_verified: true,
+  stage: 'LOW_CREDIT',
+  registration: {
+    current_step: null,
+    missing_items: [],
+    hold_reason: null,
+    profile_complete: true,
+  },
+  credits: { available: 3, intro5_used: true },
+  recent_leads: null,
+  open_claims: [],
+  open_tickets: [],
+  packs: [],
+  purchase_allowed: true,
+  next_best_action: 'RENEW_PACK',
+};
+const newCases = [
+  [
+    { toolId: 'READ_VENDOR_JOURNEY', parameters: {} },
+    { readType: 'READ_VENDOR_JOURNEY', journey },
+  ],
+  [
+    { toolId: 'REQUEST_PACK_CARDS', parameters: {} },
+    { readType: 'REQUEST_PACK_CARDS', state: 'PENDING', proposalRef: 'fixture' },
+  ],
+  [
+    { toolId: 'REQUEST_TEAM_CALLBACK', parameters: { reason: 'OTHER' } },
+    { readType: 'REQUEST_TEAM_CALLBACK', state: 'PENDING', proposalRef: 'fixture' },
+  ],
+  [
+    {
+      toolId: 'OPEN_LEAD_CLAIM',
+      parameters: { assignmentRef: 'assignment-fixture', reason: 'NOT_NEEDED' },
+    },
+    { readType: 'OPEN_LEAD_CLAIM', state: 'PENDING', proposalRef: 'fixture' },
+  ],
+] as const;
+describe('WO-2A additive registered-vendor-only registry contract', () => {
+  it('covers every new tool without rotating or changing the recorded signed fixtures', () => {
+    expect(newCases.map(([selection]) => selection.toolId).sort()).toEqual([...newTools].sort());
+    expect(
+      [
+        ...new Set([
+          ...fixtures.cases.slice(0, toolIds.length - newTools.length).map((c) => c.name),
+          ...newTools,
+        ]),
+      ].sort(),
+    ).toEqual([...toolIds].sort());
+  });
+  it.each(newCases)(
+    'signs and verifies the exact turn-bound request and receipt: %j',
+    (selection, data) => {
+      const k = keys();
+      const request = buildRequest(vendor, selection, now, now + 15000);
+      const wire = signRequest(request, k.requestKey);
+      expect(verifyRequest(wire.raw, wire.headers, k.requestKeys, now)).toEqual(request);
+      const status = request.kind === 'READ' ? 200 : 202;
+      const receipt = reply(request, data);
+      const signed = signResponse(request, wire.raw, status, receipt, k.responseKey, now);
+      expect(
+        verifyResponse(request, wire.raw, status, signed.raw, signed.headers, k.responseKeys, now),
+      ).toEqual(receipt);
+      expect(() => buildRequest(client, selection, now, now + 15000)).toThrow();
+      expect(() =>
+        buildRequest({ ...vendor, channel: 'VENDOR_DASHBOARD' }, selection, now, now + 15000),
+      ).toThrow();
+      expect(() =>
+        buildRequest(
+          vendor,
+          { ...selection, parameters: { ...selection.parameters, vendorId: receiptId } },
+          now,
+          now + 15000,
+        ),
+      ).toThrow();
+      if (request.kind === 'PROPOSE') {
+        expect(request.idempotencyKey).toBe(
+          buildRequest(vendor, selection, now + 100, now + 15000).idempotencyKey,
+        );
+        expect(
+          responseSchema.safeParse({ ...receipt, data: { ...data, state: 'EXECUTED' } }).success,
+        ).toBe(false);
+      }
+    },
+  );
+  it('rejects nested stale, future and wrong-revision journey cards', () => {
+    const k = keys();
+    const request = buildRequest(
+      vendor,
+      { toolId: 'READ_VENDOR_JOURNEY', parameters: {} },
+      now,
+      now + 15000,
+    );
+    const wire = signRequest(request, k.requestKey);
+    for (const patch of [
+      { revision: vendor.expectedRevision + 1 },
+      { observed_at: new Date(now - 30_001).toISOString() },
+      { observed_at: new Date(now + 1001).toISOString() },
+      { stage: 'UNREGISTERED' },
+      // A structurally valid prospect card still cannot be carried by a vendor binding.
+      {
+        stage: 'UNREGISTERED',
+        registration: { ...journey.registration, profile_complete: false },
+        credits: null,
+        recent_leads: null,
+        purchase_allowed: false,
+        next_best_action: 'REGISTER',
+      },
+    ]) {
+      expect(() =>
+        signResponse(
+          request,
+          wire.raw,
+          200,
+          reply(request, { readType: 'READ_VENDOR_JOURNEY', journey: { ...journey, ...patch } }),
+          k.responseKey,
+          now,
+        ),
+      ).toThrow();
+    }
+  });
+});
+
 describe('portable signed fixtures and generated schema', () => {
   it.each(fixtures.cases)('$name', (c) => {
     const when = Date.parse(c.verificationTime);
@@ -136,10 +268,10 @@ describe('portable signed fixtures and generated schema', () => {
     expect(generateSchemas()).toEqual(expected);
     expect(
       fixtures.cases
-        .slice(0, toolIds.length)
+        .slice(0, toolIds.length - newTools.length)
         .map((c) => c.name)
         .sort(),
-    ).toEqual([...toolIds].sort());
+    ).toEqual(toolIds.filter((id) => !newTools.some((added) => added === id)).sort());
     expect(DEFAULT_ENABLED).toBe(false);
   });
 });
@@ -420,5 +552,84 @@ describe('binding, replay, signing roles, proposal and bounded client', () => {
       await c.invoke(vendor, { toolId: 'READ_VENDOR_CREDITS', parameters: {} }, now + 15000),
     ).toMatchObject({ outcome: 'OK', data: { balance: 4 } });
     expect(calls).toBe(1);
+  });
+});
+
+describe('WO-2B verified prospect binding', () => {
+  const prospect: CoreToolBinding = {
+    tenantId: 'quickfurno',
+    actor: 'ANISHA',
+    subject: { kind: 'PROSPECT', prospectRef: 'prospect-bound-fixture' },
+    conversationId: vendor.conversationId,
+    inboundMessageId: vendor.inboundMessageId,
+    channel: 'WHATSAPP',
+    expectedRevision: vendor.expectedRevision,
+  };
+  const prospectCard = {
+    ...journey,
+    stage: 'UNREGISTERED',
+    registration: { ...journey.registration, profile_complete: false },
+    credits: null,
+    recent_leads: null,
+    purchase_allowed: false,
+    next_best_action: 'REGISTER',
+  };
+  it('signs a prospect journey and refuses private account facts', () => {
+    const k = keys();
+    const request = buildRequest(
+      prospect,
+      { toolId: 'READ_VENDOR_JOURNEY', parameters: {} },
+      now,
+      now + 15000,
+    );
+    const wire = signRequest(request, k.requestKey);
+    expect(verifyRequest(wire.raw, wire.headers, k.requestKeys, now)).toEqual(request);
+    const result = reply(request, { readType: 'READ_VENDOR_JOURNEY', journey: prospectCard });
+    const signed = signResponse(request, wire.raw, 200, result, k.responseKey, now);
+    expect(
+      verifyResponse(request, wire.raw, 200, signed.raw, signed.headers, k.responseKeys, now),
+    ).toEqual(result);
+    expect(() =>
+      signResponse(
+        request,
+        wire.raw,
+        200,
+        reply(request, { readType: 'READ_VENDOR_JOURNEY', journey }),
+        k.responseKey,
+        now,
+      ),
+    ).toThrow();
+  });
+  it('limits prospects to journey and pack cards on the verified channel', () => {
+    expect(() =>
+      buildRequest(prospect, { toolId: 'REQUEST_PACK_CARDS', parameters: {} }, now, now + 15000),
+    ).not.toThrow();
+    for (const toolId of [
+      'READ_VENDOR_CREDITS',
+      'READ_VENDOR_PROFILE',
+      'READ_VENDOR_CATALOG',
+      'OPEN_SUPPORT_TICKET',
+      'OPEN_LEAD_CLAIM',
+      'REQUEST_TEAM_CALLBACK',
+    ]) {
+      const parameters =
+        toolId === 'OPEN_SUPPORT_TICKET'
+          ? { topic: 'OTHER' }
+          : toolId === 'OPEN_LEAD_CLAIM'
+            ? { assignmentRef: 'fixture', reason: 'NOT_NEEDED' }
+            : toolId === 'REQUEST_TEAM_CALLBACK'
+              ? { reason: 'OTHER' }
+              : {};
+      expect(() => buildRequest(prospect, { toolId, parameters }, now, now + 15000)).toThrow();
+    }
+    expect(bindingSchema.safeParse({ ...prospect, channel: 'VENDOR_DASHBOARD' }).success).toBe(
+      false,
+    );
+    expect(
+      bindingSchema.safeParse({
+        ...prospect,
+        subject: { ...prospect.subject, vendorId: receiptId },
+      }).success,
+    ).toBe(false);
   });
 });
