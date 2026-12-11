@@ -24,6 +24,7 @@ export interface OpenAIResponsesRequestBody {
 const responseUsageSchema = z
   .object({
     input_tokens: z.number().int().min(0).optional(),
+    input_tokens_details: z.unknown().optional(),
     output_tokens: z.number().int().min(0).optional(),
     total_tokens: z.number().int().min(0).optional(),
   })
