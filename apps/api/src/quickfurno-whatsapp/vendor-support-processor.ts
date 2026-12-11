@@ -36,6 +36,8 @@ import {
   type AnishaKnowledgeChunk,
 } from '../anisha-release/ai-support.js';
 
+import type { AnishaV2Serving } from '../anisha-release/conversation-v2-serving.js';
+
 type Topic = (typeof SUPPORT_TOPICS)[number];
 type TicketAction = Extract<SupportAction, { kind: 'OPEN_SUPPORT_TICKET' }>;
 interface ApprovedAnswer {
@@ -68,6 +70,7 @@ export interface SupportProcessorConfig {
   readonly coreSelection?: Readonly<{ caller: CoreToolsCaller; select: CoreToolsSelector }>;
   readonly clock: () => number;
   readonly knowledge?: VendorSupportKnowledge;
+  readonly anishaV2?: AnishaV2Serving;
   readonly launchGuidance?: 'OWNER_20261209';
   /** Production composition always sets this: dashboard legacy routing stays separate. */
   readonly registeredWhatsAppReadOnly?: true;
@@ -259,6 +262,26 @@ async function plan(
   deadline: number,
   key: string,
 ): Promise<{ actions: SupportAction[]; reply: SupportReply }> {
+  if (binding.channel === 'WHATSAPP' && config.anishaV2 !== undefined) {
+    const decision = await config.anishaV2.plan({
+      binding: {
+        tenantId: binding.tenantId,
+        actor: binding.actor,
+        subject: { kind: 'VENDOR', vendorId: binding.vendorId },
+        channel: binding.channel,
+        conversationId: binding.conversationId,
+        inboundMessageId: binding.inboundMessageId,
+        expectedRevision: binding.expectedRevision,
+      },
+      context: material.anishaV2,
+      message: material.inbound.normalizedText,
+      deadlineMs: deadline,
+      commitKey: key,
+    });
+    if (decision.kind === 'V2') return { actions: decision.actions, reply: decision.reply };
+    if (decision.kind === 'REFUSED')
+      return { actions: [], reply: { kind: 'NONE', reasonCode: 'INVALID_RESPONSE' } };
+  }
   const scoped = config.coreSelection;
   if (scoped !== undefined) {
     const result = await selectCoreFact(

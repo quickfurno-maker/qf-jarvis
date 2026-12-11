@@ -247,11 +247,12 @@ export interface AnishaV2RuntimeConfig {
     signal: AbortSignal,
   ) => Promise<SealedContext | null>;
   /** Existing sealed OpenAI gateway adapter only; tier is selected by the existing policy.
-   * This port is not yet attached to either serving composition in this draft.
+   * The serving composition supplies the independently certified adapter.
    */
   readonly model: (
     input: Readonly<{
       tier: Tier;
+      lane: AnishaV2VerifiedTurn['lane'];
       system: string;
       message: string;
       deadlineMs: number;
@@ -393,7 +394,7 @@ function fallback(facts: FactSet, message: string, language: Language): AnishaRe
   }
   return teamGuidance(language);
 }
-/** Shared inactive candidate for both lanes. Never returns a pause, performs a proposal,
+/** Shared runtime for both lanes. Disabled by default. Never returns a pause, performs a proposal,
  * or authorizes any operation. Serving integration must preserve Core's manual takeover gate.
  */
 export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
@@ -434,6 +435,7 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
         const raw = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
           config.model({
             tier: complexity === 'COMPLEX' ? 'SOL' : 'LUNA',
+            lane: turn.lane,
             system: ANISHA_V2_SYSTEM_PROMPT,
             message: JSON.stringify(
               config.promptCachingEnabled === true

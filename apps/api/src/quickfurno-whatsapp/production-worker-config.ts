@@ -13,6 +13,12 @@ import {
 import type { AgentHybridKnowledgeSearchPolicy } from '@qf-jarvis/jarvis-runtime';
 import { createTypeSafeApiKey, type TypeSafeApiKey } from '@qf-jarvis/jev-decision-adapter';
 import { z } from 'zod';
+import { JARVIS_V1_OPENAI_DATA_CONTROLS_REF } from '@qf-jarvis/jarvis-v1-production-profile';
+import { bindOpenAIV1SealForProduction } from './openai-production-seal-binding.js';
+import {
+  verifyAnishaV2ServingSeal,
+  type AnishaV2ServingSeal,
+} from '../anisha-release/conversation-v2-seal.js';
 import {
   assertCallerKeySeparation,
   publicIdentity,
@@ -265,6 +271,22 @@ const schema = z
     agentLanes: agentLanesSchema,
     // AN-A3: staged Core vendor facts are never production-enabled by default.
     anishaCoreContextMode: z.enum(['DISABLED', 'STAGING_ONLY']).default('DISABLED'),
+    anishaV2: z
+      .discriminatedUnion('enabled', [
+        z.strictObject({ enabled: z.literal(false) }),
+        z.strictObject({
+          enabled: z.literal(true),
+          testNumberAllowlistEnabled: z.literal(true),
+          testNumberSha256: z
+            .array(z.string().regex(/^[0-9a-f]{64}$/u))
+            .min(1)
+            .max(20)
+            .refine((v) => new Set(v).size === v.length),
+          sealFile: absolutePath,
+          sealSha256: z.string().regex(/^[0-9a-f]{64}$/u),
+        }),
+      ])
+      .optional(),
     coreToolsV1: coreSelectionConfig.optional(),
     vendorSupport: z
       .strictObject({
@@ -364,6 +386,21 @@ const schema = z
   })
   .strict()
   .superRefine((value, ctx) => {
+    if (
+      value.anishaV2?.enabled === true &&
+      (value.openai === undefined ||
+        value.vendorSupport === undefined ||
+        value.turnStore?.mode !== 'POSTGRES' ||
+        value.database === undefined ||
+        !value.agentLanes.includes('ANISHA') ||
+        value.agentLanes.includes('AAROHI') ||
+        value.decisionIntelligence.mode !== 'DISABLED')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['anishaV2'],
+        message: 'V2 requires sealed model tiers, isolated canary and vendor support',
+      });
     if (
       value.riyaLocation !== undefined &&
       (!value.agentLanes.includes('RIYA') ||
@@ -571,6 +608,13 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
     mode: CoreToolsMode;
     flags: CoreToolsFlags;
     credentials: NonNullable<CoreToolsCallerConfig['credentials']>;
+  }>;
+  readonly anishaV2?: Readonly<{
+    enabled: true;
+    testNumberAllowlistEnabled: true;
+    testNumberSha256: readonly string[];
+    sealSha256: string;
+    seal: AnishaV2ServingSeal;
   }>;
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ' | 'AI_ASSISTED';
@@ -1032,6 +1076,39 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
     });
   }
 
+  let anishaV2: QuickFurnoWhatsAppProductionWorkerConfig['anishaV2'];
+  if (input.anishaV2?.enabled === true) {
+    try {
+      const base = bindOpenAIV1SealForProduction(
+        modelProvider.seal,
+        input.revision,
+        input.knowledge.mode === 'HYBRID' ? input.knowledge.revision : null,
+      );
+      if (modelProvider.mode !== 'OPENAI_LUNA_SOL' || !base.ok)
+        throw new Error('base-seal-refused');
+      const raw = boundedFile(input.anishaV2.sealFile, MAX_SEAL_BYTES);
+      if (createHash('sha256').update(raw).digest('hex') !== input.anishaV2.sealSha256)
+        throw new Error('v2-file-digest-mismatch');
+      const seal = verifyAnishaV2ServingSeal(JSON.parse(raw.toString('utf8')) as unknown, {
+        sourceHeadSha: input.revision,
+        baseSeal: modelProvider.seal,
+        dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
+        policyRevision: input.policyRevision,
+        tiers: base.binding,
+        now: new Date().toISOString(),
+      });
+      anishaV2 = Object.freeze({
+        enabled: true,
+        testNumberAllowlistEnabled: true,
+        testNumberSha256: Object.freeze([...input.anishaV2.testNumberSha256]),
+        sealSha256: input.anishaV2.sealSha256,
+        seal,
+      });
+    } catch {
+      throw new Error('production-worker-anisha-v2-seal-invalid');
+    }
+  }
+
   return Object.freeze({
     schemaVersion: input.schemaVersion,
     environment: input.environment,
@@ -1057,6 +1134,7 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
             ),
           }),
         }),
+    ...(anishaV2 === undefined ? {} : { anishaV2 }),
     ...(vendorSupport === undefined ? {} : { vendorSupport }),
     ...(coreSelection === undefined ? {} : { coreSelection }),
     anishaMemoryPurgeMode: input.anishaMemoryPurgeMode,

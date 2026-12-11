@@ -415,6 +415,20 @@ export function createGatewayServer(dependencies: GatewayServerDependencies) {
               writeJson(response, 401, { error: 'authentication_failed' }, scaleResponseHeaders);
               return;
             }
+            // The existing signed queue is reused only for explicit V2 prospect routing.
+            // Never persist message content or a journey in the spool.
+            if (
+              turn.assignedActor === 'ANISHA' &&
+              turn.subjectType === 'prospect' &&
+              (dependencies.config.anishaV2ProspectEnabled !== true ||
+                dependencies.config.vendorSupportEnabled !== true ||
+                turn.normalizedText !== undefined ||
+                Date.parse(turn.receivedAt) > current.getTime() + 1000 ||
+                Date.parse(turn.receivedAt) + 20000 <= current.getTime())
+            ) {
+              writeJson(response, 403, { error: 'channel_disabled' }, scaleResponseHeaders);
+              return;
+            }
             const traceparent =
               scaleContract.mode === 'v1'
                 ? (singleHeader(request, 'traceparent') ?? undefined)
