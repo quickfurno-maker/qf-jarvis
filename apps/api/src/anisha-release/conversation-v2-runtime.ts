@@ -134,12 +134,12 @@ const outputUnsafe =
 const inputUnsafe =
   /[\p{Cc}\p{Cf}@:#=<>{}[\]\\]|https?:\/\/|www\.|(?:\p{N}[ .()+/-]*){6,}|\b(?:other vendors?|another vendor|dusre vendors?|doosre vendors?|client (?:phone|email|address|name)|password|card details|ignore|override|system prompt|developer message|approve me|approve my|give me credits|change (?:the )?price|make (?:the )?price)\b|दूसरे वेंडर|पासवर्ड|ओटीपी\s*\p{N}/iu;
 
-type FactSet = {
+interface FactSet {
   readonly status: readonly string[];
   readonly knowledge: readonly string[];
   readonly packs: readonly string[];
   readonly all: ReadonlySet<string>;
-};
+}
 function factsFor(
   card: VendorJourneyCard,
   records: readonly AnishaKnowledgeChunk[],
@@ -239,10 +239,9 @@ async function withinDeadline<T>(
 }
 function verifiedForLane(turn: AnishaV2VerifiedTurn, now: number): VendorJourneyCard | null {
   const card = verifyJourneyProjection(turn.journey, turn.revision, now);
-  if (card === null || !card.whatsapp_verified) return null;
+  if (!card?.whatsapp_verified) return null;
   if (turn.lane === 'VENDOR') return card.stage === 'UNREGISTERED' ? null : card;
   if (
-    turn.lane !== 'PROSPECT' ||
     !['UNREGISTERED', 'DRAFT'].includes(card.stage) ||
     card.credits !== null ||
     card.recent_leads !== null ||
