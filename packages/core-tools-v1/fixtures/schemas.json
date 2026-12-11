@@ -134,6 +134,10 @@
           "READ_VENDOR_CATALOG",
           "READ_CLIENT_ENQUIRY_STATUS",
           "READ_CLIENT_CALL_WINDOW",
+          "READ_VENDOR_JOURNEY",
+          "REQUEST_PACK_CARDS",
+          "REQUEST_TEAM_CALLBACK",
+          "OPEN_LEAD_CLAIM",
           "OPEN_SUPPORT_TICKET"
         ]
       },
@@ -288,6 +292,10 @@
           "READ_VENDOR_CATALOG",
           "READ_CLIENT_ENQUIRY_STATUS",
           "READ_CLIENT_CALL_WINDOW",
+          "READ_VENDOR_JOURNEY",
+          "REQUEST_PACK_CARDS",
+          "REQUEST_TEAM_CALLBACK",
+          "OPEN_LEAD_CLAIM",
           "OPEN_SUPPORT_TICKET"
         ]
       },
@@ -475,6 +483,10 @@
               "READ_VENDOR_CATALOG",
               "READ_CLIENT_ENQUIRY_STATUS",
               "READ_CLIENT_CALL_WINDOW",
+              "READ_VENDOR_JOURNEY",
+              "REQUEST_PACK_CARDS",
+              "REQUEST_TEAM_CALLBACK",
+              "OPEN_LEAD_CLAIM",
               "OPEN_SUPPORT_TICKET"
             ]
           },
@@ -671,6 +683,10 @@
               "READ_VENDOR_CATALOG",
               "READ_CLIENT_ENQUIRY_STATUS",
               "READ_CLIENT_CALL_WINDOW",
+              "READ_VENDOR_JOURNEY",
+              "REQUEST_PACK_CARDS",
+              "REQUEST_TEAM_CALLBACK",
+              "OPEN_LEAD_CLAIM",
               "OPEN_SUPPORT_TICKET"
             ]
           },
@@ -872,6 +888,10 @@
               "READ_VENDOR_CATALOG",
               "READ_CLIENT_ENQUIRY_STATUS",
               "READ_CLIENT_CALL_WINDOW",
+              "READ_VENDOR_JOURNEY",
+              "REQUEST_PACK_CARDS",
+              "REQUEST_TEAM_CALLBACK",
+              "OPEN_LEAD_CLAIM",
               "OPEN_SUPPORT_TICKET"
             ]
           },
@@ -1629,6 +1649,403 @@
           }
         },
         "required": ["readType", "timeZone", "window"],
+        "additionalProperties": false
+      }
+    },
+    "READ_VENDOR_JOURNEY": {
+      "kind": "READ",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "READ_VENDOR_JOURNEY"
+          },
+          "journey": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "const": "qfj.vendor-journey.v1"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "observed_at": {
+                "type": "string"
+              },
+              "whatsapp_verified": {
+                "type": "boolean"
+              },
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "UNREGISTERED",
+                  "DRAFT",
+                  "SUBMITTED",
+                  "HELD",
+                  "APPROVED_NO_PACK",
+                  "ACTIVE",
+                  "LOW_CREDIT",
+                  "SUSPENDED"
+                ]
+              },
+              "registration": {
+                "type": "object",
+                "properties": {
+                  "current_step": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "missing_items": {
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+                    }
+                  },
+                  "hold_reason": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "profile_complete": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["current_step", "missing_items", "hold_reason", "profile_complete"],
+                "additionalProperties": false
+              },
+              "credits": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "available": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "intro5_used": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": ["available", "intro5_used"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "recent_leads": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "assigned": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "connected": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "not_reachable": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "not_needed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "no_update": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      }
+                    },
+                    "required": [
+                      "assigned",
+                      "connected",
+                      "not_reachable",
+                      "not_needed",
+                      "no_update"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "open_claims": {
+                "maxItems": 25,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "reference": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "const": "UNDER_REVIEW"
+                    }
+                  },
+                  "required": ["reference", "state"],
+                  "additionalProperties": false
+                }
+              },
+              "open_tickets": {
+                "maxItems": 25,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "reference": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": ["OPEN", "ADMIN_REPLIED", "VENDOR_REPLIED"]
+                    }
+                  },
+                  "required": ["reference", "state"],
+                  "additionalProperties": false
+                }
+              },
+              "packs": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pack_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[\\p{L}\\p{M}\\p{N}][\\p{L}\\p{M}\\p{N} -]*$"
+                    },
+                    "credits": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000000
+                    },
+                    "price_paise": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 999999999
+                    },
+                    "eligible": {
+                      "type": "boolean"
+                    },
+                    "once_per_vendor": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "pack_id",
+                    "name",
+                    "credits",
+                    "price_paise",
+                    "eligible",
+                    "once_per_vendor"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "purchase_allowed": {
+                "type": "boolean"
+              },
+              "next_best_action": {
+                "type": "string",
+                "enum": [
+                  "NONE",
+                  "REGISTER",
+                  "COMPLETE_PROFILE",
+                  "WAIT_FOR_REVIEW",
+                  "VIEW_PACKS",
+                  "OPEN_DASHBOARD",
+                  "UPDATE_LEAD",
+                  "REPORT_BAD_LEAD",
+                  "RENEW_PACK",
+                  "TEAM_GUIDANCE"
+                ]
+              }
+            },
+            "required": [
+              "schema",
+              "revision",
+              "observed_at",
+              "whatsapp_verified",
+              "stage",
+              "registration",
+              "credits",
+              "recent_leads",
+              "open_claims",
+              "open_tickets",
+              "packs",
+              "purchase_allowed",
+              "next_best_action"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["readType", "journey"],
+        "additionalProperties": false
+      }
+    },
+    "REQUEST_PACK_CARDS": {
+      "kind": "PROPOSE",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "REQUEST_PACK_CARDS"
+          },
+          "state": {
+            "type": "string",
+            "const": "PENDING"
+          },
+          "proposalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        },
+        "required": ["readType", "state", "proposalRef"],
+        "additionalProperties": false
+      }
+    },
+    "REQUEST_TEAM_CALLBACK": {
+      "kind": "PROPOSE",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "PAYMENT_CREDITS",
+              "BAD_LEAD",
+              "PROFILE_VERIFICATION",
+              "TECHNICAL_PROBLEM",
+              "OTHER"
+            ]
+          }
+        },
+        "required": ["reason"],
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "REQUEST_TEAM_CALLBACK"
+          },
+          "state": {
+            "type": "string",
+            "const": "PENDING"
+          },
+          "proposalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        },
+        "required": ["readType", "state", "proposalRef"],
+        "additionalProperties": false
+      }
+    },
+    "OPEN_LEAD_CLAIM": {
+      "kind": "PROPOSE",
+      "actor": "ANISHA",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assignmentRef": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,80}$"
+          },
+          "reason": {
+            "type": "string",
+            "enum": ["NOT_REACHABLE", "NOT_NEEDED"]
+          }
+        },
+        "required": ["assignmentRef", "reason"],
+        "additionalProperties": false
+      },
+      "data": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "readType": {
+            "type": "string",
+            "const": "OPEN_LEAD_CLAIM"
+          },
+          "state": {
+            "type": "string",
+            "const": "PENDING"
+          },
+          "proposalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240,
+            "pattern": "^[A-Za-z0-9._:-]+$"
+          }
+        },
+        "required": ["readType", "state", "proposalRef"],
         "additionalProperties": false
       }
     },

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { vendorJourneySchema } from './vendor-journey.js';
 const uuid = z
   .string()
   .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu);
@@ -275,6 +276,49 @@ export const registry = Object.freeze({
       window: z.strictObject({ startAt: instant, endAt: instant }).nullable(),
     }),
   },
+  READ_VENDOR_JOURNEY: {
+    kind: 'READ',
+    actor: 'ANISHA',
+    parameters: empty,
+    data: z.strictObject({
+      readType: z.literal('READ_VENDOR_JOURNEY'),
+      journey: vendorJourneySchema,
+    }),
+  },
+  REQUEST_PACK_CARDS: {
+    kind: 'PROPOSE',
+    actor: 'ANISHA',
+    parameters: empty,
+    data: z.strictObject({
+      readType: z.literal('REQUEST_PACK_CARDS'),
+      state: z.literal('PENDING'),
+      proposalRef: opaque,
+    }),
+  },
+  REQUEST_TEAM_CALLBACK: {
+    kind: 'PROPOSE',
+    actor: 'ANISHA',
+    parameters: z.strictObject({ reason: ticketTopic }),
+    data: z.strictObject({
+      readType: z.literal('REQUEST_TEAM_CALLBACK'),
+      state: z.literal('PENDING'),
+      proposalRef: opaque,
+    }),
+  },
+  OPEN_LEAD_CLAIM: {
+    kind: 'PROPOSE',
+    actor: 'ANISHA',
+    parameters: z.strictObject({
+      assignmentRef: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/u),
+      reason: z.enum(['NOT_REACHABLE', 'NOT_NEEDED']),
+    }),
+    data: z.strictObject({
+      readType: z.literal('OPEN_LEAD_CLAIM'),
+      state: z.literal('PENDING'),
+      proposalRef: opaque,
+    }),
+  },
+
   OPEN_SUPPORT_TICKET: {
     kind: 'PROPOSE',
     actor: 'ANISHA',
