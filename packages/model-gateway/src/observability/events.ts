@@ -41,6 +41,7 @@ export interface GatewayEvent {
   readonly latencyMs?: number;
   readonly cost?: number;
   readonly inputTokens?: number;
+  readonly cachedInputTokens?: number;
   readonly outputTokens?: number;
   readonly totalTokens?: number;
   readonly circuitState?: CircuitState;

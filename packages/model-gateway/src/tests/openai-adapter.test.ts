@@ -293,3 +293,36 @@ describe('OpenAIModelProvider response safety', () => {
     ).toEqual({ status: 'cancelled' });
   });
 });
+
+describe('WO-3 reported cached input usage', () => {
+  it.each([0, 6, 10, 11, -1, 1.5, '6', null])(
+    'captures only a valid explicitly enabled count: %s',
+    async (cached) => {
+      const raw = JSON.parse(responseBody('safe')) as Record<string, unknown>;
+      raw['usage'] = {
+        input_tokens: 10,
+        output_tokens: 4,
+        total_tokens: 14,
+        input_tokens_details: { cached_tokens: cached },
+      };
+      const h = harness(JSON.stringify(raw));
+      const disabled = await new OpenAIModelProvider(
+        config(h.transport),
+        createManualClock(),
+      ).invoke(input());
+      expect(disabled).toMatchObject({
+        status: 'completed',
+        usage: { inputTokens: 10, outputTokens: 4 },
+      });
+      expect(disabled).not.toHaveProperty('usage.cachedInputTokens');
+      const enabled = await new OpenAIModelProvider(
+        config(h.transport, { captureCachedInputTokens: true }),
+        createManualClock(),
+      ).invoke(input());
+      expect(enabled).toMatchObject({ status: 'completed' });
+      if (typeof cached === 'number' && Number.isInteger(cached) && cached >= 0 && cached <= 10) {
+        expect(enabled).toHaveProperty('usage.cachedInputTokens', cached);
+      } else expect(enabled).not.toHaveProperty('usage.cachedInputTokens');
+    },
+  );
+});

@@ -977,6 +977,9 @@ export function createModelGateway(config: ModelGatewayConfig): ModelGateway {
       ...(accepted.usage.inputTokens === undefined
         ? {}
         : { inputTokens: accepted.usage.inputTokens }),
+      ...(accepted.usage.cachedInputTokens === undefined
+        ? {}
+        : { cachedInputTokens: accepted.usage.cachedInputTokens }),
       ...(accepted.usage.outputTokens === undefined
         ? {}
         : { outputTokens: accepted.usage.outputTokens }),

@@ -247,3 +247,40 @@ describe('WO-1B signed pack labels and the bare signup path', () => {
     ).toEqual(teamGuidance('EN'));
   });
 });
+
+describe('WO-3 exact sealed policy prefix', () => {
+  it('is opt-in and keeps the stable policy bytes ahead of distinct turn facts', async () => {
+    const sent: { system: string; message: string }[] = [];
+    const make = (promptCachingEnabled: boolean) =>
+      createAnishaV2Runtime({
+        enabled: true,
+        promptCachingEnabled,
+        sourceHeadSha: head,
+        clock: () => now,
+        readVerifiedSeal: () => Promise.resolve(seal),
+        model: (input) => {
+          sent.push({ system: input.system, message: input.message });
+          return Promise.resolve(null);
+        },
+      });
+    await make(false).run(turn);
+    expect(sent[0]?.message.startsWith('{"approved_sentences":')).toBe(true);
+    const runtime = make(true);
+    await runtime.run(turn);
+    await runtime.run({
+      ...turn,
+      message: 'What is my status?',
+      journey: { ...card, credits: { available: 0, intro5_used: true } },
+    });
+    const a = sent[1];
+    const b = sent[2];
+    if (a === undefined || b === undefined) throw new Error('missing model calls');
+    expect(a.system).toBe(b.system);
+    const stable = a.message.split(',"approved_turn_sentences":')[0];
+    if (stable === undefined) throw new Error('missing prefix');
+    expect(stable).toContain('Packs never expire.');
+    expect(b.message.startsWith(stable + ',"approved_turn_sentences":')).toBe(true);
+    expect(a.message).not.toBe(b.message);
+    expect(stable).not.toContain('available credits');
+  });
+});

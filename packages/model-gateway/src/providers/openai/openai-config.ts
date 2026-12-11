@@ -29,6 +29,7 @@ export interface OpenAIProviderConfig {
   readonly reasoningEffort: OpenAIReasoningEffort;
   readonly apiKey: OpenAIApiKey;
   readonly transport: OpenAITransport;
+  readonly captureCachedInputTokens?: boolean;
   readonly dataControlsAttested: boolean;
 }
 
@@ -43,6 +44,7 @@ export interface OpenAIProviderConfigInput {
   readonly reasoningEffort?: OpenAIReasoningEffort;
   readonly apiKey: OpenAIApiKey;
   readonly transport: OpenAITransport;
+  readonly captureCachedInputTokens?: boolean;
   readonly dataControlsAttested: boolean;
 }
 
@@ -55,6 +57,7 @@ const configPrimitivesSchema = z
     maxCompletionTokens: z.int().min(1).max(1_000_000),
     supportsStrictJsonSchema: z.literal(true),
     reasoningEffort: z.enum(['none', 'low', 'medium', 'high', 'xhigh', 'max']).default('medium'),
+    captureCachedInputTokens: z.boolean().default(false),
     dataControlsAttested: z.boolean(),
   })
   .strict();
@@ -81,6 +84,7 @@ export function createOpenAIProviderConfig(input: OpenAIProviderConfigInput): Op
     maxCompletionTokens: input.maxCompletionTokens,
     supportsStrictJsonSchema: input.supportsStrictJsonSchema,
     reasoningEffort: input.reasoningEffort,
+    captureCachedInputTokens: input.captureCachedInputTokens,
     dataControlsAttested: input.dataControlsAttested,
   });
   if (!parsed.success) {
@@ -110,6 +114,7 @@ export function createOpenAIProviderConfig(input: OpenAIProviderConfigInput): Op
     reasoningEffort: p.reasoningEffort,
     apiKey: input.apiKey,
     transport: input.transport,
+    captureCachedInputTokens: p.captureCachedInputTokens,
     dataControlsAttested: p.dataControlsAttested,
   });
 }
