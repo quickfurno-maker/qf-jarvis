@@ -23,6 +23,7 @@ export interface GatewayConfig {
   readonly replayMaxEntries: number;
   readonly vendorSupportEnabled?: boolean;
   readonly anishaPreregistrationEnabled?: boolean;
+  readonly anishaV2ProspectEnabled?: boolean;
   readonly riyaLeadRescueEnabled?: boolean;
   readonly vendorCatalogBaseUrl?: string;
 }
@@ -60,6 +61,7 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         ...(Object.hasOwn(root, 'vendorCatalogBaseUrl') ? ['vendorCatalogBaseUrl'] : []),
         ...(Object.hasOwn(root, 'riyaLeadRescueEnabled') ? ['riyaLeadRescueEnabled'] : []),
         ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
+        ...(Object.hasOwn(root, 'anishaV2ProspectEnabled') ? ['anishaV2ProspectEnabled'] : []),
         ...(Object.hasOwn(root, 'anishaPreregistrationEnabled')
           ? ['anishaPreregistrationEnabled']
           : []),
@@ -70,6 +72,11 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     throw new Error('gateway_config_invalid');
   }
 
+  const anishaV2ProspectEnabled = root['anishaV2ProspectEnabled'];
+  if (anishaV2ProspectEnabled !== undefined && typeof anishaV2ProspectEnabled !== 'boolean')
+    throw new Error('gateway_config_invalid');
+  if (anishaV2ProspectEnabled === true && root['vendorSupportEnabled'] !== true)
+    throw new Error('gateway_config_invalid');
   const anishaPreregistrationEnabled = root['anishaPreregistrationEnabled'];
   if (
     anishaPreregistrationEnabled !== undefined &&
@@ -171,5 +178,6 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     ...(vendorSupportEnabled === undefined ? {} : { vendorSupportEnabled }),
     ...(vendorCatalogBaseUrl === undefined ? {} : { vendorCatalogBaseUrl }),
     ...(anishaPreregistrationEnabled === undefined ? {} : { anishaPreregistrationEnabled }),
+    ...(anishaV2ProspectEnabled === undefined ? {} : { anishaV2ProspectEnabled }),
   });
 }

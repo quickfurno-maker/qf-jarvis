@@ -191,7 +191,10 @@ function turn(now: Date, over: Partial<Record<string, unknown>> = {}) {
   } as const;
 }
 
-function signedTurnHeaders(body: string, request: ReturnType<typeof turn>): Record<string, string> {
+function signedTurnHeaders(
+  body: string,
+  request: Pick<WhatsAppTurnV1, 'requestId' | 'issuedAt'>,
+): Record<string, string> {
   const signature = sign(
     null,
     Buffer.from(
@@ -357,7 +360,7 @@ describe('QuickFurno gateway HTTP boundary', () => {
     const memory = memoryTurnSpool();
     const base = await startServer(now, memory.spool);
     const first = turn(now);
-    const sendTurn = async (request: ReturnType<typeof turn>) => {
+    const sendTurn = async (request: Pick<WhatsAppTurnV1, 'requestId' | 'issuedAt'>) => {
       const body = JSON.stringify(request);
       return fetch(`${base}${WHATSAPP_TURN_PATH}`, {
         method: 'POST',
@@ -376,6 +379,38 @@ describe('QuickFurno gateway HTTP boundary', () => {
     const conflict = turn(now, { conversationRevision: 8 });
     expect((await sendTurn(conflict)).status).toBe(409);
   });
+
+  it.each([false, true])(
+    'admits only an explicitly enabled signed ANISHA prospect reference (enabled=%s)',
+    async (enabled) => {
+      const now = new Date('2026-12-11T09:00:00.000Z');
+      const memory = memoryTurnSpool();
+      const base = await startServer(now, memory.spool, {
+        ...config,
+        vendorSupportEnabled: true,
+        anishaV2ProspectEnabled: enabled,
+      });
+      const request: WhatsAppTurnV1 = {
+        ...turn(now),
+        assignedActor: 'ANISHA',
+        subjectType: 'prospect',
+      };
+      const { normalizedText: _text, ...ref } = request;
+      const body = JSON.stringify(ref);
+      const response = await fetch(base + WHATSAPP_TURN_PATH, {
+        method: 'POST',
+        headers: signedTurnHeaders(body, request),
+        body,
+      });
+      expect(response.status).toBe(enabled ? 202 : 403);
+      expect(memory.records.size).toBe(enabled ? 1 : 0);
+      if (enabled)
+        expect(memory.records.get(request.inboundMessageId)).toMatchObject({
+          assignedActor: 'ANISHA',
+          subjectType: 'prospect',
+        });
+    },
+  );
 
   it('refuses WhatsApp turns when durable spool is not configured', async () => {
     const now = new Date('2026-09-18T12:00:00.000Z');

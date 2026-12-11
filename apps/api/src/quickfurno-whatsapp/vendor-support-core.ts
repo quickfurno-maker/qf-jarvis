@@ -1,6 +1,13 @@
 import { createHash, randomUUID } from 'node:crypto';
 import {
   VENDOR_SUPPORT_PATHS,
+  ANISHA_PROSPECT_PATHS,
+  prospectRequests,
+  signProspectRequest,
+  verifyProspectResponse,
+  type ProspectTurnBinding,
+  type ProspectRequest,
+  type ProspectResponse,
   supportRequests,
   signSupportRequest,
   verifySupportResponse,
@@ -137,7 +144,7 @@ function requireResultMatches(
     throw new VendorSupportCoreError('INVALID_RESPONSE');
   }
 }
-export function createVendorSupportCore(config: VendorSupportCoreConfig): VendorSupportCore {
+function validateSupportConfig(config: VendorSupportCoreConfig) {
   const base = new URL(config.baseUrl);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname);
   if (
@@ -164,6 +171,10 @@ export function createVendorSupportCore(config: VendorSupportCoreConfig): Vendor
   const limit = config.timeoutMs ?? 2500;
   if (!Number.isInteger(limit) || limit < 100 || limit > 5000)
     throw new VendorSupportCoreError('INVALID_CONFIG');
+  return { base, limit };
+}
+export function createVendorSupportCore(config: VendorSupportCoreConfig): VendorSupportCore {
+  const { base, limit } = validateSupportConfig(config);
   const call = async <K extends CoreEndpoint>(
     endpoint: K,
     binding: TurnBinding,
@@ -291,4 +302,69 @@ export function closedCoreNoReply(error: unknown): NoReplyCode {
     default:
       return 'INVALID_INPUT';
   }
+}
+
+/** Same dedicated worker signer, bounded transport and response trust root as
+ * registered support. The subject is resolved by Core, not a fake vendor UUID. */
+export function createAnishaProspectCore(config: VendorSupportCoreConfig) {
+  const { base, limit } = validateSupportConfig(config);
+  return Object.freeze({
+    async call<K extends keyof typeof ANISHA_PROSPECT_PATHS>(
+      endpoint: K,
+      binding: ProspectTurnBinding,
+      deadlineMs: number,
+      extra: Readonly<Record<string, unknown>> = {},
+    ): Promise<ProspectResponse<K>> {
+      const now = config.clock();
+      const timeout = Math.min(limit, deadlineMs - now);
+      if (!Number.isSafeInteger(timeout) || timeout <= 0)
+        throw new VendorSupportCoreError('DEADLINE_EXCEEDED');
+      const body = prospectRequests[endpoint].parse({
+        ...extra,
+        ...binding,
+        protocol: 'qfj.anisha-prospect-support',
+        version: 1,
+        requestId: (config.requestId ?? randomUUID)(),
+        caller: 'qf-jarvis',
+        audience: 'quickfurno-core',
+        issuedAt: new Date(now).toISOString(),
+        deadlineAt: new Date(now + timeout).toISOString(),
+      }) as ProspectRequest<K>;
+      const signed = signProspectRequest(endpoint, body, config.requestKey);
+      const wire = await config.post(new URL(ANISHA_PROSPECT_PATHS[endpoint], base).toString(), {
+        method: 'POST',
+        body: signed.raw,
+        headers: signed.headers,
+        signal: AbortSignal.timeout(timeout),
+        redirect: 'error',
+      });
+      const result = verifyProspectResponse(
+        endpoint,
+        body,
+        signed.raw,
+        wire.status,
+        wire.raw,
+        wire.headers,
+        config.responseKeys,
+        config.clock(),
+      );
+      if (result.outcome === 'ERROR')
+        throw new VendorSupportCoreError(result.error.code, result.error.retryable);
+      return result;
+    },
+  });
+}
+export type AnishaProspectCore = ReturnType<typeof createAnishaProspectCore>;
+export function anishaProspectTurnKey(binding: ProspectTurnBinding): string {
+  return createHash('sha256')
+    .update(
+      [
+        'qfj.anisha-prospect-support.commit.v1',
+        binding.tenantId,
+        binding.conversationId,
+        binding.inboundMessageId,
+        binding.channel,
+      ].join('\n'),
+    )
+    .digest('hex');
 }

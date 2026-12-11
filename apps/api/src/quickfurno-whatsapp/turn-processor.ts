@@ -6,6 +6,7 @@ import {
   type AgentFlowTraceStatus,
 } from '@qf-jarvis/agent-flow-trace-contract';
 
+import type { AnishaProspectProcessor } from './anisha-prospect-processor.js';
 import type { SupportAdmission } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
 import { randomUUID } from 'node:crypto';
 import {
@@ -44,6 +45,7 @@ export interface QuickFurnoWhatsAppTurnReference {
   readonly conversationId: string;
   readonly conversationRevision: number;
   readonly inboundMessageId: string;
+  readonly receivedAt?: string;
   readonly assignedActor: 'AAROHI' | 'ANISHA' | 'RIYA';
   readonly subjectType: 'unknown' | 'prospect' | 'client' | 'vendor';
   readonly turnPurpose?: 'lead_qualification';
@@ -84,6 +86,7 @@ export interface QuickFurnoWhatsAppTurnProcessor {
 export interface QuickFurnoWhatsAppTurnProcessorConfig {
   readonly queue: QuickFurnoWhatsAppTurnQueue;
   readonly vendorSupportProcessor?: ReturnType<typeof createVendorSupportProcessor>;
+  readonly anishaProspectProcessor?: AnishaProspectProcessor;
   readonly coreSelection?: Readonly<{
     caller: CoreToolsCaller;
     select: CoreToolsSelector;
@@ -704,6 +707,35 @@ export function createQuickFurnoWhatsAppTurnProcessor(
       await config.queue.complete(ref.inboundMessageId);
       if (outcome === 'completed-no-reply')
         observe(noReply?.reasonCode ?? 'INVALID_RESPONSE', 'COMPLETED');
+      return outcome;
+    }
+    if (ref.assignedActor === 'ANISHA' && ref.subjectType === 'prospect') {
+      const prospect = config.anishaProspectProcessor;
+      if (prospect === undefined || ref.receivedAt === undefined || ref.turnPurpose !== undefined) {
+        await config.queue.fail(ref.inboundMessageId);
+        return 'failed-indeterminate';
+      }
+      const outcome = await prospect.process(
+        {
+          tenantId: 'quickfurno',
+          actor: 'ANISHA',
+          channel: 'WHATSAPP',
+          subjectKind: 'PROSPECT',
+          conversationId: ref.conversationId,
+          inboundMessageId: ref.inboundMessageId,
+          expectedRevision: ref.conversationRevision,
+        },
+        ref.receivedAt,
+      );
+      if (outcome === 'retryable' && Date.now() < Date.parse(ref.receivedAt) + 20000) {
+        await config.queue.release(ref.inboundMessageId);
+        return 'released-pre-agent';
+      }
+      if (outcome === 'retryable' || outcome === 'failed-indeterminate') {
+        await config.queue.fail(ref.inboundMessageId);
+        return 'failed-indeterminate';
+      }
+      await config.queue.complete(ref.inboundMessageId);
       return outcome;
     }
     const parent = extractRemoteContext({

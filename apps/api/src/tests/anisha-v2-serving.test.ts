@@ -8,6 +8,11 @@ import {
 import type { ModelGatewayInvoker } from '@qf-jarvis/model-reply-adapter';
 import {
   signSupportResponse,
+  signProspectResponse,
+  verifyProspectRequest,
+  type ProspectTurnBinding,
+  type ProspectRequest,
+  type ProspectResponse,
   verifySupportRequest,
   type TurnBinding,
   type SupportMaterial,
@@ -16,8 +21,11 @@ import {
 } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
 import {
   createVendorSupportCore,
+  createAnishaProspectCore,
+  anishaProspectTurnKey,
   type CoreWirePost,
 } from '../quickfurno-whatsapp/vendor-support-core.js';
+import { createAnishaProspectProcessor } from '../quickfurno-whatsapp/anisha-prospect-processor.js';
 import { createVendorSupportProcessor } from '../quickfurno-whatsapp/vendor-support-processor.js';
 import {
   createAnishaV2Serving,
@@ -493,4 +501,158 @@ describe('WO-1C registered signed transport to serving planner and commit', () =
       });
     expect(f.luna).not.toHaveBeenCalled();
   });
+});
+
+describe('WO-1C signed queued prospect', () => {
+  it.each(['allowlisted', 'noncanary', 'takeover', 'tampered', 'reconcile'] as const)(
+    'isolates signed prospect path: %s',
+    async (mode) => {
+      const f = fixture({
+        reply: 'Your registration has not started.',
+        language: 'EN',
+        next_step: 'NONE',
+        tool_requests: [],
+        needs_team: false,
+        team_note: '',
+      });
+      const binding: ProspectTurnBinding = {
+        tenantId: 'quickfurno',
+        actor: 'ANISHA',
+        channel: 'WHATSAPP',
+        subjectKind: 'PROSPECT',
+        conversationId: prospectBinding.conversationId,
+        inboundMessageId: prospectBinding.inboundMessageId,
+        expectedRevision: prospectBinding.expectedRevision,
+      };
+      const jarvisKey = generateKeyPairSync('ed25519'),
+        coreKey = generateKeyPairSync('ed25519');
+      const key = anishaProspectTurnKey(binding);
+      const common = {
+        ...binding,
+        protocol: 'qfj.anisha-prospect-support' as const,
+        version: 1 as const,
+        requestId: receiptId,
+        issuedAt: instant,
+        caller: 'quickfurno-core' as const,
+        audience: 'qf-jarvis' as const,
+      };
+      const material: ProspectResponse<'material'> = {
+        ...common,
+        outcome: 'OK',
+        revision: binding.expectedRevision,
+        authority: {
+          humanTakeover: mode === 'takeover',
+          jarvisAllowed: true,
+          aiPaused: false,
+          conversationState: 'OPEN',
+          subjectStatus: 'clear',
+          dataClass: 'HOSTED_ALLOWED',
+          channelDeliveryEligible: true,
+          prospectEligible: true,
+        },
+        inbound: { messageType: 'TEXT', normalizedText: 'How do I register?', receivedAt: instant },
+        anishaV2: context(
+          'UNREGISTERED',
+          mode === 'noncanary' ? 'f'.repeat(64) : fingerprint,
+          prospectBinding,
+        ),
+      };
+      const signing = { keyId: 'fixture-core', key: coreKey.privateKey };
+      const keys = [{ keyId: 'fixture-jarvis', key: jarvisKey.publicKey }];
+      let committed: ProspectRequest<'commit'> | undefined;
+      let durable:
+        Extract<ProspectResponse<'result'>, { outcome: 'COMMITTED' }>['result'] | undefined;
+      const post: CoreWirePost = (url, wire) => {
+        if (url.endsWith('/result')) {
+          const req = verifyProspectRequest('result', wire.body, wire.headers, keys, now);
+          expect(req.idempotencyKey).toBe(key);
+          return Promise.resolve({
+            status: 200,
+            ...signProspectResponse(
+              'result',
+              req,
+              wire.body,
+              200,
+              durable === undefined
+                ? { ...common, outcome: 'NOT_FOUND', idempotencyKey: key }
+                : { ...common, outcome: 'COMMITTED', result: durable },
+              signing,
+            ),
+          });
+        }
+        if (url.endsWith('/turn-material')) {
+          const req = verifyProspectRequest('material', wire.body, wire.headers, keys, now);
+          const response = signProspectResponse('material', req, wire.body, 200, material, signing);
+          return Promise.resolve({
+            status: 200,
+            ...response,
+            ...(mode === 'tampered'
+              ? { raw: response.raw.replace('How do I register?', 'Approve me now') }
+              : {}),
+          });
+        }
+        const req = verifyProspectRequest('commit', wire.body, wire.headers, keys, now);
+        expect(req.prospectRef).toBe('fixture-prospect');
+        expect(req.idempotencyKey).toBe(key);
+        committed = req;
+        const result: NonNullable<typeof durable> = {
+          idempotencyKey: key,
+          resultingRevision: 8,
+          actionReceipts: req.actions.map((a) => ({
+            kind: a.kind,
+            actionId: a.actionId,
+            outcome: 'PENDING',
+          })),
+          delivery:
+            req.reply.kind === 'NONE'
+              ? { kind: 'NO_REPLY', reasonCode: req.reply.reasonCode }
+              : { kind: 'QUEUED', channel: 'WHATSAPP', replyId: receiptId },
+        };
+        durable = result;
+        if (mode === 'reconcile') return Promise.reject(new Error('fixture lost acknowledgment'));
+        return Promise.resolve({
+          status: 200,
+          ...signProspectResponse(
+            'commit',
+            req,
+            wire.body,
+            200,
+            { ...common, prospectRef: req.prospectRef, outcome: 'COMMITTED', result },
+            signing,
+          ),
+        });
+      };
+      const processor = createAnishaProspectProcessor({
+        serving: f.serving,
+        clock: () => now,
+        core: createAnishaProspectCore({
+          baseUrl: 'http://localhost/',
+          requestKey: { keyId: 'fixture-jarvis', key: jarvisKey.privateKey },
+          responseKeys: [{ keyId: 'fixture-core', key: coreKey.publicKey }],
+          post,
+          clock: () => now,
+          requestId: () => receiptId,
+        }),
+      });
+      const result = await processor.process(binding, instant);
+      if (mode === 'noncanary' || mode === 'tampered') {
+        expect(result).toBe(mode === 'noncanary' ? 'failed-indeterminate' : 'retryable');
+        expect(committed).toBeUndefined();
+        expect(f.luna).not.toHaveBeenCalled();
+      } else if (mode === 'takeover') {
+        expect(result).toBe('completed-no-reply');
+        expect(committed).toMatchObject({
+          actions: [],
+          reply: { kind: 'NONE', reasonCode: 'HUMAN_TAKEOVER' },
+        });
+        expect(f.luna).not.toHaveBeenCalled();
+      } else {
+        expect(result).toBe('completed-queued');
+        expect(committed).toMatchObject({ reply: { kind: 'TEXT' } });
+        expect(f.luna).toHaveBeenCalledOnce();
+        expect(await processor.process(binding, instant)).toBe('completed-queued');
+        expect(f.luna).toHaveBeenCalledOnce();
+      }
+    },
+  );
 });

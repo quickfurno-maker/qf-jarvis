@@ -8,7 +8,8 @@ import {
 import { hasAnishaSupportSeal } from '../anisha-release/ai-support-evaluation.js';
 import { createAnishaSupportModel } from '../anisha-release/ai-support-model.js';
 import { createSealedVendorKnowledge } from './vendor-support-knowledge.js';
-import { createVendorSupportCore } from './vendor-support-core.js';
+import { createVendorSupportCore, createAnishaProspectCore } from './vendor-support-core.js';
+import { createAnishaProspectProcessor } from './anisha-prospect-processor.js';
 import { createCoreToolsCaller, type CoreToolsSelector } from '../core-tools-v1-client/caller.js';
 import {
   createVendorSupportProcessor,
@@ -1168,7 +1169,30 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               ? {}
               : { launchGuidance: config.vendorSupport.launchGuidance }),
           });
+    const support = config.vendorSupport;
+    const anishaProspectProcessor =
+      anishaV2 === undefined || support === undefined
+        ? undefined
+        : createAnishaProspectProcessor({
+            serving: anishaV2,
+            clock: Date.now,
+            core: createAnishaProspectCore({
+              baseUrl: config.quickfurno.baseUrl,
+              requestKey: {
+                keyId: support.requestKey.keyId,
+                key: createPrivateKey(support.requestKey.privateKeyPem),
+              },
+              responseKeys: support.coreResponseKeys.map((k) => ({
+                keyId: k.keyId,
+                key: createPublicKey(k.publicKeyPem),
+              })),
+              post: vendorSupportWorkerPost,
+              clock: Date.now,
+              timeoutMs: Math.min(2500, config.quickfurno.timeoutMs),
+            }),
+          });
     const processor = createQuickFurnoWhatsAppTurnProcessor({
+      ...(anishaProspectProcessor === undefined ? {} : { anishaProspectProcessor }),
       ...(coreSelection === undefined ? {} : { coreSelection }),
       ...(vendorSupportProcessor === undefined ? {} : { vendorSupportProcessor }),
       onVendorSupportNoReply(event, queueOutcome) {

@@ -671,3 +671,259 @@ export function verifySupportResponse<K extends SupportEndpoint>(
   }
   return body;
 }
+
+// WO-1C: prospect-only signed worker material/commit. The legacy preregistration
+// gateway never invokes a model. Queue references carry only the inbound IDs;
+// Core resolves and signs the opaque prospect subject at material read time.
+export const ANISHA_PROSPECT_PATHS = {
+  material: '/api/internal/jarvis/anisha-prospect/turn-material',
+  result: '/api/internal/jarvis/anisha-prospect/result',
+  commit: '/api/internal/jarvis/anisha-prospect/commit',
+} as const;
+type ProspectEndpoint = keyof typeof ANISHA_PROSPECT_PATHS;
+export const prospectTurnBindingSchema = z.strictObject({
+  tenantId: z.literal('quickfurno'),
+  actor: z.literal('ANISHA'),
+  channel: z.literal('WHATSAPP'),
+  subjectKind: z.literal('PROSPECT'),
+  conversationId: uuid,
+  inboundMessageId: uuid,
+  expectedRevision: revision,
+});
+export type ProspectTurnBinding = z.infer<typeof prospectTurnBindingSchema>;
+const prospectCommon = {
+  protocol: z.literal('qfj.anisha-prospect-support'),
+  version: z.literal(1),
+  requestId: uuid,
+  issuedAt: instant,
+  ...prospectTurnBindingSchema.shape,
+};
+const prospectRequestBase = {
+  ...prospectCommon,
+  caller: z.literal('qf-jarvis'),
+  audience: z.literal('quickfurno-core'),
+  deadlineAt: instant,
+};
+const prospectResponseBase = {
+  ...prospectCommon,
+  caller: z.literal('quickfurno-core'),
+  audience: z.literal('qf-jarvis'),
+};
+const guidanceAction = z.strictObject({
+  kind: z.literal('REQUEST_TEAM_GUIDANCE'),
+  actionId: uuid,
+  reason: z.literal('UNRESOLVED'),
+  note: z.literal('Team guidance required.'),
+});
+const prospectReply = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('TEXT'),
+    text: text(670),
+    citations: z.array(opaque).max(8),
+    readReceiptIds: z.array(uuid).max(0),
+  }),
+  z.strictObject({ kind: z.literal('NONE'), reasonCode: z.enum(NO_REPLY_CODES) }),
+]);
+const prospectResult = z.strictObject({
+  idempotencyKey: digest,
+  resultingRevision: revision,
+  actionReceipts: z
+    .array(
+      z.strictObject({
+        kind: z.literal('REQUEST_TEAM_GUIDANCE'),
+        actionId: uuid,
+        outcome: z.literal('PENDING'),
+      }),
+    )
+    .max(1),
+  delivery: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('QUEUED'), channel: z.literal('WHATSAPP'), replyId: uuid }),
+    z.strictObject({ kind: z.literal('NO_REPLY'), reasonCode: z.enum(NO_REPLY_CODES) }),
+  ]),
+});
+export const prospectRequests = {
+  material: z.strictObject(prospectRequestBase),
+  result: z.strictObject({ ...prospectRequestBase, idempotencyKey: digest }),
+  commit: z
+    .strictObject({
+      ...prospectRequestBase,
+      prospectRef: opaque,
+      proposalId: uuid,
+      idempotencyKey: digest,
+      actions: z.array(guidanceAction).max(1),
+      reply: prospectReply,
+    })
+    .refine((p) => p.reply.kind === 'TEXT' || p.actions.length === 0),
+};
+export const prospectResponses = {
+  material: z
+    .strictObject({
+      ...prospectResponseBase,
+      outcome: z.literal('OK'),
+      revision,
+      authority: authority.omit({ vendorEligible: true }).extend({ prospectEligible: z.boolean() }),
+      inbound,
+      anishaV2: anishaV2TurnContextSchema,
+    })
+    .refine((p) => {
+      const b = p.anishaV2.binding;
+      return (
+        b.subject.kind === 'PROSPECT' &&
+        b.conversationId === p.conversationId &&
+        b.inboundMessageId === p.inboundMessageId &&
+        b.expectedRevision === p.expectedRevision &&
+        p.revision === p.expectedRevision
+      );
+    }),
+  result: z.discriminatedUnion('outcome', [
+    z.strictObject({
+      ...prospectResponseBase,
+      outcome: z.literal('COMMITTED'),
+      result: prospectResult,
+    }),
+    z.strictObject({
+      ...prospectResponseBase,
+      outcome: z.enum(['PENDING', 'NOT_FOUND', 'REJECTED']),
+      idempotencyKey: digest,
+    }),
+  ]),
+  commit: z.strictObject({
+    ...prospectResponseBase,
+    prospectRef: opaque,
+    outcome: z.enum(['COMMITTED', 'REPLAYED']),
+    result: prospectResult,
+  }),
+};
+const prospectError = z.strictObject({
+  ...prospectResponseBase,
+  outcome: z.literal('ERROR'),
+  error: z.strictObject({ code: z.enum(SUPPORT_ERROR_CODES), retryable: z.boolean() }),
+});
+export type ProspectRequest<K extends ProspectEndpoint> = z.infer<(typeof prospectRequests)[K]>;
+export type ProspectResponse<K extends ProspectEndpoint> =
+  z.infer<(typeof prospectResponses)[K]> | z.infer<typeof prospectError>;
+export function signProspectRequest<K extends ProspectEndpoint>(
+  endpoint: K,
+  body: ProspectRequest<K>,
+  key: ServiceKey,
+) {
+  const raw = JSON.stringify(prospectRequests[endpoint].parse(body));
+  return {
+    raw,
+    headers: {
+      'content-type': 'application/json',
+      'x-qfj-key-id': key.keyId,
+      'x-qfj-signature': signature(
+        key,
+        requestSigningInput(ANISHA_PROSPECT_PATHS[endpoint], body, key.keyId, raw),
+      ),
+    },
+  };
+}
+function canonicalProspectRaw(raw: string): unknown {
+  const parsed = parseRaw(raw);
+  if (JSON.stringify(parsed) !== raw) throw new Error('prospect-noncanonical-body');
+  return parsed;
+}
+export function verifyProspectRequest<K extends ProspectEndpoint>(
+  endpoint: K,
+  raw: string,
+  headers: SignedHeaders,
+  keys: readonly ServiceKey[],
+  nowMs: number,
+): ProspectRequest<K> {
+  const body = prospectRequests[endpoint].parse(canonicalProspectRaw(raw)) as ProspectRequest<K>;
+  const issued = Date.parse(body.issuedAt),
+    deadline = Date.parse(body.deadlineAt);
+  if (
+    !Number.isFinite(nowMs) ||
+    Math.abs(issued - nowMs) > 30000 ||
+    deadline <= nowMs ||
+    deadline <= issued ||
+    deadline - issued > 20000 ||
+    !verifySignature(
+      keys,
+      headers['x-qfj-key-id'],
+      headers['x-qfj-signature'],
+      requestSigningInput(
+        ANISHA_PROSPECT_PATHS[endpoint],
+        body,
+        headers['x-qfj-key-id'] ?? '',
+        raw,
+      ),
+    )
+  )
+    throw new Error('prospect-request-refused');
+  return body;
+}
+export function signProspectResponse<K extends ProspectEndpoint>(
+  endpoint: K,
+  request: ProspectRequest<K>,
+  requestRaw: string,
+  status: number,
+  body: ProspectResponse<K>,
+  key: ServiceKey,
+) {
+  const raw = JSON.stringify(body);
+  return {
+    raw,
+    headers: {
+      'content-type': 'application/json',
+      'x-qfj-key-id': key.keyId,
+      'x-qfj-response-issued-at': body.issuedAt,
+      'x-qfj-response-signature': signature(
+        key,
+        responseSigningInput(
+          ANISHA_PROSPECT_PATHS[endpoint],
+          request,
+          requestRaw,
+          status,
+          body.issuedAt,
+          key.keyId,
+          raw,
+        ),
+      ),
+    },
+  };
+}
+export function verifyProspectResponse<K extends ProspectEndpoint>(
+  endpoint: K,
+  request: ProspectRequest<K>,
+  requestRaw: string,
+  status: number,
+  raw: string,
+  headers: SignedHeaders,
+  keys: readonly ServiceKey[],
+  nowMs: number,
+): ProspectResponse<K> {
+  const body = (status >= 200 && status < 300 ? prospectResponses[endpoint] : prospectError).parse(
+    canonicalProspectRaw(raw),
+  ) as ProspectResponse<K>;
+  if (
+    !Number.isFinite(nowMs) ||
+    body.requestId !== request.requestId ||
+    body.conversationId !== request.conversationId ||
+    body.inboundMessageId !== request.inboundMessageId ||
+    body.expectedRevision !== request.expectedRevision ||
+    body.issuedAt !== headers['x-qfj-response-issued-at'] ||
+    Math.abs(Date.parse(body.issuedAt) - nowMs) > 30000 ||
+    Date.parse(body.issuedAt) < Date.parse(request.issuedAt) - 1000 ||
+    nowMs >= Date.parse(request.deadlineAt) ||
+    !verifySignature(
+      keys,
+      headers['x-qfj-key-id'],
+      headers['x-qfj-response-signature'],
+      responseSigningInput(
+        ANISHA_PROSPECT_PATHS[endpoint],
+        request,
+        requestRaw,
+        status,
+        body.issuedAt,
+        headers['x-qfj-key-id'] ?? '',
+        raw,
+      ),
+    )
+  )
+    throw new Error('prospect-response-refused');
+  return body;
+}
