@@ -1,3 +1,9 @@
+import {
+  isProjectMapsLink,
+  RIYA_EXACT_LOCATION_QUESTION,
+  RIYA_AREA_LIST_QUESTION,
+  RIYA_MAP_LINK_ACK,
+} from './riya-location-ask.js';
 import { createInboundEnvelope } from '@qf-jarvis/agent-runtime';
 import type {
   ProposedReplyJarvisRuntime,
@@ -72,6 +78,7 @@ export interface QuickFurnoWhatsAppSpecialistRuntimeConfig {
   readonly requireRiyaJourneyContext?: boolean;
   /** Phase 4 is bound only to the owner-approved knowledge revision. */
   readonly riyaPhase4Consent?: boolean;
+  readonly RIYA_LOCATION_ASK?: boolean;
   /** Optional CI-05 registry. Absence preserves the current no-opportunity production behavior. */
   readonly serviceBlueprintRegistry?: ServiceBlueprintRegistry;
   /**
@@ -481,6 +488,93 @@ function convertedRiyaBody(
   }
   return null;
 }
+/** R1 is explicitly negotiated in signed material, never inferred from an address.
+ * Core owns list pagination, resolution, canonical area and the durable ask state. */
+function exactLocationTurn(
+  material: QuickFurnoWhatsAppTurnMaterialV2,
+  noReply: NoReplyReporter,
+  text: string,
+): QuickFurnoWhatsAppReplyProposal | null | undefined {
+  const l = material.clientLocation,
+    j = material.clientJourney,
+    m = material.clientMatchDecision,
+    r = j?.activeRequirement;
+  const props = j?.version === 2 ? j.properties.filter((p) => p.relation === 'current') : [];
+  if (
+    l?.mode !== 'R1' ||
+    !r ||
+    l.requirementId !== r.requirementId ||
+    l.requirementRevision !== r.revision ||
+    props.length !== 1 ||
+    props[0]?.propertyId !== l.propertyId ||
+    l.area !== (props[0].area ?? '') ||
+    !material.coreAvailability?.cities.some((c) => c.ref === r.location)
+  )
+    return noReply('RIYA_MATCH_DECISION_MISMATCH');
+  const pin = material.inbound.messageType === 'location';
+  const map = material.inbound.messageType === 'text' && isProjectMapsLink(text);
+  if (l.state === 'LINK_PENDING' || l.state === 'AREA_LIST')
+    return noReply('RIYA_PHASE4_CONTEXT_MISSING');
+  if (l.state === 'SHARED' || l.state === 'SKIPPED')
+    return pin || map ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : undefined;
+  if (
+    (r.phase !== 'LOCATION' && r.phase !== 'SUMMARY') ||
+    r.status === 'converted' ||
+    m?.coreReady !== false ||
+    !['REQUIREMENT_INCOMPLETE', 'LEAD_REQUIRED'].includes(m.state) ||
+    (r.phase === 'LOCATION' && !m.missingFields.includes('area')) ||
+    (r.phase === 'SUMMARY' && (m.state !== 'LEAD_REQUIRED' || m.missingFields.length !== 0))
+  )
+    return noReply('RIYA_PHASE4_CONTEXT_MISSING');
+  const clean = !material.inbound.forwarded && !material.inbound.frequentlyForwarded;
+  if (
+    /^(?:stop|unsubscribe|do not contact me|don't contact me|message mat karo|बंद करो)[.!?।]*$/iu.test(
+      text,
+    )
+  )
+    return noReply('RIYA_PHASE4_CONTEXT_MISSING');
+  const emit = (
+    action: QuickFurnoRiyaLocationProposalV1['action'],
+    body: string,
+    fields: Pick<QuickFurnoRiyaLocationProposalV1, 'pinInboundMessageId' | 'mapLink'> = {},
+  ) =>
+    phase4BoundProposal(noReply, material, body, 'LOCATION', false, undefined, {
+      version: 1,
+      action,
+      propertyId: l.propertyId,
+      sourceInboundMessageId: material.inboundMessageId,
+      ...fields,
+    });
+  if (pin) {
+    if (material.dataClass !== 'LOCAL_ONLY') return noReply('DATA_CLASS_REFUSED');
+    const point = material.inbound.location;
+    if (
+      clean &&
+      point &&
+      Number.isFinite(point.latitude) &&
+      Math.abs(point.latitude) <= 90 &&
+      Number.isFinite(point.longitude) &&
+      Math.abs(point.longitude) <= 180 &&
+      l.validation?.sourceInboundMessageId === material.inboundMessageId &&
+      l.validation.outcome === 'MATCH'
+    )
+      return emit('ACCEPT_EXACT_PIN', 'Thanks for sharing your project location.', {
+        pinInboundMessageId: material.inboundMessageId,
+      });
+    return emit('REQUEST_AREA_LIST', RIYA_AREA_LIST_QUESTION);
+  }
+  if (map) {
+    if (material.dataClass !== 'LOCAL_ONLY' || !clean || material.inbound.normalizedText !== text)
+      return noReply('DATA_CLASS_REFUSED');
+    return emit('SUBMIT_MAP_LINK', RIYA_MAP_LINK_ACK, { mapLink: text });
+  }
+  if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
+  if (l.state === 'ASKED') return emit('REQUEST_AREA_LIST', RIYA_AREA_LIST_QUESTION);
+  if (!clean) return noReply('RIYA_PHASE4_CONTEXT_MISSING');
+  if (r.phase === 'SUMMARY' && !SUMMARY_CONFIRMATION.test(text)) return undefined;
+  return emit('REQUEST_EXACT', RIYA_EXACT_LOCATION_QUESTION);
+}
+
 function optionalLocationTurn(
   material: QuickFurnoWhatsAppTurnMaterialV2,
   noReply: NoReplyReporter,
@@ -621,6 +715,7 @@ function phase4RiyaTurn(
   material: QuickFurnoWhatsAppTurnMaterialV2,
   context: QuickFurnoWhatsAppConversationContextV1 | undefined,
   noReply: NoReplyReporter,
+  locationAsk = false,
 ): QuickFurnoWhatsAppReplyProposal | null | undefined {
   if (material.conversationState !== 'OPEN') return noReply('RIYA_CONVERSATION_NOT_OPEN');
   if (!material.jarvisAllowed) return noReply('RIYA_JARVIS_NOT_ALLOWED');
@@ -632,7 +727,11 @@ function phase4RiyaTurn(
     material.dataClass !== 'HOSTED_ALLOWED' &&
     !(
       material.dataClass === 'LOCAL_ONLY' &&
-      material.inbound.messageType === 'location' &&
+      (material.inbound.messageType === 'location' ||
+        (locationAsk &&
+          material.clientLocation?.mode === 'R1' &&
+          typeof material.normalizedText === 'string' &&
+          isProjectMapsLink(material.normalizedText))) &&
       material.clientLocation !== undefined
     )
   )
@@ -681,6 +780,11 @@ function phase4RiyaTurn(
   const r = j.activeRequirement;
   if (m === undefined)
     return authorityRequired ? noReply('RIYA_MATCH_DECISION_MISSING') : undefined;
+  if (material.clientLocation?.mode === 'R1') {
+    if (!locationAsk) return noReply('RIYA_PHASE4_CONTEXT_MISSING');
+    const exact = exactLocationTurn(material, noReply, text);
+    if (exact !== undefined) return exact;
+  }
   const location = optionalLocationTurn(material, noReply, text);
   if (location !== undefined) return location;
   if (material.inbound.messageType === 'location') return noReply('DATA_CLASS_REFUSED');
@@ -930,20 +1034,37 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
 
       if (expectedSubjectByActor[material.assignedActor] !== material.subjectType)
         return noReply('ACTOR_SUBJECT_MISMATCH');
-      if (material.inbound.messageType === 'location') {
+      if (
+        material.inbound.messageType === 'location' ||
+        (config.RIYA_LOCATION_ASK === true &&
+          material.clientLocation?.mode === 'R1' &&
+          material.dataClass === 'LOCAL_ONLY' &&
+          typeof material.normalizedText === 'string' &&
+          isProjectMapsLink(material.normalizedText))
+      ) {
         if (
           config.riyaPhase4Consent !== true ||
           material.assignedActor !== 'RIYA' ||
           material.dataClass !== 'LOCAL_ONLY'
         )
           return noReply('DATA_CLASS_REFUSED');
-        const phase4 = phase4RiyaTurn(material, conversationContext, noReply);
+        const phase4 = phase4RiyaTurn(
+          material,
+          conversationContext,
+          noReply,
+          config.RIYA_LOCATION_ASK === true,
+        );
         return phase4 === undefined ? noReply('RIYA_PHASE4_CONTEXT_MISSING') : phase4;
       }
       if (material.dataClass !== 'HOSTED_ALLOWED') return noReply('DATA_CLASS_REFUSED');
 
       if (config.riyaPhase4Consent === true && material.assignedActor === 'RIYA') {
-        const phase4 = phase4RiyaTurn(material, conversationContext, noReply);
+        const phase4 = phase4RiyaTurn(
+          material,
+          conversationContext,
+          noReply,
+          config.RIYA_LOCATION_ASK === true,
+        );
         if (phase4 !== undefined) return phase4;
       }
 

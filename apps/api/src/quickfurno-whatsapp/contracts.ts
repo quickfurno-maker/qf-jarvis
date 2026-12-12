@@ -87,7 +87,8 @@ export interface QuickFurnoRiyaClientLocationV1 {
   readonly requirementRevision: number;
   readonly propertyId: string;
   readonly area: string;
-  readonly state: 'NOT_ASKED' | 'ASKED' | 'SKIPPED' | 'SHARED';
+  readonly mode?: 'R1';
+  readonly state: 'NOT_ASKED' | 'ASKED' | 'SKIPPED' | 'SHARED' | 'AREA_LIST' | 'LINK_PENDING';
   readonly acceptedPinInboundMessageId?: string;
   readonly validation?: Readonly<{
     sourceInboundMessageId: string;
@@ -97,7 +98,16 @@ export interface QuickFurnoRiyaClientLocationV1 {
 }
 export interface QuickFurnoRiyaLocationProposalV1 {
   readonly version: 1;
-  readonly action: 'REQUEST' | 'ACCEPT_PIN' | 'SKIP' | 'USE_PIN';
+  readonly action:
+    | 'REQUEST'
+    | 'ACCEPT_PIN'
+    | 'SKIP'
+    | 'USE_PIN'
+    | 'REQUEST_EXACT'
+    | 'ACCEPT_EXACT_PIN'
+    | 'SUBMIT_MAP_LINK'
+    | 'REQUEST_AREA_LIST';
+  readonly mapLink?: string;
   readonly propertyId: string;
   readonly sourceInboundMessageId: string;
   readonly pinInboundMessageId?: string;
