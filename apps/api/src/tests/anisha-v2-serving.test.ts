@@ -731,7 +731,7 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
       expect(decision).toMatchObject({
         kind: 'V2',
         actions: [],
-        reply: { kind: 'TEXT', text: expect.stringContaining('₹999') },
+        reply: { kind: 'TEXT', text: expect.stringContaining('₹999') as unknown },
       });
       expect(f.luna).not.toHaveBeenCalled();
     },
