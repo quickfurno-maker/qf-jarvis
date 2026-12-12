@@ -53,6 +53,7 @@ const adapterCode = (): string => codeOnly(readFileSync(ADAPTER, 'utf8'));
 
 const ownerKnowledgeLabel = ['riya', 'knowledge'].join('-');
 const vendorKnowledgeOperatorLabel = ['anisha', 'knowledge'].join('-');
+const acquisitionPolicyLabel = ['aarohi', 'knowledge'].join('-');
 // These exact fragments name the reviewed owner publication operator, its evidence files and its
 // test/credential inventories. They are metadata, not a separate retrieval package or namespace.
 // Keep every other byte of these files in the repository-wide scan: no directory/file exemption.
@@ -65,6 +66,10 @@ const reviewedKnowledgeOperatorMetadata: Readonly<Record<string, readonly string
     "applicationName: 'qf-" + ownerKnowledgeLabel + "-publisher'",
     "join(dir, '" + vendorKnowledgeOperatorLabel + "-' + command + '.json')",
     "applicationName: 'qf-" + vendorKnowledgeOperatorLabel + "-operator'",
+  ],
+  // WO-A3b: an exact Markdown fixture path, not a retrieval package or namespace.
+  'apps/api/src/tests/aarohi-inbound-v2.test.ts': [
+    "'../../../../docs/operations/wo-a3-" + acquisitionPolicyLabel + ".OWNER_ACCEPTED.md'",
   ],
   'apps/api/src/tests/credential-containment.test.ts': [
     "'src/bin/run-" + ownerKnowledgeLabel + ".ts'",
@@ -413,6 +418,20 @@ describe('JF-4 correction: there is ONE governed RAG, not three', () => {
     expect(
       withoutReviewedKnowledgeOperatorMetadata('packages/unreviewed/src/index.ts', metadata),
     ).toContain(ownerKnowledgeLabel);
+  });
+
+  it('only the exact accepted policy document fixture is excluded from the package-name scan', () => {
+    const file = 'apps/api/src/tests/aarohi-inbound-v2.test.ts';
+    const metadata =
+      "'../../../../docs/operations/wo-a3-" + acquisitionPolicyLabel + ".OWNER_ACCEPTED.md'";
+    const forbiddenImport = "import {} from '@qf-jarvis/" + acquisitionPolicyLabel + "';";
+    expect(withoutReviewedKnowledgeOperatorMetadata(file, metadata)).toBe('');
+    expect(
+      withoutReviewedKnowledgeOperatorMetadata(file, metadata + '\n' + forbiddenImport),
+    ).toContain(forbiddenImport);
+    expect(withoutReviewedKnowledgeOperatorMetadata('apps/api/src/other.ts', metadata)).toContain(
+      acquisitionPolicyLabel,
+    );
   });
 
   it('no per-agent RAG package, directory or barrel exists anywhere in the repository', () => {
