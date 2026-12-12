@@ -502,8 +502,7 @@ function exactLocationTurn(
   const props = j?.version === 2 ? j.properties.filter((p) => p.relation === 'current') : [];
   if (
     l?.mode !== 'R1' ||
-    !r ||
-    l.requirementId !== r.requirementId ||
+    l.requirementId !== r?.requirementId ||
     l.requirementRevision !== r.revision ||
     props.length !== 1 ||
     props[0]?.propertyId !== l.propertyId ||
