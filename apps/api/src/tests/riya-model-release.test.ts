@@ -37,6 +37,7 @@ import {
   RIYA_OWNER_KNOWLEDGE_V1_CONTENT_SHA256,
   RIYA_OWNER_KNOWLEDGE_V1_REVISION,
 } from '../knowledge-freshness/riya-owner-knowledge-v1.js';
+import { verifyDryRunReleasePacket } from '../observability/release-check.js';
 import { bindOpenAIV1SealForProduction } from '../quickfurno-whatsapp/openai-production-seal-binding.js';
 import {
   parseRiyaReleaseAcceptance,
@@ -349,6 +350,63 @@ describe('Riya model evidence and genuine review boundary', () => {
       bindOpenAIV1SealForProduction(result.seal, 'b'.repeat(40), RIYA_OWNER_KNOWLEDGE_V1_REVISION)
         .ok,
     ).toBe(false);
+  });
+
+  it('WO-9 offline packet accepts exact base evidence only and refuses enabled unsealed lanes', async () => {
+    const evaluation = await evaluate();
+    const result = createRiyaModelSeal(sealInput(evaluation));
+    const packet = {
+      protocol: 'qfj.release-check.v1',
+      sourceHeadSha: HEAD,
+      expectedKnowledgeRevision: RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+      policyRevision: 'fixture-policy',
+      baseSeal: result.seal,
+      anishaV2: { enabled: false },
+      aarohiInbound: { enabled: false },
+      ciEvidence: {
+        repository: 'quickfurno-maker/qf-jarvis',
+        sourceHeadSha: HEAD,
+        runId: '1234',
+        qualityGate: 'PASS',
+        integration: 'PASS',
+        reviewedAt: SEALED_AT,
+      },
+    };
+    expect(verifyDryRunReleasePacket(packet, HEAD, SEALED_AT)).toEqual({
+      status: 'PASS',
+      reason: 'VERIFIED',
+    });
+    expect(
+      verifyDryRunReleasePacket({ ...packet, sourceHeadSha: 'b'.repeat(40) }, HEAD, SEALED_AT),
+    ).toMatchObject({ status: 'HOLD', reason: 'HEAD_MISMATCH' });
+    expect(verifyDryRunReleasePacket({ ...packet, baseSeal: {} }, HEAD, SEALED_AT)).toMatchObject({
+      status: 'HOLD',
+      reason: 'BASE_SEAL_REFUSED',
+    });
+    expect(
+      verifyDryRunReleasePacket(
+        { ...packet, anishaV2: { enabled: true, seal: {} } },
+        HEAD,
+        SEALED_AT,
+      ),
+    ).toMatchObject({ status: 'HOLD', reason: 'V2_SEAL_REFUSED' });
+    expect(
+      verifyDryRunReleasePacket(
+        { ...packet, aarohiInbound: { enabled: true, seal: {} } },
+        HEAD,
+        SEALED_AT,
+      ),
+    ).toMatchObject({ status: 'HOLD', reason: 'AAROHI_SEAL_REFUSED' });
+    expect(
+      verifyDryRunReleasePacket(
+        { ...packet, ciEvidence: { ...packet.ciEvidence, qualityGate: 'FAIL' } },
+        HEAD,
+        SEALED_AT,
+      ),
+    ).toMatchObject({ status: 'HOLD' });
+    expect(
+      verifyDryRunReleasePacket({ ...packet, extra: 'unsafe' }, HEAD, SEALED_AT),
+    ).toMatchObject({ status: 'HOLD' });
   });
 
   it('rejects output, prompt, manifest and evidence-scope tampering', async () => {

@@ -111,6 +111,23 @@ function combine(a: ModelTurnUsageRow, b: ModelTurnUsageRow): ModelTurnUsageRow 
     latencyMs: add(a.latencyMs, b.latencyMs),
   };
 }
+
+/** Closed parser for persisted WO-3 daily aggregates; row group membership
+ * is not a unique turn count across tiers or pricing revisions. */
+export const dailyModelUsageRowSchema = turnRow
+  .safeExtend({
+    turns: count,
+  })
+  .refine(
+    (r) =>
+      r.turns > 0 &&
+      r.turns <= r.invocations &&
+      r.invocations <= r.turns * 32 &&
+      (r.costReportedInvocations !== 0 || r.estimatedNanoUsd === 0) &&
+      (r.tokenReportedInvocations !== 0 || (r.inputTokens === 0 && r.outputTokens === 0)) &&
+      (r.cacheReportedInvocations !== 0 || r.cachedInputTokens === 0),
+  );
+
 export interface DailyModelUsageRow extends ModelTurnUsageRow {
   readonly turns: number;
 }
