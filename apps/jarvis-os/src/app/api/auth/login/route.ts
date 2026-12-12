@@ -6,7 +6,11 @@ import {
 } from '../../../../server/auth/origin/same-origin';
 import { verifyPassword } from '../../../../server/auth/password/argon2id';
 import { AUTH_RESPONSE_HEADERS } from '../../../../server/auth/response-headers';
-import { LoginAttemptLimiter, resolveClientKey } from '../../../../server/auth/rate-limit/limiter';
+import {
+  LoginAttemptLimiter,
+  LoginRequestLimiter,
+  resolveClientKey,
+} from '../../../../server/auth/rate-limit/limiter';
 import { sessionCookieAttributes, serializeCookie } from '../../../../server/auth/session/cookie';
 import { newSessionClaims, sealSession } from '../../../../server/auth/session/token';
 import { verifyTotp } from '../../../../server/auth/totp/totp';
@@ -30,6 +34,7 @@ export const dynamic = 'force-dynamic';
 
 /** One limiter per process. Deliberately in-memory: see the module note about what this is not. */
 const limiter = new LoginAttemptLimiter();
+const requestLimiter = new LoginRequestLimiter();
 
 /** Bodies are bounded before parsing: an unbounded form post is a cheap denial of service. */
 const MAX_BODY_BYTES = 4096;
@@ -57,6 +62,16 @@ export async function POST(request: Request): Promise<Response> {
 
   try {
     const config = loadAuthConfig();
+    if (config.mode === 'PRODUCTION') {
+      const admitted = requestLimiter.take(nowSeconds);
+      if (!admitted.allowed) {
+        return await settle(
+          redirectToLogin('rate-limited', '/', {
+            'Retry-After': String(admitted.retryAfterSeconds),
+          }),
+        );
+      }
+    }
 
     requireSameOriginMutation({
       method: request.method,
@@ -159,16 +174,30 @@ async function readBoundedForm(request: Request): Promise<FormData> {
     throw new AuthFailure('request-malformed');
   }
   const declared = request.headers.get('content-length');
-  if (declared !== null && Number(declared) > MAX_BODY_BYTES) {
+  if (declared !== null && (!/^[0-9]+$/u.test(declared) || Number(declared) > MAX_BODY_BYTES)) {
     throw new AuthFailure('request-malformed');
   }
-
-  const text = await request.text();
-  if (Buffer.byteLength(text, 'utf8') > MAX_BODY_BYTES) {
-    throw new AuthFailure('request-malformed');
+  if (request.body === null) throw new AuthFailure('request-malformed');
+  // Keep the original 4 KiB app cap, stricter than the old 8 KiB Traefik buffer,
+  // even when there is no Content-Length. Never call request.text() on a login.
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let bytes = 0;
+  try {
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      bytes += chunk.value.byteLength;
+      if (bytes > MAX_BODY_BYTES) {
+        void reader.cancel().catch(() => undefined);
+        throw new AuthFailure('request-malformed');
+      }
+      chunks.push(chunk.value);
+    }
+  } finally {
+    reader.releaseLock();
   }
-
-  const params = new URLSearchParams(text);
+  const params = new URLSearchParams(Buffer.concat(chunks, bytes).toString('utf8'));
   const form = new FormData();
   for (const [key, value] of params) {
     form.set(key, value);

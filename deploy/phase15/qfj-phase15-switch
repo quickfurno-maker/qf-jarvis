@@ -15,6 +15,7 @@ BACKUP_ROOT="/var/lib/qf-jarvis-phase15-switch"
 die(){ echo "QFJ_PHASE15_SWITCH_REFUSED: $1" >&2; exit 1; }
 
 [[ "$(id -u)" -eq 0 ]] || die "must run as root"
+[[ ! -e /var/lib/qf-jarvis-phase15/tunnel-route.json && ! -L /var/lib/qf-jarvis-phase15/tunnel-route.json ]] || die "legacy Traefik switch unavailable in tunnel mode"
 [[ "$SLOT" == "blue" || "$SLOT" == "green" ]] || die "slot must be blue or green"
 [[ "$CONTAINER_ID" =~ ^[0-9a-f]{12,64}$ ]] || die "container id invalid"
 [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || die "source SHA invalid"
