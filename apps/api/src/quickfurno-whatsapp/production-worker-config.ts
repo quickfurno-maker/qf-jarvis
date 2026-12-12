@@ -325,6 +325,7 @@ const schema = z
     riyaLocation: z
       .strictObject({
         version: z.literal(1),
+        RIYA_LOCATION_ASK: z.boolean().optional(),
         coreResponseKeys: z
           .array(z.strictObject({ keyId: z.string().regex(KEY_ID), publicKeyFile: absolutePath }))
           .min(1)
@@ -638,6 +639,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   }>;
   readonly riyaLocation?: Readonly<{
     version: 1;
+    RIYA_LOCATION_ASK?: boolean;
     coreResponseKeys: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
   }>;
   readonly anishaMemoryPurgeMode: 'DISABLED' | 'STAGING_ONLY';
@@ -1136,6 +1138,7 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       : {
           riyaLocation: Object.freeze({
             version: 1 as const,
+            ...(input.riyaLocation.RIYA_LOCATION_ASK === true ? { RIYA_LOCATION_ASK: true } : {}),
             coreResponseKeys: Object.freeze(
               input.riyaLocation.coreResponseKeys.map((k) =>
                 Object.freeze({

@@ -1,3 +1,4 @@
+import { isProjectMapsLink } from './riya-location-ask.js';
 import type { AnishaVendorMemoryConsentReader } from './anisha-vendor-memory.js';
 import {
   CORE_VENDOR_CONTEXT_PATH,
@@ -113,6 +114,7 @@ export interface QuickFurnoWhatsAppHttpConfig {
   readonly clock: () => string;
   readonly requestId: () => string;
   readonly httpPost: QuickFurnoWhatsAppHttpPost;
+  readonly RIYA_LOCATION_ASK?: boolean;
   readonly riyaLocationResponseKeys?: readonly Readonly<{ keyId: string; publicKeyPem: string }>[];
   readonly timeoutMs?: number;
 }
@@ -322,6 +324,7 @@ function parseRiyaClientLocation(
   journey: QuickFurnoClientJourneySnapshot | undefined,
   inbound: QuickFurnoWhatsAppTurnMaterialV2['inbound'],
   inboundMessageId: string,
+  locationAsk: boolean,
 ): QuickFurnoRiyaClientLocationV1 | null {
   if (
     !isRecord(value) ||
@@ -334,6 +337,7 @@ function parseRiyaClientLocation(
       'state',
       'acceptedPinInboundMessageId',
       'validation',
+      'mode',
     ]) ||
     value['version'] !== 1 ||
     journey?.version !== 2
@@ -342,19 +346,25 @@ function parseRiyaClientLocation(
   const requirement = journey.activeRequirement;
   const properties = journey.properties.filter((p) => p.relation === 'current');
   const property = properties.length === 1 ? properties[0] : undefined;
-  const area = boundedString(value['area'], 128, 2);
+  const r1 = value['mode'] === 'R1' && locationAsk;
+  if (value['mode'] !== undefined && !r1) return null;
+  const area = r1 && value['area'] === '' ? '' : boundedString(value['area'], 128, 2);
   const state = value['state'];
   const pinId = value['acceptedPinInboundMessageId'];
   if (
     property === undefined ||
     area === null ||
-    area !== property.area ||
+    area !== (property.area ?? (r1 ? '' : undefined)) ||
     requirement.location === undefined ||
     value['requirementId'] !== requirement.requirementId ||
     value['requirementRevision'] !== requirement.revision ||
     value['propertyId'] !== property.propertyId ||
     typeof state !== 'string' ||
-    !['NOT_ASKED', 'ASKED', 'SKIPPED', 'SHARED'].includes(state) ||
+    !(
+      r1
+        ? ['NOT_ASKED', 'ASKED', 'SKIPPED', 'SHARED', 'AREA_LIST', 'LINK_PENDING']
+        : ['NOT_ASKED', 'ASKED', 'SKIPPED', 'SHARED']
+    ).includes(state) ||
     (state === 'SHARED' ? typeof pinId !== 'string' || !UUID.test(pinId) : pinId !== undefined)
   )
     return null;
@@ -387,6 +397,7 @@ function parseRiyaClientLocation(
     propertyId: property.propertyId,
     area,
     state: state as QuickFurnoRiyaClientLocationV1['state'],
+    ...(r1 ? { mode: 'R1' as const } : {}),
     ...(typeof pinId === 'string' ? { acceptedPinInboundMessageId: pinId } : {}),
     ...(validation === undefined ? {} : { validation }),
   });
@@ -405,6 +416,7 @@ function validRiyaLocationProposal(
       'propertyId',
       'sourceInboundMessageId',
       'pinInboundMessageId',
+      'mapLink',
     ]) ||
     value['version'] !== 1 ||
     typeof value['propertyId'] !== 'string' ||
@@ -414,7 +426,28 @@ function validRiyaLocationProposal(
   )
     return false;
   const pin = value['pinInboundMessageId'];
+  const link = value['mapLink'];
+  if (value['action'] !== 'SUBMIT_MAP_LINK' && link !== undefined) return false;
   switch (value['action']) {
+    case 'REQUEST_EXACT':
+    case 'REQUEST_AREA_LIST':
+      return pin === undefined && phase === 'LOCATION' && !confirmed;
+    case 'ACCEPT_EXACT_PIN':
+      return (
+        typeof pin === 'string' &&
+        UUID.test(pin) &&
+        pin === value['sourceInboundMessageId'] &&
+        phase === 'LOCATION' &&
+        !confirmed
+      );
+    case 'SUBMIT_MAP_LINK':
+      return (
+        pin === undefined &&
+        typeof link === 'string' &&
+        isProjectMapsLink(link) &&
+        phase === 'LOCATION' &&
+        !confirmed
+      );
     case 'REQUEST':
       return pin === undefined && phase === 'SUMMARY' && !confirmed;
     case 'SKIP':
@@ -1276,7 +1309,11 @@ function parseCoreAvailability(value: unknown): QuickFurnoCoreAvailabilitySnapsh
   }
 }
 
-function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTurnMaterialV2 | null {
+function parseMaterial(
+  value: unknown,
+  requestId: string,
+  locationAsk = false,
+): QuickFurnoWhatsAppTurnMaterialV2 | null {
   if (!isRecord(value)) return null;
   const authority = parseAuthorityState(value, requestId);
   if (!authority) {
@@ -1359,8 +1396,16 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
     return null;
   const inbound = parseInboundMaterial(value['inbound']);
   if (!inbound) return null;
+  const r1Link =
+    locationAsk &&
+    inbound.messageType === 'text' &&
+    isRecord(value['clientLocation']) &&
+    value['clientLocation']['mode'] === 'R1' &&
+    typeof inbound.normalizedText === 'string' &&
+    isProjectMapsLink(inbound.normalizedText);
+  if (r1Link && parsedAuthority.dataClass !== 'LOCAL_ONLY') return null;
   const localLocation =
-    inbound.messageType === 'location' &&
+    (inbound.messageType === 'location' || r1Link) &&
     parsedAuthority.dataClass === 'LOCAL_ONLY' &&
     parsedAuthority.assignedActor === 'RIYA' &&
     parsedAuthority.subjectType === 'client' &&
@@ -1418,7 +1463,13 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
   const clientLocation =
     value['clientLocation'] === undefined
       ? undefined
-      : parseRiyaClientLocation(value['clientLocation'], clientJourney, inbound, inboundMessageId);
+      : parseRiyaClientLocation(
+          value['clientLocation'],
+          clientJourney,
+          inbound,
+          inboundMessageId,
+          locationAsk,
+        );
   if (
     clientLocation === null ||
     (clientLocation !== undefined &&
@@ -1858,7 +1909,7 @@ export function createQuickFurnoWhatsAppMaterialReader(
       const material =
         input.turnPurpose === 'lead_qualification'
           ? parseQualificationMaterial(parsed, requestId)
-          : parseMaterial(parsed, requestId);
+          : parseMaterial(parsed, requestId, config.RIYA_LOCATION_ASK === true);
       if (
         material?.conversationId !== input.conversationId ||
         material.inboundMessageId !== input.inboundMessageId ||
@@ -2795,7 +2846,14 @@ export function createQuickFurnoWhatsAppReplyWriter(
           }
         }
         const locationAction = journeyProposal.locationProposal;
-        if (locationAction !== undefined && locationKeys.size === 0)
+        if (
+          locationAction !== undefined &&
+          (locationKeys.size === 0 ||
+            (['REQUEST_EXACT', 'REQUEST_AREA_LIST', 'ACCEPT_EXACT_PIN', 'SUBMIT_MAP_LINK'].includes(
+              locationAction.action,
+            ) &&
+              config.RIYA_LOCATION_ASK !== true))
+        )
           throw new QuickFurnoWhatsAppHttpError('invalid-input');
         const journeyJson = JSON.stringify(journeyProposal);
         const idempotencyKey = digestHex(
@@ -2897,11 +2955,15 @@ export function createQuickFurnoWhatsAppReplyWriter(
         if (locationAction !== undefined) {
           const receipt = parsed['locationReceipt'];
           const expected =
-            locationAction.action === 'REQUEST'
+            locationAction.action === 'REQUEST' || locationAction.action === 'REQUEST_EXACT'
               ? 'ASKED'
-              : locationAction.action === 'SKIP'
-                ? 'SKIPPED'
-                : 'SHARED';
+              : locationAction.action === 'REQUEST_AREA_LIST'
+                ? 'AREA_LIST'
+                : locationAction.action === 'SUBMIT_MAP_LINK'
+                  ? 'LINK_PENDING'
+                  : locationAction.action === 'SKIP'
+                    ? 'SKIPPED'
+                    : 'SHARED';
           if (
             !isRecord(receipt) ||
             !onlyKeys(receipt, ['version', 'action', 'sourceInboundMessageId', 'state']) ||

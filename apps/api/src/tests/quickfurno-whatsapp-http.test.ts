@@ -1,4 +1,4 @@
-import { createHash, generateKeyPairSync, verify } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createQuickFurnoWhatsAppSpecialistRuntime } from '../quickfurno-whatsapp/specialist-runtime.js';
 import { describe, expect, it, vi } from 'vitest';
@@ -2241,5 +2241,239 @@ describe('Riya optional location v1 signed boundary evaluation', () => {
     });
     expect(await specialist.process(material)).toBeNull();
     expect(model).not.toHaveBeenCalled();
+  });
+});
+describe('WO-R1 negotiated exact location ask', () => {
+  const responseKeys = generateKeyPairSync('ed25519');
+  const time = '2026-12-09T01:30:00.000Z';
+  const source = JSON.parse(
+    readFileSync(
+      new URL('../../../../docs/contracts/riya-location-v1/signed-fixtures.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { cases: { id: string; material: { response: { raw: string } } }[] };
+  function sourceMaterial(id = 'request-en') {
+    const row = source.cases.find((c) => c.id === id);
+    if (!row) throw new Error('fixture absent');
+    const value = JSON.parse(row.material.response.raw) as QuickFurnoWhatsAppTurnMaterialV2;
+    if (!value.clientLocation || value.clientJourney?.version !== 2)
+      throw new Error('location fixture absent');
+    return { ...value, clientLocation: { ...value.clientLocation, mode: 'R1' as const } };
+  }
+  function textTurn(
+    state: 'NOT_ASKED' | 'ASKED' | 'AREA_LIST' | 'LINK_PENDING',
+    message: string,
+    local = false,
+  ) {
+    const m = sourceMaterial();
+    return {
+      ...m,
+      dataClass: local ? ('LOCAL_ONLY' as const) : ('HOSTED_ALLOWED' as const),
+      normalizedText: message,
+      inbound: { version: 1 as const, messageType: 'text' as const, normalizedText: message },
+      clientLocation: { ...m.clientLocation, state },
+    };
+  }
+  function harness(material: QuickFurnoWhatsAppTurnMaterialV2, enabled = true, badReceipt = false) {
+    const model = vi.fn(() => Promise.reject(new Error('unexpected model call')));
+    const actions: string[] = [];
+    const post = vi.fn<QuickFurnoWhatsAppHttpPost>((url, init) => {
+      const path = new URL(url).pathname;
+      const req = JSON.parse(init.body) as {
+        requestId: string;
+        clientJourneyProposal?: {
+          locationProposal?: { action: string; sourceInboundMessageId: string; mapLink?: string };
+        };
+      };
+      const action = req.clientJourneyProposal?.locationProposal;
+      if (action) actions.push(action.action);
+      const status = path === QFJ_WHATSAPP_TURN_MATERIAL_PATH ? 200 : 202;
+      const raw = JSON.stringify(
+        status === 200
+          ? { ...material, requestId: req.requestId }
+          : {
+              protocol: 'qfj.whatsapp.reply',
+              version: 4,
+              requestId: req.requestId,
+              status: 'queued',
+              clientJourney: { profileRevision: 12, requirementRevision: 6 },
+              locationReceipt: {
+                version: 1,
+                action: action?.action,
+                sourceInboundMessageId: action?.sourceInboundMessageId,
+                state: badReceipt
+                  ? 'SKIPPED'
+                  : action?.action === 'REQUEST_EXACT'
+                    ? 'ASKED'
+                    : action?.action === 'REQUEST_AREA_LIST'
+                      ? 'AREA_LIST'
+                      : action?.action === 'SUBMIT_MAP_LINK'
+                        ? 'LINK_PENDING'
+                        : 'SHARED',
+              },
+            },
+      );
+      const signature = sign(
+        null,
+        Buffer.from(
+          [
+            'qfj.riya-location.response.http.sig.v1',
+            'POST',
+            path,
+            'quickfurno-core',
+            'qf-jarvis',
+            req.requestId,
+            bodyDigest(init.body),
+            String(status),
+            time,
+            'r1-fixture-response',
+            bodyDigest(raw),
+          ].join('\n'),
+        ),
+        responseKeys.privateKey,
+      ).toString('base64url');
+      return Promise.resolve({
+        status,
+        headers: {
+          'x-qfj-key-id': 'r1-fixture-response',
+          'x-qfj-response-issued-at': time,
+          'x-qfj-response-signature': signature,
+        },
+        text: () => Promise.resolve(raw),
+      });
+    });
+    const cfg = {
+      ...config(post),
+      clock: () => time,
+      RIYA_LOCATION_ASK: enabled,
+      riyaLocationResponseKeys: [
+        {
+          keyId: 'r1-fixture-response',
+          publicKeyPem: responseKeys.publicKey.export({ format: 'pem', type: 'spki' }).toString(),
+        },
+      ],
+    };
+    const req = {
+      conversationId: material.conversationId,
+      expectedRevision: material.revision,
+      inboundMessageId: material.inboundMessageId,
+    };
+    const specialist = createQuickFurnoWhatsAppSpecialistRuntime({
+      runtimeId: 'qfj.fixture.r1',
+      riyaPhase4Consent: true,
+      requireRiyaJourneyContext: true,
+      RIYA_LOCATION_ASK: enabled,
+      jarvisRuntime: {
+        processInboundForProposedReply: model,
+        processInboundForRiyaConversationEvolution: model,
+        processInboundForCoreAuthorizedReply: model,
+        processInbound: model,
+        applyConversationControlCommand: model,
+        readConversationOperationsSnapshot: model,
+      },
+    });
+    return {
+      model,
+      post,
+      actions,
+      read: () => createQuickFurnoWhatsAppMaterialReader(cfg).read(req),
+      specialist,
+      async run() {
+        const result = await specialist.process(
+          await createQuickFurnoWhatsAppMaterialReader(cfg).read(req),
+        );
+        if (result !== null)
+          expect(
+            await createQuickFurnoWhatsAppReplyWriter(cfg).write({ ...req, proposal: result }),
+          ).toBe('queued');
+        return result;
+      },
+    };
+  }
+  it.each(['request-en', 'request-hi', 'request-hinglish'])(
+    'asks once in English for %s',
+    async (id) => {
+      const f = harness(sourceMaterial(id));
+      expect(await f.run()).toMatchObject({
+        body: 'Please share your project location: tap + then Location, or send the Google Maps link of your building.',
+        clientJourneyProposal: {
+          nextPhase: 'LOCATION',
+          summaryConfirmed: false,
+          sets: [],
+          locationProposal: { action: 'REQUEST_EXACT' },
+        },
+      });
+      expect(f.actions).toEqual(['REQUEST_EXACT']);
+      expect(f.model).not.toHaveBeenCalled();
+    },
+  );
+  it('requests native interactive area list instead of asking again or for address text', async () => {
+    const f = harness(textTurn('ASKED', 'I cannot share it'));
+    expect(await f.run()).toMatchObject({
+      body: 'No problem. Please choose your project area from the list.',
+      clientJourneyProposal: { locationProposal: { action: 'REQUEST_AREA_LIST' } },
+    });
+    expect(f.actions).toEqual(['REQUEST_AREA_LIST']);
+    expect(f.model).not.toHaveBeenCalled();
+    for (const state of ['AREA_LIST', 'LINK_PENDING'] as const) {
+      const held = harness(textTurn(state, 'Yes'));
+      expect(await held.run()).toBeNull();
+      expect(held.actions).toEqual([]);
+      expect(held.model).not.toHaveBeenCalled();
+    }
+  });
+  it.each([
+    'https://maps.app.goo.gl/AbCdEf123',
+    'https://www.google.com/maps/place/Example',
+    'https://maps.google.com/?q=Example',
+  ])('passes only the original signed map link to Core: %s', async (link) => {
+    const f = harness(textTurn('ASKED', link, true));
+    const proposal = await f.run();
+    expect(proposal).toMatchObject({
+      body: 'Thanks for sharing the map link. Our team will check the project location.',
+      clientJourneyProposal: { locationProposal: { action: 'SUBMIT_MAP_LINK', mapLink: link } },
+    });
+    expect(f.post).toHaveBeenCalledTimes(2);
+    expect(f.model).not.toHaveBeenCalled();
+  });
+  it('rejects unsigned/off capability, hosted map links and wrong receipts', async () => {
+    const off = harness(sourceMaterial(), false);
+    await expect(off.read()).rejects.toMatchObject({ code: 'response-invalid' });
+    const hosted = harness(textTurn('ASKED', 'https://maps.app.goo.gl/AbCdEf123'));
+    await expect(hosted.read()).rejects.toMatchObject({ code: 'response-invalid' });
+    const bad = harness(sourceMaterial(), true, true);
+    await expect(bad.run()).rejects.toMatchObject({ code: 'response-invalid' });
+    expect(bad.model).not.toHaveBeenCalled();
+  });
+  it('accepts a validated original pin, never sends raw coordinates; bad pin requests area list', async () => {
+    const valid = harness(sourceMaterial('share-valid'));
+    expect(await valid.run()).toMatchObject({
+      clientJourneyProposal: {
+        nextPhase: 'LOCATION',
+        summaryConfirmed: false,
+        locationProposal: { action: 'ACCEPT_EXACT_PIN' },
+      },
+    });
+    expect(valid.post.mock.calls[1]?.[1].body).not.toMatch(/latitude|longitude|18\.56|73\.78/u);
+    const invalid = harness(sourceMaterial('typed-area-conflict'));
+    expect(await invalid.run()).toMatchObject({
+      clientJourneyProposal: { locationProposal: { action: 'REQUEST_AREA_LIST' } },
+    });
+    expect(valid.model).not.toHaveBeenCalled();
+    expect(invalid.model).not.toHaveBeenCalled();
+  });
+  it('unknown or misleading links are not passed to Core as place links', async () => {
+    for (const message of [
+      'http://maps.app.goo.gl/Test',
+      'https://maps.app.goo.gl.evil.test/Test',
+      'https://google.com/url?q=https://example.test',
+      'https://user@maps.app.goo.gl/Test',
+    ]) {
+      const f = harness(textTurn('ASKED', message));
+      expect(await f.run()).toMatchObject({
+        clientJourneyProposal: { locationProposal: { action: 'REQUEST_AREA_LIST' } },
+      });
+      expect(f.model).not.toHaveBeenCalled();
+    }
   });
 });

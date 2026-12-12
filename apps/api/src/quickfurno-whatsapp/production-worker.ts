@@ -680,7 +680,10 @@ export async function createQuickFurnoWhatsAppProductionWorker(
       httpPost: quickFurnoWorkerHttpPost,
       ...(config.riyaLocation === undefined
         ? {}
-        : { riyaLocationResponseKeys: config.riyaLocation.coreResponseKeys }),
+        : {
+            riyaLocationResponseKeys: config.riyaLocation.coreResponseKeys,
+            ...(config.riyaLocation.RIYA_LOCATION_ASK === true ? { RIYA_LOCATION_ASK: true } : {}),
+          }),
       timeoutMs: config.quickfurno.timeoutMs,
     };
 
@@ -962,6 +965,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
           config.knowledge.mode === 'HYBRID' &&
           config.knowledge.revision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
         riyaPhase4Consent: expectedKnowledgeRevision === RIYA_OWNER_KNOWLEDGE_V1_REVISION,
+        ...(config.riyaLocation?.RIYA_LOCATION_ASK === true ? { RIYA_LOCATION_ASK: true } : {}),
       });
       const runtime: QuickFurnoWhatsAppSpecialistRuntime = Object.freeze({
         process(
