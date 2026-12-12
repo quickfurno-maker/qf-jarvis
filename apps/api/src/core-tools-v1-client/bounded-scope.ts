@@ -8,6 +8,7 @@ import {
   MAX_DEADLINE_MS,
   type CoreToolBinding,
   type CoreToolResponse,
+  type VendorJourneyCard,
   type createCoreToolsClient,
 } from '@qf-jarvis/core-tools-v1';
 import { modelJourneyProjection } from '../anisha-release/conversation-v2.js';
@@ -89,6 +90,8 @@ export interface CoreLoopScope {
     reasons: readonly z.infer<typeof claimReason>[];
   }[];
   readonly deadlineMs: number;
+  /** Private server-side receipt projection; never include in model input. */
+  takeVerifiedJourney?(): VendorJourneyCard | undefined;
   invoke(selection: unknown): Promise<CoreLoopResult>;
   close(): void;
 }
@@ -106,6 +109,7 @@ function redactReceipt(
   binding: CoreToolBinding,
   id: LoopToolId,
   now: number,
+  acceptJourney: (card: VendorJourneyCard) => void,
 ): CoreLoopResult {
   const parsed = responseSchema.safeParse(response);
   if (!parsed.success) return refuse('UNAVAILABLE');
@@ -127,9 +131,21 @@ function redactReceipt(
   const data = projected.data;
   if (data.readType === 'READ_VENDOR_JOURNEY') {
     const card = verifyJourneyProjection(data.journey, binding.expectedRevision, now);
-    return card === null
-      ? refuse('UNAVAILABLE')
-      : { outcome: 'FACT', toolId: id, data: modelJourneyProjection(card) };
+    if (
+      card === null ||
+      !card.whatsapp_verified ||
+      (binding.subject.kind === 'VENDOR' && card.stage === 'UNREGISTERED') ||
+      (binding.subject.kind === 'PROSPECT' &&
+        (!['UNREGISTERED', 'DRAFT'].includes(card.stage) ||
+          card.credits !== null ||
+          card.recent_leads !== null ||
+          card.open_claims.length !== 0 ||
+          card.open_tickets.length !== 0 ||
+          card.purchase_allowed))
+    )
+      return refuse('UNAVAILABLE');
+    acceptJourney(card);
+    return { outcome: 'FACT', toolId: id, data: modelJourneyProjection(card) };
   }
   if (data.readType === 'READ_CLIENT_ENQUIRY_STATUS')
     return { outcome: 'FACT', toolId: id, data: { status: data.status } };
@@ -180,6 +196,7 @@ export function createCoreLoopScope(config: CoreLoopConfig): CoreLoopScope | und
         )
       : [],
   );
+  let verifiedJourney: VendorJourneyCard | undefined;
   let attempts = 0;
   let busy = false;
   let closed = false;
@@ -189,7 +206,13 @@ export function createCoreLoopScope(config: CoreLoopConfig): CoreLoopScope | und
     available,
     claimOptions,
     deadlineMs: deadline,
+    takeVerifiedJourney() {
+      const card = verifiedJourney;
+      verifiedJourney = undefined;
+      return card;
+    },
     close() {
+      verifiedJourney = undefined;
       closed = true;
     },
     async invoke(input: unknown): Promise<CoreLoopResult> {
@@ -231,7 +254,11 @@ export function createCoreLoopScope(config: CoreLoopConfig): CoreLoopScope | und
           closed = true;
           return refuse('DEADLINE');
         }
-        return redactReceipt(result, binding, selected.toolId, config.clock());
+        const safe = redactReceipt(result, binding, selected.toolId, config.clock(), (card) => {
+          verifiedJourney = card;
+        });
+        if (safe.outcome === 'REFUSED' && safe.code === 'UNAVAILABLE') closed = true;
+        return safe;
       } catch {
         // No retry after any indeterminate signed proposal. Stop the entire scope.
         closed = true;

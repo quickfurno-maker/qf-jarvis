@@ -15,6 +15,7 @@ import {
 } from '@qf-jarvis/core-tools-v1';
 import type { TurnBinding } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
 import { z } from 'zod';
+import { createCoreLoopScope, type CoreLoopConfig, type LoopToolId } from './bounded-scope.js';
 
 export type RuntimeEnvironment = 'local' | 'staging' | 'production';
 export type CoreToolsMode = 'OFF' | RuntimeEnvironment;
@@ -216,6 +217,12 @@ export interface ScopedCoreSelection {
   invoke(selection: unknown, deadlineMs: number): Promise<CoreToolsOutcome>;
 }
 export interface CoreToolsCaller {
+  forAnishaLoop?(
+    input: Pick<
+      CoreLoopConfig,
+      'verifiedBinding' | 'verifiedNumber' | 'eligibleAssignments' | 'deadlineMs'
+    >,
+  ): ReturnType<typeof createCoreLoopScope>;
   forRiyaTurn(turn: RiyaCoreTurn): ScopedCoreSelection | undefined;
   forVendorTurn(binding: TurnBinding): ScopedCoreSelection | undefined;
 }
@@ -223,6 +230,7 @@ export interface CoreToolsCallerConfig {
   readonly mode: CoreToolsMode;
   readonly environment: RuntimeEnvironment;
   readonly flags: CoreToolsFlags;
+  readonly anishaLoopFlags?: Readonly<Partial<Record<LoopToolId, boolean>>>;
   readonly baseUrl: string;
   readonly clock: () => number;
   readonly post: CoreToolsPost;
@@ -238,7 +246,8 @@ export function createCoreToolsCaller(config: CoreToolsCallerConfig): CoreToolsC
   const enabled =
     config.mode !== 'OFF' &&
     config.mode === config.environment &&
-    Object.values(config.flags).some(Boolean);
+    (Object.values(config.flags).some(Boolean) ||
+      Object.values(config.anishaLoopFlags ?? {}).some(Boolean));
   const credentials = config.credentials;
   let endpoint = '';
   if (enabled) {
@@ -324,6 +333,48 @@ export function createCoreToolsCaller(config: CoreToolsCallerConfig): CoreToolsC
     });
   };
   return Object.freeze({
+    forAnishaLoop(
+      input: Pick<
+        CoreLoopConfig,
+        'verifiedBinding' | 'verifiedNumber' | 'eligibleAssignments' | 'deadlineMs'
+      >,
+    ) {
+      if (
+        !enabled ||
+        credentials === undefined ||
+        config.anishaLoopFlags === undefined ||
+        input.verifiedBinding.actor !== 'ANISHA'
+      )
+        return undefined;
+      return createCoreLoopScope({
+        ...input,
+        enabled: true,
+        flags: config.anishaLoopFlags,
+        clock: config.clock,
+        client: {
+          async invoke(binding, selection, deadlineMs) {
+            const request = buildRequest(
+              binding,
+              selection,
+              config.clock(),
+              deadlineMs,
+              (config.requestId ?? randomUUID)(),
+            );
+            const signed = signRequest(request, credentials.requestKey);
+            const response = await exchangeCoreToolsResponse({
+              endpoint,
+              request,
+              signed,
+              responseKeys: credentials.responseKeys,
+              clock: config.clock,
+              post: config.post,
+            });
+            if (response === null) throw new Error('core-loop-unavailable');
+            return response;
+          },
+        },
+      });
+    },
     forRiyaTurn(turn: RiyaCoreTurn) {
       if (
         turn.assignedActor !== 'RIYA' ||

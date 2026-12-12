@@ -11,6 +11,15 @@ import {
   MAX_CORE_TOOL_STEPS,
   type CoreLoopConfig,
 } from '../core-tools-v1-client/bounded-scope.js';
+import {
+  ANISHA_V2_PROMPT_DIGEST,
+  ANISHA_V2_SCHEMA_DIGEST,
+  anishaV2CorpusDigest,
+  anishaToolLoopFlagsSchema,
+  anishaToolLoopPolicyDigest,
+  createAnishaV2Runtime,
+  type AnishaV2VerifiedTurn,
+} from '../anisha-release/conversation-v2-runtime.js';
 import { createMastraCoreRequest } from '../core-tools-v1-client/mastra-core-loop.js';
 
 const now = Date.parse('2026-12-11T09:00:00.000Z');
@@ -206,5 +215,143 @@ describe('WO-2B bound tool scope and Mastra adapter', () => {
     expect(adapter.id).toBe('qfj_core_request');
     expect(adapter.description).not.toContain('signed-assignment-ref');
     expect(adapter.inputSchema).toBeDefined();
+  });
+});
+
+describe('WO-2C sealed gateway to Mastra tool scope', () => {
+  const head = 'a'.repeat(40);
+  const records = [
+    {
+      id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
+      text: 'PACKS\nEN: Packs never expire.\nHI: Pack policy.\nHINGLISH: Packs kabhi expire nahi hote.',
+    },
+  ];
+  const flags = anishaToolLoopFlagsSchema.parse({
+    READ_VENDOR_JOURNEY: true,
+    REQUEST_PACK_CARDS: true,
+    OPEN_LEAD_CLAIM: true,
+  });
+  const oldCard = {
+    schema: 'qfj.vendor-journey.v1',
+    revision: 4,
+    observed_at: new Date(now).toISOString(),
+    whatsapp_verified: true,
+    stage: 'LOW_CREDIT',
+    registration: {
+      current_step: null,
+      missing_items: [],
+      hold_reason: null,
+      profile_complete: true,
+    },
+    credits: { available: 3, intro5_used: true },
+    recent_leads: null,
+    open_claims: [],
+    open_tickets: [],
+    packs: [],
+    purchase_allowed: true,
+    next_best_action: 'RENEW_PACK',
+  };
+  const turn: AnishaV2VerifiedTurn = {
+    lane: 'VENDOR',
+    revision: 4,
+    journey: oldCard,
+    deadlineMs: now + 8000,
+    message: 'How many credits do I have?',
+    signals: {
+      normalizedTextChars: 0,
+      conversationContextChars: 0,
+      knowledgeHitCount: 0,
+      ambiguitySignals: 0,
+      requiresCoreVerification: false,
+      multiStepReasoning: false,
+      highRisk: false,
+    },
+  };
+  const answer = (reply: string, tool_requests: unknown[] = []) => ({
+    reply,
+    language: 'EN',
+    next_step: 'NONE',
+    tool_requests,
+    needs_team: false,
+    team_note: '',
+  });
+  function setup(outputs: unknown[], options: { off?: boolean; wrongSeal?: boolean } = {}) {
+    const f = fixture({ flags });
+    const messages: string[] = [];
+    const model = vi.fn(async (input: { message: string }) => {
+      messages.push(input.message);
+      return Promise.resolve(outputs.shift());
+    });
+    const runtime = createAnishaV2Runtime({
+      enabled: true,
+      sourceHeadSha: head,
+      clock: () => now,
+      model,
+      ...(options.off ? {} : { toolLoopFlags: flags }),
+      readVerifiedSeal: async () =>
+        Promise.resolve({
+          sourceHeadSha: head,
+          promptDigest: ANISHA_V2_PROMPT_DIGEST,
+          schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
+          records,
+          corpusDigest: anishaV2CorpusDigest(records),
+          ...(options.off || options.wrongSeal
+            ? {}
+            : { toolLoopPolicyDigest: anishaToolLoopPolicyDigest(flags) }),
+        }),
+    });
+    const scopedTurn = { ...turn, ...(f.scope === undefined ? {} : { coreScope: f.scope }) };
+    return { ...f, runtime, scopedTurn, model, messages };
+  }
+  it('replaces stale credit facts with verified read, redacts provider data, uses only two model calls', async () => {
+    const f = setup([
+      answer('You have 3 available credits.', [read]),
+      answer('You have 7 available credits.'),
+    ]);
+    expect(await f.runtime.run(f.scopedTurn)).toEqual(answer('You have 7 available credits.'));
+    expect(f.invoke).toHaveBeenCalledTimes(1);
+    expect(f.model).toHaveBeenCalledTimes(2);
+    expect(f.messages[1]).toContain('You have 7 available credits.');
+    expect(f.messages[1]).not.toContain('You have 3 available credits.');
+    expect(f.messages.join(' ')).not.toMatch(
+      /pack-private-ref|50000|signed-assignment-ref|proposal-private-ref/,
+    );
+  });
+  it('only acknowledges a signed PENDING claim and refuses recursive selection', async () => {
+    const f = setup([
+      answer('Of course.', [claim]),
+      answer('Your lead review request is pending.', [pack]),
+    ]);
+    const result = await f.runtime.run({
+      ...f.scopedTurn,
+      message: 'The assigned client does not need the service',
+    });
+    expect(f.invoke).toHaveBeenCalledTimes(1);
+    expect(f.invoke.mock.calls[0]?.[1]).toEqual({
+      toolId: 'OPEN_LEAD_CLAIM',
+      parameters: { assignmentRef: 'signed-assignment-ref', reason: 'NOT_NEEDED' },
+    });
+    expect(result?.reply).toContain('Your lead review request is pending.');
+    expect(result?.needs_team).toBe(true);
+    expect(result?.tool_requests).toEqual([]);
+  });
+  it('does not use the loop when OFF or its exact policy seal is absent', async () => {
+    for (const options of [{ off: true }, { wrongSeal: true }]) {
+      const f = setup([answer('Of course.', [pack])], options);
+      await f.runtime.run(f.scopedTurn);
+      expect(f.invoke).not.toHaveBeenCalled();
+    }
+  });
+  it('refuses invented assignment references and unsealed tool IDs', async () => {
+    const f = setup([
+      answer('Of course.', [
+        { ...claim, parameters: { ...claim.parameters, assignmentRef: 'someone-else' } },
+      ]),
+    ]);
+    await f.runtime.run(f.scopedTurn);
+    expect(f.invoke).not.toHaveBeenCalled();
+    const f2 = setup([answer('Of course.', [callback])]);
+    await f2.runtime.run(f2.scopedTurn);
+    expect(f2.invoke).not.toHaveBeenCalled();
   });
 });

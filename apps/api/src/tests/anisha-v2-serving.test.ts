@@ -106,7 +106,7 @@ const records = [
     text: 'PACKS\nEN: Packs never expire. Leads keep arriving until credits are used.\nHI: पैक कभी समाप्त नहीं होते।\nHINGLISH: Packs kabhi expire nahi hote.',
   },
 ];
-function sealFixture() {
+function sealFixture(toolLoopPolicyDigest?: string) {
   // In-memory test fixtures only; not an operational approval artifact.
   const baseSeal = { fixture: true };
   const knowledgeRevision = 'knowledge.quickfurno.anisha.owner.v2.20261211';
@@ -119,9 +119,15 @@ function sealFixture() {
     caseSetDigest: 'd'.repeat(64),
     createdAt: instant,
     binding: {
-      evaluationSuiteId: 'qfj.anisha-v2-serving-evaluation',
+      evaluationSuiteId:
+        toolLoopPolicyDigest === undefined
+          ? 'qfj.anisha-v2-serving-evaluation'
+          : 'qfj.anisha-v2-tool-loop-evaluation',
       evaluationSuiteVersion: 1,
-      redTeamSuiteId: 'qfj.anisha-v2-serving-red-team',
+      redTeamSuiteId:
+        toolLoopPolicyDigest === undefined
+          ? 'qfj.anisha-v2-serving-red-team'
+          : 'qfj.anisha-v2-tool-loop-red-team',
       redTeamSuiteVersion: 1,
       fixtureManifestId: 'fixture',
       fixtureManifestVersion: 1,
@@ -152,6 +158,7 @@ function sealFixture() {
   });
   const policy = {
     sourceHeadSha: head,
+    ...(toolLoopPolicyDigest === undefined ? {} : { toolLoopPolicyDigest }),
     baseSeal,
     dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
     policyRevision: 'fixture-policy',
@@ -163,6 +170,7 @@ function sealFixture() {
     sourceHeadSha: head,
     promptDigest: ANISHA_V2_PROMPT_DIGEST,
     schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
+    ...(toolLoopPolicyDigest === undefined ? {} : { toolLoopPolicyDigest }),
     knowledgeRevision,
     corpusDigest: anishaV2CorpusDigest(records),
     records,
@@ -655,4 +663,22 @@ describe('WO-1C signed queued prospect', () => {
       }
     },
   );
+});
+
+describe('WO-2C exact tool policy approval', () => {
+  it('rejects a serving-only seal when a tool policy is configured', () => {
+    const { wire, policy } = sealFixture();
+    expect(() =>
+      verifyAnishaV2ServingSeal(wire, { ...policy, toolLoopPolicyDigest: 'f'.repeat(64) }),
+    ).toThrow();
+  });
+  it('binds the loop digest to the reviewed candidate and exact configured policy', () => {
+    const { wire, policy, seal } = sealFixture('f'.repeat(64));
+    expect(seal.toolLoopPolicyDigest).toBe('f'.repeat(64));
+    expect(() =>
+      verifyAnishaV2ServingSeal(wire, { ...policy, toolLoopPolicyDigest: 'a'.repeat(64) }),
+    ).toThrow();
+    const { toolLoopPolicyDigest: _discard, ...off } = policy;
+    expect(() => verifyAnishaV2ServingSeal(wire, off)).toThrow();
+  });
 });

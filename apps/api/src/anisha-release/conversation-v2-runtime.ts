@@ -1,5 +1,8 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { noopObserve } from '@mastra/core/tools';
+import { createMastraCoreRequest } from '../core-tools-v1-client/mastra-core-loop.js';
+import { type CoreLoopScope, type LoopToolId } from '../core-tools-v1-client/bounded-scope.js';
 import { runWithinDeadline } from '../core-tools-v1-client/deadline.js';
 import { verifyJourneyProjection, type VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 import {
@@ -31,6 +34,7 @@ type SealedContext = Readonly<{
   schemaDigest: string;
   records: readonly AnishaKnowledgeChunk[];
   corpusDigest: string;
+  toolLoopPolicyDigest?: string | undefined;
 }>;
 const digest = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
 export const ANISHA_V2_SYSTEM_PROMPT =
@@ -43,6 +47,53 @@ export const ANISHA_V2_SYSTEM_PROMPT =
   'Return only the strict reply object; requests are proposals and never execution.';
 export const ANISHA_V2_PROMPT_DIGEST = digest(ANISHA_V2_SYSTEM_PROMPT);
 export const ANISHA_V2_SCHEMA_DIGEST = digest(JSON.stringify(z.toJSONSchema(anishaReplyV2Schema)));
+export const anishaToolLoopFlagsSchema = z
+  .strictObject({
+    READ_VENDOR_JOURNEY: z.boolean().default(false),
+    REQUEST_PACK_CARDS: z.boolean().default(false),
+    OPEN_SUPPORT_TICKET: z.boolean().default(false),
+    REQUEST_TEAM_CALLBACK: z.boolean().default(false),
+    OPEN_LEAD_CLAIM: z.boolean().default(false),
+  })
+  .refine((flags) => Object.values(flags).some(Boolean));
+export type AnishaToolLoopFlags = Readonly<z.infer<typeof anishaToolLoopFlagsSchema>>;
+const loopInstruction =
+  'Request only available tool IDs and claim aliases, only for the current user request. Use no other identifiers. A pending proposal is not completed. On FINAL, tool_requests must be empty.';
+const pendingSentences: Readonly<Record<string, Record<Language, string>>> = {
+  REQUEST_PACK_CARDS: {
+    EN: 'Your pack card request is pending.',
+    HI: 'आपका पैक कार्ड अनुरोध लंबित है।',
+    HINGLISH: 'Aapki pack card request pending hai.',
+  },
+  OPEN_SUPPORT_TICKET: {
+    EN: 'Your support request is pending.',
+    HI: 'आपका सहायता अनुरोध लंबित है।',
+    HINGLISH: 'Aapki support request pending hai.',
+  },
+  REQUEST_TEAM_CALLBACK: {
+    EN: 'Your callback request is pending.',
+    HI: 'आपका कॉल अनुरोध लंबित है।',
+    HINGLISH: 'Aapki callback request pending hai.',
+  },
+  OPEN_LEAD_CLAIM: {
+    EN: 'Your lead review request is pending.',
+    HI: 'आपका लीड समीक्षा अनुरोध लंबित है।',
+    HINGLISH: 'Aapki lead review request pending hai.',
+  },
+};
+export function anishaToolLoopPolicyDigest(flags: AnishaToolLoopFlags): string {
+  return digest(
+    JSON.stringify({
+      version: 'qfj.anisha-v2-tool-loop.v1',
+      flags: anishaToolLoopFlagsSchema.parse(flags),
+      instruction: loopInstruction,
+      pendingSentences,
+      maxToolAttempts: 3,
+      maxModelCalls: 2,
+      deadlineMs: 8000,
+    }),
+  );
+}
 
 export function anishaV2CorpusDigest(records: readonly AnishaKnowledgeChunk[]): string {
   return digest(
@@ -233,10 +284,12 @@ export interface AnishaV2VerifiedTurn {
   readonly message: string;
   readonly deadlineMs: number;
   readonly signals: AdaptiveComplexitySignals;
+  readonly coreScope?: CoreLoopScope;
 }
 export interface AnishaV2RuntimeConfig {
   readonly enabled?: boolean;
   readonly promptCachingEnabled?: boolean;
+  readonly toolLoopFlags?: AnishaToolLoopFlags;
   readonly sourceHeadSha: string;
   readonly clock: () => number;
   /** Must read the exact V2-certified, verified sealed snapshot, not the old choice seal.
@@ -294,6 +347,7 @@ function validate(
   facts: FactSet,
   lane: Lane,
   language: Language,
+  scope?: CoreLoopScope,
 ): AnishaReplyV2 | null {
   const parsed = anishaReplyV2Schema.safeParse(raw);
   if (!parsed.success) return null;
@@ -323,7 +377,13 @@ function validate(
   if (
     answer.tool_requests.some(
       (t) =>
-        t.toolId === 'OPEN_LEAD_CLAIM' ||
+        (scope !== undefined && !scope.available.includes(t.toolId)) ||
+        (t.toolId === 'OPEN_LEAD_CLAIM' &&
+          !scope?.claimOptions.some(
+            (option) =>
+              option.alias === t.parameters.assignmentRef &&
+              option.reasons.includes(t.parameters.reason),
+          )) ||
         (lane === 'PROSPECT' &&
           !['READ_VENDOR_JOURNEY', 'REQUEST_PACK_CARDS'].includes(t.toolId)) ||
         (t.toolId === 'REQUEST_PACK_CARDS' && !card.whatsapp_verified) ||
@@ -413,16 +473,27 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
         inputUnsafe.test(message)
       )
         return guidance;
-      const card = verifiedForLane(turn, config.clock());
-      if (card === null) return guidance;
+      const initialCard = verifiedForLane(turn, config.clock());
+      if (initialCard === null) return guidance;
+      let card = initialCard;
       let facts: FactSet;
+      let records: readonly AnishaKnowledgeChunk[];
+      const scope = config.toolLoopFlags === undefined ? undefined : turn.coreScope;
       try {
         const seal = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
           config.readVerifiedSeal(deadline, signal),
         );
         if (seal === null || !sealMatches(seal, config.sourceHeadSha) || config.clock() >= deadline)
           return guidance;
-        facts = factsFor(card, seal.records, language);
+        if (
+          seal.toolLoopPolicyDigest !==
+          (config.toolLoopFlags === undefined
+            ? undefined
+            : anishaToolLoopPolicyDigest(config.toolLoopFlags))
+        )
+          return guidance;
+        records = seal.records;
+        facts = factsFor(card, records, language);
       } catch {
         return guidance;
       }
@@ -432,35 +503,122 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
           ...turn.signals,
           normalizedTextChars: message.length,
         });
-        const raw = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
-          config.model({
-            tier: complexity === 'COMPLEX' ? 'SOL' : 'LUNA',
-            lane: turn.lane,
-            system: ANISHA_V2_SYSTEM_PROMPT,
-            message: JSON.stringify(
-              config.promptCachingEnabled === true
-                ? {
-                    approved_policy_sentences: facts.knowledge,
-                    approved_turn_sentences: [...facts.all].filter(
-                      (sentence) => !facts.knowledge.includes(sentence),
-                    ),
-                    language,
-                    card: modelJourneyProjection(card),
-                    message,
-                  }
-                : {
-                    approved_sentences: [...facts.all],
-                    language,
-                    card: modelJourneyProjection(card),
-                    message,
-                  },
-            ),
-            deadlineMs: deadline,
-            signal,
-          }),
-        );
+        const modelCall = (
+          phase: 'SELECT' | 'FINAL',
+          current: VendorJourneyCard,
+          pending: readonly LoopToolId[] = [],
+        ) =>
+          runWithinDeadline(config.clock, deadline, 8000, (signal) =>
+            config.model({
+              tier: complexity === 'COMPLEX' ? 'SOL' : 'LUNA',
+              lane: turn.lane,
+              system: ANISHA_V2_SYSTEM_PROMPT,
+              message: JSON.stringify(
+                config.promptCachingEnabled === true
+                  ? {
+                      approved_policy_sentences: facts.knowledge,
+                      approved_turn_sentences: [...facts.all].filter(
+                        (sentence) => !facts.knowledge.includes(sentence),
+                      ),
+                      language,
+                      card: modelJourneyProjection(current),
+                      message,
+                      ...(scope === undefined
+                        ? {}
+                        : {
+                            tool_context: {
+                              phase,
+                              instruction: loopInstruction,
+                              available: phase === 'SELECT' ? scope.available : [],
+                              claim_options: phase === 'SELECT' ? scope.claimOptions : [],
+                              pending,
+                            },
+                          }),
+                    }
+                  : {
+                      approved_sentences: [...facts.all],
+                      language,
+                      card: modelJourneyProjection(current),
+                      message,
+                      ...(scope === undefined
+                        ? {}
+                        : {
+                            tool_context: {
+                              phase,
+                              instruction: loopInstruction,
+                              available: phase === 'SELECT' ? scope.available : [],
+                              claim_options: phase === 'SELECT' ? scope.claimOptions : [],
+                              pending,
+                            },
+                          }),
+                    },
+              ),
+              deadlineMs: deadline,
+              signal,
+            }),
+          );
+        const raw = await modelCall('SELECT', card);
         if (config.clock() >= deadline) return fail();
-        return validate(raw, card, facts, turn.lane, language) ?? fail();
+        const first = validate(raw, card, facts, turn.lane, language, scope);
+        if (first === null) return fail();
+        if (first.tool_requests.length === 0 || scope === undefined) return first;
+        const tool = createMastraCoreRequest(scope);
+        const pending: LoopToolId[] = [];
+        const acknowledged: string[] = [];
+        const pendingFallback = () => {
+          if (acknowledged.length === 0) return guidance;
+          const result = { ...guidance, reply: [...acknowledged, guidance.reply].join(' ') };
+          return validate(result, card, facts, turn.lane, language) ?? guidance;
+        };
+        try {
+          for (const request of first.tool_requests) {
+            const execute = tool.execute?.bind(tool);
+            if (config.clock() >= deadline || execute === undefined) return pendingFallback();
+            const result = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
+              execute(request, { abortSignal: signal, observe: noopObserve }),
+            );
+            if (
+              typeof result !== 'object' ||
+              result === null ||
+              !('outcome' in result) ||
+              !('toolId' in result) ||
+              result.toolId !== request.toolId
+            )
+              return pendingFallback();
+            if (result.outcome === 'FACT' && request.toolId === 'READ_VENDOR_JOURNEY') {
+              const fresh = scope.takeVerifiedJourney?.();
+              if (
+                fresh === undefined ||
+                Date.parse(fresh.observed_at) < Date.parse(card.observed_at)
+              )
+                return pendingFallback();
+              const checked = verifiedForLane({ ...turn, journey: fresh }, config.clock());
+              if (checked === null) return pendingFallback();
+              card = checked;
+              facts = factsFor(card, records, language);
+            } else if (result.outcome === 'PENDING' && request.toolId !== 'READ_VENDOR_JOURNEY') {
+              const sentence = pendingSentences[request.toolId]?.[language];
+              if (sentence === undefined) return pendingFallback();
+              if (!pending.includes(request.toolId)) {
+                pending.push(request.toolId);
+                acknowledged.push(sentence);
+              }
+            } else return pendingFallback();
+            facts = { ...facts, all: new Set([...facts.all, ...acknowledged]) };
+          }
+          const last = await modelCall('FINAL', card, pending);
+          const final = validate(last, card, facts, turn.lane, language);
+          if (
+            config.clock() >= deadline ||
+            final?.tool_requests.length !== 0 ||
+            acknowledged.some((sentence) => !sentenceList(final.reply).includes(sentence)) ||
+            (first.needs_team && !final.needs_team)
+          )
+            return pendingFallback();
+          return final;
+        } catch {
+          return pendingFallback();
+        }
       } catch {
         return fail();
       }
