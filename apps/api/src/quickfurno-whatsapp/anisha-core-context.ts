@@ -220,19 +220,19 @@ export function renderAnishaLivePackAnswer(input: {
       : 'EN';
   const copy = {
     EN: {
-      title: 'Current Core pack prices:',
+      title: 'Current pack prices:',
       unavailable:
         'Current pack prices are temporarily unavailable. Our team will guide you shortly.',
       credits: 'credits',
       once: ' (once per vendor)',
-      buying: 'Buying is available only after owner approval and subject to eligibility.',
+      buying: 'You can buy a pack once your QuickFurno profile is approved.',
     },
     HI: {
       title: 'मौजूदा पैक की कीमतें:',
       unavailable: 'अभी पैक की कीमतें उपलब्ध नहीं हैं। हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।',
       credits: 'क्रेडिट',
       once: ' (हर वेंडर के लिए एक बार)',
-      buying: 'मालिक की मंजूरी और पात्रता के बाद ही पैक खरीद सकते हैं।',
+      buying: 'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
     },
     HINGLISH: {
       title: 'Current pack prices:',
@@ -240,7 +240,7 @@ export function renderAnishaLivePackAnswer(input: {
         'Abhi current pack prices available nahi hain. Hamari team aapko jald guide karegi.',
       credits: 'credits',
       once: ' (har vendor ke liye ek baar)',
-      buying: 'Owner approval aur eligibility ke baad hi pack kharid sakte hain.',
+      buying: 'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
     },
   }[language];
   const lines = input.packs.map((p) => {

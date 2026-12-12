@@ -706,7 +706,7 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
         actions: [],
         reply: {
           kind: 'TEXT',
-          text: 'Current Core pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). Buying is available only after owner approval and subject to eligibility.',
+          text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack once your QuickFurno profile is approved.',
           citations: [],
           readReceiptIds: [],
         },
@@ -716,26 +716,44 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
       expect(JSON.stringify(result)).not.toContain('fixture-pack');
     },
   );
-  it.each(['Price list', 'packages kitne ka hai', 'लीड की कीमत क्या है'])(
-    'uses current prices for multilingual intent %s',
-    async (message) => {
-      const f = fixture();
-      const turn = input('UNREGISTERED', message);
-      const decision = await f.serving.plan({
-        ...turn,
-        context: {
-          ...turn.context,
-          journey: { ...turn.context.journey, packs: [{ ...pack, price_paise: 99900 }] },
-        },
-      });
-      expect(decision).toMatchObject({
-        kind: 'V2',
-        actions: [],
-        reply: { kind: 'TEXT', text: expect.stringContaining('₹999') as unknown },
-      });
-      expect(f.luna).not.toHaveBeenCalled();
-    },
-  );
+  it.each([
+    [
+      'Price list',
+      'Current pack prices:',
+      'You can buy a pack once your QuickFurno profile is approved.',
+    ],
+    [
+      'packages kitne ka hai',
+      'Current pack prices:',
+      'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
+    ],
+    [
+      'लीड की कीमत क्या है',
+      'मौजूदा पैक की कीमतें:',
+      'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
+    ],
+  ])('uses current prices for multilingual intent %s', async (message, title, buying) => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', message);
+    const decision = await f.serving.plan({
+      ...turn,
+      context: {
+        ...turn.context,
+        journey: { ...turn.context.journey, packs: [{ ...pack, price_paise: 99900 }] },
+      },
+    });
+    expect(decision).toMatchObject({
+      kind: 'V2',
+      actions: [],
+      reply: { kind: 'TEXT', text: expect.stringContaining('₹999') as unknown },
+    });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected pricing text');
+    expect(decision.reply.text.startsWith(title)).toBe(true);
+    expect(decision.reply.text.endsWith(buying)).toBe(true);
+    expect(decision.reply.text).not.toMatch(/Core|owner approval|Owner approval/u);
+    expect(f.luna).not.toHaveBeenCalled();
+  });
   it('does not invent prices for an unavailable catalogue; never bypasses signed admission', async () => {
     const f = fixture();
     const turn = input('UNREGISTERED', 'Price list');
