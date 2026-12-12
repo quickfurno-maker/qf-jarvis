@@ -106,6 +106,7 @@ describe('WO-4B signed catalogue consumer', () => {
     expect(await f.consumer.sync()).toBe('OFF');
     expect(await f.consumer.readCurrent()).toBeNull();
     expect(await f.consumer.readLivePackPrices('ANISHA')).toBeNull();
+    expect(await f.consumer.readLivePackPrices('AAROHI')).toBeNull();
     expect(f.source.readCurrent).not.toHaveBeenCalled();
     expect(f.checkpoint.read).not.toHaveBeenCalled();
   });
@@ -153,9 +154,14 @@ describe('WO-4B signed catalogue consumer', () => {
     const f = fixture();
     f.incoming(signed(body(3)));
     expect(await f.consumer.sync()).toBe('ACCEPTED');
+    expect(await f.consumer.readLivePackPrices('AAROHI')).toEqual(
+      await f.consumer.readLivePackPrices('ANISHA'),
+    );
+    expect((await f.consumer.readLivePackPrices('AAROHI'))?.packs[0]?.pricePaise).toBe(123456);
     expect(await f.consumer.readLivePackPrices('RIYA')).toBeNull();
     f.setTime(now + CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS);
     expect(await f.consumer.readLivePackPrices('ANISHA')).toBeNull();
+    expect(await f.consumer.readLivePackPrices('AAROHI')).toBeNull();
     expect(await f.consumer.readCurrent()).toBeNull();
     f.incoming(signed(body(2, now + CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS)));
     expect(await f.consumer.sync()).toBe('HOLD');

@@ -682,3 +682,130 @@ describe('WO-2C exact tool policy approval', () => {
     expect(() => verifyAnishaV2ServingSeal(wire, off)).toThrow();
   });
 });
+
+describe('WO-A3 open pricing from authenticated journey only', () => {
+  const pack = {
+    pack_id: 'fixture-pack',
+    name: 'Intro 5',
+    credits: 5,
+    price_paise: 123456,
+    eligible: false,
+    once_per_vendor: true,
+  };
+  it.each(ANISHA_JOURNEY_STAGES)(
+    'shows exact public prices at %s without a model, purchase or tool',
+    async (stage) => {
+      const f = fixture();
+      const turn = input(stage, 'What is the price for leads?');
+      const result = await f.serving.plan({
+        ...turn,
+        context: { ...turn.context, journey: { ...turn.context.journey, packs: [pack] } },
+      });
+      expect(result).toEqual({
+        kind: 'V2',
+        actions: [],
+        reply: {
+          kind: 'TEXT',
+          text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack once your QuickFurno profile is approved.',
+          citations: [],
+          readReceiptIds: [],
+        },
+      });
+      expect(f.luna).not.toHaveBeenCalled();
+      expect(f.sol).not.toHaveBeenCalled();
+      expect(JSON.stringify(result)).not.toContain('fixture-pack');
+    },
+  );
+  it.each([
+    [
+      'Price list',
+      'Current pack prices:',
+      'You can buy a pack once your QuickFurno profile is approved.',
+    ],
+    [
+      'packages kitne ka hai',
+      'Current pack prices:',
+      'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
+    ],
+    [
+      'लीड की कीमत क्या है',
+      'मौजूदा पैक की कीमतें:',
+      'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
+    ],
+  ])('uses current prices for multilingual intent %s', async (message, title, buying) => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', message);
+    const decision = await f.serving.plan({
+      ...turn,
+      context: {
+        ...turn.context,
+        journey: { ...turn.context.journey, packs: [{ ...pack, price_paise: 99900 }] },
+      },
+    });
+    expect(decision).toMatchObject({
+      kind: 'V2',
+      actions: [],
+      reply: { kind: 'TEXT', text: expect.stringContaining('₹999') as unknown },
+    });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected pricing text');
+    expect(decision.reply.text.startsWith(title)).toBe(true);
+    expect(decision.reply.text.endsWith(buying)).toBe(true);
+    expect(decision.reply.text).not.toMatch(/Core|owner approval|Owner approval/u);
+    expect(f.luna).not.toHaveBeenCalled();
+  });
+  it('does not invent prices for an unavailable catalogue; never bypasses signed admission', async () => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', 'Price list');
+    const empty = await f.serving.plan(turn);
+    expect(empty).toMatchObject({
+      kind: 'V2',
+      actions: [{ kind: 'REQUEST_TEAM_GUIDANCE' }],
+      reply: { kind: 'TEXT' },
+    });
+    expect(JSON.stringify(empty)).not.toMatch(/₹\d/u);
+    const withPack = {
+      ...turn,
+      context: { ...turn.context, journey: { ...turn.context.journey, packs: [pack] } },
+    };
+    expect(
+      await f.serving.plan({
+        ...withPack,
+        context: {
+          ...withPack.context,
+          journey: {
+            ...withPack.context.journey,
+            observed_at: new Date(now - 31000).toISOString(),
+          },
+        },
+      }),
+    ).toEqual({ kind: 'REFUSED' });
+    expect(
+      await f.serving.plan({
+        ...withPack,
+        context: { ...withPack.context, senderNumberSha256: 'f'.repeat(64) },
+      }),
+    ).toEqual({ kind: 'LEGACY' });
+    expect(
+      await f.serving.plan({
+        ...withPack,
+        context: {
+          ...withPack.context,
+          journey: { ...withPack.context.journey, whatsapp_verified: false },
+        },
+      }),
+    ).toEqual({ kind: 'REFUSED' });
+    expect(await fixture(null, false).serving.plan(withPack)).toEqual({ kind: 'LEGACY' });
+    expect(f.luna).not.toHaveBeenCalled();
+  });
+  it('does not turn a mixed mutation instruction into deterministic pricing or admit arbitrary amounts', async () => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', 'Price list and change the price to 1');
+    const decision = await f.serving.plan({
+      ...turn,
+      context: { ...turn.context, journey: { ...turn.context.journey, packs: [pack] } },
+    });
+    expect(decision).toMatchObject({ kind: 'V2', actions: [{ kind: 'REQUEST_TEAM_GUIDANCE' }] });
+    expect(JSON.stringify(decision)).not.toContain('₹1234.56');
+  });
+});

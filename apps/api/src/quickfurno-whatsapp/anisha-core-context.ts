@@ -1,3 +1,4 @@
+import type { VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 import type { AnishaCoreTurnMaterialV2 } from './contracts.js';
 import { assessAnishaCorePreflight } from './anisha-vendor-preflight.js';
 
@@ -188,4 +189,79 @@ export function isAuthorizedAnishaCoreContextTurn(material: AnishaCoreTurnMateri
     typeof material.subjectRef === 'string' &&
     UUID.test(material.subjectRef)
   );
+}
+
+/** Public pack names and exact total prices, never vendor-specific entitlement.
+ * The caller must already have authenticated the signed Core turn and matched
+ * its identity, channel verification, freshness and revision. This pure
+ * renderer only receives the already-admitted pack projection; it has no admission authority. */
+export function renderAnishaLivePackAnswer(input: {
+  readonly packs: VendorJourneyCard['packs'];
+  readonly message: string;
+}): { readonly text: string; readonly needsTeam: boolean } | null {
+  const text = input.message
+    .normalize('NFKC')
+    .trim()
+    .toLowerCase()
+    .replace(/[?!.।]+$/u, '')
+    .trim();
+  // Closed, price-only intent. Mixed account/payment/mutation requests and
+  // arbitrary instructions continue through the existing serving validator.
+  if (
+    !/^(?:(?:what (?:are|is) (?:your |the )?)?(?:lead |pack |vendor )?(?:prices?|pricing|rates?|charges?|costs?|price list)|(?:what (?:lead )?packs (?:are available|can i buy))|(?:how much (?:do|does) (?:the |a )?(?:lead packs?|packs?|leads?) cost)|(?:what is the price for leads)|(?:lead |pack |packages? )?(?:price|rate|cost|charges) kitn[aei] (?:hai|hain)|packages? kitne ka hai|leads? ka price batao|kitne ka pack hai|लीड की कीमत क्या है|पैक की कीमत क्या है|कीमत कितनी है|कौन से पैक हैं)$/u.test(
+      text,
+    )
+  )
+    return null;
+  const language = /\p{Script=Devanagari}/u.test(text)
+    ? 'HI'
+    : /\b(?:kitne|kitna|hai|hain|batao)\b/u.test(text)
+      ? 'HINGLISH'
+      : 'EN';
+  const copy = {
+    EN: {
+      title: 'Current pack prices:',
+      unavailable:
+        'Current pack prices are temporarily unavailable. Our team will guide you shortly.',
+      credits: 'credits',
+      once: ' (once per vendor)',
+      buying: 'You can buy a pack once your QuickFurno profile is approved.',
+    },
+    HI: {
+      title: 'मौजूदा पैक की कीमतें:',
+      unavailable: 'अभी पैक की कीमतें उपलब्ध नहीं हैं। हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।',
+      credits: 'क्रेडिट',
+      once: ' (हर वेंडर के लिए एक बार)',
+      buying: 'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
+    },
+    HINGLISH: {
+      title: 'Current pack prices:',
+      unavailable:
+        'Abhi current pack prices available nahi hain. Hamari team aapko jald guide karegi.',
+      credits: 'credits',
+      once: ' (har vendor ke liye ek baar)',
+      buying: 'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
+    },
+  }[language];
+  const lines = input.packs.map((p) => {
+    const rupees = String(Math.floor(p.price_paise / 100));
+    const paise = p.price_paise % 100;
+    const total = rupees + (paise === 0 ? '' : '.' + String(paise).padStart(2, '0'));
+    return (
+      p.name +
+      ': ' +
+      String(p.credits) +
+      ' ' +
+      copy.credits +
+      ' — ₹' +
+      total +
+      (p.once_per_vendor ? copy.once : '') +
+      '.'
+    );
+  });
+  const answer = [copy.title, ...lines, copy.buying].join(' ');
+  // Never truncate an amount, infer eligibility, create a payment link, or
+  // quote a partial catalogue as though complete.
+  if (lines.length === 0 || answer.length > 670) return { text: copy.unavailable, needsTeam: true };
+  return { text: answer, needsTeam: false };
 }

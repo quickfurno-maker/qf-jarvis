@@ -254,8 +254,9 @@ export function createCoreKnowledgeExportConsumer(config: {
       }
     },
     async readLivePackPrices(agent: KnowledgeExportAgent) {
-      // Prices belong to the verified vendor lane only. Eligibility remains a separate signed turn fact.
-      if (config.enabled !== true || agent !== 'ANISHA') return null;
+      // Public pack prices are available to both acquisition and vendor-support lanes.
+      // Account eligibility and purchase authority remain separate signed Core facts.
+      if (config.enabled !== true || (agent !== 'ANISHA' && agent !== 'AAROHI')) return null;
       try {
         const current = await config.checkpoint.read();
         if (current === null) return null;
