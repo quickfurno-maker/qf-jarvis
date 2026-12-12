@@ -331,6 +331,8 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
   const QUICKFURNO_WHATSAPP_VOCABULARY_FILES: readonly string[] = Object.freeze([
     // WO-A4: authenticated, inbound-only account/channel binding and synthetic tests.
     'src/aarohi-phase2/inbound-v2.ts',
+    // WO-9: names the existing sealed worker verifier; no delivery capability.
+    'src/observability/release-check.ts',
     'src/tests/aarohi-inbound-v2.test.ts',
     // Reviewed QuickFurno transport/processor seam. These files may name the WhatsApp surface,
     // but they acquire no provider send authority, tool capability, raw database handle or webhook.

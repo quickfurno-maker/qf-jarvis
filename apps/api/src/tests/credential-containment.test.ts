@@ -703,6 +703,17 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
           );
           continue;
         }
+        if (
+          forbidden === 'openai' &&
+          normalise(file).endsWith('/src/observability/release-check.ts')
+        ) {
+          // WO-9: pure offline artifact verification against existing sealed model identities.
+          expect(code, file).not.toMatch(/from ['"]openai(?:\/[^'"]*)?['"]|openai\.com/);
+          expect(code, file).not.toMatch(
+            /credentialresolver|fetch\(|transport|new\s+openaimodelprovider|validatemodelrequest|\.invoke\(|node:fs|process\.env|child_process/,
+          );
+          continue;
+        }
         if (forbidden === 'openai' && isJf7File(file, [JF7_CONFIG])) {
           // The config parser may name the selected provider and governed artifact paths. It does not
           // construct a provider, resolve the OpenAI credential, or own network transport.
