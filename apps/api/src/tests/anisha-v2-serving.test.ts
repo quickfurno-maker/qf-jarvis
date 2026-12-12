@@ -768,6 +768,15 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
         context: { ...withPack.context, senderNumberSha256: 'f'.repeat(64) },
       }),
     ).toEqual({ kind: 'LEGACY' });
+    expect(
+      await f.serving.plan({
+        ...withPack,
+        context: {
+          ...withPack.context,
+          journey: { ...withPack.context.journey, whatsapp_verified: false },
+        },
+      }),
+    ).toEqual({ kind: 'REFUSED' });
     expect(await fixture(null, false).serving.plan(withPack)).toEqual({ kind: 'LEGACY' });
     expect(f.luna).not.toHaveBeenCalled();
   });

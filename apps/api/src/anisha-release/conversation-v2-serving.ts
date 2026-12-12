@@ -92,9 +92,7 @@ export function createAnishaV2Serving(config: {
       // Public, exact prices may be shown at any verified journey stage.
       // This deterministic path never relaxes the model reply validator.
       const pricing = renderAnishaLivePackAnswer({
-        verifiedJourney: card,
-        expectedRevision: input.binding.expectedRevision,
-        now: config.clock(),
+        packs: card.packs,
         message: input.message,
       });
       if (pricing !== null) {

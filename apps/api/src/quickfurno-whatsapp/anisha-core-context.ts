@@ -1,4 +1,4 @@
-import { verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
+import type { VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 import type { AnishaCoreTurnMaterialV2 } from './contracts.js';
 import { assessAnishaCorePreflight } from './anisha-vendor-preflight.js';
 
@@ -193,12 +193,10 @@ export function isAuthorizedAnishaCoreContextTurn(material: AnishaCoreTurnMateri
 
 /** Public pack names and exact total prices, never vendor-specific entitlement.
  * The caller must already have authenticated the signed Core turn and matched
- * its identity and revision. A fresh projection is checked again here. The
- * resulting text is deterministic Core-sourced rendering, not model output. */
+ * its identity, channel verification, freshness and revision. This pure
+ * renderer only receives the already-admitted pack projection; it has no admission authority. */
 export function renderAnishaLivePackAnswer(input: {
-  readonly verifiedJourney: unknown;
-  readonly expectedRevision: number;
-  readonly now: number;
+  readonly packs: VendorJourneyCard['packs'];
   readonly message: string;
 }): { readonly text: string; readonly needsTeam: boolean } | null {
   const text = input.message
@@ -215,8 +213,6 @@ export function renderAnishaLivePackAnswer(input: {
     )
   )
     return null;
-  const card = verifyJourneyProjection(input.verifiedJourney, input.expectedRevision, input.now);
-  if (!card?.whatsapp_verified) return null;
   const language = /\p{Script=Devanagari}/u.test(text)
     ? 'HI'
     : /\b(?:kitne|kitna|hai|hain|batao)\b/u.test(text)
@@ -247,7 +243,7 @@ export function renderAnishaLivePackAnswer(input: {
       buying: 'Owner approval aur eligibility ke baad hi pack kharid sakte hain.',
     },
   }[language];
-  const lines = card.packs.map((p) => {
+  const lines = input.packs.map((p) => {
     const rupees = String(Math.floor(p.price_paise / 100));
     const paise = p.price_paise % 100;
     const total = rupees + (paise === 0 ? '' : '.' + String(paise).padStart(2, '0'));
