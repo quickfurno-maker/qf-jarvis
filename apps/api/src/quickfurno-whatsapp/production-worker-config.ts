@@ -14,6 +14,11 @@ import type { AgentHybridKnowledgeSearchPolicy } from '@qf-jarvis/jarvis-runtime
 import { createTypeSafeApiKey, type TypeSafeApiKey } from '@qf-jarvis/jev-decision-adapter';
 import { z } from 'zod';
 import { JARVIS_V1_OPENAI_DATA_CONTROLS_REF } from '@qf-jarvis/jarvis-v1-production-profile';
+import {
+  anishaToolLoopFlagsSchema,
+  anishaToolLoopPolicyDigest,
+  type AnishaToolLoopFlags,
+} from '../anisha-release/conversation-v2-runtime.js';
 import { bindOpenAIV1SealForProduction } from './openai-production-seal-binding.js';
 import {
   verifyAnishaV2ServingSeal,
@@ -282,6 +287,7 @@ const schema = z
             .min(1)
             .max(20)
             .refine((v) => new Set(v).size === v.length),
+          toolLoop: anishaToolLoopFlagsSchema.optional(),
           sealFile: absolutePath,
           sealSha256: z.string().regex(/^[0-9a-f]{64}$/u),
         }),
@@ -613,6 +619,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
     enabled: true;
     testNumberAllowlistEnabled: true;
     testNumberSha256: readonly string[];
+    toolLoop?: AnishaToolLoopFlags;
     sealSha256: string;
     seal: AnishaV2ServingSeal;
   }>;
@@ -857,9 +864,12 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
 
   let coreSelection: QuickFurnoWhatsAppProductionWorkerConfig['coreSelection'];
   const candidate = input.coreToolsV1;
+  const loopFlags = input.anishaV2?.enabled === true ? input.anishaV2.toolLoop : undefined;
+  if (loopFlags !== undefined && candidate?.JARVIS_CORE_TOOLS_MODE !== input.environment)
+    throw new Error('production-worker-anisha-tool-loop-config-invalid');
   if (
     candidate?.JARVIS_CORE_TOOLS_MODE === input.environment &&
-    Object.values(candidate.flags).some(Boolean)
+    (Object.values(candidate.flags).some(Boolean) || loopFlags !== undefined)
   ) {
     try {
       if (
@@ -1091,6 +1101,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
         throw new Error('v2-file-digest-mismatch');
       const seal = verifyAnishaV2ServingSeal(JSON.parse(raw.toString('utf8')) as unknown, {
         sourceHeadSha: input.revision,
+        ...(loopFlags === undefined
+          ? {}
+          : { toolLoopPolicyDigest: anishaToolLoopPolicyDigest(loopFlags) }),
         baseSeal: modelProvider.seal,
         dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
         policyRevision: input.policyRevision,
@@ -1101,6 +1114,7 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
         enabled: true,
         testNumberAllowlistEnabled: true,
         testNumberSha256: Object.freeze([...input.anishaV2.testNumberSha256]),
+        ...(loopFlags === undefined ? {} : { toolLoop: Object.freeze(loopFlags) }),
         sealSha256: input.anishaV2.sealSha256,
         seal,
       });

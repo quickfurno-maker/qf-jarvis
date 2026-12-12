@@ -54,23 +54,42 @@ export const bindingSchema = z.strictObject({
 export type TurnBinding = z.infer<typeof bindingSchema>;
 // Additive field, covered by the existing full-body signature. The worker also
 // parses the entire journey using qfj.vendor-journey.v1 before model access.
-export const anishaV2TurnContextSchema = z.strictObject({
-  schema: z.literal('qfj.anisha-v2-turn.v1'),
-  binding: z.strictObject({
-    tenantId: z.literal('quickfurno'),
-    actor: z.literal('ANISHA'),
-    subject: z.discriminatedUnion('kind', [
-      z.strictObject({ kind: z.literal('VENDOR'), vendorId: uuid }),
-      z.strictObject({ kind: z.literal('PROSPECT'), prospectRef: opaque }),
-    ]),
-    channel: z.literal('WHATSAPP'),
-    conversationId: uuid,
-    inboundMessageId: uuid,
-    expectedRevision: revision,
-  }),
-  senderNumberSha256: digest,
-  journey: z.record(z.string(), z.unknown()),
-});
+export const anishaV2TurnContextSchema = z
+  .strictObject({
+    schema: z.literal('qfj.anisha-v2-turn.v1'),
+    binding: z.strictObject({
+      tenantId: z.literal('quickfurno'),
+      actor: z.literal('ANISHA'),
+      subject: z.discriminatedUnion('kind', [
+        z.strictObject({ kind: z.literal('VENDOR'), vendorId: uuid }),
+        z.strictObject({ kind: z.literal('PROSPECT'), prospectRef: opaque }),
+      ]),
+      channel: z.literal('WHATSAPP'),
+      conversationId: uuid,
+      inboundMessageId: uuid,
+      expectedRevision: revision,
+    }),
+    senderNumberSha256: digest,
+    journey: z.record(z.string(), z.unknown()),
+    eligibleAssignments: z
+      .array(
+        z.strictObject({
+          assignmentRef: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/u),
+          reasons: z
+            .array(z.enum(['NOT_REACHABLE', 'NOT_NEEDED']))
+            .min(1)
+            .max(2)
+            .refine((reasons) => new Set(reasons).size === reasons.length),
+        }),
+      )
+      .max(25)
+      .refine((rows) => new Set(rows.map((r) => r.assignmentRef)).size === rows.length)
+      .optional(),
+  })
+  .refine(
+    (value) =>
+      value.binding.subject.kind !== 'PROSPECT' || (value.eligibleAssignments?.length ?? 0) === 0,
+  );
 export type AnishaV2TurnContext = z.infer<typeof anishaV2TurnContextSchema>;
 export const supportAdmissionSchema = z.strictObject({
   vendorId: uuid,

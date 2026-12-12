@@ -51,6 +51,7 @@ import {
   type ApprovalEvidence,
   type ProviderReleaseRef,
 } from '@qf-jarvis/model-evaluation';
+import { anishaToolLoopPolicyDigest } from '../anisha-release/conversation-v2-runtime.js';
 import { createAnishaV2Serving } from '../anisha-release/conversation-v2-serving.js';
 import { createAnishaV2ModelPort } from '../anisha-release/conversation-v2-model.js';
 import {
@@ -432,6 +433,9 @@ export async function createQuickFurnoWhatsAppProductionWorker(
     if (config.anishaV2 !== undefined) {
       v2Seal = verifyAnishaV2ServingSeal(config.anishaV2.seal, {
         sourceHeadSha: config.revision,
+        ...(config.anishaV2.toolLoop === undefined
+          ? {}
+          : { toolLoopPolicyDigest: anishaToolLoopPolicyDigest(config.anishaV2.toolLoop) }),
         baseSeal: config.modelProvider.seal,
         dataControlsRef: JARVIS_V1_OPENAI_DATA_CONTROLS_REF,
         policyRevision: config.policyRevision,
@@ -1099,7 +1103,21 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             const luna = runtimeStacks.find((stack) => stack.tier === 'LUNA');
             const sol = runtimeStacks.find((stack) => stack.tier === 'SOL');
             if (luna === undefined || sol === undefined) throw new Error('anisha-v2-tier-missing');
+            if (canary.toolLoop !== undefined && config.coreSelection === undefined)
+              throw new Error('anisha-tool-loop-credentials-missing');
+            const loopCaller =
+              canary.toolLoop === undefined || config.coreSelection === undefined
+                ? undefined
+                : createCoreToolsCaller({
+                    ...config.coreSelection,
+                    environment: config.environment,
+                    baseUrl: config.quickfurno.baseUrl,
+                    post: coreSelectionWorkerPost,
+                    clock: Date.now,
+                    anishaLoopFlags: canary.toolLoop,
+                  });
             return createAnishaV2Serving({
+              ...(loopCaller === undefined ? {} : { coreScopeCaller: loopCaller }),
               enabled: true,
               testNumberAllowlistEnabled: true,
               testNumberSha256: canary.testNumberSha256,
@@ -1113,6 +1131,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               runtime: {
                 enabled: true,
                 sourceHeadSha: config.revision,
+                ...(canary.toolLoop === undefined ? {} : { toolLoopFlags: canary.toolLoop }),
                 clock: Date.now,
                 readVerifiedSeal: (_deadline, signal) =>
                   Promise.resolve(signal.aborted ? null : seal),

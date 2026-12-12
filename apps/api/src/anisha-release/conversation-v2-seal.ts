@@ -42,6 +42,7 @@ const schema = z.strictObject({
   sourceHeadSha: head,
   promptDigest: sha,
   schemaDigest: sha,
+  toolLoopPolicyDigest: sha.optional(),
   knowledgeRevision: z
     .string()
     .regex(/^knowledge\.quickfurno\.anisha\.owner\.v(?:[2-9]|[1-9][0-9]+)\.[0-9]{8}$/u),
@@ -63,6 +64,7 @@ type Tier = 'LUNA' | 'SOL';
 type WireSeal = z.infer<typeof schema>;
 export interface AnishaV2SealPolicy {
   readonly sourceHeadSha: string;
+  readonly toolLoopPolicyDigest?: string;
   readonly baseSeal: unknown;
   readonly dataControlsRef: string;
   readonly policyRevision: string;
@@ -115,6 +117,7 @@ export function verifyAnishaV2ServingSeal(
     value.sourceHeadSha !== policy.sourceHeadSha ||
     value.promptDigest !== ANISHA_V2_PROMPT_DIGEST ||
     value.schemaDigest !== ANISHA_V2_SCHEMA_DIGEST ||
+    value.toolLoopPolicyDigest !== policy.toolLoopPolicyDigest ||
     value.baseSealSha256 !== anishaV2ArtifactDigest(policy.baseSeal) ||
     value.providerDataControlsRef !== policy.dataControlsRef ||
     value.corpusDigest !== anishaV2CorpusDigest(value.records) ||
@@ -139,8 +142,14 @@ export function verifyAnishaV2ServingSeal(
       binding.knowledgeRevision !== value.knowledgeRevision ||
       binding.capabilityProfileRef !== expected.capabilityProfileRef ||
       binding.policyContractRevision !== policy.policyRevision ||
-      binding.evaluationSuiteId !== 'qfj.anisha-v2-serving-evaluation' ||
-      binding.redTeamSuiteId !== 'qfj.anisha-v2-serving-red-team' ||
+      binding.evaluationSuiteId !==
+        (policy.toolLoopPolicyDigest === undefined
+          ? 'qfj.anisha-v2-serving-evaluation'
+          : 'qfj.anisha-v2-tool-loop-evaluation') ||
+      binding.redTeamSuiteId !==
+        (policy.toolLoopPolicyDigest === undefined
+          ? 'qfj.anisha-v2-serving-red-team'
+          : 'qfj.anisha-v2-tool-loop-red-team') ||
       Date.parse(binding.createdAt) > Date.parse(raw.createdAt) ||
       Date.parse(raw.createdAt) > Date.parse(value.review.reviewedAt) ||
       expected.evaluationEvidence.some((old) => old.evaluationRef === raw.evaluationRef)

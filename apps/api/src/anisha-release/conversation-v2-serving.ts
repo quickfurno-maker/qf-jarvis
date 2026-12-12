@@ -9,6 +9,7 @@ import type { AdaptiveComplexitySignals } from '@qf-jarvis/model-intelligence-co
 import { languageForAnisha } from './ai-support.js';
 import { teamGuidance, type AnishaReplyV2 } from './conversation-v2.js';
 import { createAnishaV2Runtime, type AnishaV2RuntimeConfig } from './conversation-v2-runtime.js';
+import type { CoreToolsCaller } from '../core-tools-v1-client/caller.js';
 import { supportStableId } from '../quickfurno-whatsapp/vendor-support-core.js';
 
 export type AnishaV2Binding = AnishaV2TurnContext['binding'];
@@ -36,6 +37,7 @@ export function createAnishaV2Serving(config: {
   readonly testNumberAllowlistEnabled: boolean;
   readonly testNumberSha256: readonly string[];
   readonly runtime: AnishaV2RuntimeConfig;
+  readonly coreScopeCaller?: CoreToolsCaller;
   readonly clock: () => number;
   readonly signals: (message: string) => AdaptiveComplexitySignals;
 }) {
@@ -87,6 +89,15 @@ export function createAnishaV2Serving(config: {
       const deadline = input.deadlineMs - 3500;
       if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
       let answer: AnishaReplyV2 | null = null;
+      const scope =
+        config.runtime.toolLoopFlags === undefined
+          ? undefined
+          : config.coreScopeCaller?.forAnishaLoop?.({
+              verifiedBinding: parsed.data.binding,
+              verifiedNumber: card.whatsapp_verified,
+              eligibleAssignments: parsed.data.eligibleAssignments,
+              deadlineMs: Math.min(deadline, config.clock() + 8000),
+            });
       try {
         answer = await runtime.run({
           lane,
@@ -95,9 +106,12 @@ export function createAnishaV2Serving(config: {
           message: input.message,
           deadlineMs: deadline,
           signals: config.signals(input.message),
+          ...(scope === undefined ? {} : { coreScope: scope }),
         });
       } catch {
         /* no legacy escalation on an admitted V2 turn */
+      } finally {
+        scope?.close();
       }
       if (config.clock() >= deadline) return { kind: 'REFUSED' };
       const safe = answer ?? teamGuidance(languageForAnisha(input.message));
