@@ -34,6 +34,6 @@ export function isProjectMapsLink(value: string): boolean {
 }
 export const RIYA_EXACT_LOCATION_QUESTION =
   'Please share your project location: tap + then Location, or send the Google Maps link of your building.';
-export const RIYA_AREA_LIST_QUESTION = 'No problem. Please select your project area from the list.';
+export const RIYA_AREA_LIST_QUESTION = 'No problem. Please choose your project area from the list.';
 export const RIYA_MAP_LINK_ACK =
   'Thanks for sharing the map link. Our team will check the project location.';

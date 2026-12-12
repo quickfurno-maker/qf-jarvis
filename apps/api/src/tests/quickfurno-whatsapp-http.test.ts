@@ -2410,7 +2410,7 @@ describe('WO-R1 negotiated exact location ask', () => {
   it('requests native interactive area list instead of asking again or for address text', async () => {
     const f = harness(textTurn('ASKED', 'I cannot share it'));
     expect(await f.run()).toMatchObject({
-      body: 'No problem. Please select your project area from the list.',
+      body: 'No problem. Please choose your project area from the list.',
       clientJourneyProposal: { locationProposal: { action: 'REQUEST_AREA_LIST' } },
     });
     expect(f.actions).toEqual(['REQUEST_AREA_LIST']);
