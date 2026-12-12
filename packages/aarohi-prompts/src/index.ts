@@ -21,4 +21,7 @@ export {
   AAROHI_PRODUCTION_PROMPTS,
   createAarohiPromptRegistryV1,
 } from './acquisition/definition.js';
-export { AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V1 } from './acquisition/system-template.js';
+export {
+  AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V1,
+  AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V2_REVIEW_REQUIRED,
+} from './acquisition/system-template.js';

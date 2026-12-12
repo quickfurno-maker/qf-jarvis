@@ -1,3 +1,4 @@
+import { verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
 import type { AnishaCoreTurnMaterialV2 } from './contracts.js';
 import { assessAnishaCorePreflight } from './anisha-vendor-preflight.js';
 
@@ -188,4 +189,83 @@ export function isAuthorizedAnishaCoreContextTurn(material: AnishaCoreTurnMateri
     typeof material.subjectRef === 'string' &&
     UUID.test(material.subjectRef)
   );
+}
+
+/** Public pack names and exact total prices, never vendor-specific entitlement.
+ * The caller must already have authenticated the signed Core turn and matched
+ * its identity and revision. A fresh projection is checked again here. The
+ * resulting text is deterministic Core-sourced rendering, not model output. */
+export function renderAnishaLivePackAnswer(input: {
+  readonly verifiedJourney: unknown;
+  readonly expectedRevision: number;
+  readonly now: number;
+  readonly message: string;
+}): { readonly text: string; readonly needsTeam: boolean } | null {
+  const text = input.message
+    .normalize('NFKC')
+    .trim()
+    .toLowerCase()
+    .replace(/[?!.।]+$/u, '')
+    .trim();
+  // Closed, price-only intent. Mixed account/payment/mutation requests and
+  // arbitrary instructions continue through the existing serving validator.
+  if (
+    !/^(?:(?:what (?:are|is) (?:your |the )?)?(?:lead |pack |vendor )?(?:prices?|pricing|rates?|charges?|costs?|price list)|(?:what (?:lead )?packs (?:are available|can i buy))|(?:how much (?:do|does) (?:the |a )?(?:lead packs?|packs?|leads?) cost)|(?:what is the price for leads)|(?:lead |pack |packages? )?(?:price|rate|cost|charges) kitn[aei] (?:hai|hain)|packages? kitne ka hai|leads? ka price batao|kitne ka pack hai|लीड की कीमत क्या है|पैक की कीमत क्या है|कीमत कितनी है|कौन से पैक हैं)$/u.test(
+      text,
+    )
+  )
+    return null;
+  const card = verifyJourneyProjection(input.verifiedJourney, input.expectedRevision, input.now);
+  if (!card?.whatsapp_verified) return null;
+  const language = /\p{Script=Devanagari}/u.test(text)
+    ? 'HI'
+    : /\b(?:kitne|kitna|hai|hain|batao)\b/u.test(text)
+      ? 'HINGLISH'
+      : 'EN';
+  const copy = {
+    EN: {
+      title: 'Current Core pack prices:',
+      unavailable:
+        'Current pack prices are temporarily unavailable. Our team will guide you shortly.',
+      credits: 'credits',
+      once: ' (once per vendor)',
+      buying: 'Buying is available only after owner approval and subject to eligibility.',
+    },
+    HI: {
+      title: 'मौजूदा पैक की कीमतें:',
+      unavailable: 'अभी पैक की कीमतें उपलब्ध नहीं हैं। हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।',
+      credits: 'क्रेडिट',
+      once: ' (हर वेंडर के लिए एक बार)',
+      buying: 'मालिक की मंजूरी और पात्रता के बाद ही पैक खरीद सकते हैं।',
+    },
+    HINGLISH: {
+      title: 'Current pack prices:',
+      unavailable:
+        'Abhi current pack prices available nahi hain. Hamari team aapko jald guide karegi.',
+      credits: 'credits',
+      once: ' (har vendor ke liye ek baar)',
+      buying: 'Owner approval aur eligibility ke baad hi pack kharid sakte hain.',
+    },
+  }[language];
+  const lines = card.packs.map((p) => {
+    const rupees = String(Math.floor(p.price_paise / 100));
+    const paise = p.price_paise % 100;
+    const total = rupees + (paise === 0 ? '' : '.' + String(paise).padStart(2, '0'));
+    return (
+      p.name +
+      ': ' +
+      String(p.credits) +
+      ' ' +
+      copy.credits +
+      ' — ₹' +
+      total +
+      (p.once_per_vendor ? copy.once : '') +
+      '.'
+    );
+  });
+  const answer = [copy.title, ...lines, copy.buying].join(' ');
+  // Never truncate an amount, infer eligibility, create a payment link, or
+  // quote a partial catalogue as though complete.
+  if (lines.length === 0 || answer.length > 670) return { text: copy.unavailable, needsTeam: true };
+  return { text: answer, needsTeam: false };
 }

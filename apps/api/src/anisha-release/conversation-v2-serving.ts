@@ -10,6 +10,7 @@ import { languageForAnisha } from './ai-support.js';
 import { teamGuidance, type AnishaReplyV2 } from './conversation-v2.js';
 import { createAnishaV2Runtime, type AnishaV2RuntimeConfig } from './conversation-v2-runtime.js';
 import type { CoreToolsCaller } from '../core-tools-v1-client/caller.js';
+import { renderAnishaLivePackAnswer } from '../quickfurno-whatsapp/anisha-core-context.js';
 import { supportStableId } from '../quickfurno-whatsapp/vendor-support-core.js';
 
 export type AnishaV2Binding = AnishaV2TurnContext['binding'];
@@ -88,6 +89,31 @@ export function createAnishaV2Serving(config: {
       // Reserve the existing commit window; this planner must never switch to the old handover lane.
       const deadline = input.deadlineMs - 3500;
       if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
+      // Public, exact prices may be shown at any verified journey stage.
+      // This deterministic path never relaxes the model reply validator.
+      const pricing = renderAnishaLivePackAnswer({
+        verifiedJourney: card,
+        expectedRevision: input.binding.expectedRevision,
+        now: config.clock(),
+        message: input.message,
+      });
+      if (pricing !== null) {
+        const actions: SupportAction[] = pricing.needsTeam
+          ? [
+              {
+                kind: 'REQUEST_TEAM_GUIDANCE',
+                actionId: supportStableId(input.commitKey, 'needs-team-v2'),
+                reason: 'UNRESOLVED',
+                note: 'Team guidance required.',
+              },
+            ]
+          : [];
+        return {
+          kind: 'V2',
+          actions,
+          reply: { kind: 'TEXT', text: pricing.text, citations: [], readReceiptIds: [] },
+        };
+      }
       let answer: AnishaReplyV2 | null = null;
       const scope =
         config.runtime.toolLoopFlags === undefined

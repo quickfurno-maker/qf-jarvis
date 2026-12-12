@@ -19,6 +19,7 @@ import { createPromptDefinition, createPromptRegistry } from '@qf-jarvis/prompt-
 import { describe, expect, it } from 'vitest';
 
 import {
+  AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V2_REVIEW_REQUIRED,
   AAROHI_ACQUISITION_PROMPT_ID,
   AAROHI_ACQUISITION_PROMPT_V1,
   AAROHI_ACQUISITION_PROMPT_VERSION,
@@ -288,5 +289,19 @@ describe('defining a prompt does not make any strategy model-eligible', () => {
         present: false,
       });
     }
+  });
+});
+
+describe('WO-A3 owner-review-only pricing prompt', () => {
+  it('allows exact fresh Core commercial facts while leaving the V1 registry unchanged', () => {
+    const draft = AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V2_REVIEW_REQUIRED;
+    expect(draft).toContain('fresh Core live pack card or verified catalogue');
+    expect(draft).toContain('absent, expired or unverified');
+    expect(draft).toContain('only after Core confirms owner approval');
+    expect(draft).toContain('Anisha handles purchases, payment links and renewals');
+    expect(draft).toContain('Respect STOP');
+    expect(draft).not.toMatch(/\p{Sc}\s*\d|\d{2,}/u);
+    expect(AAROHI_PRODUCTION_PROMPTS).toEqual([AAROHI_ACQUISITION_PROMPT_V1]);
+    expect(AAROHI_ACQUISITION_PROMPT_V1.contentDigest).toBe(REVIEWED_DIGEST);
   });
 });
