@@ -1,4 +1,5 @@
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { ModelGatewayInvoker } from '@qf-jarvis/model-reply-adapter';
 import {
@@ -53,18 +54,18 @@ const records = [
     text: 'EN: To register, visit quickfurno.in/vendor.\nHI: रजिस्ट्रेशन के लिए quickfurno.in/vendor पर जाएँ।\nHINGLISH: Registration ke liye quickfurno.in/vendor par jaayein.',
   },
 ];
-function sealFixture() {
+function sealFixture(corpus = records) {
   const knowledgeRevision = 'knowledge.quickfurno.aarohi.owner.v2.20261212';
-  const corpusSha256 = createHash('sha256').update(JSON.stringify(records)).digest('hex');
+  const corpusSha256 = createHash('sha256').update(JSON.stringify(corpus)).digest('hex');
   const knowledgeCandidate = {
     schemaVersion: 1,
     agent: 'AAROHI',
     revision: knowledgeRevision,
     reviewStatus: 'REVIEW_REQUIRED',
     defaultEnabled: false,
-    recordCount: records.length,
+    recordCount: corpus.length,
     corpusSha256,
-    records,
+    records: corpus,
   };
   const ownerAcceptance = {
     schemaVersion: 1,
@@ -74,7 +75,7 @@ function sealFixture() {
     revision: knowledgeRevision,
     sourceHeadSha: head,
     corpusSha256,
-    recordCount: records.length,
+    recordCount: corpus.length,
     acceptedAt: instant,
     reviewRef: 'synthetic-test-only',
   };
@@ -195,8 +196,9 @@ function fixture(
   value: unknown = { replyIds: [choiceId], needsTeam: false },
   ambiguitySignals = 0,
   wrongProvenance = false,
+  corpus = records,
 ) {
-  const { seal, policy } = sealFixture();
+  const { seal, policy } = sealFixture(corpus);
   const gateway = (tier: 'LUNA' | 'SOL') =>
     vi.fn<ModelGatewayInvoker['invoke']>((req) =>
       Promise.resolve({
@@ -444,5 +446,108 @@ describe('WO-A4 dedicated inbound canary', () => {
     expect(await plan(f, { message })).toMatchObject({ kind: 'REPLY', needsTeam: true });
     expect(f.luna).not.toHaveBeenCalled();
     expect(f.sol).not.toHaveBeenCalled();
+  });
+});
+
+describe('WO-A3b accepted policy and reproducible reply corpus', () => {
+  const doc = readFileSync(
+    new URL(
+      '../../../../docs/operations/wo-a3-aarohi-knowledge.OWNER_ACCEPTED.md',
+      import.meta.url,
+    ),
+    'utf8',
+  ).replaceAll('\r\n', '\n');
+  const artifact = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../../docs/operations/agent-knowledge/aarohi.v2.REVIEW_REQUIRED.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  ) as {
+    records: { id: string; text: string }[];
+    corpusSha256: string;
+    revision: string;
+    defaultEnabled: boolean;
+    reviewStatus: string;
+  };
+  const contentSeal = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../../docs/operations/agent-knowledge/aarohi.v2.CONTENT_SEAL.json',
+        import.meta.url,
+      ),
+      'utf8',
+    ),
+  ) as {
+    sourceSha256: string;
+    corpusSha256: string;
+    localizedCopyReviewRequired: boolean;
+    operationalSealIssued: boolean;
+    defaultEnabled: boolean;
+  };
+  const returnsId = 'aarohi.quickfurno.v2.faq.lead-credit-return';
+  it('preserves each owner addition, and the source and corpus digests match', () => {
+    for (const exact of [
+      'Status: OWNER_ACCEPTED 2026-12-12',
+      'Phone verified: the homeowner confirms their number with an OTP.',
+      'Details checked: we check the property type and project timeline.',
+      'Team confirmed: our team completes any missing details.',
+      'Only then does the enquiry reach you. We verify the homeowner and their need; winning the job is up to you.',
+      'Har enquiry OTP se phone verify hoti hai, property type aur timeline check hoti hai, aur hamari team missing details complete karti hai. Tab enquiry aapko milti hai.',
+      'We send you the right enquiry as fast as possible.',
+      "If there's a genuine problem with a lead, report it to our team. If our team approves the issue, we return the lead credit to your account.",
+      'Agar kisi lead mein genuine problem ho, to hamari team ko batayein. Team approve kare to lead credit aapke account mein wapas mil jaata hai.',
+    ])
+      expect(doc).toContain(exact);
+    expect(contentSeal.sourceSha256).toBe(createHash('sha256').update(doc).digest('hex'));
+    expect(contentSeal.corpusSha256).toBe(artifact.corpusSha256);
+    expect(createHash('sha256').update(JSON.stringify(artifact.records)).digest('hex')).toBe(
+      artifact.corpusSha256,
+    );
+    expect(artifact.records).toHaveLength(10);
+    expect(artifact.reviewStatus).toBe('REVIEW_REQUIRED');
+    expect(artifact.defaultEnabled).toBe(false);
+    expect(contentSeal).toMatchObject({
+      localizedCopyReviewRequired: true,
+      operationalSealIssued: false,
+      defaultEnabled: false,
+    });
+    for (const row of artifact.records) {
+      expect(row.text).not.toMatch(
+        /\b(?:Core|Riya|owner approval|money back|refund to card)\b|[\p{Sc}\p{N}]/iu,
+      );
+      expect(row.text.split('\n')).toHaveLength(3);
+      expect(row.text).toMatch(/HI: .*\p{Script=Devanagari}/u);
+    }
+  });
+  it('the actual corpus passes the existing seal parser with synthetic evidence only; changed bytes fail', () => {
+    const { seal, policy } = sealFixture(artifact.records);
+    expect(verifyAarohiInboundSeal(seal, policy).choices).toHaveLength(10);
+    expect(seal.knowledgeCandidate.corpusSha256).toBe(artifact.corpusSha256);
+    const changed = {
+      ...seal,
+      knowledgeCandidate: { ...seal.knowledgeCandidate, records: artifact.records.slice(1) },
+    };
+    expect(() => verifyAarohiInboundSeal(changed, policy)).toThrow();
+  });
+  it.each(['This lead is bad', 'Wrong lead', 'Lead mein problem hai', 'लीड में समस्या है'])(
+    'lead report requires our team: %s',
+    async (message) => {
+      const f = fixture({ replyIds: [returnsId], needsTeam: false }, 0, false, artifact.records);
+      expect(await plan(f, { message })).toMatchObject({ kind: 'REPLY', needsTeam: true });
+      expect(f.luna).not.toHaveBeenCalled();
+    },
+  );
+  it('credit return selection forces team guidance even when model omits it', async () => {
+    const f = fixture({ replyIds: [returnsId], needsTeam: false }, 0, false, artifact.records);
+    const result = await plan(f, { message: 'What happens in this case?' });
+    expect(result).toEqual({
+      kind: 'REPLY',
+      needsTeam: true,
+      text: "If there's a genuine problem with a lead, report it to our team. If our team approves the issue, we return the lead credit to your account. Our team will guide you shortly about this.",
+    });
+    expect(f.luna).toHaveBeenCalledOnce();
   });
 });
