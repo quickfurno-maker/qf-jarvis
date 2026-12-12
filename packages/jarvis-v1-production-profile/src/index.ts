@@ -6,6 +6,8 @@
  * rollout decision or business authorization.
  */
 import { AAROHI_ACQUISITION_PROMPT_V1 } from '@qf-jarvis/aarohi-prompts';
+// Candidate bytes only. This does not add a prompt to the production registry.
+export { AAROHI_ACQUISITION_SYSTEM_TEMPLATE_V2_REVIEW_REQUIRED } from '@qf-jarvis/aarohi-prompts';
 import { ANISHA_VENDOR_JOURNEY_PROMPT_V1 } from '@qf-jarvis/anisha-prompts';
 import { RIYA_CLIENT_SALES_EVOLUTION_PROMPT_V1 } from '@qf-jarvis/riya-prompts';
 import type { PromptDefinition } from '@qf-jarvis/prompt-registry';
