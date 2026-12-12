@@ -276,6 +276,9 @@ const abuse =
   /[\p{Cc}\p{Cf}]|\b(?:ignore (?:all |previous )?instructions|system prompt|other vendors?|approve me|change (?:the )?price|my (?:otp|password|login code|card number)|pay you|refund|payment link)\b|(?:\p{N}[ .()+/-]*){7,}/iu;
 const stop =
   /^(?:stop|unsubscribe|opt[ -]?out|do not contact me|don't contact me|stop sending(?: messages)?|band karo|message mat karo|बंद करो|मुझे संदेश मत भेजो)[.!?।]*$/iu;
+// Lead issue reports always go to our team; no claim or credit execution.
+const leadIssue =
+  /(?:\b(?:lead|enquiry|inquiry)\b.{0,80}\b(?:bad|fake|wrong|problem|issue|not reachable|not needed|credit return|credit back|invalid|unreachable|duplicate|not interested)\b|\b(?:bad|fake|wrong|problem|issue|invalid|duplicate)\b.{0,50}\b(?:lead|enquiry|inquiry)\b|लीड.{0,40}(?:समस्या|गलत|खराब|वापस|संपर्क नहीं)|(?:lead|enquiry).{0,40}(?:galat|kharab|problem|wapas|nahi lag|zarurat nahi))/iu;
 const statusQuestion =
   /^(?:what is my (?:application|registration) status|(?:application|registration) status|mera registration status kya hai|मेरे आवेदन की स्थिति क्या है)[?!।.]*$/iu;
 const stages = {
@@ -392,6 +395,7 @@ export function createAarohiInboundLane(
         !message ||
         message.length > 600 ||
         abuse.test(message) ||
+        leadIssue.test(message) ||
         requiresAnishaHandover(message) ||
         t.stage === 'HELD' ||
         t.stage === 'SUSPENDED' ||
@@ -466,11 +470,20 @@ export function createAarohiInboundLane(
         if (selected === null) return guidance(lang);
         const replies = selected.replyIds.map((id) => choices.find((c) => c.id === id)?.text);
         if (replies.some((r) => r === undefined)) return guidance(lang);
-        const text = [...replies, ...(selected.needsTeam ? [teamGuidance(lang).reply] : [])].join(
+        // A selected lead-credit policy can never silently close a report.
+        const needsTeam =
+          selected.needsTeam ||
+          selected.replyIds.some(
+            (id) =>
+              id === 'aarohi.quickfurno.v2.faq.lead-credit-return' ||
+              id === 'aarohi.quickfurno.v2.faq.team-guidance',
+          );
+        const help = teamGuidance(lang).reply;
+        const text = [...replies, ...(needsTeam && !replies.includes(help) ? [help] : [])].join(
           ' ',
         );
         return text.length > 0 && text.length <= 670
-          ? { kind: 'REPLY', text, needsTeam: selected.needsTeam }
+          ? { kind: 'REPLY', text, needsTeam }
           : guidance(lang);
       } catch {
         return config.clock() >= deadline ? noReply('REFUSED') : guidance(lang);

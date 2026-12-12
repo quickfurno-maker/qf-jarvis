@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "agent": "AAROHI",
+  "revision": "knowledge.quickfurno.aarohi.owner.v2.20261212",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 10,
+  "corpusSha256": "8d9bd723c2dd99456c845c520a9bae1f5cd90b9dfdfb73ec32222ddadc20e1db",
+  "records": [
+    {
+      "id": "aarohi.quickfurno.v2.faq.what-we-do",
+      "text": "EN: QuickFurno connects home-service professionals with verified homeowner enquiries for services they offer. We help you make the first contact with homeowners. We do not guarantee a job, a sale or revenue.\nHI: QuickFurno घरेलू सेवाएँ देने वाले पेशेवरों को उनकी सेवाओं से जुड़ी सत्यापित गृहस्वामी पूछताछ से जोड़ता है। हम पहली बार संपर्क करने में आपकी मदद करते हैं। काम मिलने, बिक्री या कमाई की गारंटी नहीं है।\nHINGLISH: QuickFurno home service professionals ko unki services ki verified homeowner enquiries se jodta hai. Hum homeowner se pehla contact karne mein madad karte hain. Kaam, sale ya kamai ki guarantee nahi hai."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.verification",
+      "text": "EN: How we verify every homeowner enquiry: Phone verified: the homeowner confirms their number with an OTP. Details checked: we check the property type and project timeline. Team confirmed: our team completes any missing details. Only then does the enquiry reach you. We verify the homeowner and their need; winning the job is up to you.\nHI: हर गृहस्वामी की पूछताछ में उनका फ़ोन नंबर OTP से सत्यापित होता है। हम प्रॉपर्टी का प्रकार और प्रोजेक्ट की समय-सीमा जाँचते हैं। हमारी टीम बाकी जानकारी पूरी करती है। उसके बाद ही पूछताछ आप तक पहुँचती है। हम गृहस्वामी और उनकी ज़रूरत की पुष्टि करते हैं; काम जीतना आप पर निर्भर है।\nHINGLISH: Har enquiry OTP se phone verify hoti hai, property type aur timeline check hoti hai, aur hamari team missing details complete karti hai. Tab enquiry aapko milti hai."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.coverage",
+      "text": "EN: We are starting in Pune. Our team can guide you on currently supported areas and services.\nHI: हम पुणे से शुरुआत कर रहे हैं। हमारी टीम मौजूदा सेवा क्षेत्रों और सेवाओं के बारे में मार्गदर्शन कर सकती है।\nHINGLISH: Hum Pune se shuru kar rahe hain. Abhi supported areas aur services ke baare mein hamari team guide kar sakti hai."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.registration",
+      "text": "EN: Visit quickfurno.in/vendor and choose New Vendor Signup. Verify your own number on the official website. Complete your business profile, services, office location, work areas and requested proof, then submit for review. Never share your login code, password or card details in chat.\nHI: quickfurno.in/vendor पर जाएँ और New Vendor Signup चुनें। आधिकारिक वेबसाइट पर अपना नंबर सत्यापित करें। बिज़नेस प्रोफ़ाइल, सेवाएँ, कार्यालय का स्थान, कार्य क्षेत्र और माँगे गए प्रमाण भरकर समीक्षा के लिए भेजें। चैट में अपना लॉगिन कोड, पासवर्ड या कार्ड की जानकारी साझा न करें।\nHINGLISH: quickfurno.in/vendor par jaakar New Vendor Signup chunein. Official website par apna number verify karein. Business profile, services, office location, work areas aur maange gaye proof complete karke review ke liye submit karein. Chat mein login code, password ya card details share na karein."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.open-pricing",
+      "text": "EN: You can ask about current packs and prices before or after approval. Current pack details come from our latest catalogue. If the catalogue is unavailable, our team will guide you shortly about this.\nHI: आप प्रोफ़ाइल मंज़ूर होने से पहले या बाद में मौजूदा पैक और कीमतों के बारे में पूछ सकते हैं। पैक की जानकारी हमारी नई सूची से मिलती है। अगर सूची उपलब्ध नहीं है, तो हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।\nHINGLISH: Profile approve hone se pehle ya baad mein aap current packs aur prices pooch sakte hain. Pack ki details hamari latest catalogue se milti hain. Agar catalogue available nahi hai, to hamari team jald hi aapko guide karegi."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.purchase",
+      "text": "EN: The introductory pack is available once per vendor. You can buy a pack once your QuickFurno profile is approved. After approval, Anisha can guide you about purchases and renewals.\nHI: शुरुआती पैक हर वेंडर के लिए एक बार उपलब्ध है। आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं। मंज़ूरी के बाद Anisha खरीदारी और रिन्यूअल में मार्गदर्शन कर सकती हैं।\nHINGLISH: Introductory pack har vendor ke liye ek baar available hai. Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain. Approval ke baad Anisha purchase aur renewal mein guide kar sakti hain."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.stop",
+      "text": "EN: You can ask our team to stop contacting you.\nHI: आप हमारी टीम से संपर्क बंद करने के लिए कह सकते हैं।\nHINGLISH: Aap hamari team ko contact band karne ke liye keh sakte hain."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.team-guidance",
+      "text": "EN: Our team will guide you shortly about this.\nHI: इस बारे में हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।\nHINGLISH: Is baare mein hamari team jald hi aapko guide karegi."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.lead-speed",
+      "text": "EN: We send you the right enquiry as fast as possible.\nHI: हम आपके लिए सही पूछताछ जितनी जल्दी हो सके भेजते हैं।\nHINGLISH: Hum aapko sahi enquiry jitni jaldi ho sake bhejte hain."
+    },
+    {
+      "id": "aarohi.quickfurno.v2.faq.lead-credit-return",
+      "text": "EN: If there's a genuine problem with a lead, report it to our team. If our team approves the issue, we return the lead credit to your account.\nHI: अगर किसी लीड में वास्तविक समस्या है, तो हमारी टीम को बताएँ। अगर हमारी टीम समस्या को मंज़ूर करती है, तो हम आपके खाते में लीड क्रेडिट वापस कर देते हैं।\nHINGLISH: Agar kisi lead mein genuine problem ho, to hamari team ko batayein. Team approve kare to lead credit aapke account mein wapas mil jaata hai."
+    }
+  ]
+}

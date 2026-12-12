@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "protocol": "qfj.aarohi-owner-knowledge-content-seal.v1",
+  "agent": "AAROHI",
+  "revision": "knowledge.quickfurno.aarohi.owner.v2.20261212",
+  "policyStatus": "OWNER_ACCEPTED",
+  "ownerAcceptedAt": "2026-12-12T04:20:00.000Z",
+  "ownerReviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/394#issuecomment-7644282534",
+  "source": "docs/operations/wo-a3-aarohi-knowledge.OWNER_ACCEPTED.md",
+  "sourceSha256": "f3edf0e20cfb660789b9220f94cad3807a3ae4dddda9f6195feb5b1fd842d7f0",
+  "candidate": "docs/operations/agent-knowledge/aarohi.v2.REVIEW_REQUIRED.json",
+  "corpusSha256": "8d9bd723c2dd99456c845c520a9bae1f5cd90b9dfdfb73ec32222ddadc20e1db",
+  "recordCount": 10,
+  "localizedCopyReviewRequired": true,
+  "operationalSealIssued": false,
+  "defaultEnabled": false
+}
