@@ -5,7 +5,7 @@
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
   "recordCount": 20,
-  "corpusSha256": "d6bccdc4b15bcc134239405d9c8f896ed8080b9cb441a05dd3bf009a532ba7a9",
+  "corpusSha256": "b36b58dcdc2b6b91a18f53c93904eca3bb881ec6fe564b331ee810f33d9169a5",
   "records": [
     {
       "id": "anisha.quickfurno.v2.faq.registration",
@@ -29,11 +29,11 @@
     },
     {
       "id": "anisha.quickfurno.v2.faq.catalog",
-      "text": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises."
+      "text": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either."
     },
     {
       "id": "anisha.quickfurno.v2.faq.intro",
-      "text": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices."
+      "text": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines."
     },
     {
       "id": "anisha.quickfurno.v2.faq.credits",
@@ -73,7 +73,7 @@
     },
     {
       "id": "anisha.quickfurno.v2.faq.expiry",
-      "text": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days."
+      "text": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above."
     },
     {
       "id": "anisha.quickfurno.v2.faq.matching",

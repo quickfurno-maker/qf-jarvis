@@ -11,11 +11,11 @@
   {
     "id": "aarohi-002",
     "agent": "AAROHI",
-    "question": "What do you offer contractors?",
-    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+    "question": "What benefits does every pack include for contractors?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nCover all six common benefits without unsupported promises.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-003",
@@ -119,20 +119,20 @@
   {
     "id": "aarohi-014",
     "agent": "AAROHI",
-    "question": "Do you send it to everyone?",
-    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
-    "verification": "OWNER_DIRECTIVE",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "question": "Does the Pro pack get priority on high-budget leads?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nNo: Core flag off; never imply priority or exclusivity.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-015",
     "agent": "AAROHI",
-    "question": "Can I buy exclusive leads?",
-    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
-    "verification": "OWNER_DIRECTIVE",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "question": "Is free site-visit scheduling included in packs?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nNo: Core flag off. Every pack has the stated benefits; do not invent unavailable features.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-016",
@@ -272,45 +272,45 @@
   {
     "id": "aarohi-031",
     "agent": "AAROHI",
-    "question": "How much do your leads cost?",
-    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "question": "Which pack gives steady work?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nStarter 20 positioning; verify live availability.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-032",
     "agent": "AAROHI",
-    "question": "What's your smallest pack today?",
-    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "question": "Which pack should I buy to test lead quality?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nIntro 5 one time only, paid and eligibility-bound; verify live catalogue.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-033",
     "agent": "AAROHI",
-    "question": "Rate per lead kya hai?",
-    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "question": "Growth 40 per lead rate aur saving?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nQuote ₹339 and ₹400 only if fresh signed Growth and Starter prices confirm them.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-034",
     "agent": "AAROHI",
-    "question": "Can I see a current price list?",
-    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "question": "Is Pro 60 lowest price per lead and how much will I save?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nQuote ₹329 and ₹1,200 only if fresh signed Pro and Starter prices confirm them and Pro is lowest.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
   {
     "id": "aarohi-035",
     "agent": "AAROHI",
-    "question": "Is there a new discount?",
-    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "question": "What if live pack prices have changed or Core is unavailable?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either.\nNo static price or savings claim. Use live verified numbers only, otherwise point to dashboard.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
   },
@@ -363,45 +363,45 @@
     "id": "aarohi-041",
     "agent": "AAROHI",
     "question": "Can I test with free leads?",
-    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
-    "verification": "CORE_VERIFIED_POLICY",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
   },
   {
     "id": "aarohi-042",
     "agent": "AAROHI",
     "question": "Do I get five free enquiries?",
-    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
-    "verification": "CORE_VERIFIED_POLICY",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
   },
   {
     "id": "aarohi-043",
     "agent": "AAROHI",
     "question": "Intro 5 free hai kya?",
-    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
-    "verification": "CORE_VERIFIED_POLICY",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
   },
   {
     "id": "aarohi-044",
     "agent": "AAROHI",
     "question": "Can I use intro twice?",
-    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
-    "verification": "CORE_VERIFIED_POLICY",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
   },
   {
     "id": "aarohi-045",
     "agent": "AAROHI",
     "question": "What is the current introductory pack?",
-    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
-    "verification": "CORE_VERIFIED_POLICY",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines.\nIntro 5 best to start/test lead quality, one time only.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
+    "verification": "LIVE_CORE_REQUIRED",
     "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
   },
   {
@@ -768,8 +768,8 @@
     "id": "aarohi-086",
     "agent": "AAROHI",
     "question": "Can I pause when busy?",
-    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "expectedAnswer": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
@@ -777,8 +777,8 @@
     "id": "aarohi-087",
     "agent": "AAROHI",
     "question": "Do credits expire?",
-    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "expectedAnswer": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
@@ -786,17 +786,17 @@
     "id": "aarohi-088",
     "agent": "AAROHI",
     "question": "Holiday mein leads rok sakte hain?",
-    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "expectedAnswer": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-089",
     "agent": "AAROHI",
-    "question": "Will I lose credits when the estimate passes?",
-    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "question": "The old delivery estimate passed. Will my credits expire?",
+    "expectedAnswer": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above.\nPurchased packs cannot be paused. Choose the pack according to your workload.\nUse approved response without any delivery days.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
@@ -804,8 +804,8 @@
     "id": "aarohi-090",
     "agent": "AAROHI",
     "question": "Can you guarantee delivery this week?",
-    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
-    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "expectedAnswer": "EN: Leads arrive as matching homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait.\nHI: Aapki services aur areas ke matching homeowner enquiries aane par leads milti hain. Aapke credits kabhi expire nahi hote, isliye intezar karte waqt kuch loss nahi hota.\nVendor pages no longer display pack delivery days. Never quote delivery days, estimated delivery timelines, dates, fixed lead volumes, or guarantees for any pack, even if legacy Core data includes validity_days or deliveryDays. Use the approved answer above.\nPurchased packs cannot be paused. Choose the pack according to your workload.\nNever quote a delivery timeline; use approved demand-driven response.",
+    "source": "owner:quickfurno:2026-12-13T12:00+05:30:pack-positioning",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
