@@ -15,13 +15,16 @@ describe('December 13 agent knowledge review candidates', () => {
     ['RIYA', 'riya.v2.REVIEW_REQUIRED.json', 'CLIENT', 'CLIENT_RESPONSE'],
     ['ANISHA', 'anisha.v2.REVIEW_REQUIRED.json', 'VENDOR', 'VENDOR_RESPONSE'],
     ['AAROHI', 'aarohi.v3.REVIEW_REQUIRED.json', 'PROSPECT', 'PROSPECT_RESPONSE'],
-  ] as const)('inspects %s with exact scope and inactive candidate', (agent, file, scope, purpose) => {
-    const candidate = inspectAgentKnowledgeCandidate(read(file));
-    expect(candidate.agent).toBe(agent);
-    expect(candidate.allowedAgentScopes).toEqual([scope]);
-    expect(candidate.allowedPurposes).toEqual([purpose]);
-    expect(candidate.enabled).toBe(false);
-  });
+  ] as const)(
+    'inspects %s with exact scope and inactive candidate',
+    (agent, file, scope, purpose) => {
+      const candidate = inspectAgentKnowledgeCandidate(read(file));
+      expect(candidate.agent).toBe(agent);
+      expect(candidate.allowedAgentScopes).toEqual([scope]);
+      expect(candidate.allowedPurposes).toEqual([purpose]);
+      expect(candidate.enabled).toBe(false);
+    },
+  );
 
   it.each(['riya', 'anisha', 'aarohi'])('has 100 distinct sourced %s cases', (lane) => {
     const rows = read('golden/' + lane + '.v1.json') as {
@@ -47,7 +50,9 @@ describe('December 13 agent knowledge review candidates', () => {
     for (const file of ['anisha.v2.REVIEW_REQUIRED.json', 'aarohi.v3.REVIEW_REQUIRED.json']) {
       const candidate = read(file) as { records: { id: string; text: string }[] };
       const body = candidate.records.map((r) => r.text).join('\n');
-      expect(body).not.toMatch(/up to three|never expire|do not expire|Aadhaar-offline|approved claims restore|not refunded/iu);
+      expect(body).not.toMatch(
+        /up to three|never expire|do not expire|Aadhaar-offline|approved claims restore|not refunded/iu,
+      );
       expect(body).toContain('active zone');
       expect(body).toContain('optional');
       expect(body).toContain('DigiLocker');

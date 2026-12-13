@@ -18,12 +18,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -49,12 +45,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -80,12 +72,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -111,12 +99,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -142,12 +126,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -173,12 +153,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -204,12 +180,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -235,12 +207,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -266,12 +234,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -297,12 +261,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -328,12 +288,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -359,12 +315,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -390,12 +342,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -421,12 +369,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -452,12 +396,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -483,12 +423,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -514,12 +450,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -545,12 +477,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -576,12 +504,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -607,12 +531,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -638,12 +558,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -669,12 +585,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -700,12 +612,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -731,12 +639,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -762,12 +666,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -793,12 +693,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -824,12 +720,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -855,12 +747,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -886,12 +774,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -917,12 +801,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "VENDOR"
-      ],
-      "allowedPurposes": [
-        "VENDOR_RESPONSE"
-      ]
+      "allowedAgentScopes": ["VENDOR"],
+      "allowedPurposes": ["VENDOR_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -948,12 +828,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -979,12 +855,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1010,12 +882,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1041,12 +909,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1072,12 +936,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1103,12 +963,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1134,12 +990,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1165,12 +1017,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1196,12 +1044,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1227,12 +1071,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1258,12 +1098,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1289,12 +1125,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1320,12 +1152,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1351,12 +1179,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1382,12 +1206,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1413,12 +1233,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1444,12 +1260,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1475,12 +1287,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1506,12 +1314,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1537,12 +1341,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1568,12 +1368,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1599,12 +1395,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1630,12 +1422,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1661,12 +1449,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1692,12 +1476,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1723,12 +1503,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "CLIENT"
-      ],
-      "allowedPurposes": [
-        "CLIENT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["CLIENT"],
+      "allowedPurposes": ["CLIENT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1754,12 +1530,8 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": [
-        "PROSPECT"
-      ],
-      "allowedPurposes": [
-        "PROSPECT_RESPONSE"
-      ]
+      "allowedAgentScopes": ["PROSPECT"],
+      "allowedPurposes": ["PROSPECT_RESPONSE"]
     },
     "supersededBy": null,
     "subjectRef": null,
