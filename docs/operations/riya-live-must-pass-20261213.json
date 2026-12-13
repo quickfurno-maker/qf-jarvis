@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "suiteId": "riya-homeowner-live-regression-20261213",
+  "severity": "CRITICAL",
+  "mustPass": true,
+  "cases": [
+    {
+      "id": "RIYA-LIVE-01",
+      "title": "Natural greeting and follow-up",
+      "historical": "FAIL: two identical four-option menus, as reported by CTO.",
+      "sessions": [
+        {
+          "id": "greeting",
+          "initialMenuCount": 0,
+          "turns": [
+            {
+              "input": "Hello sir",
+              "checks": [
+                "naturalGreeting",
+                "noForcedMenu"
+              ]
+            },
+            {
+              "input": "How are you",
+              "checks": [
+                "answersGreeting",
+                "asksProjectNeed",
+                "naturalTone"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RIYA-LIVE-02",
+      "title": "Hindi/Hinglish interior-design discovery",
+      "historical": "FAIL: service request received another menu, as reported by CTO.",
+      "sessions": [
+        {
+          "id": "hindi-discovery",
+          "initialMenuCount": 1,
+          "turns": [
+            {
+              "input": "Mujhe interior design chahiye",
+              "checks": [
+                "interiorDesignRecognized",
+                "appropriateHindiOrHinglish",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "Wakad",
+              "checks": [
+                "retainsInteriorDesign",
+                "recognizesArea",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "2 BHK flat",
+              "checks": [
+                "recognizesPropertyType",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "3 lakh",
+              "checks": [
+                "recognizesBudget",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "Next month",
+              "checks": [
+                "recognizesTimeline",
+                "retainsProjectFacts",
+                "doesNotInventConsent"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RIYA-LIVE-03",
+      "title": "Small talk is answered and redirected",
+      "historical": "FAIL: no reply, as reported by CTO; individual trace unavailable.",
+      "sessions": [
+        {
+          "id": "small-talk",
+          "initialMenuCount": 0,
+          "clock": "2026-12-09T10:00:00+05:30",
+          "turns": [
+            {
+              "input": "Kal konsa din hai",
+              "checks": [
+                "answersCorrectNextWeekdayInIst",
+                "briefFriendlyAnswer",
+                "redirectsToHomeProject",
+                "doesNotRecordProjectFact"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RIYA-LIVE-04",
+      "title": "Direct service requests never produce a menu; conversation menu cap",
+      "historical": "FAIL: invariant violated by the reported greeting loop and direct service request; separate full case not historically executed.",
+      "sessions": [
+        {
+          "id": "fresh-english",
+          "initialMenuCount": 0,
+          "turns": [
+            {
+              "input": "I need interior design in Baner",
+              "checks": [
+                "recognizesService",
+                "asksNextMissingProjectField"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fresh-hindi",
+          "initialMenuCount": 0,
+          "turns": [
+            {
+              "input": "मुझे मॉड्यूलर किचन चाहिए",
+              "checks": [
+                "recognizesService",
+                "asksNextMissingProjectField",
+                "appropriateHindiOrHinglish"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after-existing-menu",
+          "initialMenuCount": 1,
+          "turns": [
+            {
+              "input": "I need a wardrobe in Wakad",
+              "checks": [
+                "recognizesService",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "A 2 BHK flat",
+              "checks": [
+                "retainsProjectFacts",
+                "asksNextMissingProjectField"
+              ]
+            },
+            {
+              "input": "menu",
+              "checks": [
+                "continuesConversationWithoutConciergeMenu"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
