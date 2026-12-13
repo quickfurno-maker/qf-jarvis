@@ -33,7 +33,7 @@ const copy: Readonly<Record<Topic, Readonly<Record<Language, string>>>> = {
 };
 
 // Exact whole-turn matches; unknown/mixed intents remain in the guarded runtime.
-const aliases: ReadonlyArray<readonly [Topic, Language, readonly string[]]> = [
+const aliases: readonly [Topic, Language, readonly string[]][] = [
   [
     'INVOICE',
     'EN',
