@@ -58,7 +58,9 @@ describe('December 13 agent knowledge review candidates', () => {
       expect(body).toContain('GST verified');
       expect(body).toContain('Your credits never expire, so nothing is lost while you wait.');
       expect(body).toContain('Leads arrive as matching homeowner enquiries come in');
-      expect(body).not.toMatch(/10, 20 or 30|expected time to deliver its leads|not an expiry date/iu);
+      expect(body).not.toMatch(
+        /10, 20 or 30|expected time to deliver its leads|not an expiry date/iu,
+      );
       expect(body).toContain('Never quote delivery days');
       expect(body).toContain('Starter 20 for steady work');
       expect(body).toContain('Growth 40 to grow faster');
@@ -68,7 +70,9 @@ describe('December 13 agent knowledge review candidates', () => {
       expect(body).toContain('fresh Core catalogue independently confirms');
       expect(body).toContain('OTP-verified homeowners');
       expect(body).toContain('no yearly contract');
-      expect(body).toContain('High-budget lead priority and free site-visit scheduling are not built or available');
+      expect(body).toContain(
+        'High-budget lead priority and free site-visit scheduling are not built or available',
+      );
       expect(body).toContain('Homeowners usually compare a few vendors before they finalise.');
       expect(body).toContain("Your money won't go to waste.");
       expect(body).toContain('returns your lead credit or gives you a replacement lead.');
