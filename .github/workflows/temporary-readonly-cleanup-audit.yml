@@ -1,4 +1,4 @@
-name: Temporary read-only cleanup graph audit
+name: Temporary read-only archive candidate
 
 on:
   push:
@@ -8,19 +8,90 @@ permissions:
   contents: read
 
 jobs:
-  audit:
+  candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           ref: ea1f0800011e3afd4b132a3e2bf913ba7a565e9f
           persist-credentials: false
-      - name: Inspect legacy dependency and path closure
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare archive candidate without pushing
         shell: bash
         run: |
-          for term in 'temporal-worker' 'livekit-voice-agent' 'digital-twin-simulation' 'proactive-worker' 'groq-staging-smoke' 'docs/decisions' 'docs/reports' 'Kabir|Jitin|Meera|Arjun|Veer|founder.brief' 'nara-model-provider|groq-model-provider'; do
-            printf '\nAUDIT_TERM %s\n' "$term"
-            git grep -l -i -E "$term" -- . ':!pnpm-lock.yaml' ':!docs' ':!README.md' ':!packages/README.md' || test "$?" = 1
-          done
-          printf '\nAUDIT_DONE\n'
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, posixpath, json
+          def run(*args): subprocess.run(args,check=True)
+          def edit(p, old, new):
+              path=Path(p); s=path.read_text()
+              if old not in s: raise RuntimeError("missing anchor "+p+" "+old)
+              path.write_text(s.replace(old,new,1))
+          for p in ["docs/archive","archive/runtime/apps","archive/runtime/deploy"]:
+              Path(p).mkdir(parents=True,exist_ok=True)
+          for old,new in [
+              ("docs/decisions","docs/archive/decisions"),
+              ("docs/reports","docs/archive/reports"),
+              ("apps/temporal-worker","archive/runtime/apps/temporal-worker"),
+              ("apps/livekit-voice-agent","archive/runtime/apps/livekit-voice-agent"),
+              ("deploy/livekit-voice-agent","archive/runtime/deploy/livekit-voice-agent")
+          ]:
+              run("git","mv",old,new)
+          for p in subprocess.check_output(["git","ls-files","-z"]).decode().split("\0"):
+              if not p or p.startswith(("docs/archive/","archive/runtime/")): continue
+              path=Path(p)
+              if not path.is_file() or path.suffix not in {".md",".ts",".tsx",".mjs",".js",".json",".yaml",".yml",".sh",".py",".sql",".txt"} and p!=".prettierignore": continue
+              try: s=path.read_text()
+              except UnicodeError: continue
+              n=s.replace("docs/decisions/","docs/archive/decisions/").replace("docs/reports/","docs/archive/reports/")
+              n=n.replace("'docs/decisions'","'docs/archive/decisions'").replace("'docs/reports'","'docs/archive/reports'")
+              if path.suffix==".md":
+                  def link(m):
+                      dest=m.group(1)
+                      if re.match(r"^(?:[a-zA-Z]+:|#|/)",dest): return m.group(0)
+                      first,sep,anchor=dest.partition("#")
+                      resolved=posixpath.normpath(posixpath.join(posixpath.dirname(p),first))
+                      for prefix,target in [("docs/decisions/","docs/archive/decisions/"),("docs/reports/","docs/archive/reports/")]:
+                          if resolved.startswith(prefix):
+                              return "]("+posixpath.relpath(target+resolved[len(prefix):],posixpath.dirname(p) or ".")+(sep+anchor if sep else "")+")"
+                      return m.group(0)
+                  n=re.sub(r"\]\(([^)\s]+)\)",link,n)
+              if n!=s:path.write_text(n)
+          for app in ["temporal-worker","livekit-voice-agent"]:
+              edit("tsconfig.json",'    { "path": "./apps/'+app+'/tsconfig.build.json" },\n',"")
+              edit("apps/api/src/tests/shadow-containment.test.ts","      '"+app+"',\n","")
+          edit("scripts/lint.mjs","  'node_modules',\n","  'node_modules',\n  'archive',\n")
+          edit(".prettierignore","# Dependencies and generated output are not ours to format.\n","# Immutable, retired runtime source: not part of the active build.\narchive/runtime/\n\n# Dependencies and generated output are not ours to format.\n")
+          Path(".dockerignore").write_text(Path(".dockerignore").read_text()+"\narchive/\ndocs/archive/\n")
+          Path("docs/archive/README.md").write_text("""# Historical JARVIS decisions and reports
+          
+          This archive preserves the 178 ADRs and 181 historical reports from the prior main revision, byte for byte. New operational guidance belongs in the living architecture/runbooks. Historical relative links inside moved documents remain as originally recorded; the original Git revision is the reference if those links no longer resolve. Active code/tests refer to the new archive paths where they still need the historical evidence.
+          
+          The standalone Temporal and LiveKit voice worker source and the voice worker deployment files are parked under archive/runtime. They are excluded from the active workspace/build. The existing API Temporal client contract and OS voice safety/activation guards are not changed by this slice. No host cleanup is authorized by the repository change. The separate proactive-worker, zero-effect digital-twin gate consumers and non-OpenAI catalogue paths still need dependency-closure work; do not infer those have been retired.
+          """)
+          # Lockfile regeneration is performed by the pinned package manager on the CI runner.
+          
+          PY
+          pnpm install --lockfile-only --offline --ignore-scripts
+          git add -A
+          mapfile -d '' files < <(git diff --cached --name-only --diff-filter=AM -z -- . ':!archive/runtime' ':!docs/archive')
+          pnpm exec prettier --write --ignore-unknown -- "${files[@]}" docs/archive/README.md
+          git add -A
+          git diff --cached --name-status -M100% > /tmp/archive-names
+          git diff --cached --binary -M100% > /tmp/archive-patch
+          printf 'ARCHIVE_NAMES_BEGIN\n'
+          cat /tmp/archive-names
+          printf 'ARCHIVE_NAMES_END\n'
+          printf 'ARCHIVE_PATCH_BEGIN\n'
+          base64 -w 100 /tmp/archive-patch
+          printf '\nARCHIVE_PATCH_END\n'
+      - name: Validate candidate frozen install and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
