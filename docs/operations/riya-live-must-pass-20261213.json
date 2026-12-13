@@ -15,18 +15,11 @@
           "turns": [
             {
               "input": "Hello sir",
-              "checks": [
-                "naturalGreeting",
-                "noForcedMenu"
-              ]
+              "checks": ["naturalGreeting", "noForcedMenu"]
             },
             {
               "input": "How are you",
-              "checks": [
-                "answersGreeting",
-                "asksProjectNeed",
-                "naturalTone"
-              ]
+              "checks": ["answersGreeting", "asksProjectNeed", "naturalTone"]
             }
           ]
         }
@@ -51,33 +44,19 @@
             },
             {
               "input": "Wakad",
-              "checks": [
-                "retainsInteriorDesign",
-                "recognizesArea",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["retainsInteriorDesign", "recognizesArea", "asksNextMissingProjectField"]
             },
             {
               "input": "2 BHK flat",
-              "checks": [
-                "recognizesPropertyType",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["recognizesPropertyType", "asksNextMissingProjectField"]
             },
             {
               "input": "3 lakh",
-              "checks": [
-                "recognizesBudget",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["recognizesBudget", "asksNextMissingProjectField"]
             },
             {
               "input": "Next month",
-              "checks": [
-                "recognizesTimeline",
-                "retainsProjectFacts",
-                "doesNotInventConsent"
-              ]
+              "checks": ["recognizesTimeline", "retainsProjectFacts", "doesNotInventConsent"]
             }
           ]
         }
@@ -117,10 +96,7 @@
           "turns": [
             {
               "input": "I need interior design in Baner",
-              "checks": [
-                "recognizesService",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["recognizesService", "asksNextMissingProjectField"]
             }
           ]
         },
@@ -144,23 +120,15 @@
           "turns": [
             {
               "input": "I need a wardrobe in Wakad",
-              "checks": [
-                "recognizesService",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["recognizesService", "asksNextMissingProjectField"]
             },
             {
               "input": "A 2 BHK flat",
-              "checks": [
-                "retainsProjectFacts",
-                "asksNextMissingProjectField"
-              ]
+              "checks": ["retainsProjectFacts", "asksNextMissingProjectField"]
             },
             {
               "input": "menu",
-              "checks": [
-                "continuesConversationWithoutConciergeMenu"
-              ]
+              "checks": ["continuesConversationWithoutConciergeMenu"]
             }
           ]
         }

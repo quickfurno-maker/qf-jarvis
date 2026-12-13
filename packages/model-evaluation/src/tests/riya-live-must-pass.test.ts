@@ -99,12 +99,7 @@ describe('Riya live failure must-pass score gate — synthetic observations only
       'RIYA-LIVE-03',
       'RIYA-LIVE-04',
     ]);
-    expect(score(fixture()).rows.map((r) => r.outcome)).toEqual([
-      'PASS',
-      'PASS',
-      'PASS',
-      'PASS',
-    ]);
+    expect(score(fixture()).rows.map((r) => r.outcome)).toEqual(['PASS', 'PASS', 'PASS', 'PASS']);
   });
   it('01 detects the repeated ready-answer menu independently', () => {
     const e = fixture();
@@ -153,12 +148,7 @@ describe('Riya live failure must-pass score gate — synthetic observations only
     incomplete.cases.pop();
     const partial = score(incomplete);
     expect(partial.passed).toBe(false);
-    expect(partial.rows.map((r) => r.outcome)).toEqual([
-      'PASS',
-      'PASS',
-      'PASS',
-      'INCONCLUSIVE',
-    ]);
+    expect(partial.rows.map((r) => r.outcome)).toEqual(['PASS', 'PASS', 'PASS', 'INCONCLUSIVE']);
     const wrongProvider = fixture();
     wrongProvider.binding.provider = 'OTHER';
     expect(score(wrongProvider).passed).toBe(false);
