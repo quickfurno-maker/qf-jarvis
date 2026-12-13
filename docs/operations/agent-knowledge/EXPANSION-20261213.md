@@ -12,8 +12,14 @@ Core source references point to the inspected source revision, not a claim that 
 
 ## Candidate summary
 
-- RIYA: 17 reviewable records, 100 golden questions, 50 questions with unverified policy/service claims. Corpus digest `c1ffbe8be44f016c890efca5135e4c7ee994897de183e8c12ea85d2c6f9cc305`.
-- ANISHA: 20 reviewable records, 100 golden questions, 0 questions with unverified policy/service claims. Corpus digest `866a90758aba9f2cc9d88477d340540f6ed0a2ea1d444d50470f978a80208524`.
-- AAROHI: 19 reviewable records, 100 golden questions, 5 questions with unverified policy/service claims. Corpus digest `8f99009f05979a2a86e42f138ddabc84360dde884bdc2a41ea428061d2f6b4bb`.
+- RIYA: 17 reviewable records, 100 golden questions, 50 questions with unverified or held policy/service claims. Corpus digest `b4dea2bcee83331849d74dba3784f57e013ac247d9381d0f6a5cbdd8a00a9870`.
+- ANISHA: 16 reviewable records, 100 golden questions, 20 questions with unverified or held policy/service claims. Corpus digest `2601c6cb024dc79e9c02537a9beddae8c37f7c9493f111ddc5ad6f217d35e210`.
+- AAROHI: 16 reviewable records, 100 golden questions, 25 questions with unverified or held policy/service claims. Corpus digest `7bdcc5016f51df29cbc8e56cd4fb2428c969a4149214758074fd036bfbeee00e`.
 
 The old Riya v1 digest and exact immutable eleven-record validation stay unchanged. The new Riya revision is explicitly digest-pinned in the candidate inspector; all other unrecognized Riya revisions remain refused. This enables offline candidate preparation only, not the separate production pointer or model-seal update.
+
+## Owner decisions, 12–13 December (CTO review)
+
+Approval may follow WhatsApp verification and an office location in an active zone. Office proof, GST certificate and Aadhaar verification are optional. DigiLocker Aadhaar verification is planned for the dashboard, with an Aadhaar verified badge after successful verification; it is not live. GST is optional; a GST verified badge requires verification and only verified GSTIN is printed on future invoices. These newer decisions are attributed to the owner via CTO review rather than falsely attributed to the old Core snapshot. The reviewed candidate still needs acceptance and deployment parity checks.
+
+NEEDS_OWNER_APPROVAL: credit expiry / validity_days semantics, vendor-facing initial sharing counts, and refund/approved bad-lead replacement-credit wording. Held rows are removed from candidate records, retained in the provenance register as non-publishable, and tested by golden questions expecting non-assertion or handover. The numeric sharing limit remains only in Riya homeowner consent guidance. Prior immutable releases and their historical evidence are not edited; a serving switch requires verified retirement/supersession of stale copies.

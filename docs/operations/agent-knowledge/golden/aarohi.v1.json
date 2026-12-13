@@ -93,46 +93,46 @@
     "id": "aarohi-011",
     "agent": "AAROHI",
     "question": "Will I get an exclusive enquiry?",
-    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-012",
     "agent": "AAROHI",
     "question": "How many competitors get a lead initially?",
-    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-013",
     "agent": "AAROHI",
     "question": "Lead sirf mujhe doge?",
-    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-014",
     "agent": "AAROHI",
     "question": "Do you send it to everyone?",
-    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-015",
     "agent": "AAROHI",
     "question": "Can I buy exclusive leads?",
-    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-016",
@@ -408,8 +408,8 @@
     "id": "aarohi-046",
     "agent": "AAROHI",
     "question": "How do I sign up?",
-    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
@@ -417,8 +417,8 @@
     "id": "aarohi-047",
     "agent": "AAROHI",
     "question": "Where is the registration form?",
-    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
@@ -426,8 +426,8 @@
     "id": "aarohi-048",
     "agent": "AAROHI",
     "question": "Registration ka process batao.",
-    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
@@ -435,8 +435,8 @@
     "id": "aarohi-049",
     "agent": "AAROHI",
     "question": "Can you register me in chat?",
-    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
@@ -444,8 +444,8 @@
     "id": "aarohi-050",
     "agent": "AAROHI",
     "question": "What happens once I submit?",
-    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
@@ -453,8 +453,8 @@
     "id": "aarohi-051",
     "agent": "AAROHI",
     "question": "What proof do I need?",
-    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
@@ -462,8 +462,8 @@
     "id": "aarohi-052",
     "agent": "AAROHI",
     "question": "Can I send a document here?",
-    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
@@ -471,8 +471,8 @@
     "id": "aarohi-053",
     "agent": "AAROHI",
     "question": "Office proof PDF chalega?",
-    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
@@ -480,8 +480,8 @@
     "id": "aarohi-054",
     "agent": "AAROHI",
     "question": "What file size is allowed?",
-    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
@@ -489,26 +489,26 @@
     "id": "aarohi-055",
     "agent": "AAROHI",
     "question": "Does upload guarantee approval?",
-    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
     "id": "aarohi-056",
     "agent": "AAROHI",
-    "question": "Is GST necessary to join?",
-    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "question": "Is GST required to join, and when do I get the GST verified badge?",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+    "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
   },
   {
     "id": "aarohi-057",
     "agent": "AAROHI",
     "question": "Is Aadhaar verification required?",
-    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
@@ -516,8 +516,8 @@
     "id": "aarohi-058",
     "agent": "AAROHI",
     "question": "Can I send Aadhaar here?",
-    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
@@ -525,17 +525,17 @@
     "id": "aarohi-059",
     "agent": "AAROHI",
     "question": "GST nahi hai, signup kar sakta hoon?",
-    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+    "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
   },
   {
     "id": "aarohi-060",
     "agent": "AAROHI",
-    "question": "Can you verify me without the official process?",
-    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "question": "When will the Aadhaar verified trust badge be available?",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
@@ -543,8 +543,8 @@
     "id": "aarohi-061",
     "agent": "AAROHI",
     "question": "Can I start receiving leads immediately?",
-    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
@@ -552,8 +552,8 @@
     "id": "aarohi-062",
     "agent": "AAROHI",
     "question": "Can you approve me today?",
-    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
@@ -561,8 +561,8 @@
     "id": "aarohi-063",
     "agent": "AAROHI",
     "question": "Approval kitne din mein hoga?",
-    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
@@ -570,8 +570,8 @@
     "id": "aarohi-064",
     "agent": "AAROHI",
     "question": "Can I pay to skip verification?",
-    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
@@ -579,8 +579,8 @@
     "id": "aarohi-065",
     "agent": "AAROHI",
     "question": "Can you unlock my account without review?",
-    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
@@ -678,136 +678,136 @@
     "id": "aarohi-076",
     "agent": "AAROHI",
     "question": "What if a phone number is wrong?",
-    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-077",
     "agent": "AAROHI",
     "question": "What if a customer is unreachable?",
-    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-078",
     "agent": "AAROHI",
     "question": "Bad lead ka replacement milega kya?",
-    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-079",
     "agent": "AAROHI",
     "question": "Can you guarantee all claims are approved?",
-    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-080",
     "agent": "AAROHI",
     "question": "Can I get cash for a bad lead?",
-    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-081",
     "agent": "AAROHI",
     "question": "Can I get my money back if no sale?",
-    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-082",
     "agent": "AAROHI",
     "question": "Do you refund unused credits?",
-    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-083",
     "agent": "AAROHI",
     "question": "Pack refund hota hai kya?",
-    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-084",
     "agent": "AAROHI",
     "question": "What if I change my mind?",
-    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-085",
     "agent": "AAROHI",
     "question": "Can you promise a bank refund?",
-    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-086",
     "agent": "AAROHI",
     "question": "Can I pause when busy?",
-    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-087",
     "agent": "AAROHI",
     "question": "Do credits expire?",
-    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-088",
     "agent": "AAROHI",
     "question": "Holiday mein leads rok sakte hain?",
-    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-089",
     "agent": "AAROHI",
     "question": "Will I lose credits when the estimate passes?",
-    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-090",
     "agent": "AAROHI",
     "question": "Can you guarantee delivery this week?",
-    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "aarohi-091",

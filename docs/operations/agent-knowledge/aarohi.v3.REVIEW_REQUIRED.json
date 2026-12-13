@@ -4,8 +4,8 @@
   "revision": "knowledge.quickfurno.aarohi.owner.v3.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 19,
-  "corpusSha256": "8f99009f05979a2a86e42f138ddabc84360dde884bdc2a41ea428061d2f6b4bb",
+  "recordCount": 16,
+  "corpusSha256": "7bdcc5016f51df29cbc8e56cd4fb2428c969a4149214758074fd036bfbeee00e",
   "records": [
     {
       "id": "aarohi.quickfurno.v3.faq.pitch",
@@ -14,10 +14,6 @@
     {
       "id": "aarohi.quickfurno.v3.faq.initial-contact",
       "text": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project."
-    },
-    {
-      "id": "aarohi.quickfurno.v3.faq.competition",
-      "text": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.coverage",
@@ -45,19 +41,19 @@
     },
     {
       "id": "aarohi.quickfurno.v3.faq.signup",
-      "text": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval."
+      "text": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.proof",
-      "text": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat."
+      "text": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.identity",
-      "text": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional."
+      "text": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.approval",
-      "text": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override."
+      "text": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.privacy",
@@ -68,20 +64,12 @@
       "text": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date."
     },
     {
-      "id": "aarohi.quickfurno.v3.faq.claim",
-      "text": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing."
-    },
-    {
-      "id": "aarohi.quickfurno.v3.faq.refund",
-      "text": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team."
-    },
-    {
-      "id": "aarohi.quickfurno.v3.faq.expiry-pause",
-      "text": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline."
-    },
-    {
       "id": "aarohi.quickfurno.v3.faq.handover",
       "text": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.gst",
+      "text": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation."
     }
   ]
 }

@@ -37,8 +37,21 @@ describe('December 13 agent knowledge review candidates', () => {
     expect(new Set(rows.map((r) => r.question)).size).toBe(100);
     for (const row of rows) {
       expect(row.expectedAnswer.length).toBeGreaterThan(20);
-      expect(row.source).toMatch(/^core:[0-9a-f]{40}:/u);
+      expect(row.source).toMatch(/^(?:core:[0-9a-f]{40}:|owner:quickfurno:)/u);
       if (row.verification === 'NEEDS_OWNER_APPROVAL') expect(row.knowledgeId).toBeNull();
+    }
+  });
+
+  it('excludes held vendor policy and stale mandatory-document or Aadhaar language', () => {
+    for (const file of ['anisha.v2.REVIEW_REQUIRED.json', 'aarohi.v3.REVIEW_REQUIRED.json']) {
+      const candidate = read(file) as { records: { id: string; text: string }[] };
+      const body = candidate.records.map((r) => r.text).join('\n');
+      expect(body).not.toMatch(/up to three|never expire|do not expire|Aadhaar-offline|approved claims restore|not refunded/iu);
+      expect(body).toContain('active zone');
+      expect(body).toContain('optional');
+      expect(body).toContain('DigiLocker');
+      expect(body).toContain('not live');
+      expect(body).toContain('GST verified');
     }
   });
 

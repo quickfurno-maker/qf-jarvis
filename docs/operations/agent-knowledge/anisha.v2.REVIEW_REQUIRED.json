@@ -4,12 +4,12 @@
   "revision": "knowledge.quickfurno.anisha.owner.v2.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 20,
-  "corpusSha256": "866a90758aba9f2cc9d88477d340540f6ed0a2ea1d444d50470f978a80208524",
+  "recordCount": 16,
+  "corpusSha256": "2601c6cb024dc79e9c02537a9beddae8c37f7c9493f111ddc5ad6f217d35e210",
   "records": [
     {
       "id": "anisha.quickfurno.v2.faq.registration",
-      "text": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval."
+      "text": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval."
     },
     {
       "id": "anisha.quickfurno.v2.faq.otp",
@@ -17,15 +17,15 @@
     },
     {
       "id": "anisha.quickfurno.v2.faq.proof",
-      "text": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval."
+      "text": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides."
     },
     {
       "id": "anisha.quickfurno.v2.faq.identity",
-      "text": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat."
+      "text": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued."
     },
     {
       "id": "anisha.quickfurno.v2.faq.approval",
-      "text": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support."
+      "text": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status."
     },
     {
       "id": "anisha.quickfurno.v2.faq.catalog",
@@ -40,24 +40,8 @@
       "text": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits."
     },
     {
-      "id": "anisha.quickfurno.v2.faq.expiry",
-      "text": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core."
-    },
-    {
       "id": "anisha.quickfurno.v2.faq.pause",
       "text": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority."
-    },
-    {
-      "id": "anisha.quickfurno.v2.faq.matching",
-      "text": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor."
-    },
-    {
-      "id": "anisha.quickfurno.v2.faq.claims",
-      "text": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time."
-    },
-    {
-      "id": "anisha.quickfurno.v2.faq.refund",
-      "text": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund."
     },
     {
       "id": "anisha.quickfurno.v2.faq.payment",
@@ -69,7 +53,7 @@
     },
     {
       "id": "anisha.quickfurno.v2.faq.gst",
-      "text": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed."
+      "text": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation."
     },
     {
       "id": "anisha.quickfurno.v2.faq.profile",

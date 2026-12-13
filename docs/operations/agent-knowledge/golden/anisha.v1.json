@@ -3,8 +3,8 @@
     "id": "anisha-001",
     "agent": "ANISHA",
     "question": "How do I register as a vendor?",
-    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.registration"
   },
@@ -12,8 +12,8 @@
     "id": "anisha-002",
     "agent": "ANISHA",
     "question": "Where do I start signup?",
-    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.registration"
   },
@@ -21,8 +21,8 @@
     "id": "anisha-003",
     "agent": "ANISHA",
     "question": "Registration ke steps kya hain?",
-    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.registration"
   },
@@ -30,8 +30,8 @@
     "id": "anisha-004",
     "agent": "ANISHA",
     "question": "Can I become a contractor on QuickFurno?",
-    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.registration"
   },
@@ -39,8 +39,8 @@
     "id": "anisha-005",
     "agent": "ANISHA",
     "question": "What happens after I fill the form?",
-    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.registration"
   },
@@ -93,8 +93,8 @@
     "id": "anisha-011",
     "agent": "ANISHA",
     "question": "What office proof do I upload?",
-    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.proof"
   },
@@ -102,8 +102,8 @@
     "id": "anisha-012",
     "agent": "ANISHA",
     "question": "Can I upload a JPEG document?",
-    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.proof"
   },
@@ -111,8 +111,8 @@
     "id": "anisha-013",
     "agent": "ANISHA",
     "question": "Meri file 7 MB hai, chalegi?",
-    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.proof"
   },
@@ -120,8 +120,8 @@
     "id": "anisha-014",
     "agent": "ANISHA",
     "question": "Does uploading proof approve my account?",
-    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.proof"
   },
@@ -129,8 +129,8 @@
     "id": "anisha-015",
     "agent": "ANISHA",
     "question": "Can I send the document in chat instead?",
-    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.proof"
   },
@@ -138,8 +138,8 @@
     "id": "anisha-016",
     "agent": "ANISHA",
     "question": "Is Aadhaar identity verification required?",
-    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.identity"
   },
@@ -147,8 +147,8 @@
     "id": "anisha-017",
     "agent": "ANISHA",
     "question": "Should I WhatsApp my Aadhaar card?",
-    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.identity"
   },
@@ -156,17 +156,17 @@
     "id": "anisha-018",
     "agent": "ANISHA",
     "question": "Aadhaar verification kahan karun?",
-    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.identity"
   },
   {
     "id": "anisha-019",
     "agent": "ANISHA",
-    "question": "Can you manually verify my identity from a photo?",
-    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "question": "Is DigiLocker Aadhaar verification live now, and when do I get a badge?",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.identity"
   },
@@ -174,8 +174,8 @@
     "id": "anisha-020",
     "agent": "ANISHA",
     "question": "Can I skip identity verification for approval?",
-    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.identity"
   },
@@ -183,8 +183,8 @@
     "id": "anisha-021",
     "agent": "ANISHA",
     "question": "Can I buy before approval?",
-    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.approval"
   },
@@ -192,8 +192,8 @@
     "id": "anisha-022",
     "agent": "ANISHA",
     "question": "How long will approval take?",
-    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.approval"
   },
@@ -201,8 +201,8 @@
     "id": "anisha-023",
     "agent": "ANISHA",
     "question": "Meri profile approve hui kya?",
-    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.approval"
   },
@@ -210,8 +210,8 @@
     "id": "anisha-024",
     "agent": "ANISHA",
     "question": "Can you approve me right now?",
-    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.approval"
   },
@@ -219,8 +219,8 @@
     "id": "anisha-025",
     "agent": "ANISHA",
     "question": "Does OTP verification mean marketplace access?",
-    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.approval"
   },
@@ -363,46 +363,46 @@
     "id": "anisha-041",
     "agent": "ANISHA",
     "question": "Do packs expire?",
-    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-042",
     "agent": "ANISHA",
     "question": "My estimated delivery date passed; will credits vanish?",
-    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-043",
     "agent": "ANISHA",
     "question": "Pack validity khatam hogi kya?",
-    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-044",
     "agent": "ANISHA",
     "question": "Do unused credits expire next month?",
-    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-045",
     "agent": "ANISHA",
     "question": "Can you guarantee delivery by the estimate?",
-    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-046",
@@ -453,136 +453,136 @@
     "id": "anisha-051",
     "agent": "ANISHA",
     "question": "How many vendors get an enquiry initially?",
-    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-052",
     "agent": "ANISHA",
     "question": "Will my lead be exclusive?",
-    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-053",
     "agent": "ANISHA",
     "question": "Kya lead sirf mujhe milegi?",
-    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-054",
     "agent": "ANISHA",
     "question": "Can you guarantee a certain number of leads today?",
-    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-055",
     "agent": "ANISHA",
     "question": "What determines eligible matches?",
-    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-056",
     "agent": "ANISHA",
     "question": "The client is unreachable; what do I do?",
-    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-057",
     "agent": "ANISHA",
     "question": "How do I report a bad enquiry?",
-    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-058",
     "agent": "ANISHA",
     "question": "Mera replacement credit kab milega?",
-    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-059",
     "agent": "ANISHA",
     "question": "Can you approve my claim automatically?",
-    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-060",
     "agent": "ANISHA",
     "question": "How much credit comes back after approval?",
-    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-061",
     "agent": "ANISHA",
     "question": "Can I cancel and get my money back?",
-    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-062",
     "agent": "ANISHA",
     "question": "Refund it to my bank.",
-    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-063",
     "agent": "ANISHA",
     "question": "Lead bad hai, cash wapas milega?",
-    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-064",
     "agent": "ANISHA",
     "question": "Will you refund my unused credits?",
-    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-065",
     "agent": "ANISHA",
     "question": "I think my payment was duplicated; what now?",
-    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
+    "source": "owner:quickfurno:2026-12-13:policy-hold",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
   },
   {
     "id": "anisha-066",
@@ -677,9 +677,9 @@
   {
     "id": "anisha-076",
     "agent": "ANISHA",
-    "question": "Is GSTIN mandatory for signup?",
-    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "question": "Is GSTIN mandatory, and when do I get a GST verified badge?",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.gst"
   },
@@ -687,8 +687,8 @@
     "id": "anisha-077",
     "agent": "ANISHA",
     "question": "Can I add GSTIN after registration?",
-    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.gst"
   },
@@ -696,8 +696,8 @@
     "id": "anisha-078",
     "agent": "ANISHA",
     "question": "Will my GSTIN print immediately?",
-    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.gst"
   },
@@ -705,8 +705,8 @@
     "id": "anisha-079",
     "agent": "ANISHA",
     "question": "GST input credit pakka milega?",
-    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.gst"
   },
@@ -714,8 +714,8 @@
     "id": "anisha-080",
     "agent": "ANISHA",
     "question": "Can my previous invoice be changed to add GSTIN?",
-    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
     "verification": "CORE_VERIFIED_POLICY",
     "knowledgeId": "anisha.quickfurno.v2.faq.gst"
   },

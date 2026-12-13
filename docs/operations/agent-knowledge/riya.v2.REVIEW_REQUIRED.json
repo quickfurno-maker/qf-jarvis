@@ -5,7 +5,7 @@
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
   "recordCount": 17,
-  "corpusSha256": "c1ffbe8be44f016c890efca5135e4c7ee994897de183e8c12ea85d2c6f9cc305",
+  "corpusSha256": "b4dea2bcee83331849d74dba3784f57e013ac247d9381d0f6a5cbdd8a00a9870",
   "records": [
     {
       "id": "riya.quickfurno.v2.faq.marketplace",
@@ -17,7 +17,7 @@
     },
     {
       "id": "riya.quickfurno.v2.faq.initial-matching",
-      "text": "An enquiry is initially shared with up to three eligible vendors matched by service, city and area. Availability is not guaranteed."
+      "text": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing."
     },
     {
       "id": "riya.quickfurno.v2.faq.coverage",
@@ -49,7 +49,7 @@
     },
     {
       "id": "riya.quickfurno.v2.faq.consent",
-      "text": "Riya confirms the project summary and asks for explicit consent using the Core consent buttons. Only the homeowner's affirmative button response can register the enquiry; Riya cannot infer consent."
+      "text": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent."
     },
     {
       "id": "riya.quickfurno.v2.faq.decline",
@@ -69,7 +69,7 @@
     },
     {
       "id": "riya.quickfurno.v2.faq.data-sharing",
-      "text": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Consent permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary."
+      "text": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Explain contact sharing using the homeowner consent wording."
     },
     {
       "id": "riya.quickfurno.v2.faq.data-rights",
