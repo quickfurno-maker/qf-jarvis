@@ -54,14 +54,25 @@ describe('December 13 agent knowledge review candidates', () => {
       expect(body).toContain('active zone');
       expect(body).toContain('optional');
       expect(body).toContain('DigiLocker');
-      expect(body).toContain('not live');
+      expect(body).not.toMatch(/DigiLocker integration will|not live yet|Aadhaar verification is optional/iu);
+      expect(body).toContain('mandatory before buying a lead pack, not before owner approval');
+      expect(body).toContain('The owner can approve any vendor at any time');
+      expect(body).toContain('about 2 minutes');
+      expect(body).toContain('Need help?');
+      expect(body).toContain('only checks the name');
+      expect(body).toContain('the Aadhaar number is never shown to anyone');
+      expect(body).toContain('auto-verified when entered');
+      expect(body).toContain('GST never blocks buying a pack');
       expect(body).toContain('GST verified');
       expect(body).toContain('Your credits never expire, so nothing is lost while you wait.');
-      expect(body).toContain('Leads arrive as matching homeowner enquiries come in');
+      expect(body).toContain('Thank you for joining QuickFurno!');
+      expect(body).toContain('start lead delivery at the earliest');
+      expect(body).toContain("You'll get a WhatsApp alert for every new lead.");
+      expect(body).toContain('Har nayi lead ka WhatsApp alert aayega.');
       expect(body).not.toMatch(
         /10, 20 or 30|expected time to deliver its leads|not an expiry date/iu,
       );
-      expect(body).toContain('Never quote delivery days');
+      expect(body).toContain('Never quote delivery dates, days');
       expect(body).toContain('Starter 20 for steady work');
       expect(body).toContain('Growth 40 to grow faster');
       expect(body).toContain('Pro 60 as best value');
