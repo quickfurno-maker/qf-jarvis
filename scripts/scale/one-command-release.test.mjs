@@ -768,6 +768,15 @@ test('Node host JSON checks preserve each release gate and refuse malformed or n
     assert.notEqual(refused.status, 0, op + ' must fail');
     assert.match(refused.stderr, /QFJ_RELEASE_JSON_REFUSED/u);
   }
+  for (const extra of [
+    { anishaV2: { enabled: true } },
+    { coreToolsV1: { JARVIS_CORE_TOOLS_MODE: 'production' } },
+    { coreToolsV1: { JARVIS_CORE_TOOLS_MODE: 'OFF', flags: { READ_CLIENT_ENQUIRY_STATUS: true } } },
+    { decisionIntelligence: { mode: 'SHADOW' } },
+  ]) {
+    assert.notEqual(call('baseline', { ...config, ...extra }, goodHead, rev).status, 0);
+    assert.notEqual(call('candidate', { ...config, ...extra }, goodHead, rev).status, 0);
+  }
   // Non-object vendor support must never be interpreted as default TICKET_ONLY.
   for (const vendorSupport of ['TICKET_ONLY', [], 0, true]) {
     const invalid = { ...config, vendorSupport };
@@ -793,4 +802,28 @@ test('Node host JSON checks preserve each release gate and refuse malformed or n
     ).sourceHeadSha,
     goodHead,
   );
+});
+
+
+test('new launch evidence gates retain the 15-step order and refuse before mutation', () => {
+  const accepted = shell(
+    'PACKAGE=/synthetic; sha(){ echo fixture; }; gate(){ printf "%s\\n" "$@"; return 8; }; install(){ echo UNEXPECTED_MUTATION; }; accept_owner',
+    [],
+  );
+  assert.notEqual(accepted.status, 0);
+  for (const field of ['release-ci-reviewed', 'exactHeadCiGreen', 'mandatoryRedTeamGreen', 'corePeerCompatibilityReviewed']) {
+    assert.match(accepted.stdout, new RegExp(field, 'u'));
+  }
+  assert.doesNotMatch(accepted.stdout, /UNEXPECTED_MUTATION/u);
+  const drift = shell(
+    'BASELINE_DIGEST=fixture; gate(){ return 0; }; recheck_baseline(){ echo DRIFT; return 1; }; bash(){ echo UNEXPECTED_MUTATION; }; stop_worker(){ echo UNEXPECTED_MUTATION; }; hold_worker',
+    [],
+  );
+  assert.notEqual(drift.status, 0);
+  assert.match(drift.stdout, /DRIFT/u);
+  assert.doesNotMatch(drift.stdout, /UNEXPECTED_MUTATION/u);
+  const source = readFileSync(script, 'utf8');
+  for (const field of ['riyaLive01GreetingPassed', 'riyaLive02HindiDiscoveryPassed', 'riyaLive03SmallTalkPassed', 'riyaLive04NoMenuLoopPassed', 'riyaFirstContactTextOnlyVerified']) {
+    assert.ok(source.includes(field));
+  }
 });

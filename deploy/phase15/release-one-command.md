@@ -45,7 +45,7 @@ Then verify archive SHA256, extract into a fresh directory and check all package
 | 1    | Verify signed release packet and its contents                                                                                                                                             |
 | 2    | Verify all three immutable image signatures, attestations and source labels                                                                                                               |
 | 3    | Capture and validate fresh baseline, back up private config/seal and manifests                                                                                                            |
-| 4    | Wait for the real source-bound owner corpus acceptance file                                                                                                                               |
+| 4    | Require exact-head CI/red-team/Core-peer evidence and real source-bound owner corpus acceptance file                                                                                                                               |
 | 5    | Wait for Core admission pause/drain and spool compatibility evidence; hold, prove hold and stop worker                                                                                    |
 | 6    | Repeat both role preflights with exact signed worker image and source-bound one-shot operator configs                                                                                     |
 | 7    | Verify and reuse the same active SEALED eleven-document corpus and original approval with both roles                                                                                      |
@@ -92,11 +92,12 @@ For the external operational gates only, use this shape (placeholders are not ac
 
 Required independently verified evidence for each gate:
 
+- release-ci-reviewed.json: signedPublicationPassed, exactHeadCiGreen, governedEvaluationGreen, mandatoryRedTeamGreen, corePeerCompatibilityReviewed, noNewDefaultOnLanes. Digest is the verified package-manifest.json byte hash. Review successful exact-head workflow receipts and mandatory red-team/evaluation evidence (run any missing path-filtered check through the authorized offline gate); record the exact reviewed Core peer SHA and compatibility trace in the review locator. Signed publication is not a substitute.
 - core-held.json: admissionPaused, inFlightReconciled, outboxReconciled, exclusiveOperator, spoolSchemaCompatible. Core operator confirms actual authority and compatible ledger, not just JARVIS marker visibility.
 - config-reviewed.json: candidateConfigReviewed, matchingSealReviewed. Bound digest covers candidate JSON, config receipt and model seal bytes.
 - held-accepted.json: heldImagesVerified, exactKnowledgeVerified, intendedMountsVerified, aosFresh, agniBridgeReviewed, noUnexpectedProviderOrSenderActivity, coreTestRecipientScope. Review AOS fresh observation and AGNI bridge, exact credential mount restrictions and actual Core admission controls as in existing install procedure.
 - activation-approved.json: ownerActivationAuthorized, coreMatchingHeld, coreTestRecipientScope. Scope is real owner approval to activate matching images with test recipient controls, not inferred from corpus ACCEPT.
-- live-accepted.json: tenRiyaRunsPassed, faqGrounded, consentSummaryCorrect, replayIdempotency, providerCoreAcknowledged, testRecipientsOnly, noAarohi, noUnintendedAssignment, agniBridgeReviewed. Run the ten live scenarios specified in the install guide; verify actual Core and provider results, not merely queued replies.
+- live-accepted.json: tenRiyaRunsPassed, faqGrounded, consentSummaryCorrect, replayIdempotency, providerCoreAcknowledged, testRecipientsOnly, noAarohi, noUnintendedAssignment, agniBridgeReviewed, riyaLive01GreetingPassed, riyaLive02HindiDiscoveryPassed, riyaLive03SmallTalkPassed, riyaLive04NoMenuLoopPassed, coreRiyaFreeTextRouteVerified, riyaFirstContactTextOnlyVerified. Keep a distinct reviewed observation/trace for each incident; do not average failures. Run the ten live scenarios specified in the install guide; verify actual Core and provider results, not merely queued replies.
 
 In explicit AI mode, the following additional fields/gates are mandatory; the earlier fields remain mandatory too:
 
@@ -109,6 +110,8 @@ In explicit AI mode, the following additional fields/gates are mandatory; the ea
 - live-accepted: anishaActualModelPathVerified, anishaSignedReadsVerified, anishaVendorIsolationVerified, anishaInvoiceGrounded, anishaTicketHandoverVerified, anishaFailureFallbackVerified, anishaTestRecipientsOnly.
 
 A local release script has no authority to alter Core or certify a provider message it did not observe. Those gates require Claude's independent evidence and real owner authorization. Signed image and automated tests alone cannot satisfy them. Audit copies preserve gate evidence; keep all private work and audit paths restricted.
+
+Before the hold mutation, the script now rechecks the captured audit checksums, current and previous manifests, controller state, config, seal, and actual running baseline after the operator review. Any drift refuses without changing the hold. Baseline and candidate must preserve the launch posture: no Anisha V2 canary, no Core tools, no decision-intelligence mode (absent/OFF/DISABLED as applicable), no Aarohi. This is not authority to turn off an already serving capability; a different baseline remains refused. Successive AI_ASSISTED or SEALED_FAQ release/pointer restoration still needs the exact prior corpus, original approval, prior FAQ/model seals and a reviewed held CAS restore procedure. Do not bypass this refusal.
 
 ## Recovery
 
