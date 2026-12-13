@@ -54,7 +54,11 @@ function fixture() {
     consumer: { sync },
     pipeline: { prepare, build },
     ownerCandidates: { RIYA: {}, ANISHA: {}, AAROHI: {} },
-    goldenCases: { RIYA: questions('RIYA'), ANISHA: questions('ANISHA'), AAROHI: questions('AAROHI') },
+    goldenCases: {
+      RIYA: questions('RIYA'),
+      ANISHA: questions('ANISHA'),
+      AAROHI: questions('AAROHI'),
+    },
     lease,
     sealed: { hasExactInactiveSeal: sealed },
     approvals: { readVerified: approvals },

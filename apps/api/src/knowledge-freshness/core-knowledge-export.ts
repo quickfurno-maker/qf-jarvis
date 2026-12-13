@@ -74,9 +74,7 @@ const contentSchema = z
       .array(z.strictObject({ name: label, subcategories: z.array(label).max(40) }))
       .max(40),
     cities: z.array(label).max(64),
-    areas: z
-      .array(z.strictObject({ name: label, city: label, zone: label.nullable() }))
-      .max(200),
+    areas: z.array(z.strictObject({ name: label, city: label, zone: label.nullable() })).max(200),
     policies: z
       .array(
         z.strictObject({
