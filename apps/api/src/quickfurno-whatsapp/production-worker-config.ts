@@ -1191,3 +1191,11 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
     staleProcessingMs: input.staleProcessingMs,
   });
 }
+
+/** The deployed worker refuses parked provider modes; historical config loading and test fixtures remain readable. */
+export function assertActiveProductionProvider(
+  config: Pick<QuickFurnoWhatsAppProductionWorkerConfig, 'environment' | 'modelProvider'>,
+): void {
+  if (config.environment === 'production' && config.modelProvider.mode !== 'OPENAI_LUNA_SOL')
+    throw new Error('production-non-openai-provider-parked');
+}
