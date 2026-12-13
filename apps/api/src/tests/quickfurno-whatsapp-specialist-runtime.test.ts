@@ -126,7 +126,10 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
           normalizedText,
         }),
       );
-      expect(r.agentCall.mock.calls[0]?.[0]).not.toHaveProperty('subjectRef');
+      // The envelope always carries the key; an unbound first contact must leave it empty.
+      expect(
+        (r.agentCall.mock.calls[0]?.[0] as { subjectRef?: string } | undefined)?.subjectRef,
+      ).toBeUndefined();
     },
   );
 
