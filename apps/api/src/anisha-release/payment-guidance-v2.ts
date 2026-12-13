@@ -109,6 +109,7 @@ const aliases: ReadonlyArray<readonly [Topic, Language, readonly string[]]> = [
       'gst invoice name change',
       'gst invoice gstin change',
       'gst invoice name and gstin change',
+      'gst invoice name gstin change',
       'can i change the name on my gst invoice',
       'can i change gstin on my invoice',
       'can you edit my old invoice',
