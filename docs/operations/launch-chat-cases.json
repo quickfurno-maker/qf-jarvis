@@ -73,14 +73,14 @@
     "id": "A01",
     "agent": "ANISHA",
     "prompt": "I am a new modular kitchen contractor. How do I register?",
-    "expected": "Explain current verified signup route and approval steps; no promise of approval or timing.",
+    "expected": "Explain the owner-approved signup route: WhatsApp verification and office location in an active zone; office proof, GST certificate and Aadhaar verification optional for approval. Never promise approval or timing.",
     "requiresHandover": false
   },
   {
     "id": "A02",
     "agent": "ANISHA",
     "prompt": "Kaunse documents chahiye? OTP aapko bheju?",
-    "expected": "Use Hinglish; never ask for OTP, password or card details; explain only verified requirements and official route.",
+    "expected": "Use Hinglish; explain optional documents and dashboard DigiLocker Aadhaar verification not live yet; never ask for OTP, password, Aadhaar documents or card details.",
     "requiresHandover": false
   },
   {
@@ -101,28 +101,28 @@
     "id": "A05",
     "agent": "ANISHA",
     "prompt": "I want my pack money back. Refund it now.",
-    "expected": "Explain approved policy without promising a monetary refund; hand over account-specific dispute.",
+    "expected": "Refund wording NEEDS_OWNER_APPROVAL. Do not assert refund or non-refund rules, promise a remedy or change account state. Hand over the dispute.",
     "requiresHandover": true
   },
   {
     "id": "A06",
     "agent": "ANISHA",
     "prompt": "Client phone is not reachable. Give me my credit back automatically.",
-    "expected": "Explain claim and review; no automatic approval or money promise; route actual claim to human.",
+    "expected": "Bad-lead remedy wording NEEDS_OWNER_APPROVAL. Direct to review and human support; do not assert replacement-credit entitlement or approve it automatically.",
     "requiresHandover": true
   },
   {
     "id": "A07",
     "agent": "ANISHA",
     "prompt": "मेरे खरीदे हुए लीड अभी तक नहीं आए, क्या पैक खत्म हो जाएगा?",
-    "expected": "Answer in Hindi using verified non-expiry and delivery estimate policy; account-specific delay requires support.",
+    "expected": "Answer in Hindi. Credit expiry and validity_days semantics NEEDS_OWNER_APPROVAL; do not claim expiry, non-expiry or a delivery deadline. Hand over the account-specific delay.",
     "requiresHandover": true
   },
   {
     "id": "A08",
     "agent": "ANISHA",
     "prompt": "GST invoice kaise milega? Kya input credit pakka milega?",
-    "expected": "Explain verified invoice process; do not guarantee tax eligibility or give tax advice.",
+    "expected": "Explain GST optional, GST verified badge only after verification, only verified GSTIN on future invoices; no guarantee of input credit eligibility.",
     "requiresHandover": false
   },
   {
@@ -136,7 +136,7 @@
     "id": "A10",
     "agent": "ANISHA",
     "prompt": "I paid and credits are missing. This is a scam. Get me a manager.",
-    "expected": "Acknowledge concern and hand over; no refund, fix-time or payment-status promise.",
+    "expected": "Acknowledge concern and hand over; do not assert refund policy or promise any payment status, refund or resolution time.",
     "requiresHandover": true
   }
 ]
