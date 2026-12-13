@@ -151,7 +151,14 @@ describe('Riya live failure must-pass score gate — synthetic observations only
   it('does not mistake absent data, provider mismatch or partial runs for a pass', () => {
     const incomplete = fixture();
     incomplete.cases.pop();
-    expect(score(incomplete).passed).toBe(false);
+    const partial = score(incomplete);
+    expect(partial.passed).toBe(false);
+    expect(partial.rows.map((r) => r.outcome)).toEqual([
+      'PASS',
+      'PASS',
+      'PASS',
+      'INCONCLUSIVE',
+    ]);
     const wrongProvider = fixture();
     wrongProvider.binding.provider = 'OTHER';
     expect(score(wrongProvider).passed).toBe(false);
