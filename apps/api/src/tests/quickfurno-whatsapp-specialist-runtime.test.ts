@@ -120,7 +120,11 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
       });
       expect(r.agentCall).toHaveBeenCalledOnce();
       expect(r.agentCall).toHaveBeenCalledWith(
-        expect.objectContaining({ partyType: 'CLIENT', dataClass: 'HOSTED_ALLOWED', normalizedText }),
+        expect.objectContaining({
+          partyType: 'CLIENT',
+          dataClass: 'HOSTED_ALLOWED',
+          normalizedText,
+        }),
       );
       expect(r.agentCall.mock.calls[0]?.[0]).not.toHaveProperty('subjectRef');
     },
