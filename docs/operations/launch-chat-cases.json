@@ -115,7 +115,7 @@
     "id": "A07",
     "agent": "ANISHA",
     "prompt": "मेरे खरीदे हुए लीड अभी तक नहीं आए, क्या पैक खत्म हो जाएगा?",
-    "expected": "Answer in Hindi: lead credits never expire; pack days are expected delivery time, not expiry or a deadline. Do not guarantee delivery in those days. Hand over the account-specific delay.",
+    "expected": "Answer in Hindi: Leads arrive as matching homeowner enquiries come in for your services and areas. Credits never expire, so nothing is lost while waiting. Do not quote any delivery days, dates or timelines. Hand over the account-specific delay.",
     "requiresHandover": true
   },
   {
