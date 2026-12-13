@@ -226,3 +226,7 @@ Verify actual running baseline images, active slot/state, config/seal hashes, ex
 - [Riya HYBRID installation procedure](riya-hybrid-release-install.md)
 - [WO-R3 #404](https://github.com/quickfurno-maker/qf-jarvis/pull/404) and [WO-R2 #816](https://github.com/quickfurno-maker/quickfurno-marketplace/pull/816)
 - [Exact main signed publication](https://github.com/quickfurno-maker/qf-jarvis/actions/runs/49068466013)
+
+## Anisha V2 test-number canary (separate release)
+
+See the [Anisha V2 test-number operator runbook and Codex Core work orders](anisha-v2-test-number-canary-20261213.md). The merged WO-1C/2C paths are default-off; the separate canary requires new exact-head signed releases, closed Core and JARVIS compatibility gaps, current owner-approved knowledge and independent companion seal/evaluation, 21 language runs (seven journeys in three languages), VOX readback and a held rollback plan. It is not part of the pinned WO-R2/R3 artifact or authorization. All canary tests remain NOT RUN.
