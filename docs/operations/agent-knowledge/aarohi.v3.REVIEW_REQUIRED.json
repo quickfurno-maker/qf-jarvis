@@ -5,7 +5,7 @@
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
   "recordCount": 20,
-  "corpusSha256": "ddb970098af5e48fc4c25af5cc9d8fa597d8f27ce9d626fff24cdcbaaf958d60",
+  "corpusSha256": "64ed7c42e2ea60c6a29ec62b648dc3d4acf625fb7315c3df1ad6bd92eb58aa57",
   "records": [
     {
       "id": "aarohi.quickfurno.v3.faq.pitch",
@@ -33,7 +33,7 @@
     },
     {
       "id": "aarohi.quickfurno.v3.faq.price-visibility",
-      "text": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
+      "text": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
     },
     {
       "id": "aarohi.quickfurno.v3.faq.intro",

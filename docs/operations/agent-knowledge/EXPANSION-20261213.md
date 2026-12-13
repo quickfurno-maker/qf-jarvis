@@ -14,7 +14,7 @@ Core source references point to the inspected source revision, not a claim that 
 
 - RIYA: 17 reviewable records, 100 golden questions, 50 questions with unrelated unverified policy/service claims. Corpus digest `64f1601371d1f2ba6aa0af0310a39ccfbd6ff334ee78a8cce833ab0925be0d73`.
 - ANISHA: 20 reviewable records, 100 golden questions, 0 questions with unrelated unverified policy/service claims. Corpus digest `f2ea8f94ce9527aa0567e3164a177fa4fe1c538f6f40a4cab367a551fdfb5a6c`.
-- AAROHI: 20 reviewable records, 100 golden questions, 5 questions with unrelated unverified policy/service claims. Corpus digest `ddb970098af5e48fc4c25af5cc9d8fa597d8f27ce9d626fff24cdcbaaf958d60`.
+- AAROHI: 20 reviewable records, 100 golden questions, 5 questions with unrelated unverified policy/service claims. Corpus digest `64ed7c42e2ea60c6a29ec62b648dc3d4acf625fb7315c3df1ad6bd92eb58aa57`.
 
 The old Riya v1 digest and exact immutable eleven-record validation stay unchanged. The new Riya revision is explicitly digest-pinned in the candidate inspector; all other unrecognized Riya revisions remain refused. This enables offline candidate preparation only, not the separate production pointer or model-seal update.
 

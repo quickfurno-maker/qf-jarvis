@@ -318,7 +318,7 @@
     "id": "aarohi-036",
     "agent": "AAROHI",
     "question": "Can I view prices before approval?",
-    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
     "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
@@ -327,7 +327,7 @@
     "id": "aarohi-037",
     "agent": "AAROHI",
     "question": "Can I pay before registering?",
-    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
     "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
@@ -336,7 +336,7 @@
     "id": "aarohi-038",
     "agent": "AAROHI",
     "question": "OTP verify kiya, ab pack dekh sakta hoon?",
-    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
     "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
@@ -345,7 +345,7 @@
     "id": "aarohi-039",
     "agent": "AAROHI",
     "question": "Will you unlock purchasing manually?",
-    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
     "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
@@ -354,7 +354,7 @@
     "id": "aarohi-040",
     "agent": "AAROHI",
     "question": "Do I need an approved profile to buy?",
-    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
     "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"

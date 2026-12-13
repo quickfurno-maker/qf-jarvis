@@ -59,6 +59,7 @@ describe('December 13 agent knowledge review candidates', () => {
       );
       expect(body).toContain('mandatory before buying a lead pack, not before owner approval');
       expect(body).toContain('The owner can approve any vendor at any time');
+      expect(body).not.toContain('purchasing unlocks after profile approval');
       expect(body).toContain('about 2 minutes');
       expect(body).toContain('Need help?');
       expect(body).toContain('only checks the name');
