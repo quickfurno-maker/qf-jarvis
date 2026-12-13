@@ -804,14 +804,18 @@ test('Node host JSON checks preserve each release gate and refuse malformed or n
   );
 });
 
-
 test('new launch evidence gates retain the 15-step order and refuse before mutation', () => {
   const accepted = shell(
     'PACKAGE=/synthetic; sha(){ echo fixture; }; gate(){ printf "%s\\n" "$@"; return 8; }; install(){ echo UNEXPECTED_MUTATION; }; accept_owner',
     [],
   );
   assert.notEqual(accepted.status, 0);
-  for (const field of ['release-ci-reviewed', 'exactHeadCiGreen', 'mandatoryRedTeamGreen', 'corePeerCompatibilityReviewed']) {
+  for (const field of [
+    'release-ci-reviewed',
+    'exactHeadCiGreen',
+    'mandatoryRedTeamGreen',
+    'corePeerCompatibilityReviewed',
+  ]) {
     assert.match(accepted.stdout, new RegExp(field, 'u'));
   }
   assert.doesNotMatch(accepted.stdout, /UNEXPECTED_MUTATION/u);
@@ -823,7 +827,13 @@ test('new launch evidence gates retain the 15-step order and refuse before mutat
   assert.match(drift.stdout, /DRIFT/u);
   assert.doesNotMatch(drift.stdout, /UNEXPECTED_MUTATION/u);
   const source = readFileSync(script, 'utf8');
-  for (const field of ['riyaLive01GreetingPassed', 'riyaLive02HindiDiscoveryPassed', 'riyaLive03SmallTalkPassed', 'riyaLive04NoMenuLoopPassed', 'riyaFirstContactTextOnlyVerified']) {
+  for (const field of [
+    'riyaLive01GreetingPassed',
+    'riyaLive02HindiDiscoveryPassed',
+    'riyaLive03SmallTalkPassed',
+    'riyaLive04NoMenuLoopPassed',
+    'riyaFirstContactTextOnlyVerified',
+  ]) {
     assert.ok(source.includes(field));
   }
 });

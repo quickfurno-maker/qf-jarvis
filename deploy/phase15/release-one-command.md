@@ -45,7 +45,7 @@ Then verify archive SHA256, extract into a fresh directory and check all package
 | 1    | Verify signed release packet and its contents                                                                                                                                             |
 | 2    | Verify all three immutable image signatures, attestations and source labels                                                                                                               |
 | 3    | Capture and validate fresh baseline, back up private config/seal and manifests                                                                                                            |
-| 4    | Require exact-head CI/red-team/Core-peer evidence and real source-bound owner corpus acceptance file                                                                                                                               |
+| 4    | Require exact-head CI/red-team/Core-peer evidence and real source-bound owner corpus acceptance file                                                                                      |
 | 5    | Wait for Core admission pause/drain and spool compatibility evidence; hold, prove hold and stop worker                                                                                    |
 | 6    | Repeat both role preflights with exact signed worker image and source-bound one-shot operator configs                                                                                     |
 | 7    | Verify and reuse the same active SEALED eleven-document corpus and original approval with both roles                                                                                      |
