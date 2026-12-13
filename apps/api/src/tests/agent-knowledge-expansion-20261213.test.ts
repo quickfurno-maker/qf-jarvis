@@ -70,10 +70,12 @@ describe('December 13 agent knowledge review candidates', () => {
     const candidate = read('riya.v2.REVIEW_REQUIRED.json') as {
       records: { id: string; text: string }[];
     };
-    expect(candidate.records.filter((r) => /up to (?:3|three)/iu.test(r.text)).map((r) => r.id))
-      .toEqual(['riya.quickfurno.v2.faq.consent']);
-    expect(candidate.records.find((r) => r.id.endsWith('.consent'))?.text)
-      .toContain('up to 3 verified vendors');
+    expect(
+      candidate.records.filter((r) => /up to (?:3|three)/iu.test(r.text)).map((r) => r.id),
+    ).toEqual(['riya.quickfurno.v2.faq.consent']);
+    expect(candidate.records.find((r) => r.id.endsWith('.consent'))?.text).toContain(
+      'up to 3 verified vendors',
+    );
   });
 
   it('keeps the original Riya candidate accepted by the unchanged v1 pin', () => {
