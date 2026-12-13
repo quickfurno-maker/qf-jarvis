@@ -32,7 +32,7 @@
     "question": "What happens when I tap Yes, I agree?",
     "expectedAnswer": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.consent"
   },
   {
@@ -95,7 +95,7 @@
     "question": "How many vendors can contact me initially?",
     "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
   },
   {
@@ -104,7 +104,7 @@
     "question": "Will my enquiry go to fifty contractors?",
     "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
   },
   {
@@ -113,7 +113,7 @@
     "question": "Do you match by service or location?",
     "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
   },
   {
@@ -131,7 +131,7 @@
     "question": "Can you guarantee three matches today?",
     "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
   },
   {
@@ -347,7 +347,7 @@
     "question": "Who can see the details I submit?",
     "expectedAnswer": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Explain contact sharing using the homeowner consent wording.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.data-sharing"
   },
   {

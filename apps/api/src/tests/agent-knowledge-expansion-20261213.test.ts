@@ -39,6 +39,7 @@ describe('December 13 agent knowledge review candidates', () => {
       expect(row.expectedAnswer.length).toBeGreaterThan(20);
       expect(row.source).toMatch(/^(?:core:[0-9a-f]{40}:|owner:quickfurno:)/u);
       if (row.verification === 'NEEDS_OWNER_APPROVAL') expect(row.knowledgeId).toBeNull();
+      if (row.verification === 'OWNER_DIRECTIVE') expect(row.source).toMatch(/^owner:quickfurno:/u);
     }
   });
 

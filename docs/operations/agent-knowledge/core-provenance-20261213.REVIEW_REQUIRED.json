@@ -90,7 +90,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "riya.quickfurno.v2.faq.coverage",
@@ -338,7 +338,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.otp",
@@ -400,7 +400,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.identity",
@@ -431,7 +431,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.approval",
@@ -462,7 +462,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.catalog",
@@ -803,7 +803,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.profile",
@@ -1237,7 +1237,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof",
@@ -1268,7 +1268,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity",
@@ -1299,7 +1299,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval",
@@ -1330,7 +1330,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.privacy",
@@ -1547,7 +1547,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "riya.quickfurno.v2.faq.decline",
@@ -1702,7 +1702,7 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "riya.quickfurno.v2.faq.data-rights",
@@ -1764,6 +1764,6 @@
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
-    "verification": "CORE_VERIFIED_POLICY"
+    "verification": "OWNER_DIRECTIVE"
   }
 ]

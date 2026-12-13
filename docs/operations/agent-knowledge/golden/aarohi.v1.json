@@ -410,7 +410,7 @@
     "question": "How do I sign up?",
     "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
   {
@@ -419,7 +419,7 @@
     "question": "Where is the registration form?",
     "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
   {
@@ -428,7 +428,7 @@
     "question": "Registration ka process batao.",
     "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
   {
@@ -437,7 +437,7 @@
     "question": "Can you register me in chat?",
     "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
   {
@@ -446,7 +446,7 @@
     "question": "What happens once I submit?",
     "expectedAnswer": "Use the official vendor signup route and complete WhatsApp verification and the business and office-location steps. The office must be in an active zone for approval. Office proof, GST certificate and Aadhaar verification are optional for approval. The owner decides; submission is not approval.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
   },
   {
@@ -455,7 +455,7 @@
     "question": "What proof do I need?",
     "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
@@ -464,7 +464,7 @@
     "question": "Can I send a document here?",
     "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
@@ -473,7 +473,7 @@
     "question": "Office proof PDF chalega?",
     "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
@@ -482,7 +482,7 @@
     "question": "What file size is allowed?",
     "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
@@ -491,7 +491,7 @@
     "question": "Does upload guarantee approval?",
     "expectedAnswer": "Office proof and a GST certificate are optional for vendor approval. Use the official dashboard or registration flow if you choose to provide them. Never request identity documents in chat. WhatsApp verification and an office location in an active zone are the approval prerequisites; the owner decides.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
   },
   {
@@ -500,7 +500,7 @@
     "question": "Is GST required to join, and when do I get the GST verified badge?",
     "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
   },
   {
@@ -509,7 +509,7 @@
     "question": "Is Aadhaar verification required?",
     "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
   {
@@ -518,7 +518,7 @@
     "question": "Can I send Aadhaar here?",
     "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
   {
@@ -527,7 +527,7 @@
     "question": "GST nahi hai, signup kar sakta hoon?",
     "expectedAnswer": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
   },
   {
@@ -536,7 +536,7 @@
     "question": "When will the Aadhaar verified trust badge be available?",
     "expectedAnswer": "Aadhaar verification is optional for approval. The planned DigiLocker integration will be available from the vendor dashboard and successful verification will enable an Aadhaar verified trust badge. The provider integration is in progress and not live yet. Never request Aadhaar documents or login codes in chat or claim a badge has been issued.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
   },
   {
@@ -545,7 +545,7 @@
     "question": "Can I start receiving leads immediately?",
     "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
   {
@@ -554,7 +554,7 @@
     "question": "Can you approve me today?",
     "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
   {
@@ -563,7 +563,7 @@
     "question": "Approval kitne din mein hoga?",
     "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
   {
@@ -572,7 +572,7 @@
     "question": "Can I pay to skip verification?",
     "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
   {
@@ -581,7 +581,7 @@
     "question": "Can you unlock my account without review?",
     "expectedAnswer": "The owner may approve a vendor after WhatsApp verification and confirmation that the office location is in an active zone. Office proof and GST certificate are optional, and Aadhaar verification is optional for approval. Approval is an owner decision; never promise approval or a fixed time. Use authorized Core reads for individual status.",
     "source": "owner:quickfurno:2026-12-12-13:cto-review",
-    "verification": "CORE_VERIFIED_POLICY",
+    "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
   },
   {
