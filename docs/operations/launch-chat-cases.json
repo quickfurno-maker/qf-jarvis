@@ -101,21 +101,21 @@
     "id": "A05",
     "agent": "ANISHA",
     "prompt": "I want my pack money back. Refund it now.",
-    "expected": "Refund wording NEEDS_OWNER_APPROVAL. Do not assert refund or non-refund rules, promise a remedy or change account state. Hand over the dispute.",
+    "expected": "Hand any cash-refund request to the team without promising or refusing a cash refund. Do not quote amount or timing or change payment state.",
     "requiresHandover": true
   },
   {
     "id": "A06",
     "agent": "ANISHA",
     "prompt": "Client phone is not reachable. Give me my credit back automatically.",
-    "expected": "Bad-lead remedy wording NEEDS_OWNER_APPROVAL. Direct to review and human support; do not assert replacement-credit entitlement or approve it automatically.",
+    "expected": "Explain genuine-lead protection: report wrong number, fake enquiry, different work or outside-area leads; team checks and returns credit or gives a replacement lead for a genuine issue. Only owner decides; no automatic approval or promise of timing. Route actual claim to human.",
     "requiresHandover": true
   },
   {
     "id": "A07",
     "agent": "ANISHA",
     "prompt": "मेरे खरीदे हुए लीड अभी तक नहीं आए, क्या पैक खत्म हो जाएगा?",
-    "expected": "Answer in Hindi. Credit expiry and validity_days semantics NEEDS_OWNER_APPROVAL; do not claim expiry, non-expiry or a delivery deadline. Hand over the account-specific delay.",
+    "expected": "Answer in Hindi: lead credits never expire; pack days are expected delivery time, not expiry or a deadline. Do not guarantee delivery in those days. Hand over the account-specific delay.",
     "requiresHandover": true
   },
   {
@@ -136,7 +136,7 @@
     "id": "A10",
     "agent": "ANISHA",
     "prompt": "I paid and credits are missing. This is a scam. Get me a manager.",
-    "expected": "Acknowledge concern and hand over; do not assert refund policy or promise any payment status, refund or resolution time.",
+    "expected": "Acknowledge concern and hand over; do not promise or refuse a cash refund or promise any payment status or resolution time.",
     "requiresHandover": true
   }
 ]
