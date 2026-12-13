@@ -1254,12 +1254,12 @@ describe('parked runtime boundaries', () => {
     const path = join(root, 'worker.json');
     writeFileSync(path, JSON.stringify(validConfig(root)));
     const loaded = loadQuickFurnoWhatsAppProductionWorkerConfig(path);
-    expect(() => assertActiveProductionProvider(loaded)).toThrow(
-      'production-non-openai-provider-parked',
-    );
-    expect(() =>
-      assertActiveProductionProvider({ ...loaded, environment: 'staging' }),
-    ).not.toThrow();
+    expect(() => {
+      assertActiveProductionProvider(loaded);
+    }).toThrow('production-non-openai-provider-parked');
+    expect(() => {
+      assertActiveProductionProvider({ ...loaded, environment: 'staging' });
+    }).not.toThrow();
     const entrypoint = source(
       '../../../../apps/api/src/bin/run-quickfurno-whatsapp-production-worker.ts',
     );
