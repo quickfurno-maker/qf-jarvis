@@ -1,0 +1,26 @@
+name: Temporary read-only cleanup graph audit
+
+on:
+  push:
+    branches: [chatgpt/20261213-cleanup-audit]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: ea1f0800011e3afd4b132a3e2bf913ba7a565e9f
+          persist-credentials: false
+      - name: Inspect legacy dependency and path closure
+        shell: bash
+        run: |
+          for term in 'temporal-worker' 'livekit-voice-agent' 'digital-twin-simulation' 'proactive-worker' 'groq-staging-smoke' 'docs/decisions' 'docs/reports' 'Kabir|Jitin|Meera|Arjun|Veer|founder.brief' 'nara-model-provider|groq-model-provider'; do
+            printf '\nAUDIT_TERM %s\n' "$term"
+            git grep -l -i -E "$term" -- . ':!pnpm-lock.yaml' ':!docs' ':!README.md' ':!packages/README.md' || test "$?" = 1
+          done
+          printf '\nAUDIT_DONE\n'
