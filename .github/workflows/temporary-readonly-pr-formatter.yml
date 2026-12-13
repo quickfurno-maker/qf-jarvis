@@ -1,0 +1,48 @@
+name: Temporary read-only PR formatter
+
+on:
+  push:
+    branches: [chatgpt/20261213-format-audit]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Formatter PR ${{ matrix.pr }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: 401
+            ref: 43debc374caef6a3404b4c610e08b78c66c20e62
+          - pr: 402
+            ref: 618b226e541c79bce48cc54a92e4fd33c13e8fce
+          - pr: 403
+            ref: 1a74458967810db9467a78c323d281f23f39f58f
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: ${{ matrix.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: 24.18.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Format every PR-changed file
+        shell: bash
+        run: |
+          mapfile -d '' files < <(git diff --name-only --diff-filter=ACMR -z ea1f0800011e3afd4b132a3e2bf913ba7a565e9f HEAD)
+          printf 'FORMATTER_VERSION='
+          pnpm exec prettier --version
+          pnpm exec prettier --write --ignore-unknown -- "${files[@]}"
+          pnpm exec prettier --check --ignore-unknown -- "${files[@]}"
+          git diff --no-color --no-ext-diff --binary > /tmp/qfj-format.patch
+          printf 'FORMAT_PATCH_BEGIN\n'
+          base64 -w 100 /tmp/qfj-format.patch
+          printf '\nFORMAT_PATCH_END\n'
