@@ -33,6 +33,13 @@ function material(
   };
 }
 
+function firstContact(
+  over: Partial<QuickFurnoWhatsAppTurnMaterialV2> = {},
+): QuickFurnoWhatsAppTurnMaterialV2 {
+  const { subjectRef: _subjectRef, ...unbound } = material({ subjectStatus: 'in-progress' });
+  return { ...unbound, ...over };
+}
+
 function runtime(requireRiyaJourneyContext = false) {
   const agentCall = vi.fn((envelope: { partyType?: string }) =>
     Promise.resolve({
@@ -94,6 +101,90 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
       expect.objectContaining({ partyType: 'CLIENT', normalizedText: 'Hello' }),
     );
   });
+
+  it.each(['Hello sir', 'How are you', 'Mujhe interior design chahiye', 'Kal konsa din hai'])(
+    'allows bounded Phase 4 first-contact text through the governed model: %s',
+    async (normalizedText) => {
+      const r = runtime(true);
+      const reply = await r.service.process(
+        firstContact({
+          inbound: { version: 1, messageType: 'text', normalizedText },
+          normalizedText,
+        }),
+      );
+      expect(reply).toEqual({
+        actor: 'RIYA',
+        proposalId: 'prop.client',
+        boundRevision: 9,
+        body: 'CLIENT reply',
+      });
+      expect(r.agentCall).toHaveBeenCalledOnce();
+      expect(r.agentCall).toHaveBeenCalledWith(
+        expect.objectContaining({ partyType: 'CLIENT', dataClass: 'HOSTED_ALLOWED', normalizedText }),
+      );
+      expect(r.agentCall.mock.calls[0]?.[0]).not.toHaveProperty('subjectRef');
+    },
+  );
+
+  it.each(['erased', 'anonymised', 'tombstoned'] as const)(
+    'still refuses Phase 4 first contact with subject status %s',
+    async (subjectStatus) => {
+      const r = runtime(true);
+      const observer = vi.fn();
+      const reply = await r.service.process(firstContact({ subjectStatus }), undefined, observer);
+      expect(reply).toBeNull();
+      expect(observer).toHaveBeenCalledWith(
+        expect.objectContaining({ kind: 'NO_REPLY', reasonCode: 'RIYA_SUBJECT_BLOCKED' }),
+      );
+      expect(r.agentCall).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { humanTakeover: true },
+    { aiPaused: true },
+    { cancelled: true },
+    { jarvisAllowed: false },
+    { conversationState: 'CLOSED' },
+    { subjectRef: '44444444-4444-4444-8444-444444444444' },
+    { partyType: 'VENDOR' },
+    { dataClass: 'HUMAN_ONLY' },
+    { dataClass: 'LOCAL_ONLY' },
+    { inbound: { version: 1, messageType: 'button_reply', normalizedText: 'Agree' } },
+  ] as const)('refuses first contact outside the bounded Phase 4 text path: %j', async (over) => {
+    const r = runtime(true);
+    expect(await r.service.process(firstContact(over))).toBeNull();
+    expect(r.agentCall).not.toHaveBeenCalled();
+  });
+
+  it.each(['HOSTED_ALLOWED', 'LOCAL_ONLY'] as const)(
+    'still refuses first-contact locations with data class %s',
+    async (dataClass) => {
+      const r = runtime(true);
+      const observer = vi.fn();
+      expect(
+        await r.service.process(
+          firstContact({
+            dataClass,
+            inbound: {
+              version: 1,
+              messageType: 'location',
+              location: { latitude: 18.52, longitude: 73.85 },
+            },
+          }),
+          undefined,
+          observer,
+        ),
+      ).toBeNull();
+      expect(observer).toHaveBeenCalledWith(
+        expect.objectContaining({
+          kind: 'NO_REPLY',
+          reasonCode: dataClass === 'LOCAL_ONLY' ? 'RIYA_SUBJECT_BLOCKED' : 'DATA_CLASS_REFUSED',
+        }),
+      );
+      expect(r.agentCall).not.toHaveBeenCalled();
+    },
+  );
 
   it('still excludes legacy lead qualification from the owner-v1 ordinary reply fallback', async () => {
     const r = runtime(true);
@@ -287,6 +378,19 @@ describe('QuickFurno WhatsApp specialist runtime', () => {
     expect(JSON.stringify(input['clientLifetime'])).not.toContain('bbbbbbbb-');
     expect(JSON.stringify(input['clientLifetime'])).not.toContain('cccccccc-');
     expect(JSON.stringify(input['clientLifetime'])).not.toContain('dddddddd-');
+
+    // Even an unexpected Core journey projection must not grant first-contact action authority.
+    const unboundReply = await service.process(
+      firstContact({ clientJourney: journey, coreAvailability: availability }),
+    );
+    expect(unboundReply).toEqual({
+      actor: 'RIYA',
+      proposalId: 'prop.client',
+      boundRevision: 9,
+      body: 'CLIENT reply',
+    });
+    expect(processReply).toHaveBeenCalledTimes(3);
+    expect(processRiya).toHaveBeenCalledOnce();
   });
 
   it('keeps the V1 Riya lane compatible with no lifetime context', async () => {
