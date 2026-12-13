@@ -30,8 +30,8 @@
     "id": "riya-004",
     "agent": "RIYA",
     "question": "What happens when I tap Yes, I agree?",
-    "expectedAnswer": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent.",
-    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "expectedAnswer": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to 3 verified vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
     "verification": "OWNER_DIRECTIVE",
     "knowledgeId": "riya.quickfurno.v2.faq.consent"
   },

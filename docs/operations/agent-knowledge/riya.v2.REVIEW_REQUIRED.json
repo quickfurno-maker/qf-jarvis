@@ -5,7 +5,7 @@
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
   "recordCount": 17,
-  "corpusSha256": "b4dea2bcee83331849d74dba3784f57e013ac247d9381d0f6a5cbdd8a00a9870",
+  "corpusSha256": "64f1601371d1f2ba6aa0af0310a39ccfbd6ff334ee78a8cce833ab0925be0d73",
   "records": [
     {
       "id": "riya.quickfurno.v2.faq.marketplace",
@@ -49,7 +49,7 @@
     },
     {
       "id": "riya.quickfurno.v2.faq.consent",
-      "text": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent."
+      "text": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to 3 verified vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent."
     },
     {
       "id": "riya.quickfurno.v2.faq.decline",

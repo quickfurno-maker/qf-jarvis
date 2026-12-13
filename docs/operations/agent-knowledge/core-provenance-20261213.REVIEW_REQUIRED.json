@@ -493,8 +493,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -509,8 +509,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.pause",
@@ -547,8 +547,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -563,8 +563,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.claims",
@@ -574,8 +574,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -590,8 +590,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.refund",
@@ -601,8 +601,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -617,8 +617,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "anisha.quickfurno.v2.faq.payment",
@@ -871,8 +871,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -887,8 +887,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.coverage",
@@ -1222,8 +1222,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -1238,8 +1238,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.refund",
@@ -1249,8 +1249,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -1265,8 +1265,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause",
@@ -1276,8 +1276,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-13:policy-hold",
-    "sourceRevision": "owner-policy-hold-2026-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,
@@ -1292,8 +1292,8 @@
     },
     "supersededBy": null,
     "subjectRef": null,
-    "reviewStatus": "NEEDS_OWNER_APPROVAL",
-    "verification": "NEEDS_OWNER_APPROVAL"
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE"
   },
   {
     "knowledgeId": "aarohi.quickfurno.v3.faq.handover",
@@ -1330,8 +1330,8 @@
     "sourceType": "FAQ",
     "authorityTier": "APPROVED_BUSINESS_RULE",
     "contentFormat": "PLAIN_TEXT",
-    "sourceRef": "owner:quickfurno:2026-12-12-13:cto-review",
-    "sourceRevision": "owner-decisions-2026-12-12-13",
+    "sourceRef": "owner:quickfurno:2026-12-13:final-policy",
+    "sourceRevision": "owner-final-policy-2026-12-13",
     "owner": "quickfurno",
     "approvedBy": null,
     "approvedAt": null,

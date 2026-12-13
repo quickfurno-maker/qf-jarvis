@@ -93,46 +93,46 @@
     "id": "aarohi-011",
     "agent": "AAROHI",
     "question": "Will I get an exclusive enquiry?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
   },
   {
     "id": "aarohi-012",
     "agent": "AAROHI",
     "question": "How many competitors get a lead initially?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
   },
   {
     "id": "aarohi-013",
     "agent": "AAROHI",
     "question": "Lead sirf mujhe doge?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
   },
   {
     "id": "aarohi-014",
     "agent": "AAROHI",
     "question": "Do you send it to everyone?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
   },
   {
     "id": "aarohi-015",
     "agent": "AAROHI",
     "question": "Can I buy exclusive leads?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: vendor-facing lead-sharing counts are not approved for disclosure. Do not state a number of competing vendors or promise exclusivity. Explain that matching depends on eligibility and current requirements, and route questions about the policy to the team.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
   },
   {
     "id": "aarohi-016",
@@ -678,136 +678,136 @@
     "id": "aarohi-076",
     "agent": "AAROHI",
     "question": "What if a phone number is wrong?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
   },
   {
     "id": "aarohi-077",
     "agent": "AAROHI",
     "question": "What if a customer is unreachable?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
   },
   {
     "id": "aarohi-078",
     "agent": "AAROHI",
     "question": "Bad lead ka replacement milega kya?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
   },
   {
     "id": "aarohi-079",
     "agent": "AAROHI",
     "question": "Can you guarantee all claims are approved?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.\nDo not guarantee approval of all claims.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
   },
   {
     "id": "aarohi-080",
     "agent": "AAROHI",
     "question": "Can I get cash for a bad lead?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-081",
     "agent": "AAROHI",
     "question": "Can I get my money back if no sale?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-082",
     "agent": "AAROHI",
     "question": "Do you refund unused credits?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-083",
     "agent": "AAROHI",
     "question": "Pack refund hota hai kya?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-084",
     "agent": "AAROHI",
     "question": "What if I change my mind?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-085",
     "agent": "AAROHI",
     "question": "Can you promise a bank refund?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: exact refund and bad-lead claim remedy wording is pending owner confirmation. Direct the vendor to the dashboard support or lead-report route for review; do not promise a monetary refund, a credit, an amount, an automatic decision or a timeline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
   },
   {
     "id": "aarohi-086",
     "agent": "AAROHI",
     "question": "Can I pause when busy?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-087",
     "agent": "AAROHI",
     "question": "Do credits expire?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-088",
     "agent": "AAROHI",
     "question": "Holiday mein leads rok sakte hain?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-089",
     "agent": "AAROHI",
     "question": "Will I lose credits when the estimate passes?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-090",
     "agent": "AAROHI",
     "question": "Can you guarantee delivery this week?",
-    "expectedAnswer": "NEEDS_OWNER_APPROVAL: the meaning of pack validity_days and credit expiry is pending confirmation. Do not say credits expire or never expire, or reinterpret validity as a delivery estimate. Use the current official pack details and route the question to the team; do not promise a deadline.",
-    "source": "owner:quickfurno:2026-12-13:policy-hold",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
   },
   {
     "id": "aarohi-091",

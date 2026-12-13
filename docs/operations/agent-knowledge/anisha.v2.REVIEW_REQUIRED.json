@@ -4,8 +4,8 @@
   "revision": "knowledge.quickfurno.anisha.owner.v2.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 16,
-  "corpusSha256": "2601c6cb024dc79e9c02537a9beddae8c37f7c9493f111ddc5ad6f217d35e210",
+  "recordCount": 20,
+  "corpusSha256": "d6bccdc4b15bcc134239405d9c8f896ed8080b9cb441a05dd3bf009a532ba7a9",
   "records": [
     {
       "id": "anisha.quickfurno.v2.faq.registration",
@@ -70,6 +70,22 @@
     {
       "id": "anisha.quickfurno.v2.faq.status",
       "text": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.expiry",
+      "text": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.matching",
+      "text": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.claims",
+      "text": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.refund",
+      "text": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement."
     }
   ]
 }

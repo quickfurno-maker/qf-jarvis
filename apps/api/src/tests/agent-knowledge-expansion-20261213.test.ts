@@ -46,19 +46,34 @@ describe('December 13 agent knowledge review candidates', () => {
     }
   });
 
-  it('excludes held vendor policy and stale mandatory-document or Aadhaar language', () => {
+  it('retains final commercial policy and excludes stale verification requirements', () => {
     for (const file of ['anisha.v2.REVIEW_REQUIRED.json', 'aarohi.v3.REVIEW_REQUIRED.json']) {
       const candidate = read(file) as { records: { id: string; text: string }[] };
       const body = candidate.records.map((r) => r.text).join('\n');
-      expect(body).not.toMatch(
-        /up to three|never expire|do not expire|Aadhaar-offline|approved claims restore|not refunded/iu,
-      );
+      expect(body).not.toMatch(/Aadhaar-offline|up to three|up to 3|payments are not refunded/iu);
       expect(body).toContain('active zone');
       expect(body).toContain('optional');
       expect(body).toContain('DigiLocker');
       expect(body).toContain('not live');
       expect(body).toContain('GST verified');
+      expect(body).toContain('Your lead credits never expire.');
+      expect(body).toContain('not an expiry date.');
+      expect(body).toContain('Homeowners usually compare a few vendors before they finalise.');
+      expect(body).toContain("Your money won't go to waste.");
+      expect(body).toContain('returns your lead credit or gives you a replacement lead.');
+      expect(body).toContain('without promising or refusing a cash refund');
+      expect(body).not.toContain('NEEDS_OWNER_APPROVAL');
     }
+  });
+
+  it('retains the numeric sharing statement only in the client consent record', () => {
+    const candidate = read('riya.v2.REVIEW_REQUIRED.json') as {
+      records: { id: string; text: string }[];
+    };
+    expect(candidate.records.filter((r) => /up to (?:3|three)/iu.test(r.text)).map((r) => r.id))
+      .toEqual(['riya.quickfurno.v2.faq.consent']);
+    expect(candidate.records.find((r) => r.id.endsWith('.consent'))?.text)
+      .toContain('up to 3 verified vendors');
   });
 
   it('keeps the original Riya candidate accepted by the unchanged v1 pin', () => {

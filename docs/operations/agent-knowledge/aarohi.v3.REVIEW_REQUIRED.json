@@ -4,8 +4,8 @@
   "revision": "knowledge.quickfurno.aarohi.owner.v3.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 16,
-  "corpusSha256": "7bdcc5016f51df29cbc8e56cd4fb2428c969a4149214758074fd036bfbeee00e",
+  "recordCount": 20,
+  "corpusSha256": "2b7092110783a3943f233f6545d7f95341a6a20bed161dd1c11aaeccfed15891",
   "records": [
     {
       "id": "aarohi.quickfurno.v3.faq.pitch",
@@ -70,6 +70,22 @@
     {
       "id": "aarohi.quickfurno.v3.faq.gst",
       "text": "GSTIN is optional. The GST verified trust badge is shown only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee tax input credit eligibility or claim a verification is complete without Core confirmation."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.competition",
+      "text": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.claim",
+      "text": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.refund",
+      "text": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.expiry-pause",
+      "text": "EN: Your lead credits never expire. The days shown on a pack (10, 20 or 30) are our expected time to deliver its leads, not an expiry date.\nHI: Aapke lead credits kabhi expire nahi hote. Pack par likhe din (10, 20 ya 30) leads pahunchane ka expected time hai, expiry date nahi.\nThese are delivery estimates, not deadlines or guarantees. Use current signed Core catalogue data for the actual days shown on a specific pack; do not promise delivery within those days.\nPurchased packs cannot be paused. Choose the pack according to your workload."
     }
   ]
 }

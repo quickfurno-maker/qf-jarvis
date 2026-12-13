@@ -76,7 +76,7 @@ function assertCandidate(input: unknown): Candidate {
       readRiyaOwnerKnowledgeV1Artifact(c.records);
     } else if (
       c.revision !== 'knowledge.quickfurno.riya.owner.v2.20261213' ||
-      c.corpusSha256 !== 'b4dea2bcee83331849d74dba3784f57e013ac247d9381d0f6a5cbdd8a00a9870'
+      c.corpusSha256 !== '64f1601371d1f2ba6aa0af0310a39ccfbd6ff334ee78a8cce833ab0925be0d73'
     ) {
       throw new Error('riya-existing-release-pin-required');
     }
