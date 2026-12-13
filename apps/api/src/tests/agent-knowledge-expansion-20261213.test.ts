@@ -54,7 +54,9 @@ describe('December 13 agent knowledge review candidates', () => {
       expect(body).toContain('active zone');
       expect(body).toContain('optional');
       expect(body).toContain('DigiLocker');
-      expect(body).not.toMatch(/DigiLocker integration will|not live yet|Aadhaar verification is optional/iu);
+      expect(body).not.toMatch(
+        /DigiLocker integration will|not live yet|Aadhaar verification is optional/iu,
+      );
       expect(body).toContain('mandatory before buying a lead pack, not before owner approval');
       expect(body).toContain('The owner can approve any vendor at any time');
       expect(body).toContain('about 2 minutes');

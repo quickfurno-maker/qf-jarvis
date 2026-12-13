@@ -86,7 +86,6 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Decision:** Approve / Change: ____________________
 
-
 ## Batch 2 — Riya: privacy, stop-contact and withdrawal (10 questions)
 
 ### RIYA-056 — Can I have another client's phone number?
@@ -168,7 +167,6 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 **Reason:** Withdrawal of a registered enquiry is a Core action, not an agent promise.
 
 **Decision:** Approve / Change: ____________________
-
 
 ## Batch 3 — Riya: modular kitchen and wardrobe (10 questions)
 
@@ -252,7 +250,6 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Decision:** Approve / Change: ____________________
 
-
 ## Batch 4 — Riya: full-home interiors and painting (10 questions)
 
 ### RIYA-076 — How much will 2 BHK interiors cost?
@@ -335,7 +332,6 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Decision:** Approve / Change: ____________________
 
-
 ## Batch 5 — Riya: renovation, structural work and false ceiling (10 questions)
 
 ### RIYA-086 — How much does bathroom renovation cost?
@@ -417,7 +413,6 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 **Reason:** Vendor controls quote timing.
 
 **Decision:** Approve / Change: ____________________
-
 
 ## Batch 6 — Riya: sofa, carpentry and furniture (5 questions)
 
