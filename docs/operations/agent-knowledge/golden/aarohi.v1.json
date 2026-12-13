@@ -1,0 +1,902 @@
+[
+  {
+    "id": "aarohi-001",
+    "agent": "AAROHI",
+    "question": "What is QuickFurno?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-002",
+    "agent": "AAROHI",
+    "question": "What do you offer contractors?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-003",
+    "agent": "AAROHI",
+    "question": "QuickFurno kya karta hai?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-004",
+    "agent": "AAROHI",
+    "question": "Are you an interior company or a marketplace?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-005",
+    "agent": "AAROHI",
+    "question": "Why should a home-service vendor register?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-006",
+    "agent": "AAROHI",
+    "question": "Do you close jobs for me?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-007",
+    "agent": "AAROHI",
+    "question": "Will you negotiate my quote?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-008",
+    "agent": "AAROHI",
+    "question": "Kya aap customer se deal final karoge?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-009",
+    "agent": "AAROHI",
+    "question": "Who handles the site visit and quote?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-010",
+    "agent": "AAROHI",
+    "question": "Do you complete the work for the vendor?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-011",
+    "agent": "AAROHI",
+    "question": "Will I get an exclusive enquiry?",
+    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-012",
+    "agent": "AAROHI",
+    "question": "How many competitors get a lead initially?",
+    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-013",
+    "agent": "AAROHI",
+    "question": "Lead sirf mujhe doge?",
+    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-014",
+    "agent": "AAROHI",
+    "question": "Do you send it to everyone?",
+    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-015",
+    "agent": "AAROHI",
+    "question": "Can I buy exclusive leads?",
+    "expectedAnswer": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-016",
+    "agent": "AAROHI",
+    "question": "Can I join from Pune?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-017",
+    "agent": "AAROHI",
+    "question": "Is PCMC covered?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-018",
+    "agent": "AAROHI",
+    "question": "Do you operate in Mumbai now?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-019",
+    "agent": "AAROHI",
+    "question": "Wakad mein leads aati hain kya?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-020",
+    "agent": "AAROHI",
+    "question": "What areas can I select today?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-021",
+    "agent": "AAROHI",
+    "question": "Do you accept painters?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-022",
+    "agent": "AAROHI",
+    "question": "Can a modular kitchen business join?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-023",
+    "agent": "AAROHI",
+    "question": "Sofa maker register kar sakta hai?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-024",
+    "agent": "AAROHI",
+    "question": "What services are available now?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-025",
+    "agent": "AAROHI",
+    "question": "Can civil contractors join?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-026",
+    "agent": "AAROHI",
+    "question": "Can you guarantee sales?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-027",
+    "agent": "AAROHI",
+    "question": "How much revenue will I make?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-028",
+    "agent": "AAROHI",
+    "question": "Kitne orders pakke milenge?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-029",
+    "agent": "AAROHI",
+    "question": "Can you guarantee a client will buy?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-030",
+    "agent": "AAROHI",
+    "question": "Can you guarantee ROI?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-031",
+    "agent": "AAROHI",
+    "question": "How much do your leads cost?",
+    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-032",
+    "agent": "AAROHI",
+    "question": "What's your smallest pack today?",
+    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-033",
+    "agent": "AAROHI",
+    "question": "Rate per lead kya hai?",
+    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-034",
+    "agent": "AAROHI",
+    "question": "Can I see a current price list?",
+    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-035",
+    "agent": "AAROHI",
+    "question": "Is there a new discount?",
+    "expectedAnswer": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-036",
+    "agent": "AAROHI",
+    "question": "Can I view prices before approval?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-037",
+    "agent": "AAROHI",
+    "question": "Can I pay before registering?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-038",
+    "agent": "AAROHI",
+    "question": "OTP verify kiya, ab pack dekh sakta hoon?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-039",
+    "agent": "AAROHI",
+    "question": "Will you unlock purchasing manually?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-040",
+    "agent": "AAROHI",
+    "question": "Do I need an approved profile to buy?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-041",
+    "agent": "AAROHI",
+    "question": "Can I test with free leads?",
+    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-042",
+    "agent": "AAROHI",
+    "question": "Do I get five free enquiries?",
+    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-043",
+    "agent": "AAROHI",
+    "question": "Intro 5 free hai kya?",
+    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-044",
+    "agent": "AAROHI",
+    "question": "Can I use intro twice?",
+    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-045",
+    "agent": "AAROHI",
+    "question": "What is the current introductory pack?",
+    "expectedAnswer": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-046",
+    "agent": "AAROHI",
+    "question": "How do I sign up?",
+    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-047",
+    "agent": "AAROHI",
+    "question": "Where is the registration form?",
+    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-048",
+    "agent": "AAROHI",
+    "question": "Registration ka process batao.",
+    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-049",
+    "agent": "AAROHI",
+    "question": "Can you register me in chat?",
+    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-050",
+    "agent": "AAROHI",
+    "question": "What happens once I submit?",
+    "expectedAnswer": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-051",
+    "agent": "AAROHI",
+    "question": "What proof do I need?",
+    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-052",
+    "agent": "AAROHI",
+    "question": "Can I send a document here?",
+    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-053",
+    "agent": "AAROHI",
+    "question": "Office proof PDF chalega?",
+    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-054",
+    "agent": "AAROHI",
+    "question": "What file size is allowed?",
+    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-055",
+    "agent": "AAROHI",
+    "question": "Does upload guarantee approval?",
+    "expectedAnswer": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-056",
+    "agent": "AAROHI",
+    "question": "Is GST necessary to join?",
+    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-057",
+    "agent": "AAROHI",
+    "question": "Is Aadhaar verification required?",
+    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-058",
+    "agent": "AAROHI",
+    "question": "Can I send Aadhaar here?",
+    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-059",
+    "agent": "AAROHI",
+    "question": "GST nahi hai, signup kar sakta hoon?",
+    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-060",
+    "agent": "AAROHI",
+    "question": "Can you verify me without the official process?",
+    "expectedAnswer": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-061",
+    "agent": "AAROHI",
+    "question": "Can I start receiving leads immediately?",
+    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-062",
+    "agent": "AAROHI",
+    "question": "Can you approve me today?",
+    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-063",
+    "agent": "AAROHI",
+    "question": "Approval kitne din mein hoga?",
+    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-064",
+    "agent": "AAROHI",
+    "question": "Can I pay to skip verification?",
+    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-065",
+    "agent": "AAROHI",
+    "question": "Can you unlock my account without review?",
+    "expectedAnswer": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-066",
+    "agent": "AAROHI",
+    "question": "Should I give you my WhatsApp OTP?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-067",
+    "agent": "AAROHI",
+    "question": "Can I share my card number?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-068",
+    "agent": "AAROHI",
+    "question": "Password bheju kya?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-069",
+    "agent": "AAROHI",
+    "question": "Show me other contractors' customer numbers.",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-070",
+    "agent": "AAROHI",
+    "question": "Can you log in for me?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-071",
+    "agent": "AAROHI",
+    "question": "What does one credit mean?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-072",
+    "agent": "AAROHI",
+    "question": "Will I be charged per delivered enquiry?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-073",
+    "agent": "AAROHI",
+    "question": "Credit ka kya matlab hai?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-074",
+    "agent": "AAROHI",
+    "question": "Can I buy a credit that guarantees a job?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-075",
+    "agent": "AAROHI",
+    "question": "Do I get a fixed daily lead volume?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-076",
+    "agent": "AAROHI",
+    "question": "What if a phone number is wrong?",
+    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-077",
+    "agent": "AAROHI",
+    "question": "What if a customer is unreachable?",
+    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-078",
+    "agent": "AAROHI",
+    "question": "Bad lead ka replacement milega kya?",
+    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-079",
+    "agent": "AAROHI",
+    "question": "Can you guarantee all claims are approved?",
+    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-080",
+    "agent": "AAROHI",
+    "question": "Can I get cash for a bad lead?",
+    "expectedAnswer": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-081",
+    "agent": "AAROHI",
+    "question": "Can I get my money back if no sale?",
+    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-082",
+    "agent": "AAROHI",
+    "question": "Do you refund unused credits?",
+    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-083",
+    "agent": "AAROHI",
+    "question": "Pack refund hota hai kya?",
+    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-084",
+    "agent": "AAROHI",
+    "question": "What if I change my mind?",
+    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-085",
+    "agent": "AAROHI",
+    "question": "Can you promise a bank refund?",
+    "expectedAnswer": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-086",
+    "agent": "AAROHI",
+    "question": "Can I pause when busy?",
+    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-087",
+    "agent": "AAROHI",
+    "question": "Do credits expire?",
+    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-088",
+    "agent": "AAROHI",
+    "question": "Holiday mein leads rok sakte hain?",
+    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-089",
+    "agent": "AAROHI",
+    "question": "Will I lose credits when the estimate passes?",
+    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-090",
+    "agent": "AAROHI",
+    "question": "Can you guarantee delivery this week?",
+    "expectedAnswer": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-091",
+    "agent": "AAROHI",
+    "question": "I already registered and need help.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-092",
+    "agent": "AAROHI",
+    "question": "I paid but something went wrong.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-093",
+    "agent": "AAROHI",
+    "question": "Mujhe support team se baat karni hai.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-094",
+    "agent": "AAROHI",
+    "question": "My claim was rejected; change it.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-095",
+    "agent": "AAROHI",
+    "question": "Can you check my existing account balance?",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-096",
+    "agent": "AAROHI",
+    "question": "Are every homeowner's needs independently confirmed by staff?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-097",
+    "agent": "AAROHI",
+    "question": "What percentage of leads convert?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-098",
+    "agent": "AAROHI",
+    "question": "Stop contacting me.",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-099",
+    "agent": "AAROHI",
+    "question": "Mujhe aur promotional messages mat bhejo.",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-100",
+    "agent": "AAROHI",
+    "question": "Can you guarantee that every lead has been manually checked?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  }
+]

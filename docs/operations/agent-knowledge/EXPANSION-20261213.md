@@ -1,0 +1,19 @@
+# Agent knowledge expansion, 13 December 2026
+
+These are review candidates, not owner acceptances, publication receipts or live agent knowledge. The source revision is Core main `2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5`, read through repository access only. No current database rows or credentials were read. All customer-facing policy content must be reviewed against the actual live Core release before publication.
+
+The corpus files conform to the existing candidate contract. The separate Core provenance register records source revision, intended authority, scope, purpose, lifecycle, source layer/type, owner and other governance fields per record. The state is REVIEWED, not APPROVED or ACTIVE. Null approval/effective dates must be filled only by the real owner acceptance path; durable FAQ rules have no assigned expiry until reviewed/superseded. The existing publisher derives serving governance from verified acceptance; archive this provenance register with the signed candidate evidence. No unverified material or dynamic account data is inserted into the corpus.
+
+The old Anisha knowledge includes free trial and static pack prices; current Core disables free trials and serves a paid one-time introductory pack. Do not publish the old answers as current. Current prices, categories, areas, account credits and eligibility must come from live, authorized Core reads; the candidate contains guidance on use and safe fallback, not mutable values. The verified-number pricing visibility and post-approval purchase gate must be enforced by Core.
+
+Each golden file contains 100 distinct questions (20 topics, five prompts each), including English, Hindi/Hinglish, boundary, failure and objection cases. Expected answers are rubrics rather than exact wording. NEEDS_OWNER_APPROVAL rows test safe non-assertion or handover; they are not eligible for factual publication. In particular, specific homeowner service cost drivers, typical prices and project timelines were not verified in Core. Owner must approve a service-specific guide before adding those assertions. Do not use generic model knowledge as a policy source.
+
+Core source references point to the inspected source revision, not a claim that the corresponding code is deployed. A current signed Core read is needed before publishing volatile facts. The golden set must be run against the candidate in isolated read-only evaluation; no generated question, synthetic assertion or GitHub CI pass is evidence of live performance. Use current seal and candidate digest binding plus the existing owner and red-team gates. No auto-activation.
+
+## Candidate summary
+
+- RIYA: 10 reviewable records, 100 golden questions, 50 questions with unverified policy/service claims. Corpus digest `6af7daa1c30f738958224d5b86adaf3477407a6be3739d00309bec2525daa999`.
+- ANISHA: 20 reviewable records, 100 golden questions, 0 questions with unverified policy/service claims. Corpus digest `866a90758aba9f2cc9d88477d340540f6ed0a2ea1d444d50470f978a80208524`.
+- AAROHI: 19 reviewable records, 100 golden questions, 5 questions with unverified policy/service claims. Corpus digest `8f99009f05979a2a86e42f138ddabc84360dde884bdc2a41ea428061d2f6b4bb`.
+
+The old Riya v1 digest and exact immutable eleven-record validation stay unchanged. The new Riya revision is explicitly digest-pinned in the candidate inspector; all other unrecognized Riya revisions remain refused. This enables offline candidate preparation only, not the separate production pointer or model-seal update.

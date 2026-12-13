@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "agent": "ANISHA",
+  "revision": "knowledge.quickfurno.anisha.owner.v2.20261213",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 20,
+  "corpusSha256": "866a90758aba9f2cc9d88477d340540f6ed0a2ea1d444d50470f978a80208524",
+  "records": [
+    {
+      "id": "anisha.quickfurno.v2.faq.registration",
+      "text": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.otp",
+      "text": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.proof",
+      "text": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.identity",
+      "text": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.approval",
+      "text": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.catalog",
+      "text": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.intro",
+      "text": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.credits",
+      "text": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.expiry",
+      "text": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.pause",
+      "text": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.matching",
+      "text": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.claims",
+      "text": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.refund",
+      "text": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.payment",
+      "text": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.invoice",
+      "text": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.gst",
+      "text": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.profile",
+      "text": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.support",
+      "text": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.renewal",
+      "text": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.status",
+      "text": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "agent": "AAROHI",
+  "revision": "knowledge.quickfurno.aarohi.owner.v3.20261213",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 19,
+  "corpusSha256": "8f99009f05979a2a86e42f138ddabc84360dde884bdc2a41ea428061d2f6b4bb",
+  "records": [
+    {
+      "id": "aarohi.quickfurno.v3.faq.pitch",
+      "text": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.initial-contact",
+      "text": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.competition",
+      "text": "Initial sharing is up to three eligible vendors, not guaranteed exclusivity. Do not promise sole access."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.coverage",
+      "text": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.categories",
+      "text": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.no-guarantee",
+      "text": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.prices",
+      "text": "Use current Core pack and price data only. If the catalogue is unavailable, do not quote a number; direct the prospect to the official flow."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.price-visibility",
+      "text": "Pack visibility follows the official verified-number flow and purchasing unlocks after profile approval. Do not promise a bypass."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.intro",
+      "text": "No free leads are offered by the current Core policy. The paid one-time introductory pack is subject to current catalogue and eligibility."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.signup",
+      "text": "Direct the prospect to official vendor signup: contact verification, business, location, details, review. Do not promise approval."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.proof",
+      "text": "Use the official evidence submission flow for office proof or GST certificate; PDF, PNG or JPEG up to 5 MB. Do not request documents in chat."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.identity",
+      "text": "Use the official identity-verification flow. Never collect an Aadhaar card or login code in prospect chat; GSTIN is optional."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.approval",
+      "text": "Purchasing and marketplace access depend on the authoritative approved and eligible profile. Do not promise approval, approval time or override."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.privacy",
+      "text": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.credits",
+      "text": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.claim",
+      "text": "Genuine bad-lead reports are reviewed by the authorized owner; an approved claim restores one lead credit, never money. Do not guarantee a decision or timing."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.refund",
+      "text": "Paid lead-credit packs are not refunded. Actual payment disputes must be handled by the authorized support team."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.expiry-pause",
+      "text": "Purchased packs cannot be paused. Credits do not expire under the current approved pack policy; delivery is an estimate. Do not promise a delivery deadline."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.handover",
+      "text": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix."
+    }
+  ]
+}

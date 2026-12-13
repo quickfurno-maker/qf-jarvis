@@ -1,0 +1,1521 @@
+[
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.marketplace",
+    "version": 2,
+    "topic": "riya.quickfurno.marketplace",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry",
+    "version": 2,
+    "topic": "riya.quickfurno.free-enquiry",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching",
+    "version": 2,
+    "topic": "riya.quickfurno.initial-matching",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage",
+    "version": 2,
+    "topic": "riya.quickfurno.coverage",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.services",
+    "version": 2,
+    "topic": "riya.quickfurno.services",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.quote",
+    "version": 2,
+    "topic": "riya.quickfurno.quote",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.agreement",
+    "version": 2,
+    "topic": "riya.quickfurno.agreement",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review",
+    "version": 2,
+    "topic": "riya.quickfurno.vendor-review",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response",
+    "version": 2,
+    "topic": "riya.quickfurno.no-response",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status",
+    "version": 2,
+    "topic": "riya.quickfurno.project-status",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration",
+    "version": 2,
+    "topic": "anisha.quickfurno.registration",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp",
+    "version": 2,
+    "topic": "anisha.quickfurno.otp",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof",
+    "version": 2,
+    "topic": "anisha.quickfurno.proof",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity",
+    "version": 2,
+    "topic": "anisha.quickfurno.identity",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval",
+    "version": 2,
+    "topic": "anisha.quickfurno.approval",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog",
+    "version": 2,
+    "topic": "anisha.quickfurno.catalog",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro",
+    "version": 2,
+    "topic": "anisha.quickfurno.intro",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits",
+    "version": 2,
+    "topic": "anisha.quickfurno.credits",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry",
+    "version": 2,
+    "topic": "anisha.quickfurno.expiry",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause",
+    "version": 2,
+    "topic": "anisha.quickfurno.pause",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching",
+    "version": 2,
+    "topic": "anisha.quickfurno.matching",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims",
+    "version": 2,
+    "topic": "anisha.quickfurno.claims",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund",
+    "version": 2,
+    "topic": "anisha.quickfurno.refund",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment",
+    "version": 2,
+    "topic": "anisha.quickfurno.payment",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice",
+    "version": 2,
+    "topic": "anisha.quickfurno.invoice",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst",
+    "version": 2,
+    "topic": "anisha.quickfurno.gst",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile",
+    "version": 2,
+    "topic": "anisha.quickfurno.profile",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.support",
+    "version": 2,
+    "topic": "anisha.quickfurno.support",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal",
+    "version": 2,
+    "topic": "anisha.quickfurno.renewal",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "anisha.quickfurno.v2.faq.status",
+    "version": 2,
+    "topic": "anisha.quickfurno.status",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch",
+    "version": 3,
+    "topic": "aarohi.quickfurno.pitch",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact",
+    "version": 3,
+    "topic": "aarohi.quickfurno.initial-contact",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition",
+    "version": 3,
+    "topic": "aarohi.quickfurno.competition",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage",
+    "version": 3,
+    "topic": "aarohi.quickfurno.coverage",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories",
+    "version": 3,
+    "topic": "aarohi.quickfurno.categories",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee",
+    "version": 3,
+    "topic": "aarohi.quickfurno.no-guarantee",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices",
+    "version": 3,
+    "topic": "aarohi.quickfurno.prices",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "LIVE_CORE_REQUIRED"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility",
+    "version": 3,
+    "topic": "aarohi.quickfurno.price-visibility",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro",
+    "version": 3,
+    "topic": "aarohi.quickfurno.intro",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup",
+    "version": 3,
+    "topic": "aarohi.quickfurno.signup",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof",
+    "version": 3,
+    "topic": "aarohi.quickfurno.proof",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity",
+    "version": 3,
+    "topic": "aarohi.quickfurno.identity",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval",
+    "version": 3,
+    "topic": "aarohi.quickfurno.approval",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy",
+    "version": 3,
+    "topic": "aarohi.quickfurno.privacy",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits",
+    "version": 3,
+    "topic": "aarohi.quickfurno.credits",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim",
+    "version": 3,
+    "topic": "aarohi.quickfurno.claim",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund",
+    "version": 3,
+    "topic": "aarohi.quickfurno.refund",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause",
+    "version": 3,
+    "topic": "aarohi.quickfurno.expiry-pause",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover",
+    "version": 3,
+    "topic": "aarohi.quickfurno.handover",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "agent": "RIYA",
+  "revision": "knowledge.quickfurno.riya.owner.v2.20261213",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 10,
+  "corpusSha256": "6af7daa1c30f738958224d5b86adaf3477407a6be3739d00309bec2525daa999",
+  "records": [
+    {
+      "id": "riya.quickfurno.v2.faq.marketplace",
+      "text": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.free-enquiry",
+      "text": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.initial-matching",
+      "text": "An enquiry is initially shared with up to three eligible vendors matched by service, city and area. Availability is not guaranteed."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.coverage",
+      "text": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.services",
+      "text": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.quote",
+      "text": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.agreement",
+      "text": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.vendor-review",
+      "text": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.no-response",
+      "text": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.project-status",
+      "text": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text."
+    }
+  ]
+}

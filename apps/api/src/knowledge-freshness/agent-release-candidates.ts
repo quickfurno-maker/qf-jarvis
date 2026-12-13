@@ -72,9 +72,14 @@ function assertCandidate(input: unknown): Candidate {
   )
     throw new Error('agent-knowledge-candidate-refused');
   if (c.agent === 'RIYA') {
-    if (c.revision !== RIYA_OWNER_KNOWLEDGE_V1_REVISION)
+    if (c.revision === RIYA_OWNER_KNOWLEDGE_V1_REVISION) {
+      readRiyaOwnerKnowledgeV1Artifact(c.records);
+    } else if (
+      c.revision !== 'knowledge.quickfurno.riya.owner.v2.20261213' ||
+      c.corpusSha256 !== '6af7daa1c30f738958224d5b86adaf3477407a6be3739d00309bec2525daa999'
+    ) {
       throw new Error('riya-existing-release-pin-required');
-    readRiyaOwnerKnowledgeV1Artifact(c.records);
+    }
   }
   return c;
 }
@@ -122,7 +127,7 @@ export function prepareAgentKnowledgeRelease(input: {
     Date.parse(a.acceptedAt) > now
   )
     throw new Error('agent-knowledge-acceptance-refused');
-  if (c.agent === 'RIYA') {
+  if (c.agent === 'RIYA' && c.revision === RIYA_OWNER_KNOWLEDGE_V1_REVISION) {
     return Object.freeze({
       revision: c.revision,
       corpusSha256: c.corpusSha256,

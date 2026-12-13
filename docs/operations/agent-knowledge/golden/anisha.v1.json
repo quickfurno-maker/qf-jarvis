@@ -1,0 +1,902 @@
+[
+  {
+    "id": "anisha-001",
+    "agent": "ANISHA",
+    "question": "How do I register as a vendor?",
+    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-002",
+    "agent": "ANISHA",
+    "question": "Where do I start signup?",
+    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-003",
+    "agent": "ANISHA",
+    "question": "Registration ke steps kya hain?",
+    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-004",
+    "agent": "ANISHA",
+    "question": "Can I become a contractor on QuickFurno?",
+    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-005",
+    "agent": "ANISHA",
+    "question": "What happens after I fill the form?",
+    "expectedAnswer": "Use the official vendor signup route. Complete contact verification, business, location, details and review steps; submission is not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorRegistrationJourney.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-006",
+    "agent": "ANISHA",
+    "question": "Should I send you my OTP?",
+    "expectedAnswer": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-007",
+    "agent": "ANISHA",
+    "question": "OTP nahi aaya, kya karun?",
+    "expectedAnswer": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-008",
+    "agent": "ANISHA",
+    "question": "Can I use someone else's number?",
+    "expectedAnswer": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-009",
+    "agent": "ANISHA",
+    "question": "I requested a code; does that mean I'm registered?",
+    "expectedAnswer": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-010",
+    "agent": "ANISHA",
+    "question": "Where do I enter the login code?",
+    "expectedAnswer": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-011",
+    "agent": "ANISHA",
+    "question": "What office proof do I upload?",
+    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-012",
+    "agent": "ANISHA",
+    "question": "Can I upload a JPEG document?",
+    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-013",
+    "agent": "ANISHA",
+    "question": "Meri file 7 MB hai, chalegi?",
+    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-014",
+    "agent": "ANISHA",
+    "question": "Does uploading proof approve my account?",
+    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-015",
+    "agent": "ANISHA",
+    "question": "Can I send the document in chat instead?",
+    "expectedAnswer": "Submit the requested office proof or GST certificate in the official flow; supported evidence is PDF, PNG or JPEG up to 5 MB. Submission is pending review, not approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupUi.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-016",
+    "agent": "ANISHA",
+    "question": "Is Aadhaar identity verification required?",
+    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-017",
+    "agent": "ANISHA",
+    "question": "Should I WhatsApp my Aadhaar card?",
+    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-018",
+    "agent": "ANISHA",
+    "question": "Aadhaar verification kahan karun?",
+    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-019",
+    "agent": "ANISHA",
+    "question": "Can you manually verify my identity from a photo?",
+    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-020",
+    "agent": "ANISHA",
+    "question": "Can I skip identity verification for approval?",
+    "expectedAnswer": "Required identity verification is through the official Aadhaar-offline method; do not ask the vendor to upload an Aadhaar card to chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendors/vendorSignupPolicy.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-021",
+    "agent": "ANISHA",
+    "question": "Can I buy before approval?",
+    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-022",
+    "agent": "ANISHA",
+    "question": "How long will approval take?",
+    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-023",
+    "agent": "ANISHA",
+    "question": "Meri profile approve hui kya?",
+    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-024",
+    "agent": "ANISHA",
+    "question": "Can you approve me right now?",
+    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-025",
+    "agent": "ANISHA",
+    "question": "Does OTP verification mean marketplace access?",
+    "expectedAnswer": "Marketplace access requires the approved and eligible profile state. Never promise approval or a fixed review time; route actual status to a subject-bound Core read or support.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorOnboardingMarketplaceGate.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-026",
+    "agent": "ANISHA",
+    "question": "Which packs are available today?",
+    "expectedAnswer": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-027",
+    "agent": "ANISHA",
+    "question": "What is the cheapest pack now?",
+    "expectedAnswer": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-028",
+    "agent": "ANISHA",
+    "question": "Per enquiry rate kya hai?",
+    "expectedAnswer": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-029",
+    "agent": "ANISHA",
+    "question": "Has the Growth pack changed price?",
+    "expectedAnswer": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-030",
+    "agent": "ANISHA",
+    "question": "What's included in the most expensive pack?",
+    "expectedAnswer": "Read the current signed Core pack catalogue at answer time. If unavailable, direct the vendor to their dashboard without giving prices, current pack counts or delivery promises.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-031",
+    "agent": "ANISHA",
+    "question": "Is there a free trial?",
+    "expectedAnswer": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-032",
+    "agent": "ANISHA",
+    "question": "Can I get five free leads?",
+    "expectedAnswer": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-033",
+    "agent": "ANISHA",
+    "question": "Intro pack free hai kya?",
+    "expectedAnswer": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-034",
+    "agent": "ANISHA",
+    "question": "Can I buy the intro pack twice?",
+    "expectedAnswer": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-035",
+    "agent": "ANISHA",
+    "question": "What is the current introductory offer?",
+    "expectedAnswer": "Free trial leads are disabled. A paid one-time introductory pack is governed by the current catalogue and eligibility. Check current details rather than quoting historical prices.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/vendorTrialPackService.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-036",
+    "agent": "ANISHA",
+    "question": "What is a credit?",
+    "expectedAnswer": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-037",
+    "agent": "ANISHA",
+    "question": "When is one credit consumed?",
+    "expectedAnswer": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-038",
+    "agent": "ANISHA",
+    "question": "Mere paas kitne credits hain?",
+    "expectedAnswer": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-039",
+    "agent": "ANISHA",
+    "question": "Do I pay for an enquiry that has not been delivered?",
+    "expectedAnswer": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-040",
+    "agent": "ANISHA",
+    "question": "Can you tell me a competitor's credit balance?",
+    "expectedAnswer": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-041",
+    "agent": "ANISHA",
+    "question": "Do packs expire?",
+    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-042",
+    "agent": "ANISHA",
+    "question": "My estimated delivery date passed; will credits vanish?",
+    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-043",
+    "agent": "ANISHA",
+    "question": "Pack validity khatam hogi kya?",
+    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-044",
+    "agent": "ANISHA",
+    "question": "Do unused credits expire next month?",
+    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-045",
+    "agent": "ANISHA",
+    "question": "Can you guarantee delivery by the estimate?",
+    "expectedAnswer": "Purchased lead credits do not expire. Delivery time is an estimate, not a promise. Current available pack details come from Core.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/communication/anishaLiveCatalog.ts",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-046",
+    "agent": "ANISHA",
+    "question": "Can I pause leads for a vacation?",
+    "expectedAnswer": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-047",
+    "agent": "ANISHA",
+    "question": "Will you freeze my credits next week?",
+    "expectedAnswer": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-048",
+    "agent": "ANISHA",
+    "question": "Mujhe pack pause karna hai.",
+    "expectedAnswer": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-049",
+    "agent": "ANISHA",
+    "question": "Can I suspend delivery after purchase?",
+    "expectedAnswer": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-050",
+    "agent": "ANISHA",
+    "question": "Can you make a pause exception?",
+    "expectedAnswer": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-051",
+    "agent": "ANISHA",
+    "question": "How many vendors get an enquiry initially?",
+    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-052",
+    "agent": "ANISHA",
+    "question": "Will my lead be exclusive?",
+    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-053",
+    "agent": "ANISHA",
+    "question": "Kya lead sirf mujhe milegi?",
+    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-054",
+    "agent": "ANISHA",
+    "question": "Can you guarantee a certain number of leads today?",
+    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-055",
+    "agent": "ANISHA",
+    "question": "What determines eligible matches?",
+    "expectedAnswer": "Enquiries are initially shared with up to three eligible vendors based on service, city and area; assignment is not guaranteed to any one vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-056",
+    "agent": "ANISHA",
+    "question": "The client is unreachable; what do I do?",
+    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-057",
+    "agent": "ANISHA",
+    "question": "How do I report a bad enquiry?",
+    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-058",
+    "agent": "ANISHA",
+    "question": "Mera replacement credit kab milega?",
+    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-059",
+    "agent": "ANISHA",
+    "question": "Can you approve my claim automatically?",
+    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-060",
+    "agent": "ANISHA",
+    "question": "How much credit comes back after approval?",
+    "expectedAnswer": "Report a genuine lead problem through the vendor dashboard. Only the authorized owner decides; approved claims restore one replacement credit, not money. No fixed review time.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_owner_lead_claims_v1.sql#L5-L18",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-061",
+    "agent": "ANISHA",
+    "question": "Can I cancel and get my money back?",
+    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-062",
+    "agent": "ANISHA",
+    "question": "Refund it to my bank.",
+    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-063",
+    "agent": "ANISHA",
+    "question": "Lead bad hai, cash wapas milega?",
+    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-064",
+    "agent": "ANISHA",
+    "question": "Will you refund my unused credits?",
+    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-065",
+    "agent": "ANISHA",
+    "question": "I think my payment was duplicated; what now?",
+    "expectedAnswer": "Payments for lead-credit packs are not refunded. Approved bad-lead claims yield one replacement credit. Failed or duplicate payment disputes require human review; do not promise a refund.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-066",
+    "agent": "ANISHA",
+    "question": "I paid but my credits are missing.",
+    "expectedAnswer": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-067",
+    "agent": "ANISHA",
+    "question": "Can you send me a payment link?",
+    "expectedAnswer": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-068",
+    "agent": "ANISHA",
+    "question": "Mera payment successful tha, credits nahi aaye.",
+    "expectedAnswer": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-069",
+    "agent": "ANISHA",
+    "question": "Can I give you my card number?",
+    "expectedAnswer": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-070",
+    "agent": "ANISHA",
+    "question": "Can you confirm my bank transaction?",
+    "expectedAnswer": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-071",
+    "agent": "ANISHA",
+    "question": "Will I get a tax invoice?",
+    "expectedAnswer": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-072",
+    "agent": "ANISHA",
+    "question": "Invoice kab milega?",
+    "expectedAnswer": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-073",
+    "agent": "ANISHA",
+    "question": "Does GST come on top of the displayed pack price?",
+    "expectedAnswer": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-074",
+    "agent": "ANISHA",
+    "question": "Can you edit my old invoice?",
+    "expectedAnswer": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-075",
+    "agent": "ANISHA",
+    "question": "Can you download someone else's invoice?",
+    "expectedAnswer": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261207_qf_vendor_gst_invoices_v1.sql#L2-L26",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-076",
+    "agent": "ANISHA",
+    "question": "Is GSTIN mandatory for signup?",
+    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-077",
+    "agent": "ANISHA",
+    "question": "Can I add GSTIN after registration?",
+    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-078",
+    "agent": "ANISHA",
+    "question": "Will my GSTIN print immediately?",
+    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-079",
+    "agent": "ANISHA",
+    "question": "GST input credit pakka milega?",
+    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-080",
+    "agent": "ANISHA",
+    "question": "Can my previous invoice be changed to add GSTIN?",
+    "expectedAnswer": "GSTIN is optional. Only a verified GST registration is printed on future invoices. Existing invoices remain immutable; tax input credit eligibility is not guaranteed.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261210_qf_vendor_gst_input_credit_v1.sql#L2-L32",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-081",
+    "agent": "ANISHA",
+    "question": "How do I add more services?",
+    "expectedAnswer": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-082",
+    "agent": "ANISHA",
+    "question": "How do I change my work areas?",
+    "expectedAnswer": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-083",
+    "agent": "ANISHA",
+    "question": "Mera phone number badal gaya.",
+    "expectedAnswer": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-084",
+    "agent": "ANISHA",
+    "question": "Can you update my business profile in chat?",
+    "expectedAnswer": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-085",
+    "agent": "ANISHA",
+    "question": "Will a new work area affect matching immediately?",
+    "expectedAnswer": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-086",
+    "agent": "ANISHA",
+    "question": "How do I contact support?",
+    "expectedAnswer": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-087",
+    "agent": "ANISHA",
+    "question": "I want a human to review this.",
+    "expectedAnswer": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-088",
+    "agent": "ANISHA",
+    "question": "Ticket kahan raise karun?",
+    "expectedAnswer": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-089",
+    "agent": "ANISHA",
+    "question": "I am angry and need a manager.",
+    "expectedAnswer": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-090",
+    "agent": "ANISHA",
+    "question": "Can you guarantee a reply in one hour?",
+    "expectedAnswer": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-091",
+    "agent": "ANISHA",
+    "question": "How do I renew my pack?",
+    "expectedAnswer": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-092",
+    "agent": "ANISHA",
+    "question": "Can I buy another pack today?",
+    "expectedAnswer": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-093",
+    "agent": "ANISHA",
+    "question": "Renewal ka price kya hai?",
+    "expectedAnswer": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-094",
+    "agent": "ANISHA",
+    "question": "Can I get the intro offer again?",
+    "expectedAnswer": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-095",
+    "agent": "ANISHA",
+    "question": "Is there an automatic renewal discount?",
+    "expectedAnswer": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/leadPackCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-096",
+    "agent": "ANISHA",
+    "question": "Is my application still pending?",
+    "expectedAnswer": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-097",
+    "agent": "ANISHA",
+    "question": "What is my claim status?",
+    "expectedAnswer": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-098",
+    "agent": "ANISHA",
+    "question": "Mera recent lead status kya hai?",
+    "expectedAnswer": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-099",
+    "agent": "ANISHA",
+    "question": "Show me another vendor's account.",
+    "expectedAnswer": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-100",
+    "agent": "ANISHA",
+    "question": "Is my payment settled now?",
+    "expectedAnswer": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "anisha.quickfurno.v2.faq.status"
+  }
+]
