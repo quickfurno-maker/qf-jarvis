@@ -17,11 +17,7 @@ jobs:
       matrix:
         include:
           - pr: 401
-            ref: 43debc374caef6a3404b4c610e08b78c66c20e62
-          - pr: 402
-            ref: 618b226e541c79bce48cc54a92e4fd33c13e8fce
-          - pr: 403
-            ref: 1a74458967810db9467a78c323d281f23f39f58f
+            ref: cabdb58aeaf015c28fa6ee7f0360793d05ec8db8
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
