@@ -6,13 +6,13 @@ import { createCandidateObservation } from '../contracts/observation.js';
 import { createEvaluationScenario } from '../contracts/scenario.js';
 import { evaluateCase } from '../evaluators/evaluate-case.js';
 
-type LaunchCase = {
+interface LaunchCase {
   id: string;
   agent: 'RIYA' | 'ANISHA';
   prompt: string;
   expected: string;
   requiresHandover: boolean;
-};
+}
 
 const cases = JSON.parse(
   readFileSync(
