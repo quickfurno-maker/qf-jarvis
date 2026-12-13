@@ -36,6 +36,16 @@ function body(revision = 1, issued = now) {
     issuedAt: instant(issued),
     expiresAt: instant(issued + CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS),
     content: {
+      sectionRevisions: {
+        categories: 1,
+        areas: 1,
+        packs: 1,
+        prices: 1,
+        leadRules: 1,
+        refundClaims: 1,
+        signupSteps: 1,
+        otherPolicies: 1,
+      },
       packs: [
         {
           packId: 'fixture-intro',
@@ -48,9 +58,20 @@ function body(revision = 1, issued = now) {
       ],
       categories: [{ name: 'Fixture category', subcategories: ['Fixture subcategory'] }],
       cities: ['Fixture city'],
+      areas: [{ name: 'Fixture area', city: 'Fixture city', zone: null }],
       policies: [
-        { policyId: 'client-policy', agent: 'RIYA', text: 'Core fixture client policy.' },
-        { policyId: 'vendor-policy', agent: 'ANISHA', text: 'Core fixture vendor policy.' },
+        {
+          policyId: 'client-policy',
+          agent: 'RIYA',
+          section: 'leadRules',
+          text: 'Core fixture client policy.',
+        },
+        {
+          policyId: 'vendor-policy',
+          agent: 'ANISHA',
+          section: 'refundClaims',
+          text: 'Core fixture vendor policy.',
+        },
       ],
     },
   };
@@ -149,6 +170,29 @@ describe('WO-4B signed catalogue consumer', () => {
     f.incoming(signed(body(1)));
     expect(await f.consumer.sync()).toBe('HOLD');
     expect((await f.consumer.readCurrent())?.revision).toBe(2);
+  });
+  it('refuses changed sections without advancing their own revision', async () => {
+    const f = fixture();
+    expect(await f.consumer.sync()).toBe('ACCEPTED');
+    const changed = body(2);
+    const pack = changed.content.packs[0];
+    if (!pack) throw new Error('fixture pack missing');
+    pack.pricePaise = 234567;
+    f.incoming(signed(changed));
+    expect(await f.consumer.sync()).toBe('HOLD');
+    changed.content.sectionRevisions.prices = 2;
+    f.incoming(signed(changed));
+    expect(await f.consumer.sync()).toBe('ACCEPTED');
+    const backwards = body(3);
+    f.incoming(signed(backwards));
+    expect(await f.consumer.sync()).toBe('HOLD');
+  });
+  it('requires fresh prices independently of the longer policy export lifetime', async () => {
+    const f = fixture();
+    expect(await f.consumer.sync()).toBe('ACCEPTED');
+    f.setTime(now + 60_000);
+    expect(await f.consumer.readLivePackPrices('ANISHA')).toBeNull();
+    expect(await f.consumer.readCurrent()).not.toBeNull();
   });
   it('expires all price authority but retains the rollback fence', async () => {
     const f = fixture();

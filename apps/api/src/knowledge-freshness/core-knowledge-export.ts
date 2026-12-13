@@ -7,6 +7,7 @@ export const CORE_KNOWLEDGE_EXPORT_DEFAULT_ENABLED = false;
 export const CORE_KNOWLEDGE_EXPORT_PROTOCOL = 'qfj.core-knowledge-export.v1';
 export const CORE_KNOWLEDGE_EXPORT_SIGNING_DOMAIN = 'qfj.core-knowledge-export.response.sig.v1';
 export const CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS = 86_400_000;
+const MAX_PRICE_AGE_MS = 60_000;
 const MAX_BYTES = 512 * 1024;
 const CLOCK_SKEW_MS = 30_000;
 const id = z.string().regex(/^[A-Za-z0-9._:-]{1,128}$/u);
@@ -34,8 +35,29 @@ const policyText = z
         s,
       ),
   );
+const SECTION_KEYS = [
+  'categories',
+  'areas',
+  'packs',
+  'prices',
+  'leadRules',
+  'refundClaims',
+  'signupSteps',
+  'otherPolicies',
+] as const;
+const policySection = z.enum(['leadRules', 'refundClaims', 'signupSteps', 'otherPolicies']);
 const contentSchema = z
   .strictObject({
+    sectionRevisions: z.strictObject({
+      categories: revision,
+      areas: revision,
+      packs: revision,
+      prices: revision,
+      leadRules: revision,
+      refundClaims: revision,
+      signupSteps: revision,
+      otherPolicies: revision,
+    }),
     packs: z
       .array(
         z.strictObject({
@@ -52,11 +74,15 @@ const contentSchema = z
       .array(z.strictObject({ name: label, subcategories: z.array(label).max(40) }))
       .max(40),
     cities: z.array(label).max(64),
+    areas: z
+      .array(z.strictObject({ name: label, city: label, zone: label.nullable() }))
+      .max(200),
     policies: z
       .array(
         z.strictObject({
           policyId: id,
           agent,
+          section: policySection,
           text: policyText,
         }),
       )
@@ -70,6 +96,8 @@ const contentSchema = z
       !unique(c.packs.map((p) => p.name)) ||
       !unique(c.categories.map((p) => p.name)) ||
       !unique(c.cities) ||
+      !unique(c.areas.map((a) => JSON.stringify([a.city, a.zone, a.name]))) ||
+      c.areas.some((a) => !c.cities.some((city) => city.toLowerCase() === a.city.toLowerCase())) ||
       !unique(c.policies.map((p) => p.agent + ':' + p.policyId)) ||
       c.categories.some((p) => !unique(p.subcategories))
     )
@@ -105,6 +133,42 @@ export interface VerifiedCoreKnowledgeExport {
   readonly content: Export['content'];
 }
 const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex');
+function sectionDigests(content: Export['content']) {
+  const policies = (section: z.infer<typeof policySection>) =>
+    content.policies.filter((p) => p.section === section);
+  return {
+    categories: hash(JSON.stringify(content.categories)),
+    areas: hash(JSON.stringify([content.cities, content.areas])),
+    packs: hash(
+      JSON.stringify(
+        content.packs.map((p) => ({
+          packId: p.packId,
+          name: p.name,
+          leads: p.leads,
+          oncePerVendor: p.oncePerVendor,
+          deliveryDays: p.deliveryDays,
+        })),
+      ),
+    ),
+    prices: hash(JSON.stringify(content.packs.map((p) => [p.packId, p.pricePaise]))),
+    leadRules: hash(JSON.stringify(policies('leadRules'))),
+    refundClaims: hash(JSON.stringify(policies('refundClaims'))),
+    signupSteps: hash(JSON.stringify(policies('signupSteps'))),
+    otherPolicies: hash(JSON.stringify(policies('otherPolicies'))),
+  };
+}
+function sectionsAdvance(prior: VerifiedCoreKnowledgeExport, next: VerifiedCoreKnowledgeExport) {
+  const previous = sectionDigests(prior.content);
+  const current = sectionDigests(next.content);
+  return SECTION_KEYS.every((section) => {
+    const oldRevision = prior.content.sectionRevisions[section];
+    const newRevision = next.content.sectionRevisions[section];
+    return (
+      newRevision >= oldRevision &&
+      (previous[section] === current[section] || newRevision > oldRevision)
+    );
+  });
+}
 export function coreKnowledgeExportSigningInput(raw: string, keyId: string): string {
   return [
     CORE_KNOWLEDGE_EXPORT_SIGNING_DOMAIN,
@@ -224,6 +288,7 @@ export function createCoreKnowledgeExportConsumer(config: {
           const prior = verifyExport(old, keys, config.clock(), true);
           if (
             next.revision < prior.revision ||
+            !sectionsAdvance(prior, next) ||
             (next.revision === prior.revision && next.contentDigest !== prior.contentDigest) ||
             Date.parse(next.issuedAt) < Date.parse(prior.issuedAt)
           )
@@ -260,7 +325,9 @@ export function createCoreKnowledgeExportConsumer(config: {
       try {
         const current = await config.checkpoint.read();
         if (current === null) return null;
-        const valid = verifyCoreKnowledgeExport(current, keys, config.clock());
+        const now = config.clock();
+        const valid = verifyCoreKnowledgeExport(current, keys, now);
+        if (now - Date.parse(valid.issuedAt) >= MAX_PRICE_AGE_MS) return null;
         return immutable({
           revision: valid.revision,
           expiresAt: valid.expiresAt,
