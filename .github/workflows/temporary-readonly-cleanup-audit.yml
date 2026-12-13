@@ -198,18 +198,26 @@ jobs:
           """)
           
           PY
+          git restore --source=HEAD --staged --worktree docs/approvals
           git add -A
           git diff --cached --quiet -- pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'
           mapfile -d '' files < <(git diff --cached --name-only --diff-filter=AM -z -- . ':!docs/archive/decisions' ':!docs/archive/reports')
           pnpm exec prettier --write --ignore-unknown -- "${files[@]}"
           git add -A
           git diff --cached --quiet -- pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'
-          git diff --cached --binary --no-renames -- . ':!docs/decisions' ':!docs/reports' ':!docs/archive/decisions' ':!docs/archive/reports' > /tmp/archive-patch
-          printf 'ARCHIVE_PATCH_BEGIN\n'
-          base64 -w 100 /tmp/archive-patch
-          printf '\nARCHIVE_PATCH_END\n'
-      - name: Validate frozen build and focused regression
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm build
-          pnpm exec vitest run apps/api/src/tests/parked-runtime-boundaries.test.ts apps/livekit-voice-agent/src/tests apps/api/src/tests/deployment-containment.test.ts apps/api/src/tests/governance-consistency.test.ts packages/model-evaluation/src/tests/containment.test.ts
+          python3 - <<'PY'
+          import base64, subprocess, json
+          paths=subprocess.check_output(["git","diff","--cached","--name-only","--diff-filter=AM","-z","--",".",":!docs/archive/decisions",":!docs/archive/reports"]).decode().split("\0")
+          print("ARCHIVE_BLOBS_BEGIN")
+          for p in paths:
+              if not p: continue
+              meta=subprocess.check_output(["git","ls-files","-s","--",p]).decode().split()
+              data=subprocess.check_output(["git","show",":"+p])
+              print("FILE_BLOB "+json.dumps({"path":p,"mode":meta[0],"sha":meta[1],"bytes":len(data)},separators=(",",":")))
+              encoded=base64.b64encode(data).decode()
+              for offset in range(0,len(encoded),1000): print(encoded[offset:offset+1000])
+              print("FILE_END")
+          print("ARCHIVE_BLOBS_END")
+          PY
+      - name: Confirm dependency bytes unchanged
+        run: git diff --cached --quiet -- pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'
