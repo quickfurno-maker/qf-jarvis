@@ -15,7 +15,11 @@ export interface CoreKnowledgeGoldenCase {
   readonly question: string;
   readonly expectedAnswer: string;
   readonly source: string;
-  readonly verification: 'CORE_VERIFIED_POLICY' | 'LIVE_CORE_REQUIRED' | 'NEEDS_OWNER_APPROVAL';
+  readonly verification:
+    | 'CORE_VERIFIED_POLICY'
+    | 'OWNER_DIRECTIVE'
+    | 'LIVE_CORE_REQUIRED'
+    | 'NEEDS_OWNER_APPROVAL';
 }
 interface AgentResult {
   readonly agent: KnowledgeExportAgent;
@@ -55,7 +59,7 @@ function validCases(cases: readonly CoreKnowledgeGoldenCase[], agent: KnowledgeE
         c.question.trim().length > 0 &&
         c.expectedAnswer.trim().length > 0 &&
         c.source.trim().length > 0 &&
-        ['CORE_VERIFIED_POLICY', 'LIVE_CORE_REQUIRED', 'NEEDS_OWNER_APPROVAL'].includes(
+        ['CORE_VERIFIED_POLICY', 'OWNER_DIRECTIVE', 'LIVE_CORE_REQUIRED', 'NEEDS_OWNER_APPROVAL'].includes(
           c.verification,
         ),
     )
