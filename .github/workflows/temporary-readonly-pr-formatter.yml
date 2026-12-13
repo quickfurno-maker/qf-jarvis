@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - pr: 402
-            ref: 658b93ced892c3c33b8e04040249d8f9de8dd7ca
-            base: ea1f0800011e3afd4b132a3e2bf913ba7a565e9f
+          - pr: 407
+            ref: bcd7c1a83365d726280692705c402683476800b2
+            base: 945ef8fb48ff92b7a8e1e9c26963007d8bbe13be
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
