@@ -6,13 +6,13 @@ The corpus files conform to the existing candidate contract. The separate Core p
 
 The old Anisha knowledge includes free trial and static pack prices; current Core disables free trials and serves a paid one-time introductory pack. Do not publish the old answers as current. Current prices, categories, areas, account credits and eligibility must come from live, authorized Core reads; the candidate contains guidance on use and safe fallback, not mutable values. The verified-number pricing visibility and post-approval purchase gate must be enforced by Core.
 
-Each golden file contains 100 distinct questions (20 topics, five prompts each), including English, Hindi/Hinglish, boundary, failure and objection cases. Expected answers are rubrics rather than exact wording. NEEDS_OWNER_APPROVAL rows test safe non-assertion or handover; they are not eligible for factual publication. In particular, specific homeowner service cost drivers, typical prices and project timelines were not verified in Core. Owner must approve a service-specific guide before adding those assertions. Do not use generic model knowledge as a policy source.
+Each golden file contains 100 distinct questions (20 initial topic groups plus targeted consent and post-match cases), including English, Hindi/Hinglish, boundary, failure and objection cases. Expected answers are rubrics rather than exact wording. NEEDS_OWNER_APPROVAL rows test safe non-assertion or handover; they are not eligible for factual publication. In particular, specific homeowner service cost drivers, typical prices and project timelines were not verified in Core. Owner must approve a service-specific guide before adding those assertions. Do not use generic model knowledge as a policy source.
 
 Core source references point to the inspected source revision, not a claim that the corresponding code is deployed. A current signed Core read is needed before publishing volatile facts. The golden set must be run against the candidate in isolated read-only evaluation; no generated question, synthetic assertion or GitHub CI pass is evidence of live performance. Use current seal and candidate digest binding plus the existing owner and red-team gates. No auto-activation.
 
 ## Candidate summary
 
-- RIYA: 10 reviewable records, 100 golden questions, 50 questions with unverified policy/service claims. Corpus digest `6af7daa1c30f738958224d5b86adaf3477407a6be3739d00309bec2525daa999`.
+- RIYA: 17 reviewable records, 100 golden questions, 50 questions with unverified policy/service claims. Corpus digest `c1ffbe8be44f016c890efca5135e4c7ee994897de183e8c12ea85d2c6f9cc305`.
 - ANISHA: 20 reviewable records, 100 golden questions, 0 questions with unverified policy/service claims. Corpus digest `866a90758aba9f2cc9d88477d340540f6ed0a2ea1d444d50470f978a80208524`.
 - AAROHI: 19 reviewable records, 100 golden questions, 5 questions with unverified policy/service claims. Corpus digest `8f99009f05979a2a86e42f138ddabc84360dde884bdc2a41ea428061d2f6b4bb`.
 

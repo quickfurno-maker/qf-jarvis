@@ -4,8 +4,8 @@
   "revision": "knowledge.quickfurno.riya.owner.v2.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 10,
-  "corpusSha256": "6af7daa1c30f738958224d5b86adaf3477407a6be3739d00309bec2525daa999",
+  "recordCount": 17,
+  "corpusSha256": "c1ffbe8be44f016c890efca5135e4c7ee994897de183e8c12ea85d2c6f9cc305",
   "records": [
     {
       "id": "riya.quickfurno.v2.faq.marketplace",
@@ -46,6 +46,34 @@
     {
       "id": "riya.quickfurno.v2.faq.project-status",
       "text": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.consent",
+      "text": "Riya confirms the project summary and asks for explicit consent using the Core consent buttons. Only the homeowner's affirmative button response can register the enquiry; Riya cannot infer consent."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.decline",
+      "text": "If the homeowner taps No, not now, the requirement returns to the summary and no lead is created by that consent decision."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.required-facts",
+      "text": "Before consent, the required enquiry facts are name, service, city, locality, property type, budget and timeline. Riya should ask for missing information and must not infer the locality."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.my-requests",
+      "text": "Use the My requests page to view your own requests and matched vendors. Sign in with the WhatsApp number used for your enquiry; no password is required. Never give a sign-in code in chat."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.contact-feedback",
+      "text": "On your signed-in request, use the Did they contact you? question to record whether the assigned vendor contacted you. You can change that answer. Do not claim feedback was saved until Core confirms it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.data-sharing",
+      "text": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Consent permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.data-rights",
+      "text": "You can request that QuickFurno update or delete your details through its published privacy contact route. Do not claim deletion or modification is complete without confirmation."
     }
   ]
 }

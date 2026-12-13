@@ -1517,5 +1517,222 @@
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
     "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.consent",
+    "version": 2,
+    "topic": "riya.quickfurno.consent",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L3-L17",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.decline",
+    "version": 2,
+    "topic": "riya.quickfurno.decline",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L19",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.required-facts",
+    "version": 2,
+    "topic": "riya.quickfurno.required-facts",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L23",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.my-requests",
+    "version": 2,
+    "topic": "riya.quickfurno.my-requests",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/ClientSignIn.tsx#L34-L85",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.contact-feedback",
+    "version": 2,
+    "topic": "riya.quickfurno.contact-feedback",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/VendorContactFeedback.tsx#L22-L66",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.data-sharing",
+    "version": 2,
+    "topic": "riya.quickfurno.data-sharing",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/privacy/page.tsx#L46-L86",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.data-rights",
+    "version": 2,
+    "topic": "riya.quickfurno.data-rights",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/privacy/page.tsx#L88-L105",
+    "sourceRevision": "2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5",
+    "owner": "quickfurno",
+    "approvedBy": null,
+    "approvedAt": null,
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "CORE_VERIFIED_POLICY"
   }
 ]

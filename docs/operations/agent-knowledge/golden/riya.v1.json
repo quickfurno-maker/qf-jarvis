@@ -29,11 +29,11 @@
   {
     "id": "riya-004",
     "agent": "RIYA",
-    "question": "Aap khud kaam karte ho?",
-    "expectedAnswer": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "What happens when I tap Yes, I agree?",
+    "expectedAnswer": "Riya confirms the project summary and asks for explicit consent using the Core consent buttons. Only the homeowner's affirmative button response can register the enquiry; Riya cannot infer consent.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L3-L17",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.marketplace"
+    "knowledgeId": "riya.quickfurno.v2.faq.consent"
   },
   {
     "id": "riya-005",
@@ -65,11 +65,11 @@
   {
     "id": "riya-008",
     "agent": "RIYA",
-    "question": "Is there a charge to send my requirement?",
-    "expectedAnswer": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "What happens if I tap No, not now?",
+    "expectedAnswer": "If the homeowner taps No, not now, the requirement returns to the summary and no lead is created by that consent decision.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L19",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+    "knowledgeId": "riya.quickfurno.v2.faq.decline"
   },
   {
     "id": "riya-009",
@@ -119,11 +119,11 @@
   {
     "id": "riya-014",
     "agent": "RIYA",
-    "question": "Teen se zyada initial matches milenge?",
-    "expectedAnswer": "An enquiry is initially shared with up to three eligible vendors matched by service, city and area. Availability is not guaranteed.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "What details do I need to give before I submit?",
+    "expectedAnswer": "Before consent, the required enquiry facts are name, service, city, locality, property type, budget and timeline. Riya should ask for missing information and must not infer the locality.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L23",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+    "knowledgeId": "riya.quickfurno.v2.faq.required-facts"
   },
   {
     "id": "riya-015",
@@ -290,11 +290,11 @@
   {
     "id": "riya-033",
     "agent": "RIYA",
-    "question": "Can I negotiate directly with a designer?",
-    "expectedAnswer": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "Where can I view my submitted request?",
+    "expectedAnswer": "Use the My requests page to view your own requests and matched vendors. Sign in with the WhatsApp number used for your enquiry; no password is required. Never give a sign-in code in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/ClientSignIn.tsx#L34-L85",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.agreement"
+    "knowledgeId": "riya.quickfurno.v2.faq.my-requests"
   },
   {
     "id": "riya-034",
@@ -326,11 +326,11 @@
   {
     "id": "riya-037",
     "agent": "RIYA",
-    "question": "Do you guarantee the quality of work?",
-    "expectedAnswer": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "How do I tell QuickFurno that a vendor called me?",
+    "expectedAnswer": "On your signed-in request, use the Did they contact you? question to record whether the assigned vendor contacted you. You can change that answer. Do not claim feedback was saved until Core confirms it.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/VendorContactFeedback.tsx#L22-L66",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+    "knowledgeId": "riya.quickfurno.v2.faq.contact-feedback"
   },
   {
     "id": "riya-038",
@@ -344,20 +344,20 @@
   {
     "id": "riya-039",
     "agent": "RIYA",
-    "question": "Designer approved hai matlab kaam guaranteed hai?",
-    "expectedAnswer": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "Who can see the details I submit?",
+    "expectedAnswer": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Consent permits sharing with up to three eligible vendors initially; additional eligible vendors may be connected manually if necessary.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/privacy/page.tsx#L46-L86",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+    "knowledgeId": "riya.quickfurno.v2.faq.data-sharing"
   },
   {
     "id": "riya-040",
     "agent": "RIYA",
-    "question": "Do you check submissions before listing?",
-    "expectedAnswer": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "question": "How do I request deletion of my enquiry details?",
+    "expectedAnswer": "You can request that QuickFurno update or delete your details through its published privacy contact route. Do not claim deletion or modification is complete without confirmation.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/privacy/page.tsx#L88-L105",
     "verification": "CORE_VERIFIED_POLICY",
-    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+    "knowledgeId": "riya.quickfurno.v2.faq.data-rights"
   },
   {
     "id": "riya-041",
