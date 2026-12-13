@@ -16,6 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - pr: 402
+            ref: d52a4cfb1078348e1e6c76b1106254e731ba3c8b
+            base: ea1f0800011e3afd4b132a3e2bf913ba7a565e9f
           - pr: 407
             ref: bcd7c1a83365d726280692705c402683476800b2
             base: 945ef8fb48ff92b7a8e1e9c26963007d8bbe13be
