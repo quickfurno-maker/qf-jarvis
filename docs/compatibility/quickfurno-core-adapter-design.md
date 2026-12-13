@@ -3,7 +3,7 @@
 **Status:** **Design only. Nothing here is implemented, and nothing here may be implemented in Stage 3.1.2.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 > **This document designs work that lives in the QuickFurno repository and in a future Jarvis phase. Stage 3.1.2 wrote nothing to QuickFurno and implemented none of this. The first live Core integration is Phase 11.**
 
@@ -17,11 +17,11 @@ The Phase 2 contracts were written to be **easy to adapt onto**, deliberately: a
 
 Having now read Core, that decision holds up — but the adapter's job is **larger than a field mapping**, and pretending otherwise is the failure mode this document exists to prevent. Three properties Jarvis's event backbone requires **do not exist in Core today**, and no amount of mapping creates them:
 
-| Jarvis requires      | Core today                                                                                                                                                                                            | Consequence                                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Durable delivery** | Emission is **fire-and-forget**; failures are swallowed, and a 3-second timeout resolves to `null` while the business transaction commits regardless (`lib/aos/events/emitLeadCreatedEvent.ts:73-93`) | Events are **lost silently**. A durable store fed by a lossy source is durable about whatever survived          |
-| **Signed envelopes** | No signing of any kind                                                                                                                                                                                | Nothing to verify ([ADR-0020](../decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)) |
-| **Idempotency keys** | `eventId` is optional; `emitLeadCreatedEvent` fabricates a fallback lead id from `Date.now()` + `Math.random()` when one is absent (`:110-112`)                                                       | Redelivery cannot be recognised as redelivery                                                                   |
+| Jarvis requires      | Core today                                                                                                                                                                                            | Consequence                                                                                                             |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Durable delivery** | Emission is **fire-and-forget**; failures are swallowed, and a 3-second timeout resolves to `null` while the business transaction commits regardless (`lib/aos/events/emitLeadCreatedEvent.ts:73-93`) | Events are **lost silently**. A durable store fed by a lossy source is durable about whatever survived                  |
+| **Signed envelopes** | No signing of any kind                                                                                                                                                                                | Nothing to verify ([ADR-0020](../archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)) |
+| **Idempotency keys** | `eventId` is optional; `emitLeadCreatedEvent` fabricates a fallback lead id from `Date.now()` + `Math.random()` when one is absent (`:110-112`)                                                       | Redelivery cannot be recognised as redelivery                                                                           |
 
 **These are not adapter concerns. They are source concerns**, and they must be fixed in Core. An adapter that "handled" a lossy source would only be hiding the loss behind a translation layer.
 
@@ -56,13 +56,13 @@ COMMIT;
 
 A separate, idempotent relay reads unacknowledged outbox rows and delivers them to Jarvis:
 
-| Property            | Design                                                                                                                                                                                                                   |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Ordering**        | By `outbox_id` (monotonic). Best-effort — Jarvis claims **deterministic ingestion order, not business ordering** ([ADR-0022](../decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md))                     |
-| **Retry**           | Bounded exponential backoff. A row stays unacknowledged until Jarvis durably accepts it                                                                                                                                  |
-| **Acknowledgement** | Jarvis returns an ack per `event_id`; Core marks the row delivered. **Durable ack, not a 200 from a load balancer**                                                                                                      |
-| **At-least-once**   | Assumed. **Redelivery is expected and safe** — `eventId` is the idempotency key, and duplicate suppression is Jarvis's job ([ADR-0020](../decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)) |
-| **Poison events**   | Bounded attempts, then a dead-letter state **visible in Core**. A stuck outbox row must be an operational alarm, not a silent backlog                                                                                    |
+| Property            | Design                                                                                                                                                                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ordering**        | By `outbox_id` (monotonic). Best-effort — Jarvis claims **deterministic ingestion order, not business ordering** ([ADR-0022](../archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md))                     |
+| **Retry**           | Bounded exponential backoff. A row stays unacknowledged until Jarvis durably accepts it                                                                                                                                          |
+| **Acknowledgement** | Jarvis returns an ack per `event_id`; Core marks the row delivered. **Durable ack, not a 200 from a load balancer**                                                                                                              |
+| **At-least-once**   | Assumed. **Redelivery is expected and safe** — `eventId` is the idempotency key, and duplicate suppression is Jarvis's job ([ADR-0020](../archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)) |
+| **Poison events**   | Bounded attempts, then a dead-letter state **visible in Core**. A stuck outbox row must be an operational alarm, not a silent backlog                                                                                            |
 
 ### Signing
 
@@ -77,7 +77,7 @@ An event Jarvis derives truth from may not be best-effort. **Preview/telemetry e
 
 ### No direct Jarvis database access
 
-**The relay pushes. Jarvis never reads Core's database, and Core never reads Jarvis's.** No credential crosses the boundary in either direction ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) §2).
+**The relay pushes. Jarvis never reads Core's database, and Core never reads Jarvis's.** No credential crosses the boundary in either direction ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) §2).
 
 This is not fastidiousness. Core's authoritative operations run as PostgreSQL functions invoked through the **Supabase service role**, which **bypasses row-level security** — so a "read-only" credential into Core's database would be read-only by our restraint, not by the database's enforcement.
 
@@ -110,18 +110,18 @@ Jarvis ──RecommendationV1──▶ Core intake
                                           authoritative result event ──▶ back through the outbox
 ```
 
-| Stage                    | Requirement                                                                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Submission**           | Authenticated and signed. Core must know **which agent** proposed, and be able to prove it later                                                                                            |
-| **Schema validation**    | `recommendationV1Schema`, strict. A recommendation that does not parse is **rejected, not repaired**                                                                                        |
-| **Policy validation**    | **Deterministic, versioned, and Core's.** A model does not get to decide whether its own output is permissible                                                                              |
-| **Expiry**               | Enforced at intake **and** at execution. A recommendation approved yesterday and executed today against a changed world is the quiet failure here                                           |
-| **Duplicates**           | `recommendationId` is the idempotency key. A resubmission is not a second proposal                                                                                                          |
-| **Authority validation** | Cross-check against the [authority matrix](./quickfurno-authority-matrix.md). **A recommendation to do something Jarvis may never do is refused at intake** — not merely left unapproved    |
-| **Approval**             | Per `approvalLevel` (`none` → `delegated-approver` → `authorized-team-human` → `stronger-approval` → `founder`) and `riskClass`. Money, communication, and voice **always** require a human |
-| **Execution intent**     | **Core-generated, always.** `issuer` is the literal `quickfurno-core`, so **Jarvis structurally cannot construct one** ([ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md))  |
-| **Audit**                | Every stage recorded: proposed, validated, approved/rejected, issued, executed, resulted. **The audit trail is Core's, because the authority is Core's**                                    |
-| **Result**               | The authoritative outcome returns as a canonical event **through the outbox** — the same durable path, not a side channel                                                                   |
+| Stage                    | Requirement                                                                                                                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Submission**           | Authenticated and signed. Core must know **which agent** proposed, and be able to prove it later                                                                                                   |
+| **Schema validation**    | `recommendationV1Schema`, strict. A recommendation that does not parse is **rejected, not repaired**                                                                                               |
+| **Policy validation**    | **Deterministic, versioned, and Core's.** A model does not get to decide whether its own output is permissible                                                                                     |
+| **Expiry**               | Enforced at intake **and** at execution. A recommendation approved yesterday and executed today against a changed world is the quiet failure here                                                  |
+| **Duplicates**           | `recommendationId` is the idempotency key. A resubmission is not a second proposal                                                                                                                 |
+| **Authority validation** | Cross-check against the [authority matrix](./quickfurno-authority-matrix.md). **A recommendation to do something Jarvis may never do is refused at intake** — not merely left unapproved           |
+| **Approval**             | Per `approvalLevel` (`none` → `delegated-approver` → `authorized-team-human` → `stronger-approval` → `founder`) and `riskClass`. Money, communication, and voice **always** require a human        |
+| **Execution intent**     | **Core-generated, always.** `issuer` is the literal `quickfurno-core`, so **Jarvis structurally cannot construct one** ([ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md)) |
+| **Audit**                | Every stage recorded: proposed, validated, approved/rejected, issued, executed, resulted. **The audit trail is Core's, because the authority is Core's**                                           |
+| **Result**               | The authoritative outcome returns as a canonical event **through the outbox** — the same durable path, not a side channel                                                                          |
 
 **The rejection path is a feature.** A recommendation that Core refuses must produce a recorded, reason-coded refusal that Jarvis can learn from. An intake that silently drops what it does not like teaches an agent nothing and hides a disagreement between the two systems.
 
@@ -153,16 +153,16 @@ Core stores **GPS coordinates and clarification answers inside `leads.message`**
 
 The two services are **deliberately not alike**, and the boundary is what makes that safe rather than expensive.
 
-|                     | QuickFurno Core                                                                                | QF Jarvis                                                                                                                 |
-| ------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Framework**       | Next.js **14.2.15**, App Router (`package.json:16`)                                            | None (service)                                                                                                            |
-| **Runtime**         | Node **20 (inferred, NOT pinned)** — see below                                                 | Node **24.18.0**, pinned three ways                                                                                       |
-| **Package manager** | **npm** (`package-lock.json`)                                                                  | **pnpm 11.11.0** (`packageManager`)                                                                                       |
-| **Database**        | Supabase (Core's project) — **permanently forbidden to Jarvis**                                | **Dedicated** Supabase-managed PostgreSQL 17 ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) |
-| **Data access**     | `@supabase/supabase-js`, PostgREST + RPC                                                       | **`pg` only.** No `@supabase/supabase-js`, no Auth, no Storage, no Realtime, no Edge Functions                            |
-| **Business logic**  | RPC-heavy: PostgreSQL functions via the **service role**, which **bypasses RLS**               | Canonical contracts, validated at the boundary                                                                            |
-| **Deployment**      | PM2 on Hostinger **(per owner; not evidenced in the repository — no PM2 config is committed)** | Separate service                                                                                                          |
-| **Shared packages** | **None. Zero. In either direction**                                                            |                                                                                                                           |
+|                     | QuickFurno Core                                                                                | QF Jarvis                                                                                                                         |
+| ------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Framework**       | Next.js **14.2.15**, App Router (`package.json:16`)                                            | None (service)                                                                                                                    |
+| **Runtime**         | Node **20 (inferred, NOT pinned)** — see below                                                 | Node **24.18.0**, pinned three ways                                                                                               |
+| **Package manager** | **npm** (`package-lock.json`)                                                                  | **pnpm 11.11.0** (`packageManager`)                                                                                               |
+| **Database**        | Supabase (Core's project) — **permanently forbidden to Jarvis**                                | **Dedicated** Supabase-managed PostgreSQL 17 ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) |
+| **Data access**     | `@supabase/supabase-js`, PostgREST + RPC                                                       | **`pg` only.** No `@supabase/supabase-js`, no Auth, no Storage, no Realtime, no Edge Functions                                    |
+| **Business logic**  | RPC-heavy: PostgreSQL functions via the **service role**, which **bypasses RLS**               | Canonical contracts, validated at the boundary                                                                                    |
+| **Deployment**      | PM2 on Hostinger **(per owner; not evidenced in the repository — no PM2 config is committed)** | Separate service                                                                                                                  |
+| **Shared packages** | **None. Zero. In either direction**                                                            |                                                                                                                                   |
 
 > **Correction to a stated assumption, and it matters.** The QuickFurno repository **pins no Node version at all**: there is no `engines` field, no `.nvmrc`, and no `.node-version`. The only Node signal in the repository is the devDependency `@types/node: ^20.16.5` (`package.json:22`) — which is a _types_ package, and pins the **type definitions**, not the runtime. Core will run on whatever Node the host provides.
 >

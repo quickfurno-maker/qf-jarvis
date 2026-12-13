@@ -5,7 +5,7 @@
 
 What must pass before a change merges — and, just as importantly, what these gates **cannot** catch.
 
-The decision behind them is [ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md).
+The decision behind them is [ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md).
 
 ---
 
@@ -44,7 +44,7 @@ From Stage 3.1, `pnpm test` is `pnpm test:unit` followed by `pnpm test:integrati
 | `test:unit`        | `*.test.ts`             | **parallel** | not used       |
 | `test:integration` | `*.integration.test.ts` | **serial**   | **required**   |
 
-So **the full gate requires a running PostgreSQL** ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §6), and the integration tests **fail rather than skip** when there is not one. That is the point: a skipped database test is a green build that proves nothing, which is strictly worse than a red one.
+So **the full gate requires a running PostgreSQL** ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §6), and the integration tests **fail rather than skip** when there is not one. That is the point: a skipped database test is a green build that proves nothing, which is strictly worse than a red one.
 
 The serialisation is confined to the integration configuration. The database-free tests keep running in parallel — **the cost of a correct integration test is not charged to every test that is not one.**
 
@@ -114,7 +114,7 @@ Phase 3 cannot exit without _deliberately redelivering events_ to prove idempote
 
 ### 5. Build — compiles, and starts nothing
 
-`pnpm build` compiles both applications. It starts no server and runs no loop, because there is nothing to start ([ADR-0010](../decisions/ADR-0010-workspace-and-module-structure.md)).
+`pnpm build` compiles both applications. It starts no server and runs no loop, because there is nothing to start ([ADR-0010](../archive/decisions/ADR-0010-workspace-and-module-structure.md)).
 
 Output goes only to git-ignored `dist/` directories. Source directories stay clean, and generated files are never tracked — which gate 6 enforces rather than trusts.
 
@@ -176,7 +176,7 @@ Blocking, beyond correctness ([change-management.md](../governance/change-manage
 - A hard-coded retention period.
 - Chain-of-thought written to a log or a store.
 - Personal data in a log line.
-- A cross-module import that bypasses an interface ([ADR-0004](../decisions/ADR-0004-modular-monolith-first.md)).
+- A cross-module import that bypasses an interface ([ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md)).
 
 Added by Phase 1:
 

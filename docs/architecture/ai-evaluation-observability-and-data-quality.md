@@ -2,7 +2,7 @@
 
 **Status:** Approved architecture (Phase 4.2). **Not implemented.**
 **Date:** 2026-07-16
-**Decision:** [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
+**Decision:** [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
 
 > **What this document is.** The approved architecture for three Phase 4.2 foundations: the **engineering evaluation harness**, **AI operational tracing**, and **input-readiness (data-quality) gating**.
 >
@@ -98,4 +98,4 @@ This is the reasoning counterpart to the freshness discipline the event backbone
 
 ## Current repository reality
 
-**None of this is implemented.** There is no agent, no model call, no coordinator, and therefore nothing to evaluate, trace, or gate. `apps/api` and `apps/worker` remain compileable boundaries. Phase 4.2 is approved architecture that a future, separately authorized phase will build, with its own implementing ADR ([ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). The engineering evaluation harness here is distinct from, and precedes, the real-world business evaluation of Phase 14.
+**None of this is implemented.** There is no agent, no model call, no coordinator, and therefore nothing to evaluate, trace, or gate. `apps/api` and `apps/worker` remain compileable boundaries. Phase 4.2 is approved architecture that a future, separately authorized phase will build, with its own implementing ADR ([ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). The engineering evaluation harness here is distinct from, and precedes, the real-world business evaluation of Phase 14.

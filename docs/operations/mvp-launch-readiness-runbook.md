@@ -1,6 +1,6 @@
 # QF Jarvis — MVP Launch-Readiness Runbook (design)
 
-**Status:** Future operational runbook **design** (MVP delivery overlay). Adopted 2026-07-22 under [ADR-0042](../decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). Read with [qf-jarvis-mvp-post-mvp-delivery-overlay.md](../architecture/qf-jarvis-mvp-post-mvp-delivery-overlay.md) and [mvp-capability-activation-matrix.md](../governance/mvp-capability-activation-matrix.md).
+**Status:** Future operational runbook **design** (MVP delivery overlay). Adopted 2026-07-22 under [ADR-0042](../archive/decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). Read with [qf-jarvis-mvp-post-mvp-delivery-overlay.md](../architecture/qf-jarvis-mvp-post-mvp-delivery-overlay.md) and [mvp-capability-activation-matrix.md](../governance/mvp-capability-activation-matrix.md).
 
 > **This is a readiness design, not live launch instructions.** Nothing here is implemented; all commands/consoles referenced are **conceptual** and marked `[UNIMPLEMENTED]`. No external system is accessed; no date is promised.
 

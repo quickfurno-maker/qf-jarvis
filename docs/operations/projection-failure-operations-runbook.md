@@ -1,6 +1,6 @@
 # Projection Failure Operations — Operator Runbook
 
-**Status:** Operational (QFJ-P03.07G, 2026-07-24). Adopted under [ADR-0040](../decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md).
+**Status:** Operational (QFJ-P03.07G, 2026-07-24). Adopted under [ADR-0040](../archive/decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md).
 **Read with:** [projection-failure-operations.md](../architecture/projection-failure-operations.md) · [projection-failure-alerting.md](./projection-failure-alerting.md) · [projection-failure-queries.md](./projection-failure-queries.md)
 
 > **Scope of what exists.** QFJ-P03.07A–G are merged. Retry exhaustion, the durable failure aggregate,

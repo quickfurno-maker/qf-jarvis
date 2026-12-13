@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-11
 
-`RecommendationV1` and `RecommendationLifecycleRecordV1`. Decision: [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md).
+`RecommendationV1` and `RecommendationLifecycleRecordV1`. Decision: [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md).
 
 ---
 

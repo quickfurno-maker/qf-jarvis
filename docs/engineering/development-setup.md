@@ -11,13 +11,13 @@ Commands are given for **Windows PowerShell** and **POSIX** (Linux, macOS, Git B
 
 ## Prerequisites
 
-| Requirement                       | Version     | Why exactly this                                                                                                                                                                                                                                       |
-| --------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Node.js**                       | **24.18.0** | Pinned in `.nvmrc`, `.node-version`, `engines.node`, and CI. `engineStrict: true` in `pnpm-workspace.yaml` means an install on any other major **fails** rather than warns ([ADR-0009](../decisions/ADR-0009-runtime-language-and-package-manager.md)) |
-| **pnpm**                          | **11.11.0** | Pinned in `packageManager`. Install it via Corepack, below — do not install it globally                                                                                                                                                                |
-| **Git**                           | any recent  | —                                                                                                                                                                                                                                                      |
-| **Docker + Compose v2**           | any recent  | Runs the local PostgreSQL. **Required from Stage 3.1** — see [PostgreSQL](#postgresql-17--required-from-stage-31) below                                                                                                                                |
-| **PostgreSQL** (via the database) | **17.10**   | Pinned to the exact patch release in `compose.yml` **and** in CI, so a laptop and CI run the same database ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md))                                                                  |
+| Requirement                       | Version     | Why exactly this                                                                                                                                                                                                                                               |
+| --------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Node.js**                       | **24.18.0** | Pinned in `.nvmrc`, `.node-version`, `engines.node`, and CI. `engineStrict: true` in `pnpm-workspace.yaml` means an install on any other major **fails** rather than warns ([ADR-0009](../archive/decisions/ADR-0009-runtime-language-and-package-manager.md)) |
+| **pnpm**                          | **11.11.0** | Pinned in `packageManager`. Install it via Corepack, below — do not install it globally                                                                                                                                                                        |
+| **Git**                           | any recent  | —                                                                                                                                                                                                                                                              |
+| **Docker + Compose v2**           | any recent  | Runs the local PostgreSQL. **Required from Stage 3.1** — see [PostgreSQL](#postgresql-17--required-from-stage-31) below                                                                                                                                        |
+| **PostgreSQL** (via the database) | **17.10**   | Pinned to the exact patch release in `compose.yml` **and** in CI, so a laptop and CI run the same database ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md))                                                                  |
 
 You do **not** need to install TypeScript, ESLint, Prettier, or Vitest. They are development dependencies of this repository and are installed by `pnpm install`.
 
@@ -114,7 +114,7 @@ pnpm config get strictPeerDependencies
 
 **Phase 1's exit criterion was: clone, install, run checks. From Stage 3.1 it is: clone, install, START THE DATABASE, run checks.**
 
-That is a real regression in developer ergonomics, and it is named here rather than hidden. [ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §6 accepted it with its eyes open: the event backbone's entire job is to make _"the same event twice has the effect of once"_ an invariant the storage engine enforces, and that claim can only be proven against a real PostgreSQL. The alternative — testing against SQLite locally and PostgreSQL in production — was rejected outright, because a suite that green-lights code under a different concurrency model than the one it will run under has not tested the code; it has tested a lookalike.
+That is a real regression in developer ergonomics, and it is named here rather than hidden. [ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §6 accepted it with its eyes open: the event backbone's entire job is to make _"the same event twice has the effect of once"_ an invariant the storage engine enforces, and that claim can only be proven against a real PostgreSQL. The alternative — testing against SQLite locally and PostgreSQL in production — was rejected outright, because a suite that green-lights code under a different concurrency model than the one it will run under has not tested the code; it has tested a lookalike.
 
 So the database is now a prerequisite of the full gate, and it stays one.
 
@@ -204,17 +204,17 @@ The guards are deliberately paranoid. The cost of a false refusal is a developer
 
 ### What this database is, and what it is not
 
-**`compose.yml` is DEVELOPMENT ONLY, and it must never become production configuration.** There is no application container, no reverse proxy, no TLS, no backup, no resource limit, and no secret management in it. It exists so that a developer can run `pnpm check` on a laptop, and for nothing else ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §6). Phase 0 excluded Docker as a _deployment_ artifact; a local database for a developer is a different thing, and that distinction is recorded rather than assumed.
+**`compose.yml` is DEVELOPMENT ONLY, and it must never become production configuration.** There is no application container, no reverse proxy, no TLS, no backup, no resource limit, and no secret management in it. It exists so that a developer can run `pnpm check` on a laptop, and for nothing else ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §6). Phase 0 excluded Docker as a _deployment_ artifact; a local database for a developer is a different thing, and that distinction is recorded rather than assumed.
 
 **The port is `127.0.0.1:55432`.** Loopback only — never `0.0.0.0`, because a laptop on café Wi-Fi should not be serving PostgreSQL. And `55432` rather than `5432`, so it cannot collide with a PostgreSQL a developer already runs, and cannot silently point the suite at it.
 
 **The password has no default.** Compose's `:?` syntax makes startup **fail with a clear message** when `QF_JARVIS_POSTGRES_PASSWORD` is absent, rather than booting a database with a password somebody committed once and never rotated.
 
-**The database is Jarvis's own.** Never QuickFurno Core's database. **Never QuickFurno Core's Supabase project.** Never a QuickFurno business table. A shared database is an integration point, and an integration point is one `UPDATE` away from being a write path — which is exactly the erosion the boundary exists to prevent ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §2).
+**The database is Jarvis's own.** Never QuickFurno Core's database. **Never QuickFurno Core's Supabase project.** Never a QuickFurno business table. A shared database is an integration point, and an integration point is one `UPDATE` away from being a write path — which is exactly the erosion the boundary exists to prevent ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §2).
 
 ### Where the deployed database lives — and why it changes nothing here
 
-Production PostgreSQL is a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — **its own** project, credentials and blast radius, and **not QuickFurno Core's**.
+Production PostgreSQL is a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — **its own** project, credentials and blast radius, and **not QuickFurno Core's**.
 
 **None of that is a development concern, and it must not become one:**
 
@@ -230,13 +230,13 @@ Supabase is used **only as a Postgres host**: no Auth, no Storage, no Realtime, 
 
 ### Everything Jarvis owns lives in the `qf_jarvis` schema
 
-Not in `public`. The event log, the migration history, the functions, the triggers, the indexes — all of it, and every reference to it is fully qualified. **Nothing depends on `search_path`**, so nothing breaks when a pooler hands back a different session ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §3).
+Not in `public`. The event log, the migration history, the functions, the triggers, the indexes — all of it, and every reference to it is fully qualified. **Nothing depends on `search_path`**, so nothing breaks when a pooler hands back a different session ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §3).
 
 If you write a diagnostic query by hand, qualify it: `SELECT * FROM qf_jarvis.event`, not `SELECT * FROM event`.
 
 ### TLS: verified off loopback, and there is no middle setting
 
-`createDatabaseConfig` takes an explicit TLS policy with exactly two options: **`disabled`** (permitted **only** for a loopback host) and **`verify-full`** (CA-pinned, `rejectUnauthorized: true`). **There is no `rejectUnauthorized` field, so the unsafe configuration is unrepresentable** ([ADR-0024](../decisions/ADR-0024-verified-tls-and-managed-database-preflight.md)).
+`createDatabaseConfig` takes an explicit TLS policy with exactly two options: **`disabled`** (permitted **only** for a loopback host) and **`verify-full`** (CA-pinned, `rejectUnauthorized: true`). **There is no `rejectUnauthorized` field, so the unsafe configuration is unrepresentable** ([ADR-0024](../archive/decisions/ADR-0024-verified-tls-and-managed-database-preflight.md)).
 
 **Your local database is unaffected** — `127.0.0.1` is loopback, TLS stays off, and nothing about your workflow changes. A **non-loopback** connection with TLS disabled is now a hard error rather than a plaintext session nobody noticed.
 
@@ -257,13 +257,13 @@ Connects with the **same validated configuration** `db:migrate` uses, and checks
 
 `createDatabaseConfig` **refuses** a Supabase Supavisor **transaction-mode** pooler (port `6543`) — for every pool, not just `db:migrate`.
 
-The package depends on **session state**: `pg_advisory_lock()` for the migration lock, and `statement_timeout` and `application_name` set on connect. Transaction pooling multiplexes clients across backends, so the migration lock could be taken on one session and released on another. **It would fail silently** — green logs, migrations applied, and no serialisation between two concurrent migrators. Hence a hard error rather than a warning ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §6).
+The package depends on **session state**: `pg_advisory_lock()` for the migration lock, and `statement_timeout` and `application_name` set on connect. Transaction pooling multiplexes clients across backends, so the migration lock could be taken on one session and released on another. **It would fail silently** — green logs, migrations applied, and no serialisation between two concurrent migrators. Hence a hard error rather than a warning ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §6).
 
 **Your local database on `127.0.0.1:55432` is not affected.** The guard keys on a Supabase host, not on an unusual port.
 
 ### Local PostgreSQL versions
 
-**PostgreSQL major 17 is the requirement.** `compose.yml` and CI pin the exact image (`17.10-alpine`) so a laptop and a CI runner agree with _each other_. The managed deployment database runs a provider-chosen 17.6.x build — **that is expected, and it is not a problem to fix.** Major 17 is the contract; the patch level is not ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §7).
+**PostgreSQL major 17 is the requirement.** `compose.yml` and CI pin the exact image (`17.10-alpine`) so a laptop and a CI runner agree with _each other_. The managed deployment database runs a provider-chosen 17.6.x build — **that is expected, and it is not a problem to fix.** Major 17 is the contract; the patch level is not ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §7).
 
 ---
 
@@ -340,7 +340,7 @@ pnpm check
 
 **There is still nothing to start.** There is no `pnpm dev`, no `pnpm start`, and no server.
 
-Starting PostgreSQL starts a _database_, not Jarvis. `apps/api` and `apps/worker` each remain a documentation comment and `export {};` — they start no server, run no loop, consume no event, and print nothing ([ADR-0010](../decisions/ADR-0010-workspace-and-module-structure.md)). Stage 3.1 is **persistence only**: a pool, a transaction helper, a migration runner, and the immutable event log. There is no ingestion, no worker loop, and no HTTP endpoint, and nothing here should be read as implying otherwise.
+Starting PostgreSQL starts a _database_, not Jarvis. `apps/api` and `apps/worker` each remain a documentation comment and `export {};` — they start no server, run no loop, consume no event, and print nothing ([ADR-0010](../archive/decisions/ADR-0010-workspace-and-module-structure.md)). Stage 3.1 is **persistence only**: a pool, a transaction helper, a migration runner, and the immutable event log. There is no ingestion, no worker loop, and no HTTP endpoint, and nothing here should be read as implying otherwise.
 
 Adding a placeholder process to make the repository feel more alive remains explicitly out of scope — including "just a small placeholder" ([phased-roadmap.md](../architecture/phased-roadmap.md)).
 
@@ -401,7 +401,7 @@ The CLI runs from `dist/`. Run `pnpm build` first.
 Something else is bound to it. Stop that, or stop a previous `qf-jarvis-postgres-dev` container (`pnpm db:down`). The port is deliberately not 5432 so that a PostgreSQL you already run cannot be mistaken for this one.
 
 **`pnpm format:check` fails on a file you did not touch.**
-The approved Phase 0 documents are exempt from Prettier and listed in `.prettierignore` ([ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)). If a _different_ file is failing, run `pnpm format`.
+The approved Phase 0 documents are exempt from Prettier and listed in `.prettierignore` ([ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)). If a _different_ file is failing, run `pnpm format`.
 
 **Line-ending noise in `git diff` on Windows.**
 `.gitattributes` normalizes everything to LF. If you cloned before it existed, refresh the working tree:

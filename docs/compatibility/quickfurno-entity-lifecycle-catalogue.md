@@ -3,7 +3,7 @@
 **Status:** Compatibility baseline. **Read-only analysis. The QuickFurno repository was not modified.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 **22 entities.** Every one is **owned by QuickFurno Core**. Jarvis is authoritative for **none** of them, holds derived non-authoritative views only, and mutates nothing.
 

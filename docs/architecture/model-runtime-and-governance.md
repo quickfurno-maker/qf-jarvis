@@ -2,9 +2,9 @@
 
 **Status:** Approved architecture (Phase 4.0 = canonical QFJ-P04.01). **Not implemented.**
 **Date:** 2026-07-16
-**Decision:** [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
+**Decision:** [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
 
-> **Provider independence (2026-07-21, [ADR-0041](../decisions/ADR-0041-provider-independent-cloud-local-and-hybrid-model-inference.md)).** The gateway described here is **provider-neutral**: the same runtime runs against Groq Cloud, a local-PC OpenAI-compatible server, or a hybrid, selected by configuration and evaluation approval — never by rewriting agents or transport. The provider-neutral contract, operating modes, deployment boundaries, security/privacy, memory rules, environment-variable reference, and rollback are specified in [model-provider-independence.md](./model-provider-independence.md) (canonical subphases QFJ-P04.01A–E, evaluation parity QFJ-P04.04, deployment profiles QFJ-P11.06, local scaling QFJ-P12). Still **not implemented** — no provider, adapter, SDK, key, or model call exists.
+> **Provider independence (2026-07-21, [ADR-0041](../archive/decisions/ADR-0041-provider-independent-cloud-local-and-hybrid-model-inference.md)).** The gateway described here is **provider-neutral**: the same runtime runs against Groq Cloud, a local-PC OpenAI-compatible server, or a hybrid, selected by configuration and evaluation approval — never by rewriting agents or transport. The provider-neutral contract, operating modes, deployment boundaries, security/privacy, memory rules, environment-variable reference, and rollback are specified in [model-provider-independence.md](./model-provider-independence.md) (canonical subphases QFJ-P04.01A–E, evaluation parity QFJ-P04.04, deployment profiles QFJ-P11.06, local scaling QFJ-P12). Still **not implemented** — no provider, adapter, SDK, key, or model call exists.
 
 > **What this document is.** The approved architecture for how QF Jarvis invokes models — the **model gateway** — introduced in **Phase 4.0**, before the first specialist agent.
 >
@@ -85,7 +85,7 @@ Modes move forward on evidence and backward on trouble. `SHADOW` before `CANARY`
 
 **No consumer AI subscription may be treated as a production model backend.** A personal or consumer chat subscription is ungoverned by any enterprise data agreement, offers no data-processing guarantees, and is not a production dependency. It must never sit behind the gateway in production.
 
-**No raw chat, model output or business conversation becomes training data automatically.** Training eligibility is an explicit decision by a named human, or a named and versioned policy a human approved, against complete provenance and with a stated purpose limitation. **Sensitive personal data is never eligible, under any approval** ([ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)). The gateway captures provenance; it never promotes a conversation into a dataset on its own.
+**No raw chat, model output or business conversation becomes training data automatically.** Training eligibility is an explicit decision by a named human, or a named and versioned policy a human approved, against complete provenance and with a stated purpose limitation. **Sensitive personal data is never eligible, under any approval** ([ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)). The gateway captures provenance; it never promotes a conversation into a dataset on its own.
 
 ---
 
@@ -102,4 +102,4 @@ The permanent boundary is unchanged: a fully hijacked model, prompted by hostile
 
 ## Current repository reality
 
-**None of the above is implemented.** `apps/api` and `apps/worker` remain compileable boundaries. There is no gateway package, no model, no prompt, no provider, and no agent. Phase 3 (the event backbone) is the current work; Phase 4.0 is approved architecture that a future, separately authorized phase will build, with its own implementing ADR ([ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+**None of the above is implemented.** `apps/api` and `apps/worker` remain compileable boundaries. There is no gateway package, no model, no prompt, no provider, and no agent. Phase 3 (the event backbone) is the current work; Phase 4.0 is approved architecture that a future, separately authorized phase will build, with its own implementing ADR ([ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).

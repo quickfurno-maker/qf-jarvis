@@ -1,6 +1,6 @@
 # Riya production hardening — operator runbook
 
-**Slice:** RWC-P9 · **Decision:** [ADR-0105](../decisions/ADR-0105-rwc-p9-riya-production-hardening-and-operational-readiness.md)
+**Slice:** RWC-P9 · **Decision:** [ADR-0105](../archive/decisions/ADR-0105-rwc-p9-riya-production-hardening-and-operational-readiness.md)
 
 This is for whoever is on call during a Riya pilot. It assumes no knowledge of the codebase.
 

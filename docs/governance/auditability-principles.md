@@ -19,14 +19,14 @@ A recommendation carries the **evidence** it rests on: the specific canonical ev
 
 - **Evidence is mandatory.** A recommendation without it is a defect, not a hunch ([agent-model.md](../architecture/agent-model.md)).
 - **Evidence references real event identifiers** that a reviewer can check against QuickFurno Core's own records. This is what makes a fabricated justification fail on contact with an approver — which matters, because agent context contains attacker-influencable content ([security-principles.md](./security-principles.md)).
-- **Events are immutable.** Because [ADR-0003](../decisions/ADR-0003-event-driven-integration.md) chose events over direct database reads, the evidence is a durable fact with an identifier — not a row that has since been updated. You can cite "the budget stated at submission time." From a mutable row, you cannot.
+- **Events are immutable.** Because [ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md) chose events over direct database reads, the evidence is a durable fact with an identifier — not a row that has since been updated. You can cite "the budget stated at submission time." From a mutable row, you cannot.
 
 ## 2. Each approval is attributable
 
 Every approval decision — approved, rejected, changes requested — names its decider: a **named human** or a **named, versioned policy**.
 
 - **No shared approver accounts.** Ever.
-- **No anonymous approvals.** No inferred approvals. No approvals by silence — an undecided recommendation expires, and expiry is not approval ([ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md)).
+- **No anonymous approvals.** No inferred approvals. No approvals by silence — an undecided recommendation expires, and expiry is not approval ([ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md)).
 - **A policy is attributable exactly as a human is**: which policy, which version, which conditions matched. Automation does not dilute accountability — it relocates it to the person who approved the policy.
 - Decisions are recorded in **QuickFurno Core**, on the other side of a trust boundary from the system that sought them. A compromised Jarvis cannot forge its own approval ([trust-boundaries.md](../architecture/trust-boundaries.md), B3).
 

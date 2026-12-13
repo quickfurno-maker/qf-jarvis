@@ -20,7 +20,7 @@
  * An unregistered `eventType`, or a registered type at an **unregistered version**, resolves to
  * nothing and is rejected. It is **never** parsed as some other version and never has its
  * unrecognised fields dropped: *"the fields it does not recognise are precisely the ones that
- * changed"* ([ADR-0013](../../../docs/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) §8).
+ * changed"* ([ADR-0013](../../../docs/archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) §8).
  *
  * ### Why v1 is not here
  *

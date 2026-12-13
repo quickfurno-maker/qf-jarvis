@@ -1,6 +1,6 @@
 # Riya HUMAN GOLD V1 — review workflow
 
-**Slice:** HGV1-A · **Decision:** [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [authoring rubric](./riya-human-gold-authoring-rubric.md), [wave plan](./riya-human-gold-wave-plan.md), [governance](./riya-intelligence-dataset-governance.md)
+**Slice:** HGV1-A · **Decision:** [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [authoring rubric](./riya-human-gold-authoring-rubric.md), [wave plan](./riya-human-gold-wave-plan.md), [governance](./riya-intelligence-dataset-governance.md)
 
 Review is the binding constraint on this corpus. Authoring throughput is not — a wave of 72 can be
 written faster than it can be honestly read, and a corpus that outruns its reviewers is a corpus

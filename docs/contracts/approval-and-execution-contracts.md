@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-11
 
-`ApprovalRequestV1` — the contract that asks. `ApprovalDecisionV1`, `ExecutionIntentV1`, `ExecutionResultV1` — the three that carry authority. Decision: [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md).
+`ApprovalRequestV1` — the contract that asks. `ApprovalDecisionV1`, `ExecutionIntentV1`, `ExecutionResultV1` — the three that carry authority. Decision: [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md).
 
 ---
 
@@ -64,7 +64,7 @@ An approval request that has been granted is **not an approval request with a fl
 
 There is **no timeout-to-approve, and no field in which one could be expressed**. This is worth being blunt about, because the opposite behavior is a common and catastrophic convenience: _a queue that auto-approves what nobody got to is a queue that approves precisely the things nobody understood._ **Silence is never consent** ([execution-governance.md](../architecture/execution-governance.md) §2).
 
-Expiry is validated against `createdAt`, never against the wall clock. Validation reads no clock — a request that was valid when it was made must not become invalid because it was replayed tomorrow ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)).
+Expiry is validated against `createdAt`, never against the wall clock. Validation reads no clock — a request that was valid when it was made must not become invalid because it was replayed tomorrow ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)).
 
 ### The fingerprint binds the approval to the action the approver actually saw
 
@@ -72,7 +72,7 @@ Expiry is validated against `createdAt`, never against the wall clock. Validatio
 
 Without it, an action edited after approval is a **silent escalation**: the approver said yes to a follow-up message and the system sends something else, under an approval that still validates. With it, the same edit is a **mismatch** — visible, refusable, and attributable.
 
-**Stated honestly:** the schema checks that the value is _shaped_ like a SHA-256 digest. It does not recompute the hash, because contract validation performs no I/O and has no crypto dependency ([ADR-0012](../decisions/ADR-0012-runtime-contract-validation.md)). The producer computes it; the coordination layer verifies it in a later phase.
+**Stated honestly:** the schema checks that the value is _shaped_ like a SHA-256 digest. It does not recompute the hash, because contract validation performs no I/O and has no crypto dependency ([ADR-0012](../archive/decisions/ADR-0012-runtime-contract-validation.md)). The producer computes it; the coordination layer verifies it in a later phase.
 
 ### Escalation is enforced in the request, not only in the decision
 

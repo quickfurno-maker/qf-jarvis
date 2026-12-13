@@ -2,8 +2,8 @@
 
 **Status:** Historical Phase 4.1 architecture; subsequently implemented and hardened by later ADRs.
 **Date:** 2026-07-16
-**Decision:** [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
-**Current authority lock:** [ADR-0173](../decisions/ADR-0173-conversation-knowledge-authority-layers.md)
+**Decision:** [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
+**Current authority lock:** [ADR-0173](../archive/decisions/ADR-0173-conversation-knowledge-authority-layers.md)
 
 > **What this document is.** The original approved architecture for governed knowledge retrieval and the secure capability registry.
 >
@@ -20,7 +20,7 @@ These are different things, and conflating them is how an unreviewed document be
 | | **Agent memory** | **Governed knowledge** |
 | --- | --- | --- |
 | What it is | Derived, per-agent belief carried forward | Reviewed, approved reference material |
-| Authority | Non-authoritative, rebuildable ([ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)) | Evidence, never business authority |
+| Authority | Non-authoritative, rebuildable ([ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)) | Evidence, never business authority |
 | Lifecycle | Built from canonical events; discarded and rebuilt | Uploaded, reviewed, approved, retired |
 | Owner | The owning agent, one domain each | A named human owner per document |
 
@@ -123,4 +123,4 @@ A capability that granted any of those would not be a capability; it would be a 
 
 ## Historical repository reality at Phase 4.1
 
-At the time this document was approved, these capabilities were not implemented. That statement is historical, not current. Subsequent ADRs implemented governed knowledge, hybrid retrieval and related bounded runtime capabilities. The current production authority split is locked in [ADR-0173](../decisions/ADR-0173-conversation-knowledge-authority-layers.md), while production knowledge activation remains subject to the later exact-revision certification and seal requirements.
+At the time this document was approved, these capabilities were not implemented. That statement is historical, not current. Subsequent ADRs implemented governed knowledge, hybrid retrieval and related bounded runtime capabilities. The current production authority split is locked in [ADR-0173](../archive/decisions/ADR-0173-conversation-knowledge-authority-layers.md), while production knowledge activation remains subject to the later exact-revision certification and seal requirements.

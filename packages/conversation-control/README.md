@@ -1,6 +1,6 @@
 # `@qf-jarvis/conversation-control`
 
-The conversation control command foundation — **QFJ-P08-A**, [ADR-0074](../../docs/decisions/ADR-0074-qfj-p08-a-conversation-control-command-foundation.md).
+The conversation control command foundation — **QFJ-P08-A**, [ADR-0074](../../docs/archive/decisions/ADR-0074-qfj-p08-a-conversation-control-command-foundation.md).
 
 A strict, content-free, revision-bound operator command contract and a **pure** deterministic reducer
 for four actions. It answers one question:

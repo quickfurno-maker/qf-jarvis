@@ -136,7 +136,7 @@ Operating principles that shape the architecture:
 
 ### ⚠️ Supersession note — the maximum-three-vendors rule
 
-**The flat "maximum of three suitable vendors per qualified lead" rule recorded above is superseded** by the revised two-batch policy in [ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), **Accepted by the business owner on 2026-07-12**.
+**The flat "maximum of three suitable vendors per qualified lead" rule recorded above is superseded** by the revised two-batch policy in [ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), **Accepted by the business owner on 2026-07-12**.
 
 The original rule is **left in place deliberately, not deleted.** It is what Phase 0 approved, and the charter is a record of what was decided and when. Editing it into agreement with a later decision would destroy exactly the history the charter exists to hold — and would make it impossible to answer *"what did we originally agree, and when did that change?"* ([change-management.md](../governance/change-management.md): superseding does not mean editing).
 
@@ -190,7 +190,7 @@ The following are **capabilities QuickFurno Core is targeted to have by Phase 11
 
 **No phase before Phase 11 depends on either capability existing.** Phase 2 defines the contracts, schemas, registries, fixtures, compatibility rules, and tests. Phase 3 builds Jarvis's durable event backbone against those contracts and its own fixtures. Phase 9 defines the approval and policy capabilities. **Phase 11 implements the integration itself** — event emitters, authorization interfaces, compatibility adapters, callbacks, and any migration Core requires ([phased-roadmap.md](../architecture/phased-roadmap.md)).
 
-**If Core does not have these capabilities today, that changes the Phase 11 workload — it does not change the source-of-truth boundary.** Core remains authoritative for business truth and authorization regardless of what it can currently emit or accept ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)).
+**If Core does not have these capabilities today, that changes the Phase 11 workload — it does not change the source-of-truth boundary.** Core remains authoritative for business truth and authorization regardless of what it can currently emit or accept ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)).
 
 ### Working assumptions
 
@@ -202,14 +202,14 @@ The following are **capabilities QuickFurno Core is targeted to have by Phase 11
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Boundary erosion — Jarvis gradually acquires write authority "for speed" | Loss of a single source of truth; unauditable business state | Boundary is an accepted ADR ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)); responsibility matrix reviewed each phase |
+| Boundary erosion — Jarvis gradually acquires write authority "for speed" | Loss of a single source of truth; unauditable business state | Boundary is an accepted ADR ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)); responsibility matrix reviewed each phase |
 | Recommendation noise — too many low-value items | Founder ignores the system; project fails on adoption | Prioritization, expiry, consolidation; recommendation acceptance rate is a tracked metric |
 | Model overreach — AI used where rules suffice | Non-determinism, cost, unexplainable outcomes | Deterministic-first principle; agent model separates rules from reasoning |
-| Event contract drift between Core and Jarvis | Silent data loss, wrong recommendations | Versioned canonical events ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)); contract tests |
+| Event contract drift between Core and Jarvis | Silent data loss, wrong recommendations | Versioned canonical events ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)); contract tests |
 | Premature automation | Wrong actions reach real clients and vendors | Automation levels with explicit gates; shadow mode before assisted mode |
 | Sensitive data leakage into logs or model context | Privacy and trust failure | Data minimization, redaction, no chain-of-thought storage |
 | Provider compromise or misuse via QuickFurno Core Automation | Unauthorized outreach or ad spend | Bounded, expiring execution intents; Jarvis holds no provider credentials |
-| Over-engineering (microservices too early) | Slow delivery, no business value | Modular monolith first ([ADR-0004](../decisions/ADR-0004-modular-monolith-first.md)) |
+| Over-engineering (microservices too early) | Slow delivery, no business value | Modular monolith first ([ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md)) |
 
 ## 15. Phased delivery approach
 

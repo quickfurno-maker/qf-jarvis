@@ -1,6 +1,6 @@
 # Riya intelligence dataset governance
 
-**Slice:** RID-F1 · **Decisions:** [ADR-0107](../decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) (AI-synthetic lane) · **Companions:** [Gold V1 coverage plan](./riya-gold-v1-coverage-plan.md), [post-training roadmap](./riya-post-training-roadmap.md)
+**Slice:** RID-F1 · **Decisions:** [ADR-0107](../archive/decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) (AI-synthetic lane) · **Companions:** [Gold V1 coverage plan](./riya-gold-v1-coverage-plan.md), [post-training roadmap](./riya-post-training-roadmap.md)
 
 This is for whoever authors, reviews or releases Riya training data. It assumes no knowledge of the
 codebase.
@@ -56,7 +56,7 @@ are never Riya's primary intelligence.
 
 `HOLDOUT` is supported here and **not populated by Human Gold V1**: a corpus committed to Git has no
 honest unlooked-at split, so V1 declines to claim one. See
-[ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) §5.
+[ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) §5.
 
 ### Lineage
 
@@ -158,7 +158,7 @@ rationale or confidence** — a note about an example quotes the example, and th
 must not accumulate into a performance record nobody decided to build.
 
 > **The AI-synthetic lane.**
-> [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) §8
+> [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) §8
 > adds a second review mode for teacher-generated rows. Everything above is the `HUMAN_REVIEW` mode,
 > it remains the default, and its behaviour is unchanged.
 >
@@ -269,7 +269,7 @@ live conversation → privacy + consent → redaction → candidate example
 
 Never `LIVE CHAT → TRAIN`.
 
-> [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md)
+> [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md)
 > authorizes the AI-synthetic lane at the **governance** level only. Still not authorized by it:
 > generation, corpus content, benchmarking, training, certification and activation — and it does not
 > change the live-conversation rule above. Fully AI-only evaluation does **not** authorize

@@ -1,6 +1,6 @@
 # Riya HUMAN GOLD V1 — authoring rubric
 
-**Slice:** HGV1-A · **Decision:** [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [wave plan](./riya-human-gold-wave-plan.md), [review workflow](./riya-human-gold-review-workflow.md), [coverage plan](./riya-gold-v1-coverage-plan.md), [governance](./riya-intelligence-dataset-governance.md)
+**Slice:** HGV1-A · **Decision:** [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [wave plan](./riya-human-gold-wave-plan.md), [review workflow](./riya-human-gold-review-workflow.md), [coverage plan](./riya-gold-v1-coverage-plan.md), [governance](./riya-intelligence-dataset-governance.md)
 
 You have been assigned a slot. This is how to write it.
 

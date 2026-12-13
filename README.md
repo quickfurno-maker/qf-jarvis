@@ -36,7 +36,7 @@ Results return to QuickFurno Core.
 
 Agents recommend only. They do not authorize and they do not execute.
 
-**None of them is implemented.** They are a design, described in [agent-model.md](docs/architecture/agent-model.md). Jarvis coordination is introduced in **Phase 4.3**, after the model gateway (4.0), governed knowledge and capabilities (4.1), and the evaluation harness (4.2) — see [ADR-0028](docs/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md). Kabir, Riya, Anisha, and Jitin are introduced in Phases 5 through 8.
+**None of them is implemented.** They are a design, described in [agent-model.md](docs/architecture/agent-model.md). Jarvis coordination is introduced in **Phase 4.3**, after the model gateway (4.0), governed knowledge and capabilities (4.1), and the evaluation harness (4.2) — see [ADR-0028](docs/archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md). Kabir, Riya, Anisha, and Jitin are introduced in Phases 5 through 8.
 
 ## Current Status
 
@@ -62,9 +62,9 @@ The business owner approved Phase 2 on **2026-07-12**.
 
 The repository now contains [`@qf-jarvis/contracts`](packages/contracts/) — versioned, runtime-validatable **data contracts** for canonical events, recommendations, approval requests and decisions, execution intents and results, governed communication lifecycle records, vendor assignment and reassignment, cross-category linked leads, and agent memory and learning.
 
-**Eighteen ADRs are Accepted.** ADR-0012 through [ADR-0018](docs/decisions/ADR-0018-governed-request-communication-and-control-contracts.md) were accepted by the business owner alongside Phase 2, joining ADR-0001 through ADR-0011.
+**Eighteen ADRs are Accepted.** ADR-0012 through [ADR-0018](docs/archive/decisions/ADR-0018-governed-request-communication-and-control-contracts.md) were accepted by the business owner alongside Phase 2, joining ADR-0001 through ADR-0011.
 
-**Every contract in the package is governed by exactly one ADR:** the authorized-effect chain by [ADR-0014](docs/decisions/ADR-0014-governed-lifecycle-contracts.md), requests and communication authority by [ADR-0018](docs/decisions/ADR-0018-governed-request-communication-and-control-contracts.md), the client journey and reassignment by [ADR-0015](docs/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), and memory and learning by [ADR-0016](docs/decisions/ADR-0016-agent-memory-and-learning-boundaries.md).
+**Every contract in the package is governed by exactly one ADR:** the authorized-effect chain by [ADR-0014](docs/archive/decisions/ADR-0014-governed-lifecycle-contracts.md), requests and communication authority by [ADR-0018](docs/archive/decisions/ADR-0018-governed-request-communication-and-control-contracts.md), the client journey and reassignment by [ADR-0015](docs/archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), and memory and learning by [ADR-0016](docs/archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md).
 
 The revised requirements are recorded in [quickfurno-compatibility-directive.md](docs/architecture/quickfurno-compatibility-directive.md), which is authoritative and approved.
 
@@ -84,8 +84,8 @@ The revised requirements are recorded in [quickfurno-compatibility-directive.md]
 - An execution intent's `issuer` can only be `quickfurno-core` and its `executor` only `QuickFurno Core Automation`. **Jarvis cannot construct a valid execution intent**, and there is no provider to address one to.
 - An ambiguous execution result **cannot be recorded as a success**, and **`provider-accepted` cannot be recorded as `delivered`**.
 - A communication recipient can only be an opaque Core reference; a phone number or email address will not parse. There is **no consent field** — the QuickFurno Communication Core decides, and a stale copy of a permission cannot exist because there is nowhere to put one.
-- An assignment batch can only be issued by `quickfurno-core`. **Riya cannot construct one.** Three vendors per batch, one replacement batch, **six unique vendors per lead-category, for all time** — and a seventh does not parse ([ADR-0015](docs/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
-- Agent memory carries `authoritative: false` and `rebuildable: true` as **literals**. Memory that claimed to be authoritative would not parse, and **QuickFurno truth overrides memory, always** ([ADR-0016](docs/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
+- An assignment batch can only be issued by `quickfurno-core`. **Riya cannot construct one.** Three vendors per batch, one replacement batch, **six unique vendors per lead-category, for all time** — and a seventh does not parse ([ADR-0015](docs/archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
+- Agent memory carries `authoritative: false` and `rebuildable: true` as **literals**. Memory that claimed to be authoritative would not parse, and **QuickFurno truth overrides memory, always** ([ADR-0016](docs/archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
 - **No data becomes training data automatically.** Eligibility exists only as an explicit decision by a named human or versioned policy, against complete provenance. **Sensitive personal data is never eligible.**
 
 **There is still no business implementation.**
@@ -96,7 +96,7 @@ Specifically, **none of the following exists in this repository**: agents, coord
 
 The client, vendor, assignment, and governance events are **target contracts**. **No claim is made that QuickFurno Core emits any of them today** — establishing the live emitters is Phase 11's work, and where Core's shapes differ, an adapter absorbs the difference and the contract does not bend ([event-catalog.md](docs/contracts/event-catalog.md)).
 
-**Phase 3 — Durable Event Backbone: Stages 3.0–3.1.4 complete and merged/accepted. Stage 3.2 (pure signature verification) is complete, owner-accepted and merged (PR #10, merged 2026-07-16). Stage 3.3 has begun with a database-free semantic-digest foundation ([ADR-0029](docs/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md), Accepted); the full validated signed ingestion — `ingest`, persistence, idempotency, rejection and conflict tables — has NOT started and remains gated on managed-database readiness. Phase 3 is NOT complete.**
+**Phase 3 — Durable Event Backbone: Stages 3.0–3.1.4 complete and merged/accepted. Stage 3.2 (pure signature verification) is complete, owner-accepted and merged (PR #10, merged 2026-07-16). Stage 3.3 has begun with a database-free semantic-digest foundation ([ADR-0029](docs/archive/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md), Accepted); the full validated signed ingestion — `ingest`, persistence, idempotency, rejection and conflict tables — has NOT started and remains gated on managed-database readiness. Phase 3 is NOT complete.**
 
 Phase 2 was merged into `main` on 2026-07-12, so Phase 3's entry criterion is met.
 
@@ -106,13 +106,13 @@ Phase 2 was merged into `main` on 2026-07-12, so Phase 3's entry criterion is me
 
 > The `UNIQUE (event_id)` constraint lays the **foundation** for eventId idempotency. It is **not** the Stage 3.3 behaviour that distinguishes a benign duplicate from a conflicting one, and nothing here claims it is.
 
-**Stage 3.2 adds [`@qf-jarvis/event-ingestion`](packages/event-ingestion/)** — the trust boundary in front of the event log: **pure, synchronous Ed25519 signature verification** and a validated public-key registry. It is **fixture-only and database-free**, adds **no runtime dependency** (`node:crypto` only), and is **complete, owner-accepted and merged** via PR #10 on 2026-07-16 ([ADR-0027](docs/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md), Accepted).
+**Stage 3.2 adds [`@qf-jarvis/event-ingestion`](packages/event-ingestion/)** — the trust boundary in front of the event log: **pure, synchronous Ed25519 signature verification** and a validated public-key registry. It is **fixture-only and database-free**, adds **no runtime dependency** (`node:crypto` only), and is **complete, owner-accepted and merged** via PR #10 on 2026-07-16 ([ADR-0027](docs/archive/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md), Accepted).
 
-**Stage 3.3 slice 1** adds to that same package a pure, **database-free semantic-digest foundation** ([ADR-0029](docs/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md), Accepted) — deterministic canonical JSON + SHA-256 over an already-validated canonical event, for later semantic duplicate comparison. It is compiled **internally and is not a public package capability** — it is not exported from the package root, and only a later validated-ingestion composition will call it. It is **not** the signing canonicalisation (signatures still verify the exact raw bytes). There is still **no `ingest` function, no JSON-parse-and-validate composition, no persistence, no idempotency behaviour, no `ingestion_rejection` or `event_conflict` table, no migration or repository, no HTTP endpoint, and no live integration** — those are later Stage 3.3 slices, and every persistence-touching part **remains gated on managed-database readiness**. `apps/api` and `apps/worker` remain `export {};`, and nothing imports the package yet.
+**Stage 3.3 slice 1** adds to that same package a pure, **database-free semantic-digest foundation** ([ADR-0029](docs/archive/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md), Accepted) — deterministic canonical JSON + SHA-256 over an already-validated canonical event, for later semantic duplicate comparison. It is compiled **internally and is not a public package capability** — it is not exported from the package root, and only a later validated-ingestion composition will call it. It is **not** the signing canonicalisation (signatures still verify the exact raw bytes). There is still **no `ingest` function, no JSON-parse-and-validate composition, no persistence, no idempotency behaviour, no `ingestion_rejection` or `event_conflict` table, no migration or repository, no HTTP endpoint, and no live integration** — those are later Stage 3.3 slices, and every persistence-touching part **remains gated on managed-database readiness**. `apps/api` and `apps/worker` remain `export {};`, and nothing imports the package yet.
 
 The database is **Jarvis's own** — never QuickFurno Core's database, **never QuickFurno Core's Supabase project**, never a QuickFurno business table. The Compose file is **development only** and is not production deployment configuration.
 
-**Production PostgreSQL is a dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](docs/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — its own project, its own credentials, its own blast radius, and **not Core's**. Supabase is used **only as a Postgres host**: no Auth, no Storage, no Realtime, no Edge Functions, no Data API, no `@supabase/supabase-js`. The driver stays `pg` and the configuration stays `DATABASE_URL`, so **nothing above the driver knows who the provider is**.
+**Production PostgreSQL is a dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](docs/archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — its own project, its own credentials, its own blast radius, and **not Core's**. Supabase is used **only as a Postgres host**: no Auth, no Storage, no Realtime, no Edge Functions, no Data API, no `@supabase/supabase-js`. The driver stays `pg` and the configuration stays `DATABASE_URL`, so **nothing above the driver knows who the provider is**.
 
 **Everything Jarvis owns lives in the private `qf_jarvis` schema — nothing in `public`**, every reference fully qualified, and the schema revoked from `PUBLIC` and from the provider's own roles on **every** migration run. **No project ref, hostname, connection URL or key appears anywhere in this repository**; the deployment target is identified outside it.
 
@@ -120,23 +120,23 @@ The database is **Jarvis's own** — never QuickFurno Core's database, **never Q
 
 The design is [event-backbone.md](docs/architecture/event-backbone.md). **Twenty-nine ADRs are Accepted** (ADR-0028 records the AI-runtime roadmap amendment); the Phase 3 event-backbone decisions are ADR-0019 through ADR-0027 and ADR-0029:
 
-- [ADR-0019 — Durable event store and persistence](docs/decisions/ADR-0019-durable-event-store-and-persistence.md) — PostgreSQL 17, **Jarvis's own database, never QuickFurno's Supabase project**; raw SQL, no ORM. Its deployment-provider assumption is superseded by ADR-0023; everything else stands
-- [ADR-0020 — Ingestion, signature verification, and idempotency](docs/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) — **Ed25519 asymmetric: Jarvis holds public keys only and cannot forge Core's events**; `eventId` is identity; **a conflicting duplicate fails closed**
-- [ADR-0021 — Processing, retries, dead letters, and replay](docs/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md) — no broker, because **PostgreSQL already provides durable ordering, locking, retries, checkpoints and atomic state transitions**; a poison event **halts** its projection rather than silently skipping it
-- [ADR-0022 — Projections, ordering, and rebuild determinism](docs/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md) — destroy-and-rebuild produces an **identical digest**; **erasure survives a rebuild**; and the **ordering limitation is stated rather than papered over**
-- [ADR-0023 — Dedicated Supabase-managed PostgreSQL](docs/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) — Supabase is **a Postgres host and nothing else**, in a **QF-Jarvis project that is not Core's**. Everything lives in a **private `qf_jarvis` schema**, revoked from the provider's own roles on every run. **Transaction-mode pooling would break advisory-lock serialisation silently**, so it is **refused at config construction** — recorded, and enforced, before it can bite
-- [ADR-0024 — Verified TLS and managed-database preflight](docs/decisions/ADR-0024-verified-tls-and-managed-database-preflight.md) — Stage 3.1.1 managed-connection hardening
-- [ADR-0025 — QuickFurno compatibility boundary and Core adapter baseline](docs/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) — Stage 3.1.2, **Accepted**
-- [ADR-0026 — Canonical payload privacy boundary](docs/decisions/ADR-0026-canonical-payload-privacy-boundary.md) — Stage 3.1.4, **Accepted**; latitude/longitude pairs hidden in string values are refused
-- [ADR-0027 — Stage 3.2 signature-verification protocol](docs/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md) — **Accepted**; pure Ed25519 verification, the strict envelope parser, the keyId and signature formats, canonical SPKI DER, and the 3.2/3.3 boundary
-- [ADR-0029 — Stage 3.3 semantic-digest foundation](docs/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md) — **Accepted**; a database-free, owner-authorized slice pinning the deterministic canonical-JSON + SHA-256 semantic digest. **Not** the signing canonicalisation; adds no `ingest`, no persistence, no migration. All persistence-touching Stage 3.3 work remains gated on managed-database readiness
+- [ADR-0019 — Durable event store and persistence](docs/archive/decisions/ADR-0019-durable-event-store-and-persistence.md) — PostgreSQL 17, **Jarvis's own database, never QuickFurno's Supabase project**; raw SQL, no ORM. Its deployment-provider assumption is superseded by ADR-0023; everything else stands
+- [ADR-0020 — Ingestion, signature verification, and idempotency](docs/archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) — **Ed25519 asymmetric: Jarvis holds public keys only and cannot forge Core's events**; `eventId` is identity; **a conflicting duplicate fails closed**
+- [ADR-0021 — Processing, retries, dead letters, and replay](docs/archive/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md) — no broker, because **PostgreSQL already provides durable ordering, locking, retries, checkpoints and atomic state transitions**; a poison event **halts** its projection rather than silently skipping it
+- [ADR-0022 — Projections, ordering, and rebuild determinism](docs/archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md) — destroy-and-rebuild produces an **identical digest**; **erasure survives a rebuild**; and the **ordering limitation is stated rather than papered over**
+- [ADR-0023 — Dedicated Supabase-managed PostgreSQL](docs/archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) — Supabase is **a Postgres host and nothing else**, in a **QF-Jarvis project that is not Core's**. Everything lives in a **private `qf_jarvis` schema**, revoked from the provider's own roles on every run. **Transaction-mode pooling would break advisory-lock serialisation silently**, so it is **refused at config construction** — recorded, and enforced, before it can bite
+- [ADR-0024 — Verified TLS and managed-database preflight](docs/archive/decisions/ADR-0024-verified-tls-and-managed-database-preflight.md) — Stage 3.1.1 managed-connection hardening
+- [ADR-0025 — QuickFurno compatibility boundary and Core adapter baseline](docs/archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) — Stage 3.1.2, **Accepted**
+- [ADR-0026 — Canonical payload privacy boundary](docs/archive/decisions/ADR-0026-canonical-payload-privacy-boundary.md) — Stage 3.1.4, **Accepted**; latitude/longitude pairs hidden in string values are refused
+- [ADR-0027 — Stage 3.2 signature-verification protocol](docs/archive/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md) — **Accepted**; pure Ed25519 verification, the strict envelope parser, the keyId and signature formats, canonical SPKI DER, and the 3.2/3.3 boundary
+- [ADR-0029 — Stage 3.3 semantic-digest foundation](docs/archive/decisions/ADR-0029-stage-3-3-semantic-digest-foundation.md) — **Accepted**; a database-free, owner-authorized slice pinning the deterministic canonical-JSON + SHA-256 semantic digest. **Not** the signing canonicalisation; adds no `ingest`, no persistence, no migration. All persistence-touching Stage 3.3 work remains gated on managed-database readiness
 
 Two things worth knowing up front, because both are limitations rather than features:
 
 - **The canonical envelope carries no aggregate sequence**, so Phase 3 guarantees deterministic ingestion order and deterministic replay — and **does not claim** per-aggregate ordering or sequence-gap detection. There is no sequence to detect a gap in. That needs a future envelope version and Core's cooperation: **Phase 11**.
 - **Phase 3 uses synthetic fixtures only.** The legal classification and retention policy of a _production_ event log is **deliberately not decided here** — it is an owner-approved hard gate on Phase 11.
 
-**AI runtime foundation roadmap amendment — approved 2026-07-16 ([ADR-0028](docs/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md), Accepted).**
+**AI runtime foundation roadmap amendment — approved 2026-07-16 ([ADR-0028](docs/archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md), Accepted).**
 
 The business owner approved adding the missing AI-runtime, governance, evaluation, identity, production-readiness and multilingual-safety foundations to the roadmap as explicitly sequenced sub-phases. The former Phase 4 (Jarvis coordination) becomes **Phase 4.3**, preceded by **Phase 4.0** (model gateway and AI runtime), **Phase 4.1** (governed knowledge and capabilities), and **Phase 4.2** (continuous evaluation, observability and data quality). **Phase 8.5** (human identity and access) is inserted before Phase 9; **Phase 10.5** (production readiness) between Phases 10 and 11; a **multilingual communication safety gate** is added to Phase 11A; and Phase 12 is expanded into a founder operating system. **Phases 5–15 are not renumbered.** The load-bearing rule: a control appears in the phase that first depends on it — **Phase 13 verifies controls, it does not introduce them.** This amendment **does not weaken the permanent boundary.**
 
@@ -224,7 +224,7 @@ Full instructions, including per-platform commands and troubleshooting: [develop
 - [Execution governance](docs/architecture/execution-governance.md)
 - [Data ownership](docs/architecture/data-ownership.md)
 - [Trust boundaries](docs/architecture/trust-boundaries.md)
-- [Phased roadmap](docs/architecture/phased-roadmap.md) — Phases 0 through 15, with the AI-runtime foundations (Phases 4.0–4.3, 8.5, 10.5) added by [ADR-0028](docs/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
+- [Phased roadmap](docs/architecture/phased-roadmap.md) — Phases 0 through 15, with the AI-runtime foundations (Phases 4.0–4.3, 8.5, 10.5) added by [ADR-0028](docs/archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
 - [Model runtime and governance](docs/architecture/model-runtime-and-governance.md) — the model gateway (Phase 4.0, approved architecture, not implemented)
 - [Governed knowledge and capabilities](docs/architecture/governed-knowledge-and-capabilities.md) — knowledge retrieval and the capability registry (Phase 4.1, approved architecture, not implemented)
 - [AI evaluation, observability and data quality](docs/architecture/ai-evaluation-observability-and-data-quality.md) — evaluation harness, tracing, input readiness (Phase 4.2, approved architecture, not implemented)
@@ -232,21 +232,21 @@ Full instructions, including per-platform commands and troubleshooting: [develop
 
 ### Decisions
 
-- [ADR-0001 — Source of truth boundary](docs/decisions/ADR-0001-source-of-truth-boundary.md)
-- [ADR-0002 — Recommend / authorize / execute model](docs/decisions/ADR-0002-recommend-authorize-execute-model.md)
-- [ADR-0003 — Event-driven integration](docs/decisions/ADR-0003-event-driven-integration.md)
-- [ADR-0004 — Modular monolith first](docs/decisions/ADR-0004-modular-monolith-first.md)
-- [ADR-0005 — Human and policy approval](docs/decisions/ADR-0005-human-and-policy-approval.md)
-- [ADR-0006 — Agent responsibility boundaries](docs/decisions/ADR-0006-agent-responsibility-boundaries.md)
-- [ADR-0007 — Founder approval interface and authority](docs/decisions/ADR-0007-founder-approval-interface-and-authority.md)
-- [ADR-0008 — Controlled communication capability (calling and WhatsApp)](docs/decisions/ADR-0008-controlled-communication-capability.md)
-- [ADR-0009 — Runtime, language, and package manager](docs/decisions/ADR-0009-runtime-language-and-package-manager.md) — Node 24 LTS, TypeScript, pnpm 11, native ESM
-- [ADR-0010 — Workspace and module structure](docs/decisions/ADR-0010-workspace-and-module-structure.md) — pnpm workspace, `apps/api`, `apps/worker`, future `packages/*`
-- [ADR-0011 — Quality toolchain and continuous integration](docs/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) — strict TypeScript, ESLint, Prettier, Vitest, GitHub Actions
-- [ADR-0012 — Runtime contract validation](docs/decisions/ADR-0012-runtime-contract-validation.md) — Zod, strict schemas, why types alone are insufficient at a trust boundary
-- [ADR-0013 — Canonical event envelope and versioning](docs/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) — the envelope, the static registry, failing closed on unknown versions
-- [ADR-0014 — Governed lifecycle contracts](docs/decisions/ADR-0014-governed-lifecycle-contracts.md) — recommendation, approval, execution, communication, and why they cannot execute anything
-- [ADR-0028 — AI runtime foundations and roadmap sequencing](docs/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md) — **Accepted (2026-07-16)**; adds the model gateway (Phase 4.0), governed knowledge and capabilities (4.1), evaluation/tracing/data-quality (4.2), identity and access (8.5), production readiness (10.5), and the Phase 11A multilingual safety gate — **approved architecture, not implemented**
+- [ADR-0001 — Source of truth boundary](docs/archive/decisions/ADR-0001-source-of-truth-boundary.md)
+- [ADR-0002 — Recommend / authorize / execute model](docs/archive/decisions/ADR-0002-recommend-authorize-execute-model.md)
+- [ADR-0003 — Event-driven integration](docs/archive/decisions/ADR-0003-event-driven-integration.md)
+- [ADR-0004 — Modular monolith first](docs/archive/decisions/ADR-0004-modular-monolith-first.md)
+- [ADR-0005 — Human and policy approval](docs/archive/decisions/ADR-0005-human-and-policy-approval.md)
+- [ADR-0006 — Agent responsibility boundaries](docs/archive/decisions/ADR-0006-agent-responsibility-boundaries.md)
+- [ADR-0007 — Founder approval interface and authority](docs/archive/decisions/ADR-0007-founder-approval-interface-and-authority.md)
+- [ADR-0008 — Controlled communication capability (calling and WhatsApp)](docs/archive/decisions/ADR-0008-controlled-communication-capability.md)
+- [ADR-0009 — Runtime, language, and package manager](docs/archive/decisions/ADR-0009-runtime-language-and-package-manager.md) — Node 24 LTS, TypeScript, pnpm 11, native ESM
+- [ADR-0010 — Workspace and module structure](docs/archive/decisions/ADR-0010-workspace-and-module-structure.md) — pnpm workspace, `apps/api`, `apps/worker`, future `packages/*`
+- [ADR-0011 — Quality toolchain and continuous integration](docs/archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) — strict TypeScript, ESLint, Prettier, Vitest, GitHub Actions
+- [ADR-0012 — Runtime contract validation](docs/archive/decisions/ADR-0012-runtime-contract-validation.md) — Zod, strict schemas, why types alone are insufficient at a trust boundary
+- [ADR-0013 — Canonical event envelope and versioning](docs/archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) — the envelope, the static registry, failing closed on unknown versions
+- [ADR-0014 — Governed lifecycle contracts](docs/archive/decisions/ADR-0014-governed-lifecycle-contracts.md) — recommendation, approval, execution, communication, and why they cannot execute anything
+- [ADR-0028 — AI runtime foundations and roadmap sequencing](docs/archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md) — **Accepted (2026-07-16)**; adds the model gateway (Phase 4.0), governed knowledge and capabilities (4.1), evaluation/tracing/data-quality (4.2), identity and access (8.5), production readiness (10.5), and the Phase 11A multilingual safety gate — **approved architecture, not implemented**
 
 _ADR-0015 through ADR-0027 are referenced in the Current Status section above; they cover the client journey, memory and learning, communication sequencing, the durable event backbone, and Stage 3.2 signature verification._
 
@@ -273,7 +273,7 @@ Pune is the first operational city; Mumbai and additional cities follow later.
 - **QuickFurno Core alone creates and authorizes assignment batches.** Riya may _request_ a reassignment; she never assigns a vendor, and `ClientReassignmentRequestV1` has no field in which she could name one.
 - **A cross-category requirement creates a separate linked lead** — its own identity, consent, verification, scoring, matching, and its own fresh batch of three.
 
-This supersedes the earlier flat "maximum of three vendors per qualified lead" rule ([ADR-0015](docs/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), **Accepted 2026-07-12**).
+This supersedes the earlier flat "maximum of three vendors per qualified lead" rule ([ADR-0015](docs/archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), **Accepted 2026-07-12**).
 
 ## Contributing
 

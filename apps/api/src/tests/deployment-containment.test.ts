@@ -45,7 +45,7 @@ const DOCKERFILE = read('deploy/jarvis-os/Dockerfile');
 const COMPOSE = read('deploy/jarvis-os/compose.production.yml');
 const INGRESS = read('deploy/jarvis-os/compose.ingress.yml');
 const HSTS = read('deploy/jarvis-os/compose.hsts.yml');
-const VOICE = read('deploy/jarvis-os/compose.voice.yml');
+const VOICE = read('docs/archive/runtime/livekit/compose.voice.yml');
 const JARVIS_OS_MANIFEST = JSON.parse(read('apps/jarvis-os/package.json')) as {
   readonly dependencies?: Readonly<Record<string, string>>;
 };
@@ -980,18 +980,21 @@ describe('deployment configuration is bound to the release SHA', () => {
   });
 
   it('voice activation is additive, credential-file gated and preserves HSTS', () => {
-    expect(ACTIVATE).toContain('compose.voice.yml');
-    expect(ACTIVATE).toContain('/srv/qf-jarvis/secrets/qf-jarvis-os-livekit.json');
-    expect(ACTIVATE).toContain('expected 10001:10001');
-    expect(ACTIVATE).toContain('expected 400 or 600');
-    expect(ACTIVATE).toContain('qf-jarvis-livekit-voice-agent');
-    expect(ACTIVATE).toContain('VOICE_AGENT_RUNNING');
-    expect(ACTIVATE).toContain('VOICE_AGENT_REVISION');
-    expect(ACTIVATE).toContain(
+    const historical = read('docs/archive/runtime/livekit/activate.sh.txt');
+    expect(historical).toContain('compose.voice.yml');
+    expect(historical).toContain('/srv/qf-jarvis/secrets/qf-jarvis-os-livekit.json');
+    expect(historical).toContain('expected 10001:10001');
+    expect(historical).toContain('expected 400 or 600');
+    expect(historical).toContain('qf-jarvis-livekit-voice-agent');
+    expect(historical).toContain('VOICE_AGENT_RUNNING');
+    expect(historical).toContain('VOICE_AGENT_REVISION');
+    expect(historical).toContain(
       'QFJ_JOS_LIVEKIT_CONFIG_FILE=/run/secrets/qf-jarvis-os-livekit.json',
     );
-    expect(ACTIVATE).toContain('VOICE_RW');
-    expect(ACTIVATE).toContain('"$STAGE" == "hsts" || "$STAGE" == "voice"');
+    expect(historical).toContain('VOICE_RW');
+    expect(historical).toContain('"$STAGE" == "hsts" || "$STAGE" == "voice"');
+    expect(ACTIVATE).toContain('QFJ_JARVIS_OS_VOICE_PARKED');
+    expect(ACTIVATE).not.toContain('compose.voice.yml');
   });
 
   it('rollback uses the PREVIOUS release package, not the running script directory', () => {

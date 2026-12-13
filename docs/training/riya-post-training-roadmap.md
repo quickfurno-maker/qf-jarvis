@@ -1,6 +1,6 @@
 # Riya post-training roadmap
 
-**Slice:** RID-F1 · **Decisions:** [ADR-0107](../decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) (AI-synthetic lane) · **Companions:** [governance](./riya-intelligence-dataset-governance.md), [Gold V1 plan](./riya-gold-v1-coverage-plan.md)
+**Slice:** RID-F1 · **Decisions:** [ADR-0107](../archive/decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) (AI-synthetic lane) · **Companions:** [governance](./riya-intelligence-dataset-governance.md), [Gold V1 plan](./riya-gold-v1-coverage-plan.md)
 
 Where Riya's intelligence work goes after the dataset foundation, and in what order.
 
@@ -39,7 +39,7 @@ workflow](./riya-human-gold-review-workflow.md) and the [coverage
 plan](./riya-gold-v1-coverage-plan.md).
 
 > **Status: OPTIONAL / DEFERRED — and no longer a training prerequisite.** Per
-> [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) the
+> [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md) the
 > owner has removed Human Gold V1 from the critical path. The schedule, the batch-1 packet and every
 > gate are ready and stay ready; zero dialogue has been written, because a model may not write it and
 > no human author has yet. The corpus file stays empty, and **no model-generated content is ever
@@ -50,7 +50,7 @@ plan](./riya-gold-v1-coverage-plan.md).
 
 ### 3. AI-synthetic corpus lane ← _the active path_
 
-Authorized by [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md).
+Authorized by [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md).
 
 Structured scenario plan → teacher-generated trajectories → deterministic validation → leakage,
 privacy, authority and dedupe gates → diversity and formula-degeneration gates → independent critic
@@ -154,7 +154,7 @@ knowledge gap, and they have the enormous advantage of being correctable in an a
 grades and would systematically approve the answers it would itself have given. Two humans, both must
 agree.
 
-> Narrowed by [ADR-0143](../decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md)
+> Narrowed by [ADR-0143](../archive/decisions/ADR-0143-riya-ai-synthetic-training-lane-and-automated-quality-gate.md)
 > §10 for the AI-synthetic lane only: independent model critics may act as **one filter among many**
 > during corpus acceptance, never as the certificate. No averaged critic score may hide a failed hard
 > gate, a generating configuration is never the sole critic of its own trajectory, and an automated

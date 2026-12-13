@@ -969,7 +969,7 @@ describe('the roadmap overlay stays true on both sides of a merge', () => {
     const adr = readFileSync(
       fileURLToPath(
         new URL(
-          '../../../../docs/decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md',
+          '../../../../docs/archive/decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md',
           import.meta.url,
         ),
       ),
@@ -993,7 +993,7 @@ describe('the roadmap overlay stays true on both sides of a merge', () => {
     const v2 = readFileSync(
       fileURLToPath(
         new URL(
-          '../../../../docs/decisions/ADR-0129-avg11-control-plane-read-contract-v2.md',
+          '../../../../docs/archive/decisions/ADR-0129-avg11-control-plane-read-contract-v2.md',
           import.meta.url,
         ),
       ),

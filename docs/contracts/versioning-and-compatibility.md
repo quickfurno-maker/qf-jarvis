@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-11
 
-Decision: [ADR-0013](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
+Decision: [ADR-0013](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
 
 ---
 

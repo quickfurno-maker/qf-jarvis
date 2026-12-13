@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-11
 
-Every fact that reaches QF Jarvis arrives in this shape. Decision: [ADR-0013](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
+Every fact that reaches QF Jarvis arrives in this shape. Decision: [ADR-0013](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
 
 ---
 
@@ -45,7 +45,7 @@ Unknown fields are **rejected**. The envelope is strict.
 
 This is the field people will want to relax, so it is worth defending.
 
-Every canonical event is emitted by Core, because **a fact is only a fact once Core has recorded it** ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)). This holds even when the underlying thing happened somewhere else entirely:
+Every canonical event is emitted by Core, because **a fact is only a fact once Core has recorded it** ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)). This holds even when the underlying thing happened somewhere else entirely:
 
 > A provider delivered a message. QuickFurno Core Automation observed it. QuickFurno Core Automation reported it. **Core recorded it. Core emitted the canonical event.**
 

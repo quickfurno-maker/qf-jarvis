@@ -1,6 +1,6 @@
 # Aarohi — Vendor Growth and Acquisition: QVGE capability overlay (AVG-0 … AVG-12)
 
-**Document status:** Canonical for the QuickFurno Vendor Growth Engine capability overlay. Adopted under [ADR-0085](../decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md). Read with [qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md), [agent-constitution.md](../governance/agent-constitution.md) and [authority-routing-data-access-matrix.md](../governance/authority-routing-data-access-matrix.md).
+**Document status:** Canonical for the QuickFurno Vendor Growth Engine capability overlay. Adopted under [ADR-0085](../archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md). Read with [qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md), [agent-constitution.md](../governance/agent-constitution.md) and [authority-routing-data-access-matrix.md](../governance/authority-routing-data-access-matrix.md).
 
 **Runtime status: PLANNED / DISABLED.** There is no Aarohi runtime, no prospect store, no enrichment
 pipeline, no outreach, no provider or channel credential, no Meta API call, no Instagram transport, no
@@ -11,25 +11,25 @@ rollout remains **OFF**, and no package or application imports the Aarohi packag
 true at AVG-1. What exists is contracts and pure functions over frozen values:
 
 - **AVG-0 through AVG-10 — implemented as certified offline domains**
-  ([ADR-0085](../decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md),
-  [ADR-0111](../decisions/ADR-0111-qfj-p12-avg2-aarohi-discovery-enrichment-domain.md),
-  [ADR-0112](../decisions/ADR-0112-qfj-p12-avg3-aarohi-scoring-outreach-eligibility-domain.md),
-  [ADR-0113](../decisions/ADR-0113-qfj-p12-avg4-aarohi-outreach-workspace-domain.md),
-  [ADR-0122](../decisions/ADR-0122-qfj-p12-avg5-aarohi-instagram-conversation-offline-domain.md),
-  [ADR-0123](../decisions/ADR-0123-qfj-p12-avg6-aarohi-omnichannel-identity-whatsapp-handoff-offline-domain.md),
-  [ADR-0124](../decisions/ADR-0124-qfj-p12-avg7-aarohi-sales-brain-offline-domain.md),
-  [ADR-0125](../decisions/ADR-0125-qfj-p12-avg8-aarohi-commercial-truth-package-engine-offline-domain.md),
-  [ADR-0126](../decisions/ADR-0126-qfj-p12-avg9-aarohi-registration-integration-offline-domain.md),
-  [ADR-0127](../decisions/ADR-0127-qfj-p12-avg10-aarohi-payment-activation-handoff-offline-domain.md)).
+  ([ADR-0085](../archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md),
+  [ADR-0111](../archive/decisions/ADR-0111-qfj-p12-avg2-aarohi-discovery-enrichment-domain.md),
+  [ADR-0112](../archive/decisions/ADR-0112-qfj-p12-avg3-aarohi-scoring-outreach-eligibility-domain.md),
+  [ADR-0113](../archive/decisions/ADR-0113-qfj-p12-avg4-aarohi-outreach-workspace-domain.md),
+  [ADR-0122](../archive/decisions/ADR-0122-qfj-p12-avg5-aarohi-instagram-conversation-offline-domain.md),
+  [ADR-0123](../archive/decisions/ADR-0123-qfj-p12-avg6-aarohi-omnichannel-identity-whatsapp-handoff-offline-domain.md),
+  [ADR-0124](../archive/decisions/ADR-0124-qfj-p12-avg7-aarohi-sales-brain-offline-domain.md),
+  [ADR-0125](../archive/decisions/ADR-0125-qfj-p12-avg8-aarohi-commercial-truth-package-engine-offline-domain.md),
+  [ADR-0126](../archive/decisions/ADR-0126-qfj-p12-avg9-aarohi-registration-integration-offline-domain.md),
+  [ADR-0127](../archive/decisions/ADR-0127-qfj-p12-avg10-aarohi-payment-activation-handoff-offline-domain.md)).
 - **AVG-11 — offline implementation proof defined by
-  [ADR-0128](../decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md).**
+  [ADR-0128](../archive/decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md).**
   It adds a READ surface and no reading: no live Core read, runtime, model call, prompt resolution,
   retrieval, provider, channel, transport, persistence or execution activation, no admin write, and
   no evidence source of any kind is connected. The wire additions are versioned as control-plane
-  **V2** ([ADR-0129](../decisions/ADR-0129-avg11-control-plane-read-contract-v2.md)) with V1 left
+  **V2** ([ADR-0129](../archive/decisions/ADR-0129-avg11-control-plane-read-contract-v2.md)) with V1 left
   unchanged. The Jarvis OS Aarohi section stays `PLANNED`.
 - **AVG-12 — offline implementation proof defined by
-  [ADR-0130](../decisions/ADR-0130-qfj-p12-avg12-aarohi-scale-evaluation-controlled-autonomy-offline-domain.md).**
+  [ADR-0130](../archive/decisions/ADR-0130-qfj-p12-avg12-aarohi-scale-evaluation-controlled-autonomy-offline-domain.md).**
   It adds an offline evaluation and red-team corpus, a bounded-volume proof at maxima the sibling
   contracts already declare, and controlled autonomy that increases OFFLINE decision freedom and no
   business authority. No live Core read, runtime, model call, prompt resolution, retrieval, provider,
@@ -38,7 +38,7 @@ true at AVG-1. What exists is contracts and pure functions over frozen values:
 
 **The AVG-0 through AVG-12 OFFLINE IMPLEMENTATION sequence is complete, and the separate full
 Aarohi OFFLINE certification closeout has been performed under
-[ADR-0131](../decisions/ADR-0131-qfj-p12-aarohi-full-offline-certification-closeout.md).** Every
+[ADR-0131](../archive/decisions/ADR-0131-qfj-p12-aarohi-full-offline-certification-closeout.md).** Every
 stage above is an offline domain — contracts and pure functions over frozen values — and the closeout
 is what weighed them TOGETHER: a cross-stage adversarial suite proving that no artifact gains
 authority by crossing a stage boundary, that unknown never becomes zero, and that shape validity is
@@ -113,7 +113,7 @@ a **stop**, not a proceed.
   Approved execution goes Core/human → QuickFurno Core Automation → provider.
 - **Commercial truth — packages, entitlements, pricing, discounts, offers — comes from Core**, never
   from a model, never from RAG, and never from an enriched or scraped source.
-- **A request carries no authority** ([ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md)).
+- **A request carries no authority** ([ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md)).
 - The sales-ethics prohibitions that bind Anisha bind Aarohi identically: no guaranteed lead volume,
   revenue or conversion; no invented discount, price change, urgency or scarcity; no hidden package
   limitation; no unsupported social proof; no contact after rejection or opt-out; no binding
@@ -126,7 +126,7 @@ a **stop**, not a proceed.
 ### AVG-0 — Architecture and Governance
 The governing decision, agent identity, the permanent split against Riya/Anisha/Jarvis, the ACTIVE
 handoff, the existing-vendor gate, and the authority ceiling above. **This stage is what
-[ADR-0085](../decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
+[ADR-0085](../archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
 records.** Later AVG stages may have certified offline-domain implementations, as tracked in the
 Offline DOMAIN status above; runtime activation remains PLANNED / DISABLED for every stage unless
 separately authorized.
@@ -142,7 +142,7 @@ Sourcing candidate businesses and enriching them into a reviewable profile. Enri
 grants eligibility to contact. The existing-vendor gate is checked against Core before a candidate is
 eligible for anything downstream.
 **The offline DOMAIN for this stage is recorded by
-[ADR-0111](../decisions/ADR-0111-qfj-p12-avg2-aarohi-discovery-enrichment-domain.md)** — contracts and
+[ADR-0111](../archive/decisions/ADR-0111-qfj-p12-avg2-aarohi-discovery-enrichment-domain.md)** — contracts and
 pure functions only. Recording a capability is not implementing one: there is still no discovery
 adapter, no scraper, no persistence, no scoring and no outreach, and the runtime status above is
 unchanged.
@@ -154,7 +154,7 @@ fail-closed and Core-gated; do-not-contact, prior rejection, duplication and exi
 resolve to "no".
 
 **The offline DOMAIN for this stage is recorded by
-[ADR-0112](../decisions/ADR-0112-qfj-p12-avg3-aarohi-scoring-outreach-eligibility-domain.md)**.
+[ADR-0112](../archive/decisions/ADR-0112-qfj-p12-avg3-aarohi-scoring-outreach-eligibility-domain.md)**.
 V1 priority is deterministic evidence-readiness scoring over canonical AVG-2 material; contact
 eligibility is a separate point-in-time reuse of the AVG-1 Core gate and accepts no score input.
 There is still no runtime, persistence, workspace, drafting, channel, provider, credential, execution
@@ -166,7 +166,7 @@ authorization. Drafting is not sending. Nothing leaves the workspace without Cor
 and an approved execution path.
 
 **The offline DOMAIN for this stage is recorded by
-[ADR-0113](../decisions/ADR-0113-qfj-p12-avg4-aarohi-outreach-workspace-domain.md)**.
+[ADR-0113](../archive/decisions/ADR-0113-qfj-p12-avg4-aarohi-outreach-workspace-domain.md)**.
 It defines review items that keep evidence, priority and Core eligibility separate; immutable
 OPEN/HELD/REJECTED draft revisions; and a fail-closed boundary that can say only
 `READY_FOR_CORE_APPROVAL_REQUEST`. It creates no approval request or decision itself. Owner review also closes the older generic case
@@ -180,7 +180,7 @@ remains QuickFurno Core Automation-side; Aarohi holds no provider credential and
 are Core's, revalidated at execution time.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0122](../decisions/ADR-0122-qfj-p12-avg5-aarohi-instagram-conversation-offline-domain.md) and
+[ADR-0122](../archive/decisions/ADR-0122-qfj-p12-avg5-aarohi-instagram-conversation-offline-domain.md) and
 carried by PR #164.** Runtime remains PLANNED / DISABLED; this capability description claims no
 deployment and no production activation. Exact first-proof boundaries:
 
@@ -222,7 +222,7 @@ who someone is. WhatsApp remains QuickFurno's existing approved infrastructure a
 here.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0123](../decisions/ADR-0123-qfj-p12-avg6-aarohi-omnichannel-identity-whatsapp-handoff-offline-domain.md).**
+[ADR-0123](../archive/decisions/ADR-0123-qfj-p12-avg6-aarohi-omnichannel-identity-whatsapp-handoff-offline-domain.md).**
 Runtime remains PLANNED / DISABLED; this capability description claims no deployment and no
 production activation. Exact first-proof boundaries:
 
@@ -270,7 +270,7 @@ prohibitions as Anisha, and by the rule that **the brain proposes and Core dispo
 commitment originates in the model.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0124](../decisions/ADR-0124-qfj-p12-avg7-aarohi-sales-brain-offline-domain.md).** Runtime
+[ADR-0124](../archive/decisions/ADR-0124-qfj-p12-avg7-aarohi-sales-brain-offline-domain.md).** Runtime
 remains PLANNED / DISABLED; this capability description claims no deployment and no production
 activation. Exact first-proof boundaries:
 
@@ -325,7 +325,7 @@ selects and explains what Core already holds; it does not invent, adjust, discou
 Model and RAG output is never a commercial source.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0125](../decisions/ADR-0125-qfj-p12-avg8-aarohi-commercial-truth-package-engine-offline-domain.md).**
+[ADR-0125](../archive/decisions/ADR-0125-qfj-p12-avg8-aarohi-commercial-truth-package-engine-offline-domain.md).**
 Runtime remains PLANNED / DISABLED; this capability description claims no deployment, no live Core
 read and no production activation. Exact first-proof boundaries:
 
@@ -369,7 +369,7 @@ Guiding a converted prospect into QuickFurno registration. Registration is perfo
 assists and observes. No marketplace mutation occurs from this side.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0126](../decisions/ADR-0126-qfj-p12-avg9-aarohi-registration-integration-offline-domain.md).**
+[ADR-0126](../archive/decisions/ADR-0126-qfj-p12-avg9-aarohi-registration-integration-offline-domain.md).**
 Runtime remains PLANNED / DISABLED; this capability description claims no deployment, no live Core
 read, no registration and no production activation. Exact first-proof boundaries:
 
@@ -418,7 +418,7 @@ activation authority are **Core's alone**. On Core's authoritative ACTIVE confir
 acquisition mandate ends and Anisha becomes the vendor relationship owner.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0127](../decisions/ADR-0127-qfj-p12-avg10-aarohi-payment-activation-handoff-offline-domain.md).**
+[ADR-0127](../archive/decisions/ADR-0127-qfj-p12-avg10-aarohi-payment-activation-handoff-offline-domain.md).**
 Runtime remains PLANNED / DISABLED; this capability description claims no deployment, no live Core
 read, no payment, no activation and no production activation. Exact first-proof boundaries:
 
@@ -469,7 +469,7 @@ Funnel analytics, administrative read APIs and the complete Jarvis OS Aarohi sur
 the Jarvis OS section stays `PLANNED` until an activating ADR says otherwise.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0128](../decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md).**
+[ADR-0128](../archive/decisions/ADR-0128-qfj-p12-avg11-aarohi-analytics-admin-dashboard-offline-domain.md).**
 Runtime remains PLANNED / DISABLED; this capability description claims no deployment, no live Core
 read, no evidence source and no production activation. Exact first-proof boundaries:
 
@@ -508,7 +508,7 @@ read, no evidence source and no production activation. Exact first-proof boundar
 - **The canonical Jarvis OS seam is REUSED at a new contract VERSION, not duplicated.** The wire
   additions are breaking snapshot-shape changes, so under ADR-0086's change-control rule they live
   behind contract **V2**
-  ([ADR-0129](../decisions/ADR-0129-avg11-control-plane-read-contract-v2.md)) rather than being
+  ([ADR-0129](../archive/decisions/ADR-0129-avg11-control-plane-read-contract-v2.md)) rather than being
   edited into V1. V1 is untouched and `GET /api/control-plane/v1/snapshot` serves exactly what it
   served before; `GET /api/control-plane/v2/snapshot` serves the AVG-11 shape. V2 is a version
   successor in the same package and the same API family — it imports V1's row schemas and is shaped
@@ -529,7 +529,7 @@ Volume, evaluation suites, red-team coverage and any increase in autonomy — ea
 existing rollout controls, each fail-closed, and none of it a route around approval.
 
 **The offline DOMAIN for this stage is defined by
-[ADR-0130](../decisions/ADR-0130-qfj-p12-avg12-aarohi-scale-evaluation-controlled-autonomy-offline-domain.md).**
+[ADR-0130](../archive/decisions/ADR-0130-qfj-p12-avg12-aarohi-scale-evaluation-controlled-autonomy-offline-domain.md).**
 This is the LAST offline implementation stage and it is not the Aarohi certification. Runtime remains
 PLANNED / DISABLED; this capability description claims no deployment, no live Core read, no evidence
 source and no production activation. Exact first-proof boundaries:

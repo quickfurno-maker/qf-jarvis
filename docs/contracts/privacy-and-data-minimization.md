@@ -65,7 +65,7 @@ _(The patterns are chosen not to fire on an RFC 3339 timestamp or a UUID — a t
 
 Evidence is either a **canonical-event reference** — an event id a reviewer can check against Core's own records — or a **derived signal** with a stable code and a bounded description.
 
-It is never a copy of the source record. Duplicating Core's data into evidence would create a second, stale copy of business truth in a system that is explicitly forbidden from holding any ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)).
+It is never a copy of the source record. Duplicating Core's data into evidence would create a second, stale copy of business truth in a system that is explicitly forbidden from holding any ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)).
 
 This also does real security work. _"Evidence must reference real event identifiers that a reviewer can check against QuickFurno Core's own records. A fabricated justification does not survive contact with the evidence panel"_ — which is a genuine prompt-injection defence, not a hypothetical one.
 

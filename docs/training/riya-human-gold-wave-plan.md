@@ -1,6 +1,6 @@
 # Riya HUMAN GOLD V1 — wave plan and calibration gate
 
-**Slice:** HGV1-A · **Decision:** [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [coverage plan](./riya-gold-v1-coverage-plan.md), [authoring rubric](./riya-human-gold-authoring-rubric.md), [review workflow](./riya-human-gold-review-workflow.md)
+**Slice:** HGV1-A · **Decision:** [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [coverage plan](./riya-gold-v1-coverage-plan.md), [authoring rubric](./riya-human-gold-authoring-rubric.md), [review workflow](./riya-human-gold-review-workflow.md)
 
 **No Gold conversation exists yet.** HGV1-A ships the plan, the briefs and the gates. Humans author
 Wave 1 next.

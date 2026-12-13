@@ -1,6 +1,6 @@
 # Riya production alerting — signal specification
 
-**Slice:** RWC-P9 · **Decision:** [ADR-0105](../decisions/ADR-0105-rwc-p9-riya-production-hardening-and-operational-readiness.md) · **Companion:** [runbook](./riya-production-hardening-runbook.md)
+**Slice:** RWC-P9 · **Decision:** [ADR-0105](../archive/decisions/ADR-0105-rwc-p9-riya-production-hardening-and-operational-readiness.md) · **Companion:** [runbook](./riya-production-hardening-runbook.md)
 
 This specifies **what to count and when to page**. It integrates no monitoring product: the codebase
 emits closed, content-free events through injected hooks, and a deployment chooses the sink.

@@ -59,7 +59,7 @@ export const ONE_SHOT_MARKER_FORMAT_VERSION = 1;
  *
  * - **OWNER-LOCKED**: the owner's governance directly records `<label>_CONSUMED=YES` /
  *   `<label>_RERUN=NO` against this exact goal token.
- * - **REPOSITORY-DERIVED**: `docs/reports/` records `<label>_CONSUMED=YES` / `<label>_RERUN=NO`, and
+ * - **REPOSITORY-DERIVED**: `docs/archive/reports/` records `<label>_CONSUMED=YES` / `<label>_RERUN=NO`, and
  *   the merged `run-goal.ts` docblock for the SUCCESSOR goal states which label used this one.
  *
  * A derived entry rests on one reading step, so each is listed with the sentence that supports it and
@@ -67,7 +67,7 @@ export const ONE_SHOT_MARKER_FORMAT_VERSION = 1;
  * lifted by a reviewed edit here, whereas a missing entry is the incident.
  */
 export const STATICALLY_CONSUMED_RUN_GOALS: Readonly<Record<string, string>> = Object.freeze({
-  // REPOSITORY-DERIVED. `S11_RERUN=NO` (docs/reports/QFJ_POST_S11_...REPORT.md). The
+  // REPOSITORY-DERIVED. `S11_RERUN=NO` (docs/archive/reports/QFJ_POST_S11_...REPORT.md). The
   // SCHEMA_DIFFERENTIAL_DIAGNOSTIC docblock names "S11's historical eight-canary D1-D8 matrix" as
   // having run under this goal.
   REQUEST_CONTRACT_DIAGNOSTIC: 'S11',

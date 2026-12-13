@@ -6,11 +6,26 @@ import { describe, expect, it } from 'vitest';
 const REPO = fileURLToPath(new URL('../../../../', import.meta.url));
 const read = (path: string): string => readFileSync(REPO + path, 'utf8');
 const dockerfile = read('deploy/livekit-voice-agent/Dockerfile');
-const compose = read('deploy/livekit-voice-agent/compose.production.yml');
-const deploy = read('deploy/livekit-voice-agent/deploy.sh');
-const osVoice = read('deploy/jarvis-os/compose.voice.yml');
+const compose = read('docs/archive/runtime/livekit/compose.production.yml');
+const deploy = read('docs/archive/runtime/livekit/deploy.sh.txt');
+const osVoice = read('docs/archive/runtime/livekit/compose.voice.yml');
 
 describe('LiveKit voice production deployment containment', () => {
+  it('parks the active standalone and OS activation paths without removing historical controls', () => {
+    const activeDeploy = read('deploy/livekit-voice-agent/deploy.sh');
+    const activeOs = read('deploy/jarvis-os/activate.sh');
+    expect(activeDeploy).toContain('QFJ_LIVEKIT_VOICE_AGENT_PARKED');
+    expect(activeDeploy).not.toContain('docker ');
+    expect(activeOs).toContain('QFJ_JARVIS_OS_VOICE_PARKED');
+    expect(activeOs).not.toContain('compose.voice.yml');
+    expect(read('deploy/livekit-voice-agent/compose.production.yml')).toContain('services: {}');
+    expect(read('deploy/jarvis-os/compose.voice.yml')).toContain('services: {}');
+    const cli = read('apps/livekit-voice-agent/src/agent.ts');
+    expect(cli).toContain('QFJ_LIVEKIT_VOICE_AGENT_PARKED');
+    expect(cli).not.toContain('cli.runApp');
+    expect(cli).not.toContain('loadVoiceAgentConfig');
+  });
+
   it('builds only the voice app and its read-only operator contract', () => {
     expect(dockerfile).toContain('apps/livekit-voice-agent');
     expect(dockerfile).toContain('packages/operator-api-contract');
@@ -70,7 +85,7 @@ describe('LiveKit voice production deployment containment', () => {
   });
 
   it('requires the matching private voice-agent release before OS voice activation', () => {
-    const activate = read('deploy/jarvis-os/activate.sh');
+    const activate = read('docs/archive/runtime/livekit/activate.sh.txt');
     expect(activate).toContain('qf-jarvis-livekit-voice-agent must be running');
     expect(activate).toContain('VOICE_AGENT_REVISION');
     expect(activate).toContain('does not match Jarvis OS release');

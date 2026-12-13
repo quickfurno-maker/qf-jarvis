@@ -62,7 +62,7 @@ These measure whether the intelligence layer works. They are necessary but never
 
 ## AI runtime, data-quality and readiness metrics
 
-These measure the AI-runtime, governance, evaluation, and production-readiness foundations added by [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md). **Every one of them is a future-calibration item**, and — because the capabilities they measure are **approved architecture, not implemented** — **none can be measured yet.** No numerical targets are invented here; they are set only after the relevant phase exists and a real measurement period has run.
+These measure the AI-runtime, governance, evaluation, and production-readiness foundations added by [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md). **Every one of them is a future-calibration item**, and — because the capabilities they measure are **approved architecture, not implemented** — **none can be measured yet.** No numerical targets are invented here; they are set only after the relevant phase exists and a real measurement period has run.
 
 | Metric | Definition | Baseline | Target |
 | --- | --- | --- | --- |

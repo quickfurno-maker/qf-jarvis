@@ -3,7 +3,7 @@
 **Status:** Compatibility baseline. **Design only. No agent exists, and none is built in Stage 3.1.2.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 > **Jarvis recommends. QuickFurno Core authorizes. QuickFurno Core Automation executes. Providers deliver.**
 >

@@ -156,7 +156,7 @@ describe('authority and integration boundaries', () => {
   });
 
   it('(62) documents the Conversation Operations Center as mandatory-later but implements none of it', () => {
-    const adr = readRepo('docs/decisions/ADR-0051-qfj-p04-03-governed-knowledge-system.md');
+    const adr = readRepo('docs/archive/decisions/ADR-0051-qfj-p04-03-governed-knowledge-system.md');
     expect(adr).toMatch(/Conversation Operations Center/);
     expect(adr).toMatch(/mandatory later phase/i);
     for (const file of productionFiles()) {

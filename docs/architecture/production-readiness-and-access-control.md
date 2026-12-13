@@ -2,7 +2,7 @@
 
 **Status:** Approved architecture (Phases 8.5 and 10.5). **Not implemented.**
 **Date:** 2026-07-16
-**Decision:** [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
+**Decision:** [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)
 
 > **What this document is.** The approved architecture for two inserted foundations: **human identity and access** (Phase 8.5, before Phase 9) and **production readiness** — backup, restore, disaster recovery, and supply-chain verification (Phase 10.5, after Phase 10 and before Phase 11).
 >
@@ -26,7 +26,7 @@ Three registers, kept distinct: **approved architecture** (here), **future imple
 | No shared approver accounts | A shared account is an unattributable approval waiting to happen |
 | MFA | Approval authority is worth stealing; a password alone is not enough |
 | Role-based access control | Access follows the role, and roles have limits ([privacy-principles.md](../governance/privacy-principles.md) §4) |
-| Delegated limits | An operator's authority is bounded; money escalates ([ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md)) |
+| Delegated limits | An operator's authority is bounded; money escalates ([ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md)) |
 | Step-up authentication for sensitive actions | The riskiest actions demand a fresh, stronger proof of identity |
 | Session expiry | An idle approver session is a standing authorization waiting to be stolen |
 | Session and device revocation | A lost device or a compromised session can be cut off immediately |
@@ -56,7 +56,7 @@ These are the human-side counterpart to the machine-side controls the architectu
 - documented **RPO** (how much data loss is tolerable) and **RTO** (how quickly service must return);
 - a disaster-recovery runbook.
 
-**A backup is not considered proven until a restore drill succeeds.** A backup nobody has restored is a hypothesis about a file, and the one irreplaceable asset in this system — the immutable event log — is exactly the thing that must not rest on a hypothesis ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md)).
+**A backup is not considered proven until a restore drill succeeds.** A backup nobody has restored is a hypothesis about a file, and the one irreplaceable asset in this system — the immutable event log — is exactly the thing that must not rest on a hypothesis ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md)).
 
 **Failure modes, named in advance.**
 
@@ -83,10 +83,10 @@ Model and software supply-chain verification is the deployment-time counterpart 
 
 ### What this phase does not authorize
 
-**This phase does not authorize live QuickFurno data or production communication.** It makes the platform recoverable and its artifacts verifiable; it grants no licence to put real personal data or real messages on it. The production event-log **privacy and retention decision remains an owner-approved hard gate on Phase 11** ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §7), and production communication remains gated on Phase 11A and its multilingual safety gate ([ADR-0017](../decisions/ADR-0017-live-communication-sequencing.md), [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). **Having somewhere recoverable to put the data is not permission to put it there.**
+**This phase does not authorize live QuickFurno data or production communication.** It makes the platform recoverable and its artifacts verifiable; it grants no licence to put real personal data or real messages on it. The production event-log **privacy and retention decision remains an owner-approved hard gate on Phase 11** ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §7), and production communication remains gated on Phase 11A and its multilingual safety gate ([ADR-0017](../archive/decisions/ADR-0017-live-communication-sequencing.md), [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). **Having somewhere recoverable to put the data is not permission to put it there.**
 
 ---
 
 ## Current repository reality
 
-**None of this is implemented.** There is no identity system, no MFA, no RBAC, no backup mechanism, no restore drill, no disaster-recovery runbook, and no model-artifact verification. `apps/api` and `apps/worker` remain compileable boundaries. Phases 8.5 and 10.5 are approved architecture that future, separately authorized phases will build, each with its own implementing ADR ([ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+**None of this is implemented.** There is no identity system, no MFA, no RBAC, no backup mechanism, no restore drill, no disaster-recovery runbook, and no model-artifact verification. `apps/api` and `apps/worker` remain compileable boundaries. Phases 8.5 and 10.5 are approved architecture that future, separately authorized phases will build, each with its own implementing ADR ([ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).

@@ -1,13 +1,13 @@
 # QFJ-P10 — Core protocol and event adoption plan (D2)
 
 **Status:** **Proposed** under
-[ADR-0137](../decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md); **PR open, not
+[ADR-0137](../archive/decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md); **PR open, not
 merged.** **Nothing here is implemented, adopted, connected or activated.**
 **Jarvis baseline:** `1c8b4f6a2b4090db816da7dc49654713e8bbcc3b` (merge of PR #177 / ADR-0136)
 **Accepted Core evidence pin:** `af7c2bb4f5a83731666fe059e963d1824cddd7b6` — **not re-pinned**
 
-Read with [ADR-0136](../decisions/ADR-0136-qfj-p10-s3-fresh-quickfurno-core-audit.md) and its
-[S3 report](../reports/qfj-p10-s3-fresh-core-audit/01-current-core-capability-audit.md), which are the
+Read with [ADR-0136](../archive/decisions/ADR-0136-qfj-p10-s3-fresh-quickfurno-core-audit.md) and its
+[S3 report](../archive/reports/qfj-p10-s3-fresh-core-audit/01-current-core-capability-audit.md), which are the
 **frozen fact base** for every decision below.
 
 > **This is an architecture decision, not a specification.** It decides authority, ownership,
@@ -305,8 +305,8 @@ S11** · **D8 → the narrower subsystem staged activation, NOT S12**. **No new 
 
 > **Owner ruling, 2026-09-02** (after the QFJ-P12 D7 entry-gate audit, PR #184). The mapping above
 > previously stopped at S9, and the graph omitted D6 — which
-> [ADR-0135](../decisions/ADR-0135-qfj-p09-s2-local-communication-state-projection-architecture.md)
-> §11 requires and which [ADR-0137](../decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md)
+> [ADR-0135](../archive/decisions/ADR-0135-qfj-p09-s2-local-communication-state-projection-architecture.md)
+> §11 requires and which [ADR-0137](../archive/decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md)
 > neither scheduled nor withdrew. **D6 remains canonical.** **S8 and S9 gate S10/S11/S12, not D7**, and
 > neither is weakened by that — both remain `BLOCKED_BY_EXTERNAL_AUTHORITY`.
 

@@ -1,7 +1,7 @@
 # Aarohi real execution integration — plan and sequencing
 
 **Document status:** Canonical planning document. Adopted under
-[ADR-0132](../decisions/ADR-0132-aarohi-real-execution-integration-planning.md). Read with
+[ADR-0132](../archive/decisions/ADR-0132-aarohi-real-execution-integration-planning.md). Read with
 [qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md),
 [communication-model.md](./communication-model.md),
 [execution-governance.md](./execution-governance.md),
@@ -10,14 +10,14 @@
 [authority-routing-data-access-matrix.md](../governance/authority-routing-data-access-matrix.md).
 
 **This is a plan.** Its first slice, **S1**, is **MERGED** under
-[ADR-0133](../decisions/ADR-0133-qfj-p08-powerless-communication-request-producer.md) (PR #174, merge
+[ADR-0133](../archive/decisions/ADR-0133-qfj-p08-powerless-communication-request-producer.md) (PR #174, merge
 commit `eefe32cc75d05b22bc112bf8c60093087b78758b`); it composes with nothing and activates nothing.
 **S2 is BLOCKED** — a readiness audit under
-[ADR-0134](../decisions/ADR-0134-qfj-p09-s2-communication-state-evidence-alignment.md) proved that
+[ADR-0134](../archive/decisions/ADR-0134-qfj-p09-s2-communication-state-evidence-alignment.md) proved that
 `CommunicationStateRecordV1` cannot represent a lawful Core refusal, a pre-execution cancellation or
 a pre-dispatch expiry, that six further states parse on insufficient or no evidence, and that only
 `draft` is buildable without a Core prerequisite. The authorship question that audit left open is
-now decided: [ADR-0135](../decisions/ADR-0135-qfj-p09-s2-local-communication-state-projection-architecture.md)
+now decided: [ADR-0135](../archive/decisions/ADR-0135-qfj-p09-s2-local-communication-state-projection-architecture.md)
 adopts **Model 2** — a LOCAL Jarvis projection over authenticated, **adopted** primitive Core
 events, needing **no new Core state event**, though it may still require targeted Core primitive
 adoption for facts S3 finds absent. Trusting that projection additionally requires **write-path
@@ -25,7 +25,7 @@ hardening (`D2a`)**, because a narrow reader is a data-access boundary and canno
 event's origin — and **`D2b`**, because four of the five Jarvis-owned coordination states have no
 durable, ordered replay source today, so **full 18-state rebuild is not certified**. That decision is **MERGED** (PR #176). **S3, the fresh read-only Core audit, is MERGED** (PR #177)
 at pinned marketplace commit `af7c2bb4f5a83731666fe059e963d1824cddd7b6` under
-under [ADR-0136](../decisions/ADR-0136-qfj-p10-s3-fresh-quickfurno-core-audit.md), and it confirmed Model 2. **D2 — the Core protocol/event gap decision — is MERGED under [ADR-0137](../decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md)**: exactly **two** Core primitive event families are targeted (`authorization-recorded`, whose future adoption path is **C3A**, still gated on C1 + C2; `result-recorded`, **not yet emission-ready**, whose path is **C3B**, gated on a Core result-contract-fit proof — **neither gate has landed**), the first durable projection is a **6-state Tier-C subset**, `completed`/`cancelled`/`expired`/`execution-submitted` are **excluded for MVP**, and the wave after it was D2a and D2b. **D2a is MERGED (PR #179, [ADR-0138](../decisions/ADR-0138-qfj-p09-d2a-accepted-event-write-path-and-provenance-hardening.md)), and D4 — the purpose-bounded trusted evidence reader — is MERGED (PR #180, [ADR-0140](../decisions/ADR-0140-qfj-p09-d4-trusted-communication-evidence-read-capability.md)). **D2b is MERGED (PR #181, [ADR-0139](../decisions/ADR-0139-qfj-p09-d2b-tier-ab-durable-evidence-and-ordering-confirmation.md)), and D3 — the first six-state `CommunicationStateRecordV2` contract — is MERGED (PR #182, [ADR-0141](../decisions/ADR-0141-qfj-p09-d3-communication-state-record-v2-six-state-contract.md)). **D5, the tiered local projection, is IMPLEMENTED OFFLINE** ([ADR-0142](../decisions/ADR-0142-qfj-p09-d5-communication-state-projection-persistence.md), Accepted; PR #183): the design was accepted at owner review and migration `0013` was separately authorized — that one alone, **repository/local/CI only, NOT applied to managed PostgreSQL**. The handler and the read model `qf_jarvis.rm_communication_state` exist and are tested against real PostgreSQL, and D4's production importer count is now **exactly 1**. **The projection is NOT in the production registry and is NOT activated.** Nothing about the Aarohi runtime changes here — it remains PLANNED / DISABLED and rollout stays OFF.** Nothing else here is
+under [ADR-0136](../archive/decisions/ADR-0136-qfj-p10-s3-fresh-quickfurno-core-audit.md), and it confirmed Model 2. **D2 — the Core protocol/event gap decision — is MERGED under [ADR-0137](../archive/decisions/ADR-0137-qfj-p10-d2-core-protocol-and-event-gap-decision.md)**: exactly **two** Core primitive event families are targeted (`authorization-recorded`, whose future adoption path is **C3A**, still gated on C1 + C2; `result-recorded`, **not yet emission-ready**, whose path is **C3B**, gated on a Core result-contract-fit proof — **neither gate has landed**), the first durable projection is a **6-state Tier-C subset**, `completed`/`cancelled`/`expired`/`execution-submitted` are **excluded for MVP**, and the wave after it was D2a and D2b. **D2a is MERGED (PR #179, [ADR-0138](../archive/decisions/ADR-0138-qfj-p09-d2a-accepted-event-write-path-and-provenance-hardening.md)), and D4 — the purpose-bounded trusted evidence reader — is MERGED (PR #180, [ADR-0140](../archive/decisions/ADR-0140-qfj-p09-d4-trusted-communication-evidence-read-capability.md)). **D2b is MERGED (PR #181, [ADR-0139](../archive/decisions/ADR-0139-qfj-p09-d2b-tier-ab-durable-evidence-and-ordering-confirmation.md)), and D3 — the first six-state `CommunicationStateRecordV2` contract — is MERGED (PR #182, [ADR-0141](../archive/decisions/ADR-0141-qfj-p09-d3-communication-state-record-v2-six-state-contract.md)). **D5, the tiered local projection, is IMPLEMENTED OFFLINE** ([ADR-0142](../archive/decisions/ADR-0142-qfj-p09-d5-communication-state-projection-persistence.md), Accepted; PR #183): the design was accepted at owner review and migration `0013` was separately authorized — that one alone, **repository/local/CI only, NOT applied to managed PostgreSQL**. The handler and the read model `qf_jarvis.rm_communication_state` exist and are tested against real PostgreSQL, and D4's production importer count is now **exactly 1**. **The projection is NOT in the production registry and is NOT activated.** Nothing about the Aarohi runtime changes here — it remains PLANNED / DISABLED and rollout stays OFF.** Nothing else here is
 implemented, adopted, connected or activated. Aarohi's runtime is **PLANNED / DISABLED** and
 production rollout is **OFF**. Every edge marked *proposed* or *blocked* below does not exist.
 
@@ -34,7 +34,7 @@ production rollout is **OFF**. Every edge marked *proposed* or *blocked* below d
 ## 1. Where the repository actually is
 
 Aarohi AVG-0…AVG-12 is implemented and certified offline
-([ADR-0131](../decisions/ADR-0131-qfj-p12-aarohi-full-offline-certification-closeout.md)).
+([ADR-0131](../archive/decisions/ADR-0131-qfj-p12-aarohi-full-offline-certification-closeout.md)).
 
 **The real-integration path spans four existing phases — QFJ-P08, QFJ-P09, QFJ-P10 and QFJ-P12.** No
 new phase is created. The execution chain has accumulated validators without a path:
@@ -168,7 +168,7 @@ flowchart TD
 > **D8 does not trigger S10 or S12.** A subsystem activation is not an Aarohi activation.
 
 **S1 — `CommunicationRequestV1` producer (QFJ-P08). MERGED** under
-[ADR-0133](../decisions/ADR-0133-qfj-p08-powerless-communication-request-producer.md) (PR #174, merge
+[ADR-0133](../archive/decisions/ADR-0133-qfj-p08-powerless-communication-request-producer.md) (PR #174, merge
 commit `eefe32cc75d05b22bc112bf8c60093087b78758b`). **It constructs a request; it does not submit
 one** — the package is composed by nothing and no Core transport exists, so no communication has
 been requested of Core.
@@ -185,7 +185,7 @@ asking, and the merged `communication-authorization-runtime` already consumes on
 nothing to consume.
 
 **S2 — `CommunicationStateRecordV1` producer (QFJ-P09). BLOCKED by
-[ADR-0134](../decisions/ADR-0134-qfj-p09-s2-communication-state-evidence-alignment.md); NOT
+[ADR-0134](../archive/decisions/ADR-0134-qfj-p09-s2-communication-state-evidence-alignment.md); NOT
 IMPLEMENTED.** The claim below that S2 has *"no Core dependency"* holds for **one** of the eighteen
 states — `draft`. `rejected`, `cancelled` and `expired` (on the `scheduled` path) have no lawful
 representation; `authorization-requested`, `provider-accepted`, `follow-up-requested`,

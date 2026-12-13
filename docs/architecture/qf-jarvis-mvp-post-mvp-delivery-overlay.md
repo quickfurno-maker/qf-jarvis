@@ -1,6 +1,6 @@
 # QF Jarvis — MVP and Post-MVP Delivery Overlay
 
-**Status:** Canonical delivery overlay. **Not implementation.** Adopted 2026-07-22 under [ADR-0042](../decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). This overlay divides the complete QF Jarvis product into **two product-delivery phases** and maps every capability to its canonical [QFJ-P00…P12](./qf-jarvis-roadmap-v3.md) owner. It **does not** renumber, replace, or supersede Canonical Roadmap v3.0.
+**Status:** Canonical delivery overlay. **Not implementation.** Adopted 2026-07-22 under [ADR-0042](../archive/decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). This overlay divides the complete QF Jarvis product into **two product-delivery phases** and maps every capability to its canonical [QFJ-P00…P12](./qf-jarvis-roadmap-v3.md) owner. It **does not** renumber, replace, or supersede Canonical Roadmap v3.0.
 
 > **What this is.** A product-delivery view: what ships in the MVP launch vs. the Post-MVP expansion, with per-capability activation states, intra-Phase-1 milestones, canonical mapping, dependency/migration sequencing, and launch gates.
 > **What this is not.** Runtime, adapters, or MVP/Post-MVP SQL — none exist, and **this overlay authorizes no migration**. No external system is accessed. (Migration 0006 was later created by the separately-authorized QFJ-P03.07C projection-failure-persistence slice — applied local/CI only, not deployed; the overlay itself created none.) QFJ-P03.07 remains the active technical priority.

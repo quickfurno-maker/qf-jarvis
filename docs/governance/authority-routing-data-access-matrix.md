@@ -1,6 +1,6 @@
 # QF Jarvis — Authority, Routing and Data-Access Matrix
 
-**Document status:** Canonical and authoritative for per-action authority, routing, and data boundaries. Adopted 2026-07-21 under [ADR-0039](../decisions/ADR-0039-canonical-qf-jarvis-roadmap-v3-and-governance-reconciliation.md). Read with [agent-constitution.md](./agent-constitution.md) and [qf-jarvis-roadmap-v3.md](../architecture/qf-jarvis-roadmap-v3.md).
+**Document status:** Canonical and authoritative for per-action authority, routing, and data boundaries. Adopted 2026-07-21 under [ADR-0039](../archive/decisions/ADR-0039-canonical-qf-jarvis-roadmap-v3-and-governance-reconciliation.md). Read with [agent-constitution.md](./agent-constitution.md) and [qf-jarvis-roadmap-v3.md](../architecture/qf-jarvis-roadmap-v3.md).
 
 ## Authority levels
 
@@ -17,7 +17,7 @@
 
 ## Action authority matrix
 
-**Aarohi's column is PLANNED / DISABLED.** Aarohi — Vendor Growth and Acquisition ([ADR-0085](../decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)) has no runtime, no channel and no credential. Its cells state the ceiling a future build must satisfy; none of them is exercisable today.
+**Aarohi's column is PLANNED / DISABLED.** Aarohi — Vendor Growth and Acquisition ([ADR-0085](../archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)) has no runtime, no channel and no credential. Its cells state the ceiling a future build must satisfy; none of them is exercisable today.
 
 | Action | Riya | Aarohi (PLANNED) | Anisha | Jarvis | Final authority |
 | --- | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ Anisha.
 | Fraud notes | PROHIBITED (READ via case only) | PROHIBITED (READ via case only) | PROHIBITED (READ via case only) | READ via case | Case-scoped, human-gated |
 | Customer addresses | READ (minimized, when required) | PROHIBITED | PROHIBITED | PROHIBITED | GPS/free-text refused at the boundary |
 | Vendor private data | PROHIBITED | PROHIBITED | READ (controlled, business-scoped) | PROHIBITED | Not auto-promoted to RAG/training/memory |
-| Customer ↔ vendor cross-access | PROHIBITED | PROHIBITED | PROHIBITED | Coordination-scoped only | Bounded agents stay bounded ([ADR-0006](../decisions/ADR-0006-agent-responsibility-boundaries.md)) |
+| Customer ↔ vendor cross-access | PROHIBITED | PROHIBITED | PROHIBITED | Coordination-scoped only | Bounded agents stay bounded ([ADR-0006](../archive/decisions/ADR-0006-agent-responsibility-boundaries.md)) |
 
 **Controlled vendor data (Anisha).** Structured registered-vendor data supplied to Anisha for follow-ups, support, renewal, resale, upsell, reactivation, and relationship management must **not** automatically become RAG knowledge, training data, long-term model memory, or evaluation data.
 

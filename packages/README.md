@@ -6,7 +6,7 @@ Shared modules.
 
 [`contracts/`](./contracts/) holds the versioned, runtime-validatable data contracts of the system: canonical events, recommendations, approval decisions, execution intents, execution results, and governed communication lifecycle records.
 
-It arrived in **Phase 2**, which is exactly where [ADR-0010](../docs/decisions/ADR-0010-workspace-and-module-structure.md) said the first package would arrive — and it is the package that justified the bar:
+It arrived in **Phase 2**, which is exactly where [ADR-0010](../docs/archive/decisions/ADR-0010-workspace-and-module-structure.md) said the first package would arrive — and it is the package that justified the bar:
 
 > **Two or more consumers genuinely need the same thing, and that thing has a boundary somebody can name.**
 
@@ -26,9 +26,9 @@ See [docs/contracts/](../docs/contracts/) for the full documentation set.
 
 It depends on **nothing in this workspace** — its only dependency is `pg`. It does not import `@qf-jarvis/contracts`, because Stage 3.1 does no contract parsing.
 
-`packages/persistence` was **deliberately not created**: [ADR-0010](../docs/decisions/ADR-0010-workspace-and-module-structure.md) §6 requires two or more consumers, and it has one. **Extraction trigger, recorded now:** extract it when Phase 4's coordination layer needs to own its own migrations.
+`packages/persistence` was **deliberately not created**: [ADR-0010](../docs/archive/decisions/ADR-0010-workspace-and-module-structure.md) §6 requires two or more consumers, and it has one. **Extraction trigger, recorded now:** extract it when Phase 4's coordination layer needs to own its own migrations.
 
-See [docs/architecture/event-backbone.md](../docs/architecture/event-backbone.md) and [ADR-0019](../docs/decisions/ADR-0019-durable-event-store-and-persistence.md) through [ADR-0022](../docs/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md).
+See [docs/architecture/event-backbone.md](../docs/architecture/event-backbone.md) and [ADR-0019](../docs/archive/decisions/ADR-0019-durable-event-store-and-persistence.md) through [ADR-0022](../docs/archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md).
 
 ## When a new package is justified
 
@@ -44,7 +44,7 @@ It is **not** justified by:
 
 A package is a public interface with a versioning obligation and a review surface. That cost is worth paying for a contract that two applications must agree on. It is not worth paying for a utility function.
 
-**There will be no `packages/utils`.** A package with no boundary attracts everything, and then everything depends on it. See [ADR-0010](../docs/decisions/ADR-0010-workspace-and-module-structure.md) and [repository structure](../docs/engineering/repository-structure.md).
+**There will be no `packages/utils`.** A package with no boundary attracts everything, and then everything depends on it. See [ADR-0010](../docs/archive/decisions/ADR-0010-workspace-and-module-structure.md) and [repository structure](../docs/engineering/repository-structure.md).
 
 ## Dependency direction
 

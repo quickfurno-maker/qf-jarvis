@@ -9,7 +9,7 @@ These are the rules a pull request is judged against. Each states what to do, an
 
 ## 1. Contract-first
 
-Agree the contract before writing the code that depends on it. Canonical events, recommendations, approval decisions, execution intents, and execution results are all defined and tested as contracts in Phase 2, before Phase 3 carries them and before Phase 5 produces them ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)).
+Agree the contract before writing the code that depends on it. Canonical events, recommendations, approval decisions, execution intents, and execution results are all defined and tested as contracts in Phase 2, before Phase 3 carries them and before Phase 5 produces them ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)).
 
 **Forbids:** discovering the contract by writing the implementation and seeing what shape falls out. A contract that emerged from an implementation is a description of that implementation, not an agreement between systems.
 
@@ -39,7 +39,7 @@ If a rule reliably decides it, a rule decides it. Deterministic logic runs **fir
 
 ## 4. Explicit boundaries
 
-Module boundaries are real, and they are drawn where a service boundary would go ([ADR-0004](../decisions/ADR-0004-modular-monolith-first.md)). System boundaries are permanent ([system-boundary.md](../architecture/system-boundary.md)).
+Module boundaries are real, and they are drawn where a service boundary would go ([ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md)). System boundaries are permanent ([system-boundary.md](../architecture/system-boundary.md)).
 
 **Forbids:** reaching across a module's interface into its internals because it is convenient. Building a Jarvis path to QuickFurno Core Automation, to a provider, or to business state — under any justification, in any branch, even temporarily. There is no such thing as a temporary write path.
 

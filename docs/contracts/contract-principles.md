@@ -83,7 +83,7 @@ No logging. No network. No filesystem. No environment. No clock. No randomness. 
 
 **Forbids:** two specific disasters.
 
-**Reading the clock.** Timestamp rules are checked _against each other_ — `emittedAt` may not precede `occurredAt`; `expiresAt` must follow `issuedAt` — never against _now_. An event that was valid when it was emitted must not become invalid because it was replayed tomorrow. **Replay is a first-class feature**, and a validator that consults the wall clock quietly breaks it ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)).
+**Reading the clock.** Timestamp rules are checked _against each other_ — `emittedAt` may not precede `occurredAt`; `expiresAt` must follow `issuedAt` — never against _now_. An event that was valid when it was emitted must not become invalid because it was replayed tomorrow. **Replay is a first-class feature**, and a validator that consults the wall clock quietly breaks it ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)).
 
 **Logging the input.** The most likely payload to fail validation is one that should never have existed — carrying a credential, or a phone number. A validator that helpfully logs what it rejected has just written that secret to disk. So errors carry a **path, a code, and a message** — and never the value ([security-principles.md](../governance/security-principles.md) §5).
 

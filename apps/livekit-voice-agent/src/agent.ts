@@ -1,9 +1,6 @@
-import { AutoSubscribe, type JobContext, ServerOptions, cli, defineAgent } from '@livekit/agents';
+import { AutoSubscribe, type JobContext, defineAgent } from '@livekit/agents';
 import { RoomEvent, type RemoteParticipant } from '@livekit/rtc-node';
-import { OPERATOR_VOICE_AGENT_NAME } from '@qf-jarvis/operator-api-contract';
 import { fileURLToPath } from 'node:url';
-
-import { loadVoiceAgentConfig } from './config.js';
 
 export function createVoiceTransport() {
   return defineAgent({
@@ -29,19 +26,9 @@ export function createVoiceTransport() {
 // Backward-compatible export name for the existing package boundary.
 export const createVoiceAgent = createVoiceTransport;
 
-const config = loadVoiceAgentConfig();
-
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  cli.runApp(
-    new ServerOptions({
-      agent: fileURLToPath(import.meta.url),
-      agentName: config.livekit.agentName || OPERATOR_VOICE_AGENT_NAME,
-      wsURL: config.livekit.wsUrl,
-      apiKey: config.livekit.apiKey,
-      apiSecret: config.livekit.apiSecret,
-      production: true,
-    }),
-  );
+  process.stderr.write('QFJ_LIVEKIT_VOICE_AGENT_PARKED\n');
+  process.exitCode = 1;
 }
 
 export default createVoiceTransport();

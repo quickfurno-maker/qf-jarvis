@@ -3,7 +3,7 @@
 **Status:** Phase 0 — Approved
 **Date:** 2026-07-11
 
-Ownership follows [system-boundary.md](./system-boundary.md), which is authoritative. The decision behind this model is [ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md) and [ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md).
+Ownership follows [system-boundary.md](./system-boundary.md), which is authoritative. The decision behind this model is [ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md) and [ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md).
 
 ---
 
@@ -32,7 +32,7 @@ An approval is a positive, attributable act recorded in QuickFurno Core: **appro
 
 ## 2a. The approval interface may live in Jarvis; the approval authority never does
 
-**This section is authoritative for how a founder or an operator actually approves something.** The decision is recorded in [ADR-0007](../decisions/ADR-0007-founder-approval-interface-and-authority.md). Other documents cross-reference this; they do not restate it.
+**This section is authoritative for how a founder or an operator actually approves something.** The decision is recorded in [ADR-0007](../archive/decisions/ADR-0007-founder-approval-interface-and-authority.md). Other documents cross-reference this; they do not restate it.
 
 The future **QF Jarvis Control Plane** (Phase 12) may present the founder-facing approval interface — the button lives where the evidence lives, which is the whole reason the control plane exists. But the interface is a **client**, not an authority.
 
@@ -76,7 +76,7 @@ So asking is its own contract, and it is deliberately powerless:
 The schema refuses an under-asking request:
 
 - A **money-related** request must request **`stronger-approval`** or **`founder`**.
-- An **outbound-voice-call** request must request **`stronger-approval`** or **`founder`** — explicit human approval on every call ([ADR-0017](../decisions/ADR-0017-live-communication-sequencing.md), [automation-levels.md](../governance/automation-levels.md)).
+- An **outbound-voice-call** request must request **`stronger-approval`** or **`founder`** — explicit human approval on every call ([ADR-0017](../archive/decisions/ADR-0017-live-communication-sequencing.md), [automation-levels.md](../governance/automation-levels.md)).
 - A request may never ask for **`none`**. An action that genuinely needs no approval is informational, it executes nothing, and it does not travel this path at all — so an **informational** recommendation produces no approval request whatsoever.
 
 Catching an under-ask at the *decision* would be too late: by then the request has already been routed, and a money-related approval has quietly reached a delegated approver who should never have seen it. So it is refused at the point it is written.

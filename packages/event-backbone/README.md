@@ -12,7 +12,7 @@ A validated database configuration, a connection pool, a transaction helper, a f
 
 Those are Stages 3.2 through 3.8, each with an Accepted ADR describing it.
 
-> **The `UNIQUE (event_id)` constraint lays the _foundation_ for eventId idempotency ([ADR-0020](../../docs/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)). It is not the same thing as the Stage 3.3 behaviour that distinguishes a benign duplicate from a conflicting one — and this package does not claim it is.**
+> **The `UNIQUE (event_id)` constraint lays the _foundation_ for eventId idempotency ([ADR-0020](../../docs/archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md)). It is not the same thing as the Stage 3.3 behaviour that distinguishes a benign duplicate from a conflicting one — and this package does not claim it is.**
 
 ## Importing this package connects to nothing
 
@@ -22,9 +22,9 @@ There is no module-level pool and no ambient configuration. `createDatabasePool`
 
 ## The database is Jarvis's own
 
-**Never QuickFurno Core's database. Never QuickFurno Core's Supabase project. Never a QuickFurno business table.** ([ADR-0001](../../docs/decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../../docs/decisions/ADR-0019-durable-event-store-and-persistence.md) §2.)
+**Never QuickFurno Core's database. Never QuickFurno Core's Supabase project. Never a QuickFurno business table.** ([ADR-0001](../../docs/archive/decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../../docs/archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §2.)
 
-Jarvis has **its own** Supabase-managed PostgreSQL 17 project for deployment ([ADR-0023](../../docs/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)). Supabase is used **only as a Postgres host** — no Auth, no Storage, no Realtime, no Edge Functions, no Data API, and **no `@supabase/supabase-js`**. This package's only dependency is still `pg`, and **nothing in it knows who the provider is.**
+Jarvis has **its own** Supabase-managed PostgreSQL 17 project for deployment ([ADR-0023](../../docs/archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)). Supabase is used **only as a Postgres host** — no Auth, no Storage, no Realtime, no Edge Functions, no Data API, and **no `@supabase/supabase-js`**. This package's only dependency is still `pg`, and **nothing in it knows who the provider is.**
 
 ## Everything lives in the `qf_jarvis` schema. Nothing lives in `public`.
 
@@ -51,7 +51,7 @@ type TlsConfig =
   | { mode: 'verify-full'; caCertificatePem: string }; // everything else
 ```
 
-**There is no `rejectUnauthorized` field, so `rejectUnauthorized: false` is _unrepresentable_** — not discouraged, not linted against, but impossible to write ([ADR-0024](../../docs/decisions/ADR-0024-verified-tls-and-managed-database-preflight.md)).
+**There is no `rejectUnauthorized` field, so `rejectUnauthorized: false` is _unrepresentable_** — not discouraged, not linted against, but impossible to write ([ADR-0024](../../docs/archive/decisions/ADR-0024-verified-tls-and-managed-database-preflight.md)).
 
 | Target                                                    | Policy                                                  |
 | --------------------------------------------------------- | ------------------------------------------------------- |
@@ -160,7 +160,7 @@ defaultMigrationsDirectory(): string
 >
 > **Reaching past the package root into `src/persistence/*` or `dist/persistence/*` is unsupported.** The `exports` map publishes `.` and nothing else, so a deep import does not resolve.
 
-**No retries at this layer.** Retry policy — what is retryable, how many attempts, what backoff — is a Stage 3.4 decision recorded in [ADR-0021](../../docs/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md). An implicit retry buried in the transaction helper would put that policy where nobody thinks to look for it, applied to everything, uniformly, whether or not it is safe.
+**No retries at this layer.** Retry policy — what is retryable, how many attempts, what backoff — is a Stage 3.4 decision recorded in [ADR-0021](../../docs/archive/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md). An implicit retry buried in the transaction helper would put that policy where nobody thinks to look for it, applied to everything, uniformly, whether or not it is safe.
 
 ## The migration runner
 
@@ -189,7 +189,7 @@ The runner needs only **SELECT** and **INSERT**, and it is written that way. It 
 
 ## The event log
 
-Every column corresponds to a field in the Phase 2 canonical envelope, or to the signature and digest evidence [ADR-0020](../../docs/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) requires. **Nothing is invented.** The envelope carries no aggregate sequence, so neither does this table ([ADR-0022](../../docs/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)).
+Every column corresponds to a field in the Phase 2 canonical envelope, or to the signature and digest evidence [ADR-0020](../../docs/archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) requires. **Nothing is invented.** The envelope carries no aggregate sequence, so neither does this table ([ADR-0022](../../docs/archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)).
 
 ### One event, one representation
 
@@ -199,7 +199,7 @@ So the contradiction is made **unrepresentable** rather than defended against. T
 
 ### `semantic_event_digest`, named for what it digests
 
-It is a SHA-256 over the deterministic canonical JSON of the **entire parsed and validated canonical event** — envelope and payload together — as [ADR-0020](../../docs/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) §8 requires. It is **not** a digest of the payload, and it is no longer named as though it were. `body_digest` remains separate: SHA-256 over the exact bytes received, which is the value the signature commits to.
+It is a SHA-256 over the deterministic canonical JSON of the **entire parsed and validated canonical event** — envelope and payload together — as [ADR-0020](../../docs/archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) §8 requires. It is **not** a digest of the payload, and it is no longer named as though it were. `body_digest` remains separate: SHA-256 over the exact bytes received, which is the value the signature commits to.
 
 **Stage 3.1 stores the digest. It does not compare digests.** Distinguishing a benign duplicate from a conflicting one is Stage 3.3.
 
@@ -222,7 +222,7 @@ Enforced two ways, and the limits are stated rather than implied:
 >
 > **Stage 3.1 creates no password-bearing login role and commits none.** Roles are a deployment artifact — a `CREATE ROLE ... LOGIN PASSWORD '…'` in a migration is a credential in Git.
 >
-> Two further deployment obligations, which **live outside this repository and cannot be enforced by it** ([ADR-0023](../../docs/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §4): **`qf_jarvis` must never be added to Supabase's exposed-schema (Data API) configuration**, and **no Supabase API key — `anon`, `service_role`, or otherwise — may be used to reach event-backbone data.** The revokes make a mistake far less dangerous; they do not make it impossible. That control is a console setting, and it is only as good as the person clicking.
+> Two further deployment obligations, which **live outside this repository and cannot be enforced by it** ([ADR-0023](../../docs/archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §4): **`qf_jarvis` must never be added to Supabase's exposed-schema (Data API) configuration**, and **no Supabase API key — `anon`, `service_role`, or otherwise — may be used to reach event-backbone data.** The revokes make a mistake far less dangerous; they do not make it impossible. That control is a console setting, and it is only as good as the person clicking.
 
 ## Running the tests
 
@@ -246,4 +246,4 @@ One test creates `anon`, `authenticated` and `service_role` (`NOLOGIN`, no privi
 
 ## Documentation
 
-[event-backbone.md](../../docs/architecture/event-backbone.md) · [ADR-0019](../../docs/decisions/ADR-0019-durable-event-store-and-persistence.md) · [ADR-0020](../../docs/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) · [ADR-0021](../../docs/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md) · [ADR-0022](../../docs/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)
+[event-backbone.md](../../docs/architecture/event-backbone.md) · [ADR-0019](../../docs/archive/decisions/ADR-0019-durable-event-store-and-persistence.md) · [ADR-0020](../../docs/archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) · [ADR-0021](../../docs/archive/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md) · [ADR-0022](../../docs/archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)

@@ -4,7 +4,7 @@
 is operational ordering metadata: which assignments are written when, and in what order they are
 reviewed.
 
-Owning decision: [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md),
+Owning decision: [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md),
 including its post-acceptance notes of 2026-09-02.
 
 **Companion documents**

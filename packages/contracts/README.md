@@ -8,7 +8,7 @@ Schemas, inferred TypeScript types, and pure validation functions. Nothing else.
 
 **Importing it cannot cause an effect.** It opens no socket, reads no environment variable, touches no filesystem, starts no timer, logs nothing, and mutates no global. That is not a claim in a comment — it is enforced by lint rules on this package (`no-console`, no `process`, no `fetch`, no Node built-ins) and tested (`validation-api.test.ts`).
 
-It has exactly one runtime dependency: **Zod 4.4.3**, which itself has none ([ADR-0012](../../docs/decisions/ADR-0012-runtime-contract-validation.md)).
+It has exactly one runtime dependency: **Zod 4.4.3**, which itself has none ([ADR-0012](../../docs/archive/decisions/ADR-0012-runtime-contract-validation.md)).
 
 ## What this package is not
 
@@ -103,12 +103,12 @@ The full set is in [docs/contracts/](../../docs/contracts/). Start with [contrac
 The revised requirements these contracts encode are in [quickfurno-compatibility-directive.md](../../docs/architecture/quickfurno-compatibility-directive.md).
 
 Decisions — all **Accepted** by the business owner on 2026-07-12:
-[ADR-0012](../../docs/decisions/ADR-0012-runtime-contract-validation.md) (runtime validation),
-[ADR-0013](../../docs/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) (envelope and versioning),
-[ADR-0014](../../docs/decisions/ADR-0014-governed-lifecycle-contracts.md) (the authorized-effect chain),
-[ADR-0015](../../docs/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md) (client journey and reassignment),
-[ADR-0016](../../docs/decisions/ADR-0016-agent-memory-and-learning-boundaries.md) (memory and learning),
-[ADR-0017](../../docs/decisions/ADR-0017-live-communication-sequencing.md) (live communication sequencing),
-[ADR-0018](../../docs/decisions/ADR-0018-governed-request-communication-and-control-contracts.md) (requests, communication authority, and control).
+[ADR-0012](../../docs/archive/decisions/ADR-0012-runtime-contract-validation.md) (runtime validation),
+[ADR-0013](../../docs/archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md) (envelope and versioning),
+[ADR-0014](../../docs/archive/decisions/ADR-0014-governed-lifecycle-contracts.md) (the authorized-effect chain),
+[ADR-0015](../../docs/archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md) (client journey and reassignment),
+[ADR-0016](../../docs/archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md) (memory and learning),
+[ADR-0017](../../docs/archive/decisions/ADR-0017-live-communication-sequencing.md) (live communication sequencing),
+[ADR-0018](../../docs/archive/decisions/ADR-0018-governed-request-communication-and-control-contracts.md) (requests, communication authority, and control).
 
 **Every contract here is governed by exactly one of ADR-0014, ADR-0015, ADR-0016, or ADR-0018.**

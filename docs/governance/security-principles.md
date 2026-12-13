@@ -11,11 +11,11 @@ Mechanisms are chosen in Phase 1 and hardened in Phase 13. These are the princip
 
 Every component gets the minimum access it needs, and nothing more.
 
-- **Agents** receive only the data their domain requires. Jitin does not get client phone numbers; Kabir does not get payment history ([ADR-0006](../decisions/ADR-0006-agent-responsibility-boundaries.md)).
+- **Agents** receive only the data their domain requires. Jitin does not get client phone numbers; Kabir does not get payment history ([ADR-0006](../archive/decisions/ADR-0006-agent-responsibility-boundaries.md)).
 - **QF Jarvis** has no write access to business state, no path to QuickFurno Core Automation, and no provider credentials.
-- **Model access is mediated, not distributed.** Agents call the internal **model gateway** (Phase 4.0), never a provider directly, and every capability an agent may invoke is a **declared, bounded, contract-typed door** (Phase 4.1) — never arbitrary SQL, shell, filesystem access, URL fetching, generic provider invocation, or unrestricted document retrieval ([model-runtime-and-governance.md](../architecture/model-runtime-and-governance.md), [governed-knowledge-and-capabilities.md](../architecture/governed-knowledge-and-capabilities.md), [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). **Approved architecture, not implemented.**
+- **Model access is mediated, not distributed.** Agents call the internal **model gateway** (Phase 4.0), never a provider directly, and every capability an agent may invoke is a **declared, bounded, contract-typed door** (Phase 4.1) — never arbitrary SQL, shell, filesystem access, URL fetching, generic provider invocation, or unrestricted document retrieval ([model-runtime-and-governance.md](../architecture/model-runtime-and-governance.md), [governed-knowledge-and-capabilities.md](../architecture/governed-knowledge-and-capabilities.md), [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). **Approved architecture, not implemented.**
 - **Provider credentials in QuickFurno Core Automation** are scoped to the minimum each integration needs — one compromised credential must not reach another provider.
-- **Human approvers** have delegated limits. Money escalates ([ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md)).
+- **Human approvers** have delegated limits. Money escalates ([ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md)).
 
 The strongest form of least privilege is **not having the capability at all**. Jarvis's inability to call a provider is not a permission check that could be misconfigured — it is the absence of an integration and the absence of a secret. That is why the boundary is a security control, not just an architectural preference.
 
@@ -72,7 +72,7 @@ Every authorization decision names its decider: a human, or a named and versione
 
 A policy that authorizes automatically is attributable **exactly as a human approver would be** — which policy, which version, which conditions matched. Automation does not dilute accountability; it relocates it to the person who approved the policy.
 
-**Attribution requires identity, and identity comes first.** Named individual accounts, no shared approver accounts, MFA, role-based access control, step-up authentication for sensitive actions, and session and device revocation are established in the **Phase 8.5 Human Identity and Access Foundation — before approval is exposed to people in Phase 9** ([production-readiness-and-access-control.md](../architecture/production-readiness-and-access-control.md), [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). Approved architecture, not implemented.
+**Attribution requires identity, and identity comes first.** Named individual accounts, no shared approver accounts, MFA, role-based access control, step-up authentication for sensitive actions, and session and device revocation are established in the **Phase 8.5 Human Identity and Access Foundation — before approval is exposed to people in Phase 9** ([production-readiness-and-access-control.md](../architecture/production-readiness-and-access-control.md), [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)). Approved architecture, not implemented.
 
 ## 9. Bounded execution
 
@@ -90,7 +90,7 @@ Lead free-text, client messages, and vendor profile content are **attacker-influ
 
 **What the architecture already gives us:** a model that has been fully hijacked by injected instructions still cannot authorize anything, cannot execute anything, cannot call a provider, and cannot write business state. Its maximum output is a *misleading recommendation*.
 
-**This matters most now that Jarvis coordinates calls and WhatsApp messages.** A hijacked agent cannot dial. It holds no telephony or WhatsApp credential, and it cannot supply a recipient: **Core resolves the recipient from its own contact identity**, so a request naming an attacker's number is refused rather than dialled. The attack degrades from *"make the system call me"* to *"make the system suggest something odd to a human who can see the evidence"* ([ADR-0008](../decisions/ADR-0008-controlled-communication-capability.md)).
+**This matters most now that Jarvis coordinates calls and WhatsApp messages.** A hijacked agent cannot dial. It holds no telephony or WhatsApp credential, and it cannot supply a recipient: **Core resolves the recipient from its own contact identity**, so a request naming an attacker's number is refused rather than dialled. The attack degrades from *"make the system call me"* to *"make the system suggest something odd to a human who can see the evidence"* ([ADR-0008](../archive/decisions/ADR-0008-controlled-communication-capability.md)).
 
 **What we still owe:** that recommendation is aimed at a human approver, so the defenses are —
 
@@ -99,7 +99,7 @@ Lead free-text, client messages, and vendor profile content are **attacker-influ
 - **Evidence must reference real event identifiers** that a reviewer can check against QuickFurno Core's own records. A fabricated justification does not survive contact with the evidence panel.
 - Approvers see the **evidence**, not only the conclusion ([recommendation-lifecycle.md](../architecture/recommendation-lifecycle.md)).
 
-The containment property here — *the worst a compromised agent can do is propose* — is the single strongest security argument for the whole boundary, and it is why the boundary is not negotiable for convenience ([ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md)).
+The containment property here — *the worst a compromised agent can do is propose* — is the single strongest security argument for the whole boundary, and it is why the boundary is not negotiable for convenience ([ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md)).
 
 ## Assume compromise
 

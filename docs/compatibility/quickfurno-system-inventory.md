@@ -2,7 +2,7 @@
 
 **Status:** Compatibility baseline. **Read-only analysis. The QuickFurno repository was not modified.**
 **Date:** 2026-07-13
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 |                      |                                                        |
 | -------------------- | ------------------------------------------------------ |
@@ -213,7 +213,7 @@ Recorded so that nobody mistakes a scaffold for a system.
 
 The admin "recovery" mode assigns vendors 4 through 9. **They are not a separate pool** — `primary` and `recovery` are derived slices of **one** `DISTINCT COUNT(vendor_id)`, and **a bad-lead-reported assignment still occupies a slot**.
 
-**This directly conflicts with the accepted Jarvis policy** — initial batch ≤3, exactly one replacement batch ≤3, **6 unique vendors per lead-category for all time**, no overlap ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), [compatibility directive §4](../architecture/quickfurno-compatibility-directive.md)). Core has **no batch number, no replacement concept, and a ceiling of 9**.
+**This directly conflicts with the accepted Jarvis policy** — initial batch ≤3, exactly one replacement batch ≤3, **6 unique vendors per lead-category for all time**, no overlap ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), [compatibility directive §4](../architecture/quickfurno-compatibility-directive.md)). Core has **no batch number, no replacement concept, and a ceiling of 9**.
 
 ### The owner decision (2026-07-13)
 

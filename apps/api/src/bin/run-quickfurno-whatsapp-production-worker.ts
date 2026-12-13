@@ -42,6 +42,8 @@ async function main(): Promise<void> {
     const options = optionsOf(process.argv.slice(2));
     const loadedConfig = loadQuickFurnoWhatsAppProductionWorkerConfig(options.configPath);
     const config = options.enableAosShadow ? enableCanonicalAosShadow(loadedConfig) : loadedConfig;
+    if (config.environment === 'production' && config.modelProvider.mode !== 'OPENAI_LUNA_SOL')
+      throw new Error('production-non-openai-provider-parked');
     stage = 'STARTUP';
     observability = startObservability({
       serviceName: config.serviceId,
