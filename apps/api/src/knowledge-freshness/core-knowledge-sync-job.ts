@@ -71,7 +71,7 @@ function passedAll(cases: readonly CoreKnowledgeGoldenCase[], result: GoldenRun)
     result.cases.length === cases.length &&
     ids.size === cases.length &&
     cases.every((c) => ids.has(c.id)) &&
-    result.cases.every((c) => c.passed)
+    result.cases.every((c) => Object.is(c.passed, true))
   );
 }
 
