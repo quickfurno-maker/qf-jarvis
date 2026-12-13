@@ -1,4 +1,4 @@
-name: Temporary read-only archive candidate
+name: Temporary read-only parking and archive candidate
 
 on:
   push:
@@ -10,11 +10,11 @@ permissions:
 jobs:
   candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          ref: ea1f0800011e3afd4b132a3e2bf913ba7a565e9f
+          ref: 945ef8fb48ff92b7a8e1e9c26963007d8bbe13be
           persist-credentials: false
       - uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
@@ -22,35 +22,31 @@ jobs:
           node-version: 24.18.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Prepare archive candidate without pushing
+      - name: Prepare dependency-preserving archive and parking candidate
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import re, subprocess, posixpath, json
+          import re, subprocess, posixpath
           def run(*args): subprocess.run(args,check=True)
           def edit(p, old, new):
               path=Path(p); s=path.read_text()
               if old not in s: raise RuntimeError("missing anchor "+p+" "+old)
               path.write_text(s.replace(old,new,1))
-          for p in ["docs/archive","archive/runtime/apps","archive/runtime/deploy"]:
-              Path(p).mkdir(parents=True,exist_ok=True)
-          for old,new in [
-              ("docs/decisions","docs/archive/decisions"),
-              ("docs/reports","docs/archive/reports"),
-              ("apps/temporal-worker","archive/runtime/apps/temporal-worker"),
-              ("apps/livekit-voice-agent","archive/runtime/apps/livekit-voice-agent"),
-              ("deploy/livekit-voice-agent","archive/runtime/deploy/livekit-voice-agent")
-          ]:
+          def read(p): return Path(p).read_text()
+          def write(p,s): Path(p).write_text(s)
+          def copy(old,new):
+              p=Path(new); p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(Path(old).read_bytes())
+          Path("docs/archive").mkdir(exist_ok=True)
+          for old,new in [("docs/decisions","docs/archive/decisions"),("docs/reports","docs/archive/reports")]:
               run("git","mv",old,new)
           for p in subprocess.check_output(["git","ls-files","-z"]).decode().split("\0"):
-              if not p or p.startswith(("docs/archive/","archive/runtime/")): continue
+              if not p or p.startswith(("docs/archive/","contracts/")): continue
               path=Path(p)
-              if not path.is_file() or path.suffix not in {".md",".ts",".tsx",".mjs",".js",".json",".yaml",".yml",".sh",".py",".sql",".txt"} and p!=".prettierignore": continue
+              if not path.is_file() or (path.suffix not in {".md",".ts",".tsx",".mjs",".js",".json",".yaml",".yml",".sh",".py",".sql",".txt"} and p!=".prettierignore"): continue
               try: s=path.read_text()
               except UnicodeError: continue
-              n=s.replace("docs/decisions/","docs/archive/decisions/").replace("docs/reports/","docs/archive/reports/")
-              n=n.replace("'docs/decisions'","'docs/archive/decisions'").replace("'docs/reports'","'docs/archive/reports'")
+              n=s.replace("docs/decisions","docs/archive/decisions").replace("docs/reports","docs/archive/reports")
               if path.suffix==".md":
                   def link(m):
                       dest=m.group(1)
@@ -63,35 +59,157 @@ jobs:
                       return m.group(0)
                   n=re.sub(r"\]\(([^)\s]+)\)",link,n)
               if n!=s:path.write_text(n)
-          for app in ["temporal-worker","livekit-voice-agent"]:
-              edit("tsconfig.json",'    { "path": "./apps/'+app+'/tsconfig.build.json" },\n',"")
-              edit("apps/api/src/tests/shadow-containment.test.ts","      '"+app+"',\n","")
-          edit("scripts/lint.mjs","  'node_modules',\n","  'node_modules',\n  'archive',\n")
-          edit(".prettierignore","# Dependencies and generated output are not ours to format.\n","# Immutable, retired runtime source: not part of the active build.\narchive/runtime/\n\n# Dependencies and generated output are not ours to format.\n")
-          Path(".dockerignore").write_text(Path(".dockerignore").read_text()+"\narchive/\ndocs/archive/\n")
-          Path("docs/archive/README.md").write_text("""# Historical JARVIS decisions and reports
+          # Keep all workspace package manifests and the pinned lockfile byte-identical.
+          # Move actual standalone voice launch definitions to historical archive, leaving
+          # explicit refusal/no-op stubs at the previous paths; old safety proofs read the exact archive.
+          archive="docs/archive/runtime/livekit/"
+          for old,new in [
+              ("deploy/livekit-voice-agent/deploy.sh",archive+"deploy.sh.txt"),
+              ("deploy/livekit-voice-agent/compose.production.yml",archive+"compose.production.yml"),
+              ("deploy/jarvis-os/compose.voice.yml",archive+"compose.voice.yml"),
+              ("deploy/jarvis-os/activate.sh",archive+"activate.sh.txt")
+          ]: copy(old,new)
+          write("deploy/livekit-voice-agent/deploy.sh", "#!/usr/bin/env bash\nset -Eeuo pipefail\nprintf '%s\\n' 'QFJ_LIVEKIT_VOICE_AGENT_PARKED' >&2\nexit 2\n")
+          write("deploy/livekit-voice-agent/compose.production.yml", "# Parked. Historical private service definition is in docs/archive/runtime/livekit.\nservices: {}\n")
+          write("deploy/jarvis-os/compose.voice.yml", "# Parked. No voice token configuration or secret mount may be activated by this overlay.\nservices: {}\n")
+          p="deploy/jarvis-os/activate.sh"; s=read(p)
+          s=re.sub(r"^#   activate.sh voice.*\n","",s,flags=re.M)
+          s=s.replace("with one more additive overlay. Voice activation is last: it preserves ingress + HSTS and adds\n# only the protected LiveKit token-minting configuration after the private voice worker is running. Shared Traefik is never restarted, recreated, pulled or upgraded:","with one more additive overlay. Voice startup is parked; ingress and HSTS remain unchanged.\n# Shared Traefik is never restarted, recreated, pulled or upgraded:")
+          s=s.replace("<ingress|hsts|voice>","<ingress|hsts>")
+          s=re.sub(r'^  voice\) FILES=.*$', '  voice) echo "QFJ_JARVIS_OS_VOICE_PARKED" >&2; exit 2 ;;',s,flags=re.M)
+          s=re.sub(r'if \[\[ "\$STAGE" == "voice" \]\]; then\n.*?\nfi\n\n','',s,flags=re.S)
+          s=s.replace('if [[ "$STAGE" == "hsts" || "$STAGE" == "voice" ]]; then','if [[ "$STAGE" == "hsts" ]]; then')
+          assert "docker compose" in s and "QFJ_JARVIS_OS_VOICE_PARKED" in s and "VOICE_AGENT_RUNNING" not in s and "VOICE_RW" not in s
+          write(p,s)
+          # Preserve voice transport boundary and its tests, but refuse CLI start without reading config.
+          p="apps/livekit-voice-agent/src/agent.ts"; s=read(p)
+          copy(p,archive+"agent.ts.txt")
+          s=s.replace("AutoSubscribe, type JobContext, ServerOptions, cli, defineAgent","AutoSubscribe, type JobContext, defineAgent")
+          s=s.replace("import { OPERATOR_VOICE_AGENT_NAME } from '@qf-jarvis/operator-api-contract';\n","")
+          s=s.replace("\nimport { loadVoiceAgentConfig } from './config.js';\n","")
+          s=re.sub(r"const config = loadVoiceAgentConfig\(\);\n\nif \(process\.argv\[1\].*?\n}\n", "if (process.argv[1] === fileURLToPath(import.meta.url)) {\n  process.stderr.write('QFJ_LIVEKIT_VOICE_AGENT_PARKED\\\\n');\n  process.exitCode = 1;\n}\n",s,flags=re.S)
+          assert "cli.runApp" not in s and "loadVoiceAgentConfig" not in s and "QFJ_LIVEKIT_VOICE_AGENT_PARKED" in s
+          write(p,s)
+          # Park standalone Temporal run entry, preserve its pure activities/contracts/worker builder.
+          p="apps/temporal-worker/src/run-temporal-worker.ts"; copy(p,"docs/archive/runtime/temporal/run-temporal-worker.ts.txt")
+          write(p,"""import type { JarvisTemporalWorkerConfig } from './create-temporal-worker.js';
           
-          This archive preserves the 178 ADRs and 181 historical reports from the prior main revision, byte for byte. New operational guidance belongs in the living architecture/runbooks. Historical relative links inside moved documents remain as originally recorded; the original Git revision is the reference if those links no longer resolve. Active code/tests refer to the new archive paths where they still need the historical evidence.
-          
-          The standalone Temporal and LiveKit voice worker source and the voice worker deployment files are parked under archive/runtime. They are excluded from the active workspace/build. The existing API Temporal client contract and OS voice safety/activation guards are not changed by this slice. No host cleanup is authorized by the repository change. The separate proactive-worker, zero-effect digital-twin gate consumers and non-OpenAI catalogue paths still need dependency-closure work; do not infer those have been retired.
+          /** Standalone Temporal startup is parked. The caller-side durable contract remains available. */
+          export function runJarvisTemporalWorker(_config: JarvisTemporalWorkerConfig): Promise<void> {
+            return Promise.reject(new Error('QFJ_TEMPORAL_WORKER_PARKED'));
+          }
           """)
-          # Lockfile regeneration is performed by the pinned package manager on the CI runner.
+          # Keep all original historical safety assertions and add active-path refusal checks.
+          p="apps/livekit-voice-agent/src/tests/deployment.test.ts"; s=read(p)
+          s=s.replace("const compose = read('deploy/livekit-voice-agent/compose.production.yml');","const compose = read('docs/archive/runtime/livekit/compose.production.yml');")
+          s=s.replace("const deploy = read('deploy/livekit-voice-agent/deploy.sh');","const deploy = read('docs/archive/runtime/livekit/deploy.sh.txt');")
+          s=s.replace("const osVoice = read('deploy/jarvis-os/compose.voice.yml');","const osVoice = read('docs/archive/runtime/livekit/compose.voice.yml');")
+          s=s.replace("const activate = read('deploy/jarvis-os/activate.sh');","const activate = read('docs/archive/runtime/livekit/activate.sh.txt');")
+          s=s.replace("describe('LiveKit voice production deployment containment', () => {","""describe('LiveKit voice production deployment containment', () => {
+            it('parks the active standalone and OS activation paths without removing historical controls', () => {
+              const activeDeploy = read('deploy/livekit-voice-agent/deploy.sh');
+              const activeOs = read('deploy/jarvis-os/activate.sh');
+              expect(activeDeploy).toContain('QFJ_LIVEKIT_VOICE_AGENT_PARKED');
+              expect(activeDeploy).not.toContain('docker ');
+              expect(activeOs).toContain('QFJ_JARVIS_OS_VOICE_PARKED');
+              expect(activeOs).not.toContain('compose.voice.yml');
+              expect(read('deploy/livekit-voice-agent/compose.production.yml')).toContain('services: {}');
+              expect(read('deploy/jarvis-os/compose.voice.yml')).toContain('services: {}');
+              const cli = read('apps/livekit-voice-agent/src/agent.ts');
+              expect(cli).toContain('QFJ_LIVEKIT_VOICE_AGENT_PARKED');
+              expect(cli).not.toContain('cli.runApp');
+              expect(cli).not.toContain('loadVoiceAgentConfig');
+            });
+          """)
+          write(p,s)
+          p="apps/livekit-voice-agent/src/tests/containment.test.ts"; edit(p,"join(REPO_ROOT, 'deploy', 'livekit-voice-agent', 'compose.production.yml')","join(REPO_ROOT, 'docs', 'archive', 'runtime', 'livekit', 'compose.production.yml')")
+          p="apps/api/src/tests/deployment-containment.test.ts"; s=read(p)
+          s=s.replace("const VOICE = read('deploy/jarvis-os/compose.voice.yml');","const VOICE = read('docs/archive/runtime/livekit/compose.voice.yml');")
+          anchor="  it('voice activation is additive, credential-file gated and preserves HSTS', () => {"
+          start=s.index(anchor); end=s.index("\n  });",start)+len("\n  });")
+          block=s[start:end].replace("expect(ACTIVATE)","expect(historical)").replace("    expect(historical).toContain('compose.voice.yml');","    const historical = read('docs/archive/runtime/livekit/activate.sh.txt');\n    expect(historical).toContain('compose.voice.yml');")
+          block=block.replace("  });","    expect(ACTIVATE).toContain('QFJ_JARVIS_OS_VOICE_PARKED');\n    expect(ACTIVATE).not.toContain('compose.voice.yml');\n  });")
+          s=s[:start]+block+s[end:]; write(p,s)
+          # No default-on provider switch. Refuse non-OpenAI before serving composition.
+          p="apps/api/src/bin/run-quickfurno-whatsapp-production-worker.ts"; edit(p,"    stage = 'STARTUP';\n","    if (config.environment === 'production' && config.modelProvider.mode !== 'OPENAI_LUNA_SOL')\n      throw new Error('production-non-openai-provider-parked');\n    stage = 'STARTUP';\n")
+          # Add durable architecture/lifecycle inventory and a strict regression (no dependency delta).
+          write("docs/archive/README.md","""# Historical JARVIS decisions and reports
+          
+          The decision and report directories are relocated from the prior main revision with their original bytes. Active path references now point here. Relative links inside archived history are intentionally preserved as recorded; consult the original Git revision for their original context. No history, signed evidence, or packages are deleted.
+          
+          The runtime archive preserves the former voice/Temporal startup definitions. Do not execute historical scripts; active paths refuse or contain no service. The code still builds and its containment tests remain in the workspace.
+          """)
+          write("docs/ARCHITECTURE.md","""# JARVIS living architecture
+          
+          Core is authoritative for identity, consent, vendor approval, credits, assignments, claims, payments, and outbound delivery. JARVIS provides proposal-only Riya homeowner and Anisha vendor replies through the signed gateway, durable PostgreSQL spool, governed knowledge/model seals and Core-owned reply commit. Aarohi remains retained and disabled outside the owner-approved launch scope. VOX is the owner surface; AGNI remains a separately governed escalation bridge. The active production provider is OpenAI only.
+          
+          ## Runtime lifecycle
+          
+          | Component | State | Boundary |
+          | --- | --- | --- |
+          | Gateway, API WhatsApp worker, OS blue/green, PostgreSQL/Valkey | RETAIN | Current signed release and rollback; no service removed. |
+          | Standalone Temporal worker | PARKED | Run entry refuses; no production startup/compose. Keep API durable client, worker builder, contracts, package, tests and lockfile. |
+          | LiveKit voice agent and OS voice overlay | PARKED | CLI and deployment entry refuse; compose stubs add no service or secret mount. Old controls preserved under archive/runtime. |
+          | Proactive worker | EMBEDDED_ONLY | The live WhatsApp production worker already owns the AOS shadow cadence and calls runAosSupervisorShadowCycle. Keep shared library and no second scheduler. |
+          | Digital twin | OFFLINE/SHARED_PROOF_ONLY | No separate service. Preserve zero-effect regression runner, AOS/Agent Flow consumers, existing evaluation gates and image build closure. Do not delete or disable these safety consumers. |
+          | Kabir, Jitin, Meera, Arjun, Veer, old coordinator and founder briefing | INACTIVE_COMPATIBILITY | No separate package or service found; preserve closed actor/system identifiers, historical fixtures and active Riya turn coordinator. |
+          | Groq/Nara/other non-OpenAI catalogues | PARKED_FOR_PRODUCTION | Retain historical certification, schema and local test code. Production worker entry refuses non-OpenAI; no dependency or seal migration. |
+          
+          ## Historical archive
+          
+          See [archived ADRs and reports](archive/README.md). The prior decision history is not the serving configuration. Release source, image and knowledge seals remain independently verified. See [one-command release](../deploy/phase15/release-one-command.md) for current operator gates.
+          
+          ## Cleanup boundaries
+          
+          No host action is part of this change. Claude inventories any stopped legacy containers, mounts, timers, queue leases and image references, confirms neither active nor rollback uses them, then explicitly reviews any removal. Never prune broad Docker resources, remove volumes, change active secrets, discard signed receipts, or remove rollback images. Dependencies that would require a separate reviewed lockfile change: Temporal SDK/client and standalone build, LiveKit SDK/UI packages, digital-twin consumers in AOS and Agent Flow, Groq smoke/certification and model-gateway provider adapters, proactive-worker imports and worker image copies. These are deliberately retained. No package manifest, pnpm-lock.yaml, root workspace or build graph change.
+          """)
+          # Test exact parking manifest/entry and preserve existing old tests.
+          write("apps/api/src/tests/parked-runtime-boundaries.test.ts","""import { readFileSync } from 'node:fs';
+          
+          import { describe, expect, it } from 'vitest';
+          
+          const read = (path: string) =>
+            readFileSync(new URL('../../../../' + path, import.meta.url), 'utf8');
+          
+          describe('parked runtime boundaries', () => {
+            it('keeps standalone Temporal parked and the proactive duties inside the existing worker', () => {
+              expect(read('apps/temporal-worker/src/run-temporal-worker.ts')).toContain(
+                'QFJ_TEMPORAL_WORKER_PARKED',
+              );
+              expect(read('apps/temporal-worker/src/run-temporal-worker.ts')).not.toContain('worker.run()');
+              expect(read('apps/api/src/quickfurno-whatsapp/production-worker.ts')).toContain(
+                'runAosSupervisorShadowCycle',
+              );
+              expect(read('deploy/quickfurno-worker/Dockerfile')).toContain('--enable-aos-shadow');
+              expect(read('compose.yml')).not.toContain('temporal-worker:');
+              expect(read('compose.yml')).not.toContain('livekit-voice-agent:');
+              expect(read('compose.yml')).not.toContain('proactive-worker:');
+            });
+          
+            it('refuses non-OpenAI production provider before serving composition', () => {
+              const source = read('apps/api/src/bin/run-quickfurno-whatsapp-production-worker.ts');
+              expect(source).toContain("config.environment === 'production'");
+              expect(source).toContain("config.modelProvider.mode !== 'OPENAI_LUNA_SOL'");
+              expect(source.indexOf('production-non-openai-provider-parked')).toBeLessThan(
+                source.indexOf('worker = await createQuickFurnoWhatsAppProductionWorker'),
+              );
+            });
+          });
+          """)
           
           PY
-          pnpm install --lockfile-only --offline --ignore-scripts
           git add -A
-          mapfile -d '' files < <(git diff --cached --name-only --diff-filter=AM -z -- . ':!archive/runtime' ':!docs/archive')
-          pnpm exec prettier --write --ignore-unknown -- "${files[@]}" docs/archive/README.md
+          git diff --cached --quiet -- pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'
+          mapfile -d '' files < <(git diff --cached --name-only --diff-filter=AM -z -- . ':!docs/archive/decisions' ':!docs/archive/reports')
+          pnpm exec prettier --write --ignore-unknown -- "${files[@]}"
           git add -A
-          git diff --cached --name-status -M100% > /tmp/archive-names
-          git diff --cached --binary -M100% > /tmp/archive-patch
-          printf 'ARCHIVE_NAMES_BEGIN\n'
-          cat /tmp/archive-names
-          printf 'ARCHIVE_NAMES_END\n'
+          git diff --cached --quiet -- pnpm-lock.yaml pnpm-workspace.yaml ':(glob)**/package.json'
+          git diff --cached --binary --no-renames -- . ':!docs/decisions' ':!docs/reports' ':!docs/archive/decisions' ':!docs/archive/reports' > /tmp/archive-patch
           printf 'ARCHIVE_PATCH_BEGIN\n'
           base64 -w 100 /tmp/archive-patch
           printf '\nARCHIVE_PATCH_END\n'
-      - name: Validate candidate frozen install and build
+      - name: Validate frozen build and focused regression
         run: |
           pnpm install --frozen-lockfile
           pnpm build
+          pnpm exec vitest run apps/api/src/tests/parked-runtime-boundaries.test.ts apps/livekit-voice-agent/src/tests apps/api/src/tests/deployment-containment.test.ts apps/api/src/tests/governance-consistency.test.ts packages/model-evaluation/src/tests/containment.test.ts
