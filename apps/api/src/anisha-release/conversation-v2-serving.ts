@@ -7,6 +7,7 @@ import {
 import { verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
 import type { AdaptiveComplexitySignals } from '@qf-jarvis/model-intelligence-control';
 import { languageForAnisha } from './ai-support.js';
+import { anishaPaymentGuidance } from './payment-guidance-v2.js';
 import { teamGuidance, type AnishaReplyV2 } from './conversation-v2.js';
 import { createAnishaV2Runtime, type AnishaV2RuntimeConfig } from './conversation-v2-runtime.js';
 import type { CoreToolsCaller } from '../core-tools-v1-client/caller.js';
@@ -89,6 +90,26 @@ export function createAnishaV2Serving(config: {
       // Reserve the existing commit window; this planner must never switch to the old handover lane.
       const deadline = input.deadlineMs - 3500;
       if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
+      // Only the admitted registered lane may request payment/invoice team attention.
+      // Generic directions never assert this vendor's payment or invoice exists.
+      const payment = lane === 'VENDOR' ? anishaPaymentGuidance(input.message) : null;
+      if (payment !== null) {
+        const actions: SupportAction[] = payment.needsTeam
+          ? [
+              {
+                kind: 'REQUEST_TEAM_GUIDANCE',
+                actionId: supportStableId(input.commitKey, 'needs-team-v2'),
+                reason: 'UNRESOLVED',
+                note: 'Team guidance required.',
+              },
+            ]
+          : [];
+        return {
+          kind: 'V2',
+          actions,
+          reply: { kind: 'TEXT', text: payment.text, citations: [], readReceiptIds: [] },
+        };
+      }
       // Public, exact prices may be shown at any verified journey stage.
       // This deterministic path never relaxes the model reply validator.
       const pricing = renderAnishaLivePackAnswer({
