@@ -225,14 +225,15 @@ export function renderAnishaLivePackAnswer(input: {
         'Current pack prices are temporarily unavailable. Our team will guide you shortly.',
       credits: 'credits',
       once: ' (once per vendor)',
-      buying: 'You can buy a pack once your QuickFurno profile is approved.',
+      buying:
+        'You can buy a pack after your QuickFurno profile is approved and Aadhaar is verified.',
     },
     HI: {
       title: 'मौजूदा पैक की कीमतें:',
       unavailable: 'अभी पैक की कीमतें उपलब्ध नहीं हैं। हमारी टीम जल्द ही आपका मार्गदर्शन करेगी।',
       credits: 'क्रेडिट',
       once: ' (हर वेंडर के लिए एक बार)',
-      buying: 'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
+      buying: 'QuickFurno प्रोफ़ाइल मंज़ूर होने और आधार सत्यापन के बाद ही आप पैक खरीद सकते हैं।',
     },
     HINGLISH: {
       title: 'Current pack prices:',
@@ -240,7 +241,8 @@ export function renderAnishaLivePackAnswer(input: {
         'Abhi current pack prices available nahi hain. Hamari team aapko jald guide karegi.',
       credits: 'credits',
       once: ' (har vendor ke liye ek baar)',
-      buying: 'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
+      buying:
+        'Aapki QuickFurno profile approve aur Aadhaar verify hone ke baad hi pack kharid sakte hain.',
     },
   }[language];
   const lines = input.packs.map((p) => {
@@ -248,7 +250,7 @@ export function renderAnishaLivePackAnswer(input: {
     const paise = p.price_paise % 100;
     const total = rupees + (paise === 0 ? '' : '.' + String(paise).padStart(2, '0'));
     return (
-      p.name +
+      p.name.replace(/\bpro\b/giu, 'Interior') +
       ': ' +
       String(p.credits) +
       ' ' +
