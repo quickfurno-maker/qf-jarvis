@@ -84,6 +84,8 @@ const sealSchema = z.strictObject({
 });
 type Choice = Readonly<{ id: string; replies: Readonly<Record<Language, string>> }>;
 export type VerifiedSeal = Readonly<{
+  knowledgeRevision: string;
+  corpusSha256: string;
   choices: readonly Choice[];
   evidence: Readonly<Record<Tier, ApprovalEvidence>>;
 }>;
@@ -198,6 +200,8 @@ export function verifyAarohiInboundSeal(raw: unknown, policy: AnishaV2SealPolicy
   if (luna.evaluationRef === sol.evaluationRef || luna.caseSetDigest !== sol.caseSetDigest)
     throw new Error('aarohi-inbound-evidence-refused');
   return Object.freeze({
+    knowledgeRevision: prepared.revision,
+    corpusSha256: prepared.corpusSha256,
     choices: Object.freeze(choices),
     evidence: Object.freeze({ LUNA: luna, SOL: sol }),
   });

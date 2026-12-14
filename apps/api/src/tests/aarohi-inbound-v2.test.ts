@@ -1,4 +1,4 @@
-import { createHash, generateKeyPairSync, sign } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { ModelGatewayInvoker } from '@qf-jarvis/model-reply-adapter';
@@ -25,6 +25,15 @@ import {
   createAarohiInboundLane,
   type AarohiInboundBinding,
 } from '../aarohi-phase2/inbound-v2.js';
+
+import type { CoreToolsPost } from '../core-tools-v1-client/caller.js';
+import {
+  AAROHI_CANARY_SERVING_DEFAULT_ENABLED,
+  type AarohiCanaryOutcome,
+  aarohiCanaryRequestSigningInput,
+  aarohiCanaryResponseSigningInput,
+  createAarohiCanaryServing,
+} from '../aarohi-phase2/inbound-v2-serving.js';
 
 const now = Date.parse('2026-12-12T04:00:00.000Z');
 const instant = new Date(now).toISOString();
@@ -54,8 +63,10 @@ const records = [
     text: 'EN: To register, visit quickfurno.in/vendor.\nHI: रजिस्ट्रेशन के लिए quickfurno.in/vendor पर जाएँ।\nHINGLISH: Registration ke liye quickfurno.in/vendor par jaayein.',
   },
 ];
-function sealFixture(corpus = records) {
-  const knowledgeRevision = 'knowledge.quickfurno.aarohi.owner.v2.20261212';
+function sealFixture(
+  corpus = records,
+  knowledgeRevision = 'knowledge.quickfurno.aarohi.owner.v2.20261212',
+) {
   const corpusSha256 = createHash('sha256').update(JSON.stringify(corpus)).digest('hex');
   const knowledgeCandidate = {
     schemaVersion: 1,
@@ -549,5 +560,175 @@ describe('WO-A3b accepted policy and reproducible reply corpus', () => {
       text: "If there's a genuine problem with a lead, report it to our team. If our team approves the issue, we return the lead credit to your account. Our team will guide you shortly about this.",
     });
     expect(f.luna).toHaveBeenCalledOnce();
+  });
+});
+
+describe('dedicated inbound serving boundary (synthetic signed peer only)', () => {
+  const revision = 'knowledge.quickfurno.aarohi.owner.v3.20261214';
+  function servingFixture(mode: 'normal' | 'lost' | 'tampered' = 'normal') {
+    const f = fixture();
+    const reviewed = sealFixture(records, revision);
+    const request = generateKeyPairSync('ed25519');
+    const lane = {
+      ...f.config,
+      seal: reviewed.seal,
+      sealSha256: anishaV2ArtifactDigest(reviewed.seal),
+      sealPolicy: reviewed.policy,
+    };
+    const stable = {
+      tenantId: binding.tenantId,
+      actor: binding.actor,
+      channel: binding.channel,
+      conversationId: binding.conversationId,
+      inboundMessageId: binding.inboundMessageId,
+      expectedRevision: binding.expectedRevision,
+    };
+    const queue = { binding: stable, senderNumberSha256: numberHash, receivedAt: instant };
+    type Receipt = {
+      idempotencyKey: string;
+      proposalSha256: string;
+      resultingRevision: number;
+      delivery: 'QUEUED';
+      teamActionId: string | null;
+    };
+    let receipt: Receipt | null = null;
+    const calls: string[] = [];
+    const post = vi.fn<CoreToolsPost>((url, init) => {
+      const operation = url.split('/').at(-1) as 'result' | 'material' | 'commit';
+      calls.push(operation);
+      expect(init.redirect).toBe('error');
+      expect(
+        verify(
+          null,
+          Buffer.from(aarohiCanaryRequestSigningInput(operation, init.body, 'fixture-request')),
+          request.publicKey,
+          Buffer.from(init.headers['x-qfj-signature'] ?? '', 'base64url'),
+        ),
+      ).toBe(true);
+      const req = JSON.parse(init.body) as {
+        requestId: string;
+        idempotencyKey: string;
+        queue: typeof queue;
+        proposal?: {
+          idempotencyKey: string;
+          proposalSha256: string;
+          reply: { text: string };
+          actions: { actionId: string }[];
+        };
+      };
+      expect(req.queue).toEqual(queue);
+      let payload: unknown = { outcome: 'ABSENT' };
+      if (operation === 'result' && receipt !== null) payload = { outcome: 'COMMITTED', receipt };
+      if (operation === 'material')
+        payload = {
+          outcome: 'MATERIAL',
+          wire: wire({ ...turn, binding: { ...stable, requestId: req.requestId } }),
+        };
+      if (operation === 'commit') {
+        const proposal = req.proposal;
+        if (!proposal) throw new Error('fixture proposal missing');
+        expect(proposal.idempotencyKey).toBe(req.idempotencyKey);
+        expect(proposal.reply.text).toBe('To register, visit quickfurno.in/vendor.');
+        receipt = {
+          idempotencyKey: req.idempotencyKey,
+          proposalSha256: proposal.proposalSha256,
+          resultingRevision: stable.expectedRevision + 1,
+          delivery: 'QUEUED',
+          teamActionId: proposal.actions[0]?.actionId ?? null,
+        };
+        payload = { outcome: 'COMMITTED', receipt };
+        if (mode === 'lost') return Promise.reject(new Error('fixture lost acknowledgement'));
+      }
+      const raw = JSON.stringify({
+        protocol: 'qfj.aarohi-inbound-canary.v1',
+        issuer: 'quickfurno-core',
+        audience: 'qf-jarvis',
+        operation,
+        requestId: req.requestId,
+        idempotencyKey: req.idempotencyKey,
+        queue,
+        issuedAt: instant,
+        expiresAt: new Date(now + 2500).toISOString(),
+        payload,
+      });
+      const id = keys[0]?.keyId ?? '';
+      const signature = sign(
+        null,
+        Buffer.from(aarohiCanaryResponseSigningInput(operation, raw, id)),
+        signing.privateKey,
+      ).toString('base64url');
+      return Promise.resolve({
+        status: 200,
+        raw: JSON.stringify({
+          raw,
+          keyId: id,
+          signature: mode === 'tampered' ? 'a'.repeat(86) : signature,
+        }),
+        headers: {},
+      });
+    });
+    const config = {
+      enabled: true as const,
+      lane,
+      requiredKnowledge: {
+        revision,
+        corpusSha256: reviewed.seal.knowledgeCandidate.corpusSha256,
+      },
+      requestKey: { keyId: 'fixture-request', key: request.privateKey },
+      lease: { runExclusive: (_key: string, work: () => Promise<AarohiCanaryOutcome>) => work() },
+      post,
+    };
+    return { f, config, queue, calls, serving: createAarohiCanaryServing(config) };
+  }
+
+  it('defaults off and refuses stale content-only or wrong knowledge pins', async () => {
+    expect(AAROHI_CANARY_SERVING_DEFAULT_ENABLED).toBe(false);
+    expect(await createAarohiCanaryServing().process(null)).toBe('OFF');
+    const f = servingFixture();
+    expect(() => createAarohiCanaryServing({ ...f.config, lane: f.f.config })).toThrow(
+      'aarohi-canary-current-knowledge-refused',
+    );
+    expect(() =>
+      createAarohiCanaryServing({
+        ...f.config,
+        requiredKnowledge: { ...f.config.requiredKnowledge, corpusSha256: 'f'.repeat(64) },
+      }),
+    ).toThrow('aarohi-canary-current-knowledge-refused');
+    expect(await f.serving.process({ ...f.queue, senderNumberSha256: 'f'.repeat(64) })).toBe(
+      'LEGACY',
+    );
+    expect(f.config.post).not.toHaveBeenCalled();
+    expect(f.f.luna).not.toHaveBeenCalled();
+  });
+
+  it('uses signed result then material, one sealed model selection and one commit', async () => {
+    const f = servingFixture();
+    expect(await f.serving.process(f.queue)).toBe('QUEUED');
+    expect(f.calls).toEqual(['result', 'material', 'commit']);
+    expect(f.f.luna).toHaveBeenCalledOnce();
+    expect(f.f.sol).not.toHaveBeenCalled();
+    expect(await f.serving.process(f.queue)).toBe('QUEUED');
+    expect(f.calls).toEqual(['result', 'material', 'commit', 'result']);
+    expect(f.f.luna).toHaveBeenCalledOnce();
+  });
+
+  it('reconciles a lost commit acknowledgement without resending', async () => {
+    const f = servingFixture('lost');
+    expect(await f.serving.process(f.queue)).toBe('QUEUED');
+    expect(f.calls).toEqual(['result', 'material', 'commit', 'result']);
+    expect(f.f.luna).toHaveBeenCalledOnce();
+  });
+
+  it('refuses a tampered result and a busy lease before any model invocation', async () => {
+    const f = servingFixture('tampered');
+    expect(await f.serving.process(f.queue)).toBe('RETRYABLE');
+    expect(f.calls).toEqual(['result']);
+    expect(f.f.luna).not.toHaveBeenCalled();
+    const busy = createAarohiCanaryServing({
+      ...f.config,
+      lease: { runExclusive: () => Promise.resolve(null) },
+    });
+    expect(await busy.process(f.queue)).toBe('LOCKED');
+    expect(f.calls).toEqual(['result']);
   });
 });
