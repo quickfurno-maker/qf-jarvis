@@ -299,6 +299,7 @@ const schema = z
       .strictObject({
         mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ', 'AI_ASSISTED']).default('TICKET_ONLY'),
         launchGuidance: z.literal('OWNER_20261209').optional(),
+        photoReminderEnabled: z.boolean().optional(),
         requestKey: z.strictObject({
           keyId: z.string().regex(KEY_ID),
           privateKeyFile: absolutePath,
@@ -628,6 +629,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ' | 'AI_ASSISTED';
     launchGuidance?: 'OWNER_20261209';
+    photoReminderEnabled?: boolean;
     requestKey: Readonly<{ keyId: string; privateKeyPem: string }>;
     gatewaySigningIdentity: Readonly<{ keyId: string; spkiSha256: string }>;
     knowledge?: Readonly<{
@@ -838,6 +840,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       vendorSupport = Object.freeze({
         mode: support.mode,
         ...(support.launchGuidance === undefined ? {} : { launchGuidance: support.launchGuidance }),
+        ...(support.photoReminderEnabled === undefined
+          ? {}
+          : { photoReminderEnabled: support.photoReminderEnabled }),
         ...(support.knowledge === undefined
           ? {}
           : { knowledge: Object.freeze({ ...support.knowledge }) }),

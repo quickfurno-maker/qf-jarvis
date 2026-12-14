@@ -1187,6 +1187,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         ? undefined
         : createVendorSupportProcessor({
             registeredWhatsAppReadOnly: true,
+            photoReminderEnabled: config.vendorSupport.photoReminderEnabled === true,
             ...(coreSelection === undefined ? {} : { coreSelection }),
             ...(aiAssisted === undefined ? {} : { aiAssisted }),
             ...(anishaV2 === undefined ? {} : { anishaV2 }),

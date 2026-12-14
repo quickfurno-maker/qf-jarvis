@@ -176,12 +176,35 @@ export const actionSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 export type SupportAction = z.infer<typeof actionSchema>;
+/** Owner-approved fixed suffix. The marker is conditional, not permission to send a template. */
+export const ANISHA_WORK_PHOTO_REMINDER_POLICY = 'qfj.anisha-work-photo-reminder.v1' as const;
+export const ANISHA_WORK_PHOTO_TIP = Object.freeze({
+  EN: 'Tip: add at least 3 photos of your work in Dashboard > Profile. Clients choose vendors with real work photos.',
+  HINGLISH:
+    'Tip: Dashboard > Profile mein apne kaam ki kam se kam 3 photos add karein. Clients asli work photos wale vendors ko choose karte hain.',
+});
+const workPhotoReminderMarker = z.strictObject({
+  policy: z.literal(ANISHA_WORK_PHOTO_REMINDER_POLICY),
+  language: z.enum(['EN', 'HINGLISH']),
+});
+/** Only present when Core implements the atomic conditional commit and delivery contract.
+ * Full-body signature and existing vendor/turn binding cover every field. */
+export const workPhotoReminderContextSchema = z.strictObject({
+  policy: z.literal(ANISHA_WORK_PHOTO_REMINDER_POLICY),
+  approvalStatus: z.enum(['APPROVED', 'NOT_APPROVED']),
+  workPhotoCount: z.number().int().min(0).max(12),
+  observedAt: instant,
+  serviceWindowExpiresAt: instant.nullable(),
+  lastReminderAt: instant.nullable(),
+  pendingReservation: z.boolean(),
+});
 export const replySchema = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('TEXT'),
     text: text(3072),
     citations: z.array(opaque).max(8),
     readReceiptIds: z.array(uuid).max(8),
+    workPhotoReminder: workPhotoReminderMarker.optional(),
   }),
   z.strictObject({ kind: z.literal('SUPPORT_TICKET_RECEIPT') }),
   z.strictObject({ kind: z.literal('NONE'), reasonCode: z.enum(NO_REPLY_CODES) }),
@@ -255,6 +278,20 @@ const commitRequest = z
     const ticket = value.actions.filter((a) => a.kind === 'OPEN_SUPPORT_TICKET');
     const handover = value.actions.filter((a) => a.kind === 'HANDOVER_TO_HUMAN');
     const guidance = value.actions.filter((a) => a.kind === 'REQUEST_TEAM_GUIDANCE');
+    if (value.reply.kind === 'TEXT' && value.reply.workPhotoReminder !== undefined) {
+      const tip = ANISHA_WORK_PHOTO_TIP[value.reply.workPhotoReminder.language];
+      const suffix = '\n' + tip;
+      const base = value.reply.text.slice(0, -suffix.length);
+      if (
+        value.channel !== 'WHATSAPP' ||
+        value.actions.length !== 0 ||
+        value.reply.text.length > 670 ||
+        !value.reply.text.endsWith(suffix) ||
+        base.trim().length === 0 ||
+        Object.values(ANISHA_WORK_PHOTO_TIP).some((copy) => base.includes(copy))
+      )
+        ctx.addIssue({ code: 'custom', message: 'invalid-work-photo-reminder' });
+    }
     if (
       ticket.length > 1 ||
       handover.length > 1 ||
@@ -442,7 +479,12 @@ const receipt = z.discriminatedUnion('kind', [
   }),
 ]);
 const delivery = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('QUEUED'), channel, replyId: uuid }),
+  z.strictObject({
+    kind: z.literal('QUEUED'),
+    channel,
+    replyId: uuid,
+    workPhotoReminderOutcome: z.enum(['INCLUDED', 'SUPPRESSED']).optional(),
+  }),
   z.strictObject({ kind: z.literal('NO_REPLY'), reasonCode: z.enum(NO_REPLY_CODES) }),
 ]);
 const commitResult = z.strictObject({
@@ -461,6 +503,7 @@ export const supportResponses = {
     inbound,
     history,
     anishaV2: anishaV2TurnContextSchema.optional(),
+    workPhotoReminder: workPhotoReminderContextSchema.optional(),
   }),
   read: z.strictObject({
     ...common,
