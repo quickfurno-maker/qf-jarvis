@@ -26,6 +26,7 @@ import {
   ANISHA_V2_SOURCE_CORPUS_SHA256,
 } from '../anisha-release/knowledge-adapter-v2.js';
 import { createMastraCoreRequest } from '../core-tools-v1-client/mastra-core-loop.js';
+import { readV2Corpus } from './fixtures/anisha-v2-20261213.js';
 
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const vendor: CoreToolBinding = {
@@ -225,12 +226,7 @@ describe('WO-2B bound tool scope and Mastra adapter', () => {
 
 describe('WO-2C sealed gateway to Mastra tool scope', () => {
   const head = 'a'.repeat(40);
-  const records = [
-    {
-      id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
-      text: 'PACKS\nEN: Packs never expire.\nHI: Pack policy.\nHINGLISH: Packs kabhi expire nahi hote.',
-    },
-  ];
+  const records = readV2Corpus();
   const flags = anishaToolLoopFlagsSchema.parse({
     READ_VENDOR_JOURNEY: true,
     REQUEST_PACK_CARDS: true,
@@ -347,6 +343,7 @@ describe('WO-2C sealed gateway to Mastra tool scope', () => {
     for (const options of [{ off: true }, { wrongSeal: true }]) {
       const f = setup([answer('Of course.', [pack])], options);
       await f.runtime.run(f.scopedTurn);
+      expect(f.model).toHaveBeenCalledTimes(options.off ? 1 : 0);
       expect(f.invoke).not.toHaveBeenCalled();
     }
   });
@@ -357,9 +354,11 @@ describe('WO-2C sealed gateway to Mastra tool scope', () => {
       ]),
     ]);
     await f.runtime.run(f.scopedTurn);
+    expect(f.model).toHaveBeenCalledTimes(1);
     expect(f.invoke).not.toHaveBeenCalled();
     const f2 = setup([answer('Of course.', [callback])]);
     await f2.runtime.run(f2.scopedTurn);
+    expect(f2.model).toHaveBeenCalledTimes(1);
     expect(f2.invoke).not.toHaveBeenCalled();
   });
 });
