@@ -537,6 +537,49 @@ describe('POST /api/auth/login', () => {
     expect(response.headers.get('location')).toBe('/approvals');
   });
 
+  it('stops reading a chunked login body after the 4 KiB ceiling', async () => {
+    const { POST } = await import('../../app/api/auth/login/route');
+    const cancel = vi.fn();
+    let reads = 0;
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        pull(controller) {
+          reads++;
+          controller.enqueue(new Uint8Array(3000));
+        },
+        cancel,
+      },
+      { highWaterMark: 0 },
+    );
+    const request = new Request('http://127.0.0.1/api/auth/login', {
+      method: 'POST',
+      headers: localHeaders(),
+      body: stream,
+      duplex: 'half',
+    } as RequestInit);
+    const response = await POST(request);
+    expect(response.headers.get('set-cookie')).toBeNull();
+    expect(response.headers.get('location')).toContain('/login?error=invalid');
+    expect(reads).toBe(2);
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
+  it('counts all production attempts, including successes, before expensive authentication', async () => {
+    writeFileSync(configPath, JSON.stringify({ ...config, mode: 'PRODUCTION' }), { mode: 0o600 });
+    const headers = localHeaders({
+      host: 'jarvis.quickfurno.in',
+      origin: 'https://jarvis.quickfurno.in',
+    });
+    for (let i = 0; i < 5; i++) {
+      const response = await post(loginBody(), headers);
+      expect(response.headers.get('set-cookie')).toContain('__Host-qfj-jos-session=');
+    }
+    const blocked = await post(loginBody(), headers);
+    expect(blocked.headers.get('set-cookie')).toBeNull();
+    expect(blocked.headers.get('location')).toBe('/login?error=rate-limited');
+    expect(Number(blocked.headers.get('retry-after'))).toBeGreaterThan(0);
+  });
+
   it('exports no GET handler', async () => {
     const route = (await import('../../app/api/auth/login/route')) as Record<string, unknown>;
     expect(route['GET']).toBeUndefined();

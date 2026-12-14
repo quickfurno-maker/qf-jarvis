@@ -19,6 +19,7 @@ BACKUP_ROOT="/var/lib/qf-jarvis-phase15-bootstrap"
 die(){ echo "QFJ_PHASE15_BOOTSTRAP_REFUSED: $1" >&2; exit 1; }
 
 [[ "$(id -u)" -eq 0 ]] || die "must run as root on the approved Jarvis host"
+[[ ! -e /var/lib/qf-jarvis-phase15/tunnel-route.json && ! -L /var/lib/qf-jarvis-phase15/tunnel-route.json ]] || die "legacy bootstrap unavailable in tunnel mode"
 [[ "$EXPECTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || die "usage: bootstrap-production-host.sh <source-sha>"
 command -v docker >/dev/null 2>&1 || die "Docker missing"
 docker compose version >/dev/null 2>&1 || die "Docker Compose v2 missing"

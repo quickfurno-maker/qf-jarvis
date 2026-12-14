@@ -148,6 +148,28 @@ export class LoginAttemptLimiter {
  * container publishes no host port and is reachable only through Traefik -- but forwarding headers
  * are still not sanitised at the edge, and per-client keying is worthless until they are.
  */
+/**
+ * Owner-only production login request cap, independent of success/failure and
+ * untrusted forwarding headers. Reserve synchronously before the expensive work.
+ * Five timestamps, rolling 60 seconds. Each slot/restart has its own state;
+ * Cloudflare's hostname/path rate limit remains the cross-slot perimeter.
+ */
+export class LoginRequestLimiter {
+  readonly #accepted: number[] = [];
+
+  public take(nowSeconds: number): LimiterDecision {
+    while (this.#accepted[0] !== undefined && nowSeconds - this.#accepted[0] >= 60) {
+      this.#accepted.shift();
+    }
+    const oldest = this.#accepted[0];
+    if (this.#accepted.length >= 5 && oldest !== undefined) {
+      return { allowed: false, retryAfterSeconds: Math.max(1, 60 - (nowSeconds - oldest)) };
+    }
+    this.#accepted.push(nowSeconds);
+    return { allowed: true, retryAfterSeconds: 0 };
+  }
+}
+
 export const SINGLE_OPERATOR_CLIENT_KEY = 'operator';
 
 export function resolveClientKey(): string {

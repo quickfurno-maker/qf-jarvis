@@ -93,6 +93,8 @@ function fixture({
   revision = source.candidate,
   rollback = false,
   stopped = false,
+  tunnel = false,
+  conflictingLegacy = false,
 } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'qfj-held-controller-'));
   const closure = join(directory, 'closure');
@@ -144,6 +146,19 @@ function fixture({
   file(join(runtime, 'secrets/postgres-ca.pem'), 'isolated fake CA');
   const script = join(closure, 'deploy/phase15/release.sh');
   file(script, controller.replaceAll('/srv/qf-jarvis', runtime), 0o700);
+  const legacyRoute = join(directory, 'legacy-route.yml');
+  if (conflictingLegacy) file(legacyRoute, 'synthetic legacy route');
+  if (tunnel) {
+    file(join(stateRoot, 'tunnel-route.json'), '{}');
+    file(
+      join(closure, 'deploy/phase15/jarvis-tunnel-route.mjs'),
+      "import {readFileSync,appendFileSync} from 'node:fs';" +
+        "const f=JSON.parse(readFileSync(process.env.FAKE_FIXTURE,'utf8'));" +
+        'const [mode,marker,slot,id,sha]=process.argv.slice(2);' +
+        "appendFileSync(f.operations,JSON.stringify({kind:'tunnel-'+mode,slot,sha})+String.fromCharCode(10));" +
+        "if(process.env.FAKE_TUNNEL_PREFLIGHT_FAIL==='1'&&mode==='preflight')process.exit(1);",
+    );
+  }
   file(
     join(closure, 'deploy/quickfurno-worker/disable.sh'),
     '#!/usr/bin/env bash\nset -eu\nmkdir -p ' +
@@ -211,6 +226,7 @@ function fixture({
     FAKE_FIXTURE: descriptor,
     QFJ_PHASE15_STATE_ROOT: stateRoot,
     QFJ_PHASE15_SWITCH_ADAPTER: join(bin, 'switch'),
+    QFJ_PHASE15_TRAEFIK_DYNAMIC_FILE: legacyRoute,
   };
   return {
     directory,
@@ -446,5 +462,67 @@ runTest(
             op.args.includes('--force-recreate'),
         ),
     );
+  },
+);
+
+runTest(
+  'tunnel promotion and rollback use the slot-bound tunnel adapter, not Traefik or redirect-follow smoke',
+  { tunnel: true },
+  (f) => {
+    const r = f.run(['promote-held', 'DISABLED']);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    const rollback = f.run(['rollback-held', 'DISABLED']);
+    assert.equal(rollback.status, 0, rollback.stdout + rollback.stderr);
+    f.assertHeld();
+    const ops = f.operations();
+    assert.ok(ops.every((op) => op.kind !== 'switch' && op.kind !== 'public-smoke'));
+    assert.deepEqual(
+      ops.filter((op) => op.kind === 'tunnel-switch').map((op) => [op.slot, op.sha]),
+      [
+        ['green', source.candidate],
+        ['blue', source.current],
+      ],
+    );
+    assert.deepEqual(
+      ops.filter((op) => op.kind === 'tunnel-smoke').map((op) => [op.slot, op.sha]),
+      [
+        ['green', source.candidate],
+        ['blue', source.current],
+      ],
+    );
+    assert.equal(ops.filter((op) => op.kind === 'tunnel-preflight').length, 2);
+  },
+);
+runTest(
+  'tunnel preflight refusal stops rollback before any runtime replacement',
+  { tunnel: true, rollback: true },
+  (f) => {
+    const r = f.run(['rollback-held', 'DISABLED'], { FAKE_TUNNEL_PREFLIGHT_FAIL: '1' });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /tunnel route preflight failed/u);
+    assert.ok(
+      f
+        .operations()
+        .every((op) => op.kind !== 'switch' && op.kind !== 'up' && op.kind !== 'tunnel-switch'),
+    );
+    f.assertHeld();
+  },
+);
+runTest(
+  'conflicting legacy route blocks tunnel mode and bootstrap reconcile refuses',
+  { tunnel: true, conflictingLegacy: true },
+  (f) => {
+    const r = f.run(['promote-held', 'DISABLED']);
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /tunnel route preflight failed/u);
+    const reconcile = f.run(['reconcile-bootstrap']);
+    assert.notEqual(reconcile.status, 0);
+    assert.match(reconcile.stderr, /bootstrap reconcile unavailable in tunnel mode/u);
+    assert.ok(
+      f
+        .operations()
+        .every((op) => op.kind !== 'switch' && op.kind !== 'up' && op.kind !== 'tunnel-switch'),
+    );
+    f.assertHeld();
   },
 );

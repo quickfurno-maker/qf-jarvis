@@ -16,6 +16,7 @@ STAGED_MANIFEST="$STATE_ROOT/staged-manifest.json"
 CURRENT_MANIFEST="$STATE_ROOT/current-manifest.json"
 PREVIOUS_MANIFEST="$STATE_ROOT/previous-manifest.json"
 LOCK_FILE="$STATE_ROOT/release.lock"
+TUNNEL_MODE_FILE="$STATE_ROOT/tunnel-route.json"
 SWITCH_ADAPTER="${QFJ_PHASE15_SWITCH_ADAPTER:-/usr/local/sbin/qfj-phase15-switch}"
 PUBLIC_SMOKE_URL="${QFJ_PHASE15_PUBLIC_SMOKE_URL:-https://jarvis.quickfurno.in/login}"
 TRAEFIK_DYNAMIC_FILE="${QFJ_PHASE15_TRAEFIK_DYNAMIC_FILE:-/docker/traefik/dynamic/jarvis-phase15.yml}"
@@ -154,15 +155,39 @@ wait_os(){
     die "staged Jarvis OS must remain private"
 }
 
+tunnel_selected(){
+  [[ -e "$TUNNEL_MODE_FILE" || -L "$TUNNEL_MODE_FILE" ]]
+}
+
+preflight_tunnel_route(){
+  if tunnel_selected; then
+    [[ ! -e "$TRAEFIK_DYNAMIC_FILE" && ! -L "$TRAEFIK_DYNAMIC_FILE" ]] || return 1
+    node "$HERE/jarvis-tunnel-route.mjs" preflight "$TUNNEL_MODE_FILE"
+  fi
+}
+
 switch_traffic(){
   local slot="$1" manifest="$2" id sha
-  [[ -x "$SWITCH_ADAPTER" ]] || die "approved switch adapter missing: $SWITCH_ADAPTER"
   id="$(os_compose "$slot" "$manifest" ps -q jarvis-os)"
   sha="$(manifest_value "$manifest" sha)"
-  "$SWITCH_ADAPTER" "$slot" "$id" "$sha"
+  if tunnel_selected; then
+    [[ ! -e "$TRAEFIK_DYNAMIC_FILE" && ! -L "$TRAEFIK_DYNAMIC_FILE" ]] || return 1
+    node "$HERE/jarvis-tunnel-route.mjs" switch "$TUNNEL_MODE_FILE" "$slot" "$id" "$sha"
+  else
+    [[ -x "$SWITCH_ADAPTER" ]] || die "approved switch adapter missing: $SWITCH_ADAPTER"
+    "$SWITCH_ADAPTER" "$slot" "$id" "$sha"
+  fi
 }
 
 public_smoke(){
+  if tunnel_selected; then
+    local slot="$1" manifest="$2" id sha
+    [[ ! -e "$TRAEFIK_DYNAMIC_FILE" && ! -L "$TRAEFIK_DYNAMIC_FILE" ]] || return 1
+    id="$(os_compose "$slot" "$manifest" ps -q jarvis-os)" || return 1
+    sha="$(manifest_value "$manifest" sha)" || return 1
+    node "$HERE/jarvis-tunnel-route.mjs" smoke "$TUNNEL_MODE_FILE" "$slot" "$id" "$sha"
+    return $?
+  fi
   [[ "$PUBLIC_SMOKE_URL" == https://* ]] || die "public smoke must use HTTPS"
   curl --fail --silent --show-error --location --max-time 10 --retry 2 "$PUBLIC_SMOKE_URL" >/dev/null
 }
@@ -175,6 +200,7 @@ legacy_runtime_healthy(){
 }
 
 reconcile_bootstrap(){
+  ! tunnel_selected || die "bootstrap reconcile unavailable in tunnel mode"
   local active backup headers ok
   active="$(state_value activeSlot)"
   [[ -z "$active" ]] || die "bootstrap reconcile requires null release state"
@@ -529,7 +555,7 @@ restore_runtime(){
   local failed=0
   hold_worker || return 1
   switch_traffic "$slot" "$manifest" || failed=1
-  public_smoke || failed=1
+  public_smoke "$slot" "$manifest" || failed=1
   roll_gateway "$manifest" || failed=1
   roll_worker_disabled "$manifest" || failed=1
   verify_os_aos_observations "$slot" "$manifest" || failed=1
@@ -584,6 +610,7 @@ stage(){
 promote(){
   hold_worker || die "cannot establish worker hold"
   verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_tunnel_route || die "tunnel route preflight failed; worker remains held"
   preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
   [[ -f "$STAGED_MANIFEST" ]] || die "no staged release"
   validate_manifest "$STAGED_MANIFEST"
@@ -594,7 +621,7 @@ promote(){
   wait_os "$target" "$STAGED_MANIFEST"
   ensure_coordination
   switch_traffic "$target" "$STAGED_MANIFEST"
-  if ! public_smoke; then
+  if ! public_smoke "$target" "$STAGED_MANIFEST"; then
     if [[ -n "$active" && -f "$CURRENT_MANIFEST" ]]; then switch_traffic "$active" "$CURRENT_MANIFEST" || true; fi
     die "Jarvis OS public smoke failed"
   fi
@@ -624,6 +651,7 @@ promote(){
 rollback(){
   hold_worker || die "cannot establish worker hold"
   verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_tunnel_route || die "tunnel route preflight failed; worker remains held"
   preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
   [[ -f "$CURRENT_MANIFEST" && -f "$PREVIOUS_MANIFEST" && -f "$STATE_FILE" ]] || die "previous signed release unavailable"
   local active previous
@@ -641,7 +669,7 @@ rollback(){
     restore_runtime "$active" "$CURRENT_MANIFEST" || true
     die "rollback consumer transition failed; current image restore attempted; worker remains held"
   fi
-  if ! public_smoke; then
+  if ! public_smoke "$previous" "$PREVIOUS_MANIFEST"; then
     echo "QFJ_PHASE15_ROLLBACK_SMOKE_FAILED" >&2
     restore_runtime "$active" "$CURRENT_MANIFEST" || true
     die "rollback public smoke failed; current image restore attempted; worker remains held"
@@ -662,6 +690,7 @@ rollback(){
 restore_current_held(){
   hold_worker || die "cannot establish worker hold"
   verify_worker_held qf-jarvis-whatsapp-worker ALLOW_STOPPED || die "current worker hold is not visible; manual containment required"
+  preflight_tunnel_route || die "tunnel route preflight failed; worker remains held"
   preflight_worker_knowledge_mode || die "worker config preflight failed; worker remains held"
   [[ -f "$CURRENT_MANIFEST" && -f "$STATE_FILE" ]] || die "current signed release unavailable"
   local active

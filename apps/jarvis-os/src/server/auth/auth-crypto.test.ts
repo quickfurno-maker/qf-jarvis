@@ -5,7 +5,7 @@ import { authConfigV1Schema } from './config/schema';
 import type { AuthConfigV1 } from './config/schema';
 import { AuthFailure } from './errors';
 import { MAX_PASSWORD_BYTES, verifyPassword } from './password/argon2id';
-import { LoginAttemptLimiter } from './rate-limit/limiter';
+import { LoginAttemptLimiter, LoginRequestLimiter } from './rate-limit/limiter';
 import { csrfMatches, newSessionClaims, openSession, sealSession } from './session/token';
 import { decodeBase32, totpCodeForStep, verifyTotp } from './totp/totp';
 import {
@@ -700,6 +700,18 @@ describe('same-origin and return-path safety', () => {
     for (const safe of ['/', '/approvals', '/agents/aarohi', '/governance?tab=matrix']) {
       expect(safeReturnPath(safe), safe).toBe(safe);
     }
+  });
+});
+
+describe('production login request cap', () => {
+  it('reserves at most five slots in a rolling minute, even before outcomes are known', () => {
+    const limiter = new LoginRequestLimiter();
+    for (const time of [100, 101, 102, 103, 104]) expect(limiter.take(time).allowed).toBe(true);
+    expect(limiter.take(105)).toEqual({ allowed: false, retryAfterSeconds: 55 });
+    expect(limiter.take(159)).toEqual({ allowed: false, retryAfterSeconds: 1 });
+    expect(limiter.take(160).allowed).toBe(true);
+    expect(limiter.take(160).allowed).toBe(false);
+    expect(limiter.take(161).allowed).toBe(true);
   });
 });
 
