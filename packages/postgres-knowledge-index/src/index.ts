@@ -17,6 +17,7 @@ export type {
 export {
   assertPostgresKnowledgeReleaseReady,
   createPostgresHybridCandidateStore,
+  createOwnerRagCandidateStore,
 } from './store.js';
 
 export { pruneInactiveKnowledgeReleases } from './maintenance.js';

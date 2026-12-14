@@ -319,3 +319,20 @@ export async function rollbackOwnerRagRelease(
     hold();
   });
 }
+
+/** Read-only, exact registered release validation in the same snapshot as retrieval. */
+export async function assertOwnerRagSearchRevision(
+  client: PoolClient,
+  expected: OwnerRagBinding,
+  activeOnly: boolean,
+): Promise<void> {
+  validate(expected);
+  await role(client, false);
+  const stored = await bindingFor(client, expected.agent, expected.revision);
+  if (stored === null || JSON.stringify(stored) !== JSON.stringify(expected)) fail();
+  if (activeOnly) {
+    const lane = await pointer(client, expected.agent);
+    if (lane.current !== expected.revision || lane.qualitySha256 === null) fail();
+  }
+  await verifyRecords(client, expected);
+}
