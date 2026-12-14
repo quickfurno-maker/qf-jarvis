@@ -1,0 +1,7 @@
+# Owner rule — no Anisha lead delivery timing (13 December 20:04 IST)
+
+No lead delivery date, time, duration, days, estimate or promise may be rendered. Exact English wait copy: “We will complete your verification and start lead delivery at the earliest. Your credits never expire.” Hindi and Hinglish equivalents are defined centrally. Core alone owns actual delivery.
+
+The wire schemas still accept and authenticate historical `deliveryDays` for compatibility, signature verification and monotonic rollback detection. Never rewrite signed bytes. The preregistration renderer omits the field; Anisha's exported price projection excludes it; unsafe exported Anisha policy text is excluded from the inactive combined candidate. Existing accepted corpus bytes are not silently rewritten. Guard the legacy grounded FAQ, V2 runtime, V2 deterministic planner, registered/dashboard support final commit, prospect commit and specialist draft path. No changes to Riya/Aarohi serving flags. Existing authenticated routes and all activation flags remain unchanged; this safety restriction is not a separately bypassable enablement.
+
+The validator is conservative, not a proof of arbitrary multilingual semantic interpretation. Preserve genuine lead-response deadlines, payment/assignment history and unrelated verification durations. Exact-head red-team/model evidence and Core release review remain mandatory; a CI pass is not production activation or live proof. No new delivery schedule or financial authority.

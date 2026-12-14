@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import type { AnishaV2Serving } from '../anisha-release/conversation-v2-serving.js';
 import {
   anishaProspectTurnKey,
@@ -93,7 +94,8 @@ export function createAnishaProspectProcessor(config: {
           : { kind: 'REFUSED' as const };
       if (decision.kind === 'LEGACY') return 'failed-indeterminate';
       const prepared =
-        decision.kind === 'V2'
+        decision.kind === 'V2' &&
+        !(decision.reply.kind === 'TEXT' && hasAnishaLeadDeliveryTiming(decision.reply.text))
           ? { actions: decision.actions, reply: decision.reply }
           : {
               actions: [],

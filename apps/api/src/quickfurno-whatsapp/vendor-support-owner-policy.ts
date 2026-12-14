@@ -6,7 +6,7 @@ export const ANISHA_OWNER_POLICY = Object.freeze({
     "Call now during 9 am–9 pm IST, all seven days. Within 4 working hours, tap Connected, Not reachable yet or Doesn't need it on the lead card. Status moves forward only. The last two options open an investigation, not an instant refund. Only the owner approves; the remedy is one replacement credit, never money. A replacement is not guaranteed before review. Anisha cannot change status or promise credit.",
   NO_PAUSE:
     'Once a pack is purchased, leads cannot be paused. Leads keep arriving until its credits are used.',
-  NO_EXPIRY: 'Packs do not expire. Lead delivery times are estimates only.',
+  NO_EXPIRY: 'Your credits never expire.',
   NO_SECRETS: 'Please do not share login codes, passwords or card details.',
 });
 type PolicyKey = keyof typeof ANISHA_OWNER_POLICY;

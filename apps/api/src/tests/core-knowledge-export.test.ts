@@ -154,9 +154,10 @@ describe('WO-4B signed catalogue consumer', () => {
     const f = fixture();
     f.incoming(signed(body(3)));
     expect(await f.consumer.sync()).toBe('ACCEPTED');
-    expect(await f.consumer.readLivePackPrices('AAROHI')).toEqual(
-      await f.consumer.readLivePackPrices('ANISHA'),
-    );
+    const anisha = await f.consumer.readLivePackPrices('ANISHA');
+    const aarohi = await f.consumer.readLivePackPrices('AAROHI');
+    expect(anisha?.packs[0]?.pricePaise).toBe(aarohi?.packs[0]?.pricePaise);
+    expect(anisha?.packs[0]).not.toHaveProperty('deliveryDays');
     expect((await f.consumer.readLivePackPrices('AAROHI'))?.packs[0]?.pricePaise).toBe(123456);
     expect(await f.consumer.readLivePackPrices('RIYA')).toBeNull();
     f.setTime(now + CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS);
@@ -349,4 +350,19 @@ describe('WO-4B inactive release pipeline', () => {
     expect(readCurrent).not.toHaveBeenCalled();
     expect(build).not.toHaveBeenCalled();
   });
+});
+
+it('retains signed deliveryDays in the checkpoint but not in Anisha price projection', async () => {
+  const f = fixture();
+  const b = body();
+  const pack = b.content.packs[0];
+  if (!pack) throw new Error('missing fixture');
+  const next = { ...b, content: { ...b.content, packs: [{ ...pack, deliveryDays: 12 }] } };
+  f.incoming(signed(next));
+  expect(await f.consumer.sync()).toBe('ACCEPTED');
+  expect((await f.consumer.readCurrent())?.content.packs[0]?.deliveryDays).toBe(12);
+  expect((await f.consumer.readLivePackPrices('ANISHA'))?.packs[0]).not.toHaveProperty(
+    'deliveryDays',
+  );
+  expect((await f.consumer.readLivePackPrices('ANISHA'))?.packs[0]?.pricePaise).toBe(123456);
 });

@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { z } from 'zod';
 import { ANISHA_NEXT_STEPS, type VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 
@@ -145,6 +146,8 @@ export function validateAnishaReplyV2(
   const note = answer.team_note.normalize('NFKC');
   const screenedReply = withoutSignupReference(answer.reply).normalize('NFKC');
   if (
+    hasAnishaLeadDeliveryTiming(answer.reply) ||
+    hasAnishaLeadDeliveryTiming(answer.team_note) ||
     hasDisallowedReplyReference(answer.reply, true) ||
     hasDisallowedReplyReference(answer.team_note, false) ||
     unsafe.test(screenedReply) ||

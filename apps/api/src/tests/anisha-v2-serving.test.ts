@@ -887,3 +887,18 @@ describe('owner-approved payment and invoice guidance in the V2 canary', () => {
     expect(anishaPaymentGuidance(message)).toBeNull();
   });
 });
+
+describe('owner lead delivery timing refusal', () => {
+  it.each(['When will I get leads?', 'Leads kab milengi?'])(
+    'renders approved wait copy without a model: %s',
+    async (message) => {
+      const f = fixture();
+      const result = await f.serving.plan(input('LOW_CREDIT', message));
+      expect(result).toMatchObject({ kind: 'V2', actions: [], reply: { kind: 'TEXT' } });
+      if (result.kind === 'V2' && result.reply.kind === 'TEXT')
+        expect(result.reply.text).not.toMatch(/\p{N}/u);
+      expect(f.luna).not.toHaveBeenCalled();
+      expect(f.sol).not.toHaveBeenCalled();
+    },
+  );
+});

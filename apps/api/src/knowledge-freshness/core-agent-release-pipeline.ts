@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import {
@@ -69,7 +70,11 @@ function reviewFor(input: {
   if (base.agent !== input.agent) throw new Error('core-release-agent-mismatch');
   const policies = Object.freeze(
     input.current.content.policies
-      .filter((p) => p.agent === input.agent)
+      .filter(
+        (p) =>
+          p.agent === input.agent &&
+          (input.agent !== 'ANISHA' || !hasAnishaLeadDeliveryTiming(p.text)),
+      )
       .map((p) => Object.freeze({ policyId: p.policyId, text: p.text })),
   );
   const core = {
