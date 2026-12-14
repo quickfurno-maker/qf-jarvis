@@ -121,6 +121,7 @@ export interface QuickFurnoWhatsAppInboundMaterialV1 {
     readonly description?: string;
   };
   readonly replyContext?: { readonly providerMessageId: string };
+  readonly ad_entry?: true;
   readonly referral?: {
     readonly sourceType?: string;
     readonly sourceId?: string;

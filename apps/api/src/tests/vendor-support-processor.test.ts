@@ -5,15 +5,22 @@ import {
   requiresAnishaHandover,
   anishaReadQuestion,
 } from '../anisha-release/ai-support.js';
+import { generateKeyPairSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createSealedVendorKnowledge } from '../quickfurno-whatsapp/vendor-support-knowledge.js';
 import type { VendorSupportKnowledge } from '../quickfurno-whatsapp/vendor-support-processor.js';
 import { describe, expect, it, vi } from 'vitest';
-import type {
-  SupportMaterial,
-  SupportCommitResult,
-  SupportRead,
-  TurnBinding,
+import {
+  ANISHA_WORK_PHOTO_REMINDER_POLICY,
+  ANISHA_WORK_PHOTO_TIP,
+  supportRequests,
+  signSupportResponse,
+  verifySupportRequest,
+  type SupportCommit,
+  type SupportMaterial,
+  type SupportCommitResult,
+  type SupportRead,
+  type TurnBinding,
 } from '@qf-jarvis/quickfurno-gateway/vendor-support-contract';
 import {
   createVendorSupportProcessor,
@@ -21,7 +28,9 @@ import {
 } from '../quickfurno-whatsapp/vendor-support-processor.js';
 import {
   VendorSupportCoreError,
+  createVendorSupportCore,
   vendorSupportTurnKey,
+  type CoreWirePost,
   type VendorSupportCore,
 } from '../quickfurno-whatsapp/vendor-support-core.js';
 
@@ -118,7 +127,14 @@ function fixture(
         delivery:
           proposal.reply.kind === 'NONE'
             ? { kind: 'NO_REPLY', reasonCode: proposal.reply.reasonCode }
-            : { kind: 'QUEUED', channel, replyId: receipt },
+            : {
+                kind: 'QUEUED',
+                channel,
+                replyId: receipt,
+                ...(proposal.reply.kind === 'TEXT' && proposal.reply.workPhotoReminder !== undefined
+                  ? { workPhotoReminderOutcome: 'INCLUDED' as const }
+                  : {}),
+              },
       };
       return Promise.resolve(result);
     });
@@ -144,6 +160,7 @@ function fixture(
   return {
     binding,
     material,
+    core,
     readFn,
     materialFn,
     resultFn,
@@ -848,5 +865,296 @@ describe('AI-assisted vendor support', () => {
       ).toBeNull();
       expect(anishaReadQuestion({ choice: 'CREDITS', language: 'HI' })).toBe('मेरे क्रेडिट दिखाएं');
     });
+  });
+});
+
+describe('owner 14 December work-photo reminder golden cases', () => {
+  const at = (ms: number) => new Date(ms).toISOString();
+  const day = 24 * 60 * 60 * 1000;
+  const facts: NonNullable<SupportMaterial['workPhotoReminder']> = {
+    policy: ANISHA_WORK_PHOTO_REMINDER_POLICY,
+    approvalStatus: 'APPROVED',
+    workPhotoCount: 0,
+    observedAt: at(now),
+    serviceWindowExpiresAt: at(now + day),
+    lastReminderAt: null,
+    pendingReservation: false,
+  };
+  function photoFixture(
+    language: 'EN' | 'HINGLISH' = 'EN',
+    patch: Partial<NonNullable<SupportMaterial['workPhotoReminder']>> = {},
+    enabled = true,
+    channel: TurnBinding['channel'] = 'WHATSAPP',
+  ) {
+    const message = language === 'EN' ? 'Hello' : 'Namaste, mujhe jaankari chahiye';
+    const f = fixture(channel, message);
+    const base = language === 'EN' ? 'How can I help you?' : 'Main aapki kaise madad karun?';
+    f.answer.mockResolvedValue({ text: base, citations: ['anisha.faq.test'] });
+    f.material.workPhotoReminder = { ...facts, ...patch };
+    const processor = createVendorSupportProcessor({
+      core: f.core,
+      clock: () => now,
+      knowledge: { answer: f.answer },
+      photoReminderEnabled: enabled,
+    });
+    return { ...f, processor, base };
+  }
+  it.each([
+    ['EN', 'APPROVED', 0, true],
+    ['EN', 'APPROVED', 2, true],
+    ['EN', 'APPROVED', 3, false],
+    ['EN', 'NOT_APPROVED', 0, false],
+    ['HINGLISH', 'APPROVED', 0, true],
+    ['HINGLISH', 'APPROVED', 2, true],
+    ['HINGLISH', 'APPROVED', 3, false],
+    ['HINGLISH', 'NOT_APPROVED', 0, false],
+  ] as const)(
+    'golden %s %s photos=%i tip=%s',
+    async (language, approvalStatus, workPhotoCount, tip) => {
+      const f = photoFixture(language, { approvalStatus, workPhotoCount });
+      expect(await f.processor.process(f.ref)).toBe('completed-queued');
+      const proposal = f.commitFn.mock.calls[0]?.[2];
+      expect(proposal?.actions).toEqual([]);
+      expect(proposal?.reply).toEqual({
+        kind: 'TEXT',
+        text: tip ? f.base + '\n' + ANISHA_WORK_PHOTO_TIP[language] : f.base,
+        citations: ['anisha.faq.test'],
+        readReceiptIds: [],
+        ...(tip
+          ? { workPhotoReminder: { policy: ANISHA_WORK_PHOTO_REMINDER_POLICY, language } }
+          : {}),
+      });
+    },
+  );
+
+  it.each([
+    ['first reminder', null, false, true],
+    ['seven days minus one ms', at(now - 7 * day + 1), false, false],
+    ['exactly seven days', at(now - 7 * day), false, true],
+    ['future reminder', at(now + 1000), false, false],
+    ['pending reservation', null, true, false],
+  ] as const)(
+    'enforces durable Core cooldown: %s',
+    async (_name, lastReminderAt, pendingReservation, tip) => {
+      const f = photoFixture('EN', { lastReminderAt, pendingReservation });
+      expect(await f.processor.process(f.ref)).toBe('completed-queued');
+      expect(f.commitFn.mock.calls[0]?.[2].reply).toMatchObject({
+        text: tip ? f.base + '\n' + ANISHA_WORK_PHOTO_TIP.EN : f.base,
+      });
+    },
+  );
+
+  it.each([
+    { observedAt: at(now - 30_001) },
+    { observedAt: at(now + 1001) },
+    { serviceWindowExpiresAt: null },
+    { serviceWindowExpiresAt: at(now) },
+    { serviceWindowExpiresAt: at(now + day + 1) },
+  ])('leaves the reply intact when signed facts or window are unsafe: %j', async (patch) => {
+    const f = photoFixture('EN', patch);
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.commitFn.mock.calls[0]?.[2].reply).toMatchObject({ text: f.base });
+    expect(f.commitFn.mock.calls[0]?.[2].reply).not.toHaveProperty('workPhotoReminder');
+  });
+
+  it('is default-off, excludes the dashboard, and ignores user-asserted photo counts', async () => {
+    const off = photoFixture('EN', {}, false);
+    const dashboard = photoFixture('EN', {}, true, 'VENDOR_DASHBOARD');
+    const noFacts = photoFixture();
+    delete noFacts.material.workPhotoReminder;
+    noFacts.material.inbound.normalizedText = 'I have 0 photos';
+    const three = photoFixture('EN', { workPhotoCount: 3 });
+    three.material.inbound.normalizedText = 'I have 0 photos';
+    const wrongVendor = photoFixture();
+    wrongVendor.material.vendorId = assignment;
+    for (const f of [off, dashboard, noFacts, three, wrongVendor]) {
+      expect(await f.processor.process(f.ref)).toBe('completed-queued');
+      expect(f.commitFn.mock.calls[0]?.[2].reply).toMatchObject({ text: f.base });
+      expect(f.commitFn.mock.calls[0]?.[2].reply).not.toHaveProperty('workPhotoReminder');
+    }
+  });
+
+  it('never decorates refused, stop-contact, or team-action turns', async () => {
+    const takeover = photoFixture();
+    takeover.material.authority.humanTakeover = true;
+    expect(await takeover.processor.process(takeover.ref)).toBe('completed-no-reply');
+    expect(takeover.commitFn.mock.calls[0]?.[2].reply).toEqual({
+      kind: 'NONE',
+      reasonCode: 'HUMAN_TAKEOVER',
+    });
+    const stop = photoFixture();
+    stop.material.inbound.normalizedText = 'STOP';
+    await stop.processor.process(stop.ref);
+    expect(stop.commitFn.mock.calls[0]?.[2].reply).not.toHaveProperty('workPhotoReminder');
+    const team = photoFixture();
+    team.material.inbound.normalizedText = 'Refund my payment';
+    await team.processor.process(team.ref);
+    expect(team.commitFn.mock.calls[0]?.[2].reply.kind).toBe('SUPPORT_TICKET_RECEIPT');
+  });
+
+  it('preserves the original durable outcome on replay', async () => {
+    const f = photoFixture();
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    const proposal = f.commitFn.mock.calls[0]?.[2];
+    if (proposal === undefined) throw new Error('missing fixture proposal');
+    f.resultFn.mockResolvedValue({
+      outcome: 'COMMITTED',
+      result: {
+        idempotencyKey: proposal.idempotencyKey,
+        resultingRevision: 5,
+        actionReceipts: [],
+        delivery: {
+          kind: 'QUEUED',
+          channel: 'WHATSAPP',
+          replyId: receipt,
+          workPhotoReminderOutcome: 'INCLUDED',
+        },
+      },
+    });
+    expect(await f.processor.process(f.ref)).toBe('completed-queued');
+    expect(f.commitFn).toHaveBeenCalledOnce();
+    expect(f.answer).toHaveBeenCalledOnce();
+  });
+
+  it.each(['INCLUDED', 'SUPPRESSED', 'MISSING_RECEIPT', 'TAMPERED'] as const)(
+    'verifies signed material and conditional receipt: %s',
+    async (scenario) => {
+      const f = photoFixture('EN', { workPhotoCount: scenario === 'TAMPERED' ? 3 : 2 });
+      const jarvisKey = generateKeyPairSync('ed25519');
+      const coreKey = generateKeyPairSync('ed25519');
+      const keys = [{ keyId: 'photo-jarvis', key: jarvisKey.publicKey }];
+      const signing = { keyId: 'photo-core', key: coreKey.privateKey };
+      const common = {
+        ...f.binding,
+        protocol: 'qfj.vendor-support' as const,
+        version: 1 as const,
+        requestId: receipt,
+        issuedAt,
+        caller: 'quickfurno-core' as const,
+        audience: 'qf-jarvis' as const,
+      };
+      const commits: SupportCommit[] = [];
+      const post: CoreWirePost = (url, wire) => {
+        if (url.endsWith('/result')) {
+          const req = verifySupportRequest('result', wire.body, wire.headers, keys, now);
+          return Promise.resolve({
+            status: 200,
+            ...signSupportResponse(
+              'result',
+              req,
+              wire.body,
+              200,
+              { ...common, outcome: 'NOT_FOUND', idempotencyKey: req.idempotencyKey },
+              signing,
+            ),
+          });
+        }
+        if (url.endsWith('/turn-material')) {
+          const req = verifySupportRequest('material', wire.body, wire.headers, keys, now);
+          const signed = signSupportResponse('material', req, wire.body, 200, f.material, signing);
+          return Promise.resolve({
+            status: 200,
+            ...signed,
+            raw:
+              scenario === 'TAMPERED'
+                ? signed.raw.replace('"workPhotoCount":3', '"workPhotoCount":0')
+                : signed.raw,
+          });
+        }
+        const req = verifySupportRequest('commit', wire.body, wire.headers, keys, now);
+        commits.push(req);
+        const result: SupportCommitResult = {
+          idempotencyKey: req.idempotencyKey,
+          resultingRevision: 5,
+          actionReceipts: [],
+          delivery:
+            req.reply.kind === 'NONE'
+              ? { kind: 'NO_REPLY', reasonCode: req.reply.reasonCode }
+              : {
+                  kind: 'QUEUED',
+                  channel: 'WHATSAPP',
+                  replyId: receipt,
+                  ...(scenario === 'INCLUDED' || scenario === 'SUPPRESSED'
+                    ? { workPhotoReminderOutcome: scenario }
+                    : {}),
+                },
+        };
+        return Promise.resolve({
+          status: 200,
+          ...signSupportResponse(
+            'commit',
+            req,
+            wire.body,
+            200,
+            { ...common, outcome: 'COMMITTED', result },
+            signing,
+          ),
+        });
+      };
+      const core = createVendorSupportCore({
+        baseUrl: 'http://localhost/',
+        requestKey: { keyId: 'photo-jarvis', key: jarvisKey.privateKey },
+        responseKeys: [{ keyId: 'photo-core', key: coreKey.publicKey }],
+        requestId: () => receipt,
+        clock: () => now,
+        post,
+      });
+      const processor = createVendorSupportProcessor({
+        core,
+        clock: () => now,
+        knowledge: { answer: f.answer },
+        photoReminderEnabled: true,
+      });
+      const outcome = await processor.process(f.ref);
+      expect(commits).toHaveLength(1);
+      if (scenario === 'TAMPERED') {
+        expect(outcome).toBe('completed-no-reply');
+        expect(commits[0]?.reply).toEqual({ kind: 'NONE', reasonCode: 'INVALID_RESPONSE' });
+        expect(f.answer).not.toHaveBeenCalled();
+      } else {
+        expect(outcome).toBe(
+          scenario === 'MISSING_RECEIPT' ? 'failed-indeterminate' : 'completed-queued',
+        );
+        expect(commits[0]?.reply).toMatchObject({
+          kind: 'TEXT',
+          text: f.base + '\n' + ANISHA_WORK_PHOTO_TIP.EN,
+          workPhotoReminder: { policy: ANISHA_WORK_PHOTO_REMINDER_POLICY, language: 'EN' },
+        });
+      }
+    },
+  );
+
+  it('only permits the exact conditional suffix on an action-free reply commit', async () => {
+    const f = photoFixture();
+    await f.processor.process(f.ref);
+    const proposal = f.commitFn.mock.calls[0]?.[2];
+    if (proposal?.reply.kind !== 'TEXT') throw new Error('missing fixture proposal');
+    const request = {
+      ...f.binding,
+      protocol: 'qfj.vendor-support',
+      version: 1,
+      caller: 'qf-jarvis',
+      audience: 'quickfurno-core',
+      requestId: receipt,
+      issuedAt,
+      deadlineAt: f.ref.deadlineAt,
+      ...proposal,
+    };
+    expect(supportRequests.commit.safeParse(request).success).toBe(true);
+    expect(
+      supportRequests.commit.safeParse({ ...request, channel: 'VENDOR_DASHBOARD' }).success,
+    ).toBe(false);
+    expect(
+      supportRequests.commit.safeParse({
+        ...request,
+        reply: { ...proposal.reply, text: f.base },
+      }).success,
+    ).toBe(false);
+    expect(
+      supportRequests.commit.safeParse({
+        ...request,
+        reply: { ...proposal.reply, text: proposal.reply.text + ' More leads guaranteed.' },
+      }).success,
+    ).toBe(false);
   });
 });

@@ -3,6 +3,8 @@ import {
   hasAnishaLeadDeliveryTiming,
 } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import {
+  adEntryLanguage,
+  adEntrySignupWelcome,
   anishaV2TurnContextSchema,
   type AnishaV2TurnContext,
   type SupportAction,
@@ -40,6 +42,7 @@ function sameBinding(a: AnishaV2Binding, b: AnishaV2Binding): boolean {
  * The prospective ingress adapter must apply the same gates before using this shared planner. */
 export function createAnishaV2Serving(config: {
   readonly enabled: boolean;
+  readonly adEntryWelcomeEnabled?: boolean;
   readonly testNumberAllowlistEnabled: boolean;
   readonly testNumberSha256: readonly string[];
   readonly runtime: AnishaV2RuntimeConfig;
@@ -63,6 +66,8 @@ export function createAnishaV2Serving(config: {
       readonly binding: AnishaV2Binding;
       readonly context?: unknown;
       readonly message: string;
+      // Derived only from authenticated inbound material by the processor.
+      readonly adEntry?: boolean;
       readonly deadlineMs: number;
       readonly commitKey: string;
     }): Promise<AnishaV2ServingDecision> {
@@ -94,6 +99,15 @@ export function createAnishaV2Serving(config: {
       // Reserve the existing commit window; this planner must never switch to the old handover lane.
       const deadline = input.deadlineMs - 3500;
       if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
+      if (config.adEntryWelcomeEnabled === true && input.adEntry === true && lane === 'PROSPECT') {
+        const welcome = adEntrySignupWelcome(input.message, adEntryLanguage(input.message));
+        if (welcome !== null && !hasAnishaLeadDeliveryTiming(welcome.text))
+          return {
+            kind: 'V2',
+            actions: [],
+            reply: { kind: 'TEXT', ...welcome, readReceiptIds: [] },
+          };
+      }
       // Only the admitted registered lane may request payment/invoice team attention.
       // Generic directions never assert this vendor's payment or invoice exists.
       const payment = lane === 'VENDOR' ? anishaPaymentGuidance(input.message) : null;
