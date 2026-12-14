@@ -46,6 +46,79 @@ describe('December 13 agent knowledge review candidates', () => {
     }
   });
 
+it.each([
+    ['riya', 'riya.v2.REVIEW_REQUIRED.json', 67, 50],
+    ['anisha', 'anisha.v2.REVIEW_REQUIRED.json', 20, 0],
+    ['aarohi', 'aarohi.v3.REVIEW_REQUIRED.json', 25, 5],
+  ] as const)(
+    'binds all 100 %s golden cases to the inactive candidate',
+    (lane, file, count, added) => {
+      const candidate = read(file) as { records: { id: string; text: string }[] };
+      const records = new Map(candidate.records.map(({ id, text }) => [id, text]));
+      const rows = read('golden/' + lane + '.v1.json') as {
+        id: string;
+        knowledgeId: string;
+        expectedAnswer: string;
+        verification: string;
+        source: string;
+      }[];
+      expect(records.size).toBe(count);
+      expect(inspectAgentKnowledgeCandidate(read(file)).enabled).toBe(false);
+      expect(rows).toHaveLength(100);
+      expect(rows.filter((row) => row.verification === 'NEEDS_OWNER_APPROVAL')).toEqual([]);
+      expect(rows.every((row) => records.has(row.knowledgeId))).toBe(true);
+      const approved = rows.filter((row) => row.source.endsWith(':pr402-comment-7701892937'));
+      expect(approved).toHaveLength(added);
+      for (const row of approved) {
+        expect(row.verification).toBe('OWNER_DIRECTIVE');
+        expect(records.get(row.knowledgeId)).toBe(row.expectedAnswer);
+        expect(row.knowledgeId).toContain('.faq.owner-' + row.id.slice(-3));
+      }
+    },
+  );
+
+  it('records exactly 53 approvals and two changes without activating a release', () => {
+    const provenance = read('core-provenance-20261213.REVIEW_REQUIRED.json') as {
+      knowledgeId: string;
+      answerReviewStatus?: string;
+      answerDecision?: string;
+      reviewRef?: string;
+      reviewEvidence?: string;
+      approvedBy: string | null;
+      approvedAt: string | null;
+      effectiveFrom: string | null;
+      lifecycleState: string;
+      reviewStatus: string;
+      goldenCaseId?: string;
+    }[];
+    const approved = provenance.filter((row) => row.answerReviewStatus === 'OWNER_APPROVED');
+    expect(provenance).toHaveLength(112);
+    expect(approved).toHaveLength(55);
+    expect(new Set(approved.map((row) => row.knowledgeId)).size).toBe(55);
+    expect(approved.filter((row) => row.answerDecision === 'APPROVE')).toHaveLength(53);
+    expect(
+      approved.filter((row) => row.answerDecision === 'CHANGE').map((row) => row.goldenCaseId),
+    ).toEqual(['aarohi-096', 'aarohi-100']);
+    for (const row of approved) {
+      expect(row.reviewRef).toBe('owner chat 2026-12-14 19:44 IST, recorded by Claude CTO');
+      expect(row.reviewEvidence).toBe(
+        'https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937',
+      );
+      expect(row.approvedBy).toBe('owner.quickfurno');
+      expect(row.approvedAt).toBe('2026-12-14T14:14:00.000Z');
+      expect(row.effectiveFrom).toBeNull();
+      expect(row.lifecycleState).toBe('REVIEWED');
+      expect(row.reviewStatus).toBe('REVIEW_REQUIRED');
+    }
+    const aarohi = read('golden/aarohi.v1.json') as { id: string; expectedAnswer: string }[];
+    expect(aarohi.find((row) => row.id === 'aarohi-096')?.expectedAnswer).toBe(
+      'Every homeowner verifies their phone number with an OTP. We also check the property type and timeline, and our team completes any missing details.',
+    );
+    expect(aarohi.find((row) => row.id === 'aarohi-100')?.expectedAnswer).toBe(
+      'Every enquiry comes from an OTP-verified homeowner, with the property type and timeline checked. If an enquiry is not genuine, report it. After team review you get a replacement lead, so your money is not wasted.',
+    );
+  });
+
   it('retains final commercial policy and excludes stale verification requirements', () => {
     for (const file of ['anisha.v2.REVIEW_REQUIRED.json', 'aarohi.v3.REVIEW_REQUIRED.json']) {
       const candidate = read(file) as { records: { id: string; text: string }[] };

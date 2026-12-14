@@ -18,8 +18,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -45,8 +49,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -72,8 +80,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -99,8 +111,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -126,8 +142,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -153,8 +173,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -180,8 +204,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -207,8 +235,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -234,8 +266,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -261,8 +297,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -288,8 +328,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -315,8 +359,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -342,8 +390,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -369,8 +421,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -396,8 +452,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -423,8 +483,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -450,8 +514,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -477,8 +545,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -504,8 +576,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -531,8 +607,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -558,8 +638,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -585,8 +669,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -612,8 +700,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -639,8 +731,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -666,8 +762,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -693,8 +793,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -720,8 +824,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -747,8 +855,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -774,8 +886,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -801,8 +917,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["VENDOR"],
-      "allowedPurposes": ["VENDOR_RESPONSE"]
+      "allowedAgentScopes": [
+        "VENDOR"
+      ],
+      "allowedPurposes": [
+        "VENDOR_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -828,8 +948,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -855,8 +979,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -882,8 +1010,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -909,8 +1041,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -936,8 +1072,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -963,8 +1103,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -990,8 +1134,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1017,8 +1165,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1044,8 +1196,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1071,8 +1227,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1098,8 +1258,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1125,8 +1289,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1152,8 +1320,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1179,8 +1351,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1206,8 +1382,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1233,8 +1413,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1260,8 +1444,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1287,8 +1475,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1314,8 +1506,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1341,8 +1537,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1368,8 +1568,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1395,8 +1599,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1422,8 +1630,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1449,8 +1661,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1476,8 +1692,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1503,8 +1723,12 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["CLIENT"],
-      "allowedPurposes": ["CLIENT_RESPONSE"]
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
@@ -1530,12 +1754,1996 @@
     "lifecycleState": "REVIEWED",
     "permissions": {
       "tenantScope": "quickfurno",
-      "allowedAgentScopes": ["PROSPECT"],
-      "allowedPurposes": ["PROSPECT_RESPONSE"]
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
     },
     "supersededBy": null,
     "subjectRef": null,
     "reviewStatus": "REVIEW_REQUIRED",
     "verification": "OWNER_DIRECTIVE"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-051",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-051",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-051",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-052",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-052",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-052",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-053",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-053",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-053",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-054",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-054",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-054",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-055",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-055",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-055",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-056",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-056",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-056",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-057",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-057",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-057",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-058",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-058",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-058",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-059",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-059",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-059",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-060",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-060",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-060",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-061",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-061",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-061",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-062",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-062",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-062",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-063",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-063",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-063",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-064",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-064",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-064",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-065",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-065",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-065",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-066",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-066",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-066",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-067",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-067",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-067",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-068",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-068",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-068",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-069",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-069",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-069",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-070",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-070",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-070",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-071",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-071",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-071",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-072",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-072",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-072",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-073",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-073",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-073",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-074",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-074",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-074",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-075",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-075",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-075",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-076",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-076",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-076",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-077",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-077",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-077",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-078",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-078",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-078",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-079",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-079",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-079",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-080",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-080",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-080",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-081",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-081",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-081",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-082",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-082",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-082",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-083",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-083",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-083",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-084",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-084",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-084",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-085",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-085",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-085",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-086",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-086",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-086",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-087",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-087",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-087",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-088",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-088",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-088",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-089",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-089",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-089",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-090",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-090",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-090",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-091",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-091",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-091",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-092",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-092",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-092",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-093",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-093",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-093",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-094",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-094",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-094",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-095",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-095",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-095",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-096",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-096",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-096",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-097",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-097",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-097",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-098",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-098",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-098",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-099",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-099",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-099",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-100",
+    "version": 2,
+    "topic": "riya.quickfurno.owner-100",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "CLIENT"
+      ],
+      "allowedPurposes": [
+        "CLIENT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "riya-100",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-096",
+    "version": 3,
+    "topic": "aarohi.quickfurno.owner-096",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "CHANGE",
+    "goldenCaseId": "aarohi-096",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-097",
+    "version": 3,
+    "topic": "aarohi.quickfurno.owner-097",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "aarohi-097",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-098",
+    "version": 3,
+    "topic": "aarohi.quickfurno.owner-098",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "aarohi-098",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-099",
+    "version": 3,
+    "topic": "aarohi.quickfurno.owner-099",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "APPROVE",
+    "goldenCaseId": "aarohi-099",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
+  },
+  {
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-100",
+    "version": 3,
+    "topic": "aarohi.quickfurno.owner-100",
+    "sourceLayer": "POLICY_FAQ",
+    "sourceType": "FAQ",
+    "authorityTier": "APPROVED_BUSINESS_RULE",
+    "contentFormat": "PLAIN_TEXT",
+    "sourceRef": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "sourceRevision": "owner-decisions-2026-12-14-1944-ist",
+    "owner": "quickfurno",
+    "approvedBy": "owner.quickfurno",
+    "approvedAt": "2026-12-14T14:14:00.000Z",
+    "effectiveFrom": null,
+    "expiresAt": null,
+    "classification": "HOSTED_ALLOWED",
+    "lifecycleState": "REVIEWED",
+    "permissions": {
+      "tenantScope": "quickfurno",
+      "allowedAgentScopes": [
+        "PROSPECT"
+      ],
+      "allowedPurposes": [
+        "PROSPECT_RESPONSE"
+      ]
+    },
+    "supersededBy": null,
+    "subjectRef": null,
+    "reviewStatus": "REVIEW_REQUIRED",
+    "verification": "OWNER_DIRECTIVE",
+    "answerReviewStatus": "OWNER_APPROVED",
+    "answerDecision": "CHANGE",
+    "goldenCaseId": "aarohi-100",
+    "reviewRef": "owner chat 2026-12-14 19:44 IST, recorded by Claude CTO",
+    "reviewEvidence": "https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937"
   }
 ]

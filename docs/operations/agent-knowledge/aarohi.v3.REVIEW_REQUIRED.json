@@ -4,8 +4,8 @@
   "revision": "knowledge.quickfurno.aarohi.owner.v3.20261213",
   "reviewStatus": "REVIEW_REQUIRED",
   "defaultEnabled": false,
-  "recordCount": 20,
-  "corpusSha256": "64ed7c42e2ea60c6a29ec62b648dc3d4acf625fb7315c3df1ad6bd92eb58aa57",
+  "recordCount": 25,
+  "corpusSha256": "f1e5cc7dae30a96edbfbfb431796f7f0215d164cb24991849277051aa1dcf609",
   "records": [
     {
       "id": "aarohi.quickfurno.v3.faq.pitch",
@@ -86,6 +86,26 @@
     {
       "id": "aarohi.quickfurno.v3.faq.expiry-pause",
       "text": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.owner-096",
+      "text": "Every homeowner verifies their phone number with an OTP. We also check the property type and timeline, and our team completes any missing details."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.owner-097",
+      "text": "We connect you with relevant homeowner enquiries. A job depends on the client and your quote. We do not promise a conversion rate."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.owner-098",
+      "text": "I understand. I will respect your request and ask the team to make sure further contact stops if needed."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.owner-099",
+      "text": "Of course. I will respect your request to stop promotional messages and use the approved opt-out process."
+    },
+    {
+      "id": "aarohi.quickfurno.v3.faq.owner-100",
+      "text": "Every enquiry comes from an OTP-verified homeowner, with the property type and timeline checked. If an enquiry is not genuine, report it. After team review you get a replacement lead, so your money is not wasted."
     }
   ]
 }

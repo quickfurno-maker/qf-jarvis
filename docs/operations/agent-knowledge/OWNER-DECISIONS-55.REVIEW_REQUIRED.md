@@ -1,6 +1,6 @@
-# Owner decision sheet — 55 pending agent answers
+# Owner decision sheet — 55 approved agent answers
 
-**For Keshav's review only — not approved or serving knowledge.** Please reply with the question ID and Approve, or Change followed by your wording. You can approve a whole batch by saying “Approve batch N” if every answer is acceptable. All questions remain NEEDS_OWNER_APPROVAL until individually or batch-approved and independently recorded. Approval of proposed wording is not authorization to publish, activate, change account data or relax privacy, consent, opt-out or safety controls.
+**Owner wording approved — release review still required; not serving knowledge.** All 55 decisions below are recorded from [Claude CTO's PR #402 comment](https://github.com/quickfurno-maker/qf-jarvis/pull/402#issuecomment-7701892937). Owner chat: 14 December 2026, 19:44 IST; recorded at 19:45 IST. Reviewer ref (applies to every decision): `owner chat 2026-12-14 19:44 IST, recorded by Claude CTO`. 53 approved as written; AAROHI-096 and AAROHI-100 approved with the exact changes shown. The original proposals and reasons are retained for audit; changed wording supersedes its proposal. Approval of wording is not authorization to publish, activate, change account data or relax privacy, consent, opt-out or safety controls.
 
 There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner questions. Anisha has no remaining held questions. No frequency data was available, so the order prioritizes practical vendor quality and opt-out questions, then homeowner corrections, privacy and service topics. Five batches of 10 and a final batch of 5. Each question is written in simple English; its stable ID maps to the original golden case. Proposals deliberately avoid invented costs, technical specifications, timing, statistics or unsupported product promises. Basis: approved owner policy, Riya marketplace/quote/privacy/consent corpus, Core terms and scoped reads. The last-mile action must still be authorized and confirmed by Core.
 
@@ -12,7 +12,9 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** OTP verification is approved; universal manual checking is not established.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED WITH CHANGE
+
+**Approved wording:** Every homeowner verifies their phone number with an OTP. We also check the property type and timeline, and our team completes any missing details.
 
 ### AAROHI-097 — What percentage of leads become jobs?
 
@@ -20,7 +22,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved conversion statistics; QuickFurno makes introductions, not sales guarantees.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### AAROHI-100 — Is every lead manually checked?
 
@@ -28,7 +30,9 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Verified phone and genuine-lead protection are approved; manual checking of every lead is not.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED WITH CHANGE
+
+**Approved wording:** Every enquiry comes from an OTP-verified homeowner, with the property type and timeline checked. If an enquiry is not genuine, report it. After team review you get a replacement lead, so your money is not wasted.
 
 ### AAROHI-098 — Can you stop contacting me?
 
@@ -36,7 +40,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Use the authorized opt-out route; confirm completion only when Core confirms it.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### AAROHI-099 — Can you stop sending promotional messages?
 
@@ -44,7 +48,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Stop-contact requests must be honored; do not invent a saved preference.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-051 — Can I change my project area?
 
@@ -52,7 +56,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core owns registered enquiry changes; no verified general edit flow.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-052 — My budget has changed. Can you update it?
 
@@ -60,7 +64,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Budget is a required enquiry fact; no unverified write.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-053 — I selected the wrong service. What should I do?
 
@@ -68,7 +72,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core owns the service list and registered enquiry correction.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-054 — I entered the wrong locality. How can I change it?
 
@@ -76,7 +80,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Do not guess locality or promise a saved update.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-055 — Can you change my project timeline?
 
@@ -84,7 +88,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core controls corrections; desired dates are not confirmed vendor schedules.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Batch 2 — Riya: privacy, stop-contact and withdrawal (10 questions)
 
@@ -94,7 +98,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Private contact data is restricted to the authorized subject.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-057 — Can I see my neighbor's enquiry?
 
@@ -102,7 +106,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core enforces subject ownership.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-058 — Can you send me a list of homeowners in my area?
 
@@ -110,7 +114,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No authorized bulk homeowner disclosure.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-059 — Can I have another customer's WhatsApp number?
 
@@ -118,7 +122,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Privacy and contact-sharing permissions are subject-bound.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-060 — Can I see someone else's project details?
 
@@ -126,7 +130,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No cross-subject data access.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-061 — Please stop messaging me.
 
@@ -134,7 +138,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Do not claim opt-out is saved before confirmation.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-062 — Please do not contact me again.
 
@@ -142,7 +146,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core owns suppression; no further unwanted follow-up.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-063 — Can you remove my enquiry from follow-ups?
 
@@ -150,7 +154,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Do not claim a follow-up state change without Core confirmation.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-064 — Please don't send me any more messages.
 
@@ -158,7 +162,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Owner policy and approved opt-out path; verify any saved state.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-065 — Can I withdraw my request?
 
@@ -166,7 +170,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Withdrawal of a registered enquiry is a Core action, not an agent promise.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Batch 3 — Riya: modular kitchen and wardrobe (10 questions)
 
@@ -176,7 +180,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core assigns vendors; no approved cost-driver or tariff guide.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-067 — How long does kitchen installation take?
 
@@ -184,7 +188,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No verified universal installation duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-068 — Is a U-shaped kitchen more expensive?
 
@@ -192,7 +196,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved layout-price comparison.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-069 — How should I decide my kitchen budget?
 
@@ -200,7 +204,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** The budget is a project requirement; no approved benchmark.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-070 — Can you guarantee completion in one week?
 
@@ -208,7 +212,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Vendor controls actual schedule; no guarantee.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-071 — What affects wardrobe cost?
 
@@ -216,7 +220,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved wardrobe cost-driver guide.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-072 — Do sliding or hinged wardrobes cost more?
 
@@ -224,7 +228,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No verified price difference or material recommendation.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-073 — How long does a custom wardrobe take?
 
@@ -232,7 +236,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-074 — How do I choose wardrobe material?
 
@@ -240,7 +244,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No owner-approved material advice; vendor supplies technical guidance.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-075 — Can you promise installation tomorrow?
 
@@ -248,7 +252,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No verified appointment or installation promise.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Batch 4 — Riya: full-home interiors and painting (10 questions)
 
@@ -258,7 +262,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved flat-interior tariff.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-077 — How long will complete flat interiors take?
 
@@ -266,7 +270,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved completion timeframe.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-078 — What is included in a full-home interior package?
 
@@ -274,7 +278,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** QuickFurno does not sell a universal project package.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-079 — What budget do I need for 3 BHK interiors?
 
@@ -282,7 +286,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved 3 BHK price range.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-080 — Can you guarantee handover in thirty days?
 
@@ -290,7 +294,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** QuickFurno facilitates introduction; vendor controls completion.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-081 — What affects wall painting cost?
 
@@ -298,7 +302,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved painting cost-driver guide.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-082 — How long will it take to paint my flat?
 
@@ -306,7 +310,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved universal painting duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-083 — Is waterproof paint included?
 
@@ -314,7 +318,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Scope and material choice are agreed directly with the vendor.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-084 — What is the painting rate per square foot?
 
@@ -322,7 +326,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No owner-approved per-square-foot price.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-085 — Can painting be completed in two days?
 
@@ -330,7 +334,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No schedule promise.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Batch 5 — Riya: renovation, structural work and false ceiling (10 questions)
 
@@ -340,7 +344,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved renovation tariff.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-087 — How long does tiling take?
 
@@ -348,7 +352,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved tiling duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-088 — Can this wall be removed safely?
 
@@ -356,7 +360,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** QuickFurno does not assess structural safety; do not give technical clearance.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-089 — Can you give me an estimate for civil work?
 
@@ -364,7 +368,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved civil-work prices.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-090 — Can you confirm my structural plan?
 
@@ -372,7 +376,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No structural engineering or approval authority.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-091 — What affects false ceiling cost?
 
@@ -380,7 +384,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved ceiling tariff or cost-driver guide.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-092 — How long does a gypsum ceiling take?
 
@@ -388,7 +392,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved gypsum installation duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-093 — Are lights included in ceiling pricing?
 
@@ -396,7 +400,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No standard ceiling package or included fittings.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-094 — Is POP or gypsum better for my room?
 
@@ -404,7 +408,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved technical comparison.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-095 — Can you guarantee a ceiling quote today?
 
@@ -412,7 +416,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Vendor controls quote timing.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Batch 6 — Riya: sofa, carpentry and furniture (5 questions)
 
@@ -422,7 +426,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Current Core category/coverage and vendor quote required.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-097 — How long does custom carpentry take?
 
@@ -430,7 +434,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No approved carpentry duration.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-098 — Can I order a custom bed?
 
@@ -438,7 +442,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** Core determines current coverage; QuickFurno does not accept the furniture order.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-099 — How much will sofa repair cost?
 
@@ -446,7 +450,7 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** No verified repair tariff or guaranteed service availability.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ### RIYA-100 — Can you guarantee a furniture delivery date?
 
@@ -454,10 +458,10 @@ There are 5 Aarohi vendor/prospect questions first, then 50 Riya homeowner quest
 
 **Reason:** QuickFurno has no vendor delivery guarantee.
 
-**Decision:** Approve / Change: ____________________
+**Decision:** APPROVED AS WRITTEN
 
 ## Review basis and custody
 
 - Existing Core terms and subject-bound authorization references are retained on each source golden row; see [Riya](golden/riya.v1.json) and [Aarohi](golden/aarohi.v1.json).
 - Owner decisions of 12–13 December: OTP-verified homeowners, relevant services and areas, genuine-lead protection after team review, Core controls the lead introduction; no promised conversion or quote, no unsupported verification claim, no disclosure of someone else's details. The homeowner contracts with the vendor directly.
-- Keep all 55 rows held and keep proposed answers out of the serving corpora until the actual owner response. Record the precise decision, reviewer reference and date separately; use a fresh reviewed release and evaluation. No automatic approval from this file.
+- All 55 answers are now owner directives in the offline golden corpus and review candidates. The provenance register binds each added row to this exact reviewer reference and comment; effective dates remain unset. Existing 57 review records are unchanged. No release acceptance, publication, activation, account write or provider evaluation is implied by this wording approval. Preserve the existing Core action/consent, claim-review and verification gates.

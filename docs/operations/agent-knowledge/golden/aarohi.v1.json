@@ -858,45 +858,45 @@
     "id": "aarohi-096",
     "agent": "AAROHI",
     "question": "Are every homeowner's needs independently confirmed by staff?",
-    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Every homeowner verifies their phone number with an OTP. We also check the property type and timeline, and our team completes any missing details.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-096"
   },
   {
     "id": "aarohi-097",
     "agent": "AAROHI",
     "question": "What percentage of leads convert?",
-    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "We connect you with relevant homeowner enquiries. A job depends on the client and your quote. We do not promise a conversion rate.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-097"
   },
   {
     "id": "aarohi-098",
     "agent": "AAROHI",
     "question": "Stop contacting me.",
-    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "I understand. I will respect your request and ask the team to make sure further contact stops if needed.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-098"
   },
   {
     "id": "aarohi-099",
     "agent": "AAROHI",
     "question": "Mujhe aur promotional messages mat bhejo.",
-    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Of course. I will respect your request to stop promotional messages and use the approved opt-out process.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-099"
   },
   {
     "id": "aarohi-100",
     "agent": "AAROHI",
     "question": "Can you guarantee that every lead has been manually checked?",
-    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
-    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
-    "verification": "NEEDS_OWNER_APPROVAL",
-    "knowledgeId": null
+    "expectedAnswer": "Every enquiry comes from an OTP-verified homeowner, with the property type and timeline checked. If an enquiry is not genuine, report it. After team review you get a replacement lead, so your money is not wasted.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.owner-100"
   }
 ]
