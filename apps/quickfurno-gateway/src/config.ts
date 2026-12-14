@@ -23,6 +23,7 @@ export interface GatewayConfig {
   readonly replayMaxEntries: number;
   readonly vendorSupportEnabled?: boolean;
   readonly anishaPreregistrationEnabled?: boolean;
+  readonly anishaAdEntryWelcomeEnabled?: boolean;
   readonly anishaV2ProspectEnabled?: boolean;
   readonly riyaLeadRescueEnabled?: boolean;
   readonly vendorCatalogBaseUrl?: string;
@@ -62,6 +63,9 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
         ...(Object.hasOwn(root, 'riyaLeadRescueEnabled') ? ['riyaLeadRescueEnabled'] : []),
         ...(Object.hasOwn(root, 'vendorSupportEnabled') ? ['vendorSupportEnabled'] : []),
         ...(Object.hasOwn(root, 'anishaV2ProspectEnabled') ? ['anishaV2ProspectEnabled'] : []),
+        ...(Object.hasOwn(root, 'anishaAdEntryWelcomeEnabled')
+          ? ['anishaAdEntryWelcomeEnabled']
+          : []),
         ...(Object.hasOwn(root, 'anishaPreregistrationEnabled')
           ? ['anishaPreregistrationEnabled']
           : []),
@@ -81,6 +85,13 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
   if (
     anishaPreregistrationEnabled !== undefined &&
     typeof anishaPreregistrationEnabled !== 'boolean'
+  )
+    throw new Error('gateway_config_invalid');
+  const anishaAdEntryWelcomeEnabled = root['anishaAdEntryWelcomeEnabled'];
+  if (
+    (anishaAdEntryWelcomeEnabled !== undefined &&
+      typeof anishaAdEntryWelcomeEnabled !== 'boolean') ||
+    (anishaAdEntryWelcomeEnabled === true && anishaPreregistrationEnabled !== true)
   )
     throw new Error('gateway_config_invalid');
   const riyaLeadRescueEnabled = root['riyaLeadRescueEnabled'];
@@ -179,5 +190,6 @@ export function loadGatewayConfig(configPath: string): GatewayConfig {
     ...(vendorCatalogBaseUrl === undefined ? {} : { vendorCatalogBaseUrl }),
     ...(anishaPreregistrationEnabled === undefined ? {} : { anishaPreregistrationEnabled }),
     ...(anishaV2ProspectEnabled === undefined ? {} : { anishaV2ProspectEnabled }),
+    ...(anishaAdEntryWelcomeEnabled === undefined ? {} : { anishaAdEntryWelcomeEnabled }),
   });
 }

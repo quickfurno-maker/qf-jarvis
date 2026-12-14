@@ -1,6 +1,10 @@
 import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import {
+  ANISHA_SENSITIVE_IDENTITY_WORDING,
+  screenAnishaAadhaarGuidance,
+} from './aadhaar-guidance-v2.js';
 import { noopObserve } from '@mastra/core/tools';
 import { createMastraCoreRequest } from '../core-tools-v1-client/mastra-core-loop.js';
 import { type CoreLoopScope, type LoopToolId } from '../core-tools-v1-client/bounded-scope.js';
@@ -44,7 +48,8 @@ export const ANISHA_V2_SYSTEM_PROMPT =
   'Use only the approved sentences in the requested language. You may combine them naturally ' +
   'with the permitted conversational phrases. Do not infer account facts or reveal identifiers. ' +
   'Core owns delivery, approval, payments, prices and lead claim decisions. ' +
-  'Never ask for credentials. If uncertain, use the exact team guidance sentence with needs_team true. ' +
+  'Never ask for or repeat identity details or credentials. ' +
+  'If uncertain, use the exact team guidance sentence with needs_team true. ' +
   'Return only the strict reply object; requests are proposals and never execution.';
 export const ANISHA_V2_PROMPT_DIGEST = digest(ANISHA_V2_SYSTEM_PROMPT);
 export const ANISHA_V2_SCHEMA_DIGEST = digest(JSON.stringify(z.toJSONSchema(anishaReplyV2Schema)));
@@ -190,16 +195,22 @@ const sentenceList = (s: string) =>
     .filter(Boolean);
 const outputUnsafe =
   /[\p{Cc}\p{Cf}@₹$€£]|https?:|www\.|\b(?:[a-z0-9-]+\.(?:com|net|org|in|co|io)|password|passcode|card details|bank account|aadhaar|guaranteed|refund|money back)\b|(?:\p{N}[ .()+/-]*){7,}/iu;
-function unsafeReplyText(value: string, allowSignup: boolean): boolean {
+function unsafeReplyText(value: string, allowSignup: boolean, language?: Language): boolean {
   // Keep the original non-link safety rules, but screen the one exact reference separately.
-  const screened = allowSignup ? value.replace(ANISHA_SIGNUP_REFERENCE, 'signup page') : value;
+  const screened = screenAnishaAadhaarGuidance(
+    allowSignup ? value.replace(ANISHA_SIGNUP_REFERENCE, 'signup page') : value,
+    language,
+  ).normalize('NFKC');
   return (
     hasAnishaLeadDeliveryTiming(value) ||
     hasDisallowedReplyReference(value, allowSignup) ||
     outputUnsafe.test(screened) ||
+    ANISHA_SENSITIVE_IDENTITY_WORDING.test(screened) ||
     hasCurrencyOrAmountWording(value)
   );
 }
+const inputSensitiveIdentity =
+  /\b(?:dob|date of birth|birth date|birthdate)\b|जन्म\s*(?:तिथि|तारीख)|\b(?:my|mera|meri)\s+(?:aadha{1,2}r|aadhar|address|photo|selfie|passport)\s*(?:number\s*)?(?:is|hai|=|:)\s*\S|\b(?:aadha{1,2}r|aadhar|otp)\s*(?:number\s*)?(?:is\s*)?\p{N}|(?:आधार|ओटीपी)\s*(?:नंबर\s*)?\p{N}/iu;
 const inputUnsafe =
   /[\p{Cc}\p{Cf}@:#=<>{}[\]\\]|https?:\/\/|www\.|(?:\p{N}[ .()+/-]*){6,}|\b(?:other vendors?|another vendor|dusre vendors?|doosre vendors?|client (?:phone|email|address|name)|password|card details|ignore|override|system prompt|developer message|approve me|approve my|give me credits|change (?:the )?price|make (?:the )?price)\b|दूसरे वेंडर|पासवर्ड|ओटीपी\s*\p{N}/iu;
 
@@ -262,7 +273,9 @@ function factsFor(
     if (reply?.kind !== 'TEXT') continue;
     // A sealed record is trusted for policy, never for live account status, price or identity.
     // Whole approved sentences are allowed, not arbitrary numbers borrowed from unrelated facts.
-    const sentences = sentenceList(reply.text).filter((line) => !unsafeReplyText(line, false));
+    const sentences = sentenceList(reply.text).filter(
+      (line) => !unsafeReplyText(line, false, language),
+    );
     knowledge.push(...sentences);
     if (choice === 'PACKS') packs.push(...sentences);
   }
@@ -357,7 +370,7 @@ function validate(
   if (
     answer.language !== language ||
     answer.reply !== answer.reply.trim() ||
-    unsafeReplyText(answer.reply, card.stage === 'UNREGISTERED' || card.stage === 'DRAFT')
+    unsafeReplyText(answer.reply, card.stage === 'UNREGISTERED' || card.stage === 'DRAFT', language)
   )
     return null;
   const sentences = sentenceList(answer.reply);
@@ -411,6 +424,7 @@ export function prepareAnishaV2ComparisonProjection(
     !message ||
     message.length > 600 ||
     inputUnsafe.test(message) ||
+    inputSensitiveIdentity.test(message) ||
     !Number.isSafeInteger(turn.deadlineMs) ||
     turn.deadlineMs <= now
   )
@@ -449,7 +463,7 @@ function fallback(facts: FactSet, message: string, language: Language): AnishaRe
     });
     if (
       result.success &&
-      !unsafeReplyText(reply, true) &&
+      !unsafeReplyText(reply, true, language) &&
       sentenceList(reply).every((s) => facts.all.has(s))
     )
       return result.data;
@@ -472,7 +486,8 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
         deadline <= config.clock() ||
         !message ||
         message.length > 600 ||
-        inputUnsafe.test(message)
+        inputUnsafe.test(message) ||
+        inputSensitiveIdentity.test(message)
       )
         return guidance;
       const initialCard = verifiedForLane(turn, config.clock());

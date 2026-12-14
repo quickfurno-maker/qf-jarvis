@@ -3,7 +3,11 @@ import {
   hasAnishaLeadDeliveryTiming,
 } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import {
+  ANISHA_WORK_PHOTO_REMINDER_POLICY,
+  ANISHA_WORK_PHOTO_TIP,
   NO_REPLY_CODES,
+  bindingSchema,
+  workPhotoReminderContextSchema,
   type SUPPORT_TOPICS,
   type NoReplyCode,
   type SupportAction,
@@ -75,6 +79,7 @@ export interface SupportProcessorConfig {
   readonly clock: () => number;
   readonly knowledge?: VendorSupportKnowledge;
   readonly anishaV2?: AnishaV2Serving;
+  readonly photoReminderEnabled?: boolean;
   readonly launchGuidance?: 'OWNER_20261209';
   /** Production composition always sets this: dashboard legacy routing stays separate. */
   readonly registeredWhatsAppReadOnly?: true;
@@ -536,6 +541,91 @@ async function plan(
     });
   return { actions, reply: { kind: 'SUPPORT_TICKET_RECEIPT' } };
 }
+const PHOTO_REMINDER_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const SERVICE_WINDOW_MS = 24 * 60 * 60 * 1000;
+const PHOTO_CONTEXT_MAX_AGE_MS = 30_000;
+const stopContact =
+  /\b(?:stop|unsubscribe|opt[- ]?out|do not (?:contact|message|remind|send)|don't (?:contact|message|remind|send)|no (?:more )?(?:messages|reminders)|mat bhej(?:o|na|iye)|band (?:kar|karo|karein)|nahi chahiye|nahin chahiye)\b|मत भेज|बंद कर|नहीं चाहिए/iu;
+
+/** Deterministic post-plan decoration only. Core rechecks the signed facts in
+ * the same commit that queues the ordinary reply and reserves the cooldown. */
+function withWorkPhotoReminder(
+  prepared: { actions: SupportAction[]; reply: SupportReply },
+  material: SupportMaterial,
+  binding: TurnBinding,
+  now: number,
+): { actions: SupportAction[]; reply: SupportReply } {
+  const { reply } = prepared;
+  if (
+    binding.channel !== 'WHATSAPP' ||
+    Object.keys(bindingSchema.shape).some(
+      (field) => material[field as keyof TurnBinding] !== binding[field as keyof TurnBinding],
+    ) ||
+    material.revision !== binding.expectedRevision ||
+    authorityRefusal(material) !== null ||
+    reply.kind !== 'TEXT' ||
+    prepared.actions.length !== 0 ||
+    reply.workPhotoReminder !== undefined ||
+    reply.text.trim().length === 0 ||
+    !Number.isFinite(now)
+  )
+    return prepared;
+
+  const message = material.inbound.normalizedText;
+  if (
+    requiresAnishaHandover(message) ||
+    stopContact.test(message) ||
+    human.test(message) ||
+    complaint.test(message) ||
+    hasAnishaLeadDeliveryTiming(reply.text) ||
+    /\b(?:team (?:for review|will guide|needs to check)|could not verify|cannot verify)\b/iu.test(
+      reply.text,
+    )
+  )
+    return prepared;
+
+  const parsed = workPhotoReminderContextSchema.safeParse(material.workPhotoReminder);
+  if (!parsed.success) return prepared;
+  const facts = parsed.data;
+  const observed = Date.parse(facts.observedAt);
+  const received = Date.parse(material.inbound.receivedAt);
+  const expires =
+    facts.serviceWindowExpiresAt === null ? NaN : Date.parse(facts.serviceWindowExpiresAt);
+  const last = facts.lastReminderAt === null ? null : Date.parse(facts.lastReminderAt);
+  if (
+    facts.approvalStatus !== 'APPROVED' ||
+    facts.workPhotoCount >= 3 ||
+    facts.pendingReservation ||
+    !Number.isFinite(received) ||
+    received > now + 1000 ||
+    observed < received ||
+    observed > now + 1000 ||
+    now - observed > PHOTO_CONTEXT_MAX_AGE_MS ||
+    !Number.isFinite(expires) ||
+    expires <= now + 250 ||
+    expires > received + SERVICE_WINDOW_MS ||
+    (last !== null &&
+      (!Number.isFinite(last) || last > observed || now - last < PHOTO_REMINDER_COOLDOWN_MS))
+  )
+    return prepared;
+
+  const language = languageForAnisha(message);
+  if (language === 'HI') return prepared;
+  const tip = ANISHA_WORK_PHOTO_TIP[language];
+  if (Object.values(ANISHA_WORK_PHOTO_TIP).some((copy) => reply.text.includes(copy)))
+    return prepared;
+  const text = reply.text + '\n' + tip;
+  if (text.length > ANISHA_SUPPORT_MAX_REPLY) return prepared;
+  return {
+    actions: [],
+    reply: {
+      ...reply,
+      text,
+      workPhotoReminder: { policy: ANISHA_WORK_PHOTO_REMINDER_POLICY, language },
+    },
+  };
+}
+
 export function createVendorSupportProcessor(config: SupportProcessorConfig) {
   return Object.freeze({
     async process(
@@ -585,6 +675,8 @@ export function createVendorSupportProcessor(config: SupportProcessorConfig) {
             refused === null
               ? await plan(config, material, binding, deadline, key)
               : { actions: [], reply: { kind: 'NONE', reasonCode: refused } };
+          if (refused === null && config.photoReminderEnabled === true)
+            prepared = withWorkPhotoReminder(prepared, material, binding, config.clock());
         } catch (error) {
           prepared = { actions: [], reply: { kind: 'NONE', reasonCode: closedCoreNoReply(error) } };
         }

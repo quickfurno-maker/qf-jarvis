@@ -88,6 +88,7 @@ export function createAnishaProspectProcessor(config: {
               },
               context: material.anishaV2,
               message: material.inbound.normalizedText,
+              adEntry: material.inbound.ad_entry === true,
               deadlineMs: deadline,
               commitKey: key,
             })
