@@ -464,7 +464,9 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
     acceptance: jsonFile(file('--acceptance-file'), 128_000),
     ...(command === 'rag-rollback' ? {} : { artifact: jsonFile(file('--corpus-file'), 512_000) }),
   };
-  const hold = () => assertRiyaWorkerHoldFile(file('--hold-file'));
+  const hold = () => {
+    assertRiyaWorkerHoldFile(file('--hold-file'));
+  };
   if (writes) {
     if (
       !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
@@ -583,7 +585,9 @@ async function runRagQualityCli(argv: readonly string[]): Promise<unknown> {
     throw new Error('owner-rag-quality-cli-refused');
   const head = required('--head-sha');
   const config = parseRiyaKnowledgeConfig(jsonFile(file('--config'), 32_000), head);
-  const hold = () => assertRiyaWorkerHoldFile(file('--hold-file'));
+  const hold = () => {
+    assertRiyaWorkerHoldFile(file('--hold-file'));
+  };
   hold();
   if (
     command === 'rag-promote' &&
