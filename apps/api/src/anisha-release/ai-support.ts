@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { z } from 'zod';
 import { JARVIS_V1_PRODUCTION_PROMPT_BY_AGENT } from '@qf-jarvis/jarvis-v1-production-profile';
 import type {
@@ -151,6 +152,7 @@ export function groundedKnowledgeReply(
     ?.slice(selection.language.length + 2);
   if (
     !answer ||
+    hasAnishaLeadDeliveryTiming(answer) ||
     answer.length > ANISHA_SUPPORT_MAX_REPLY ||
     /[\p{Cc}\p{Cf}]|fast responder|needs owner check/iu.test(answer)
   )

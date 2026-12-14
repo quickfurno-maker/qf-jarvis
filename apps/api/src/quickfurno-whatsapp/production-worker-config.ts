@@ -282,6 +282,7 @@ const schema = z
         z.strictObject({
           enabled: z.literal(true),
           testNumberAllowlistEnabled: z.literal(true),
+          adEntryWelcomeEnabled: z.boolean().optional(),
           testNumberSha256: z
             .array(z.string().regex(/^[0-9a-f]{64}$/u))
             .min(1)
@@ -298,6 +299,7 @@ const schema = z
       .strictObject({
         mode: z.enum(['TICKET_ONLY', 'SEALED_FAQ', 'AI_ASSISTED']).default('TICKET_ONLY'),
         launchGuidance: z.literal('OWNER_20261209').optional(),
+        photoReminderEnabled: z.boolean().optional(),
         requestKey: z.strictObject({
           keyId: z.string().regex(KEY_ID),
           privateKeyFile: absolutePath,
@@ -618,6 +620,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly anishaV2?: Readonly<{
     enabled: true;
     testNumberAllowlistEnabled: true;
+    adEntryWelcomeEnabled?: boolean;
     testNumberSha256: readonly string[];
     toolLoop?: AnishaToolLoopFlags;
     sealSha256: string;
@@ -626,6 +629,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly vendorSupport?: Readonly<{
     mode: 'TICKET_ONLY' | 'SEALED_FAQ' | 'AI_ASSISTED';
     launchGuidance?: 'OWNER_20261209';
+    photoReminderEnabled?: boolean;
     requestKey: Readonly<{ keyId: string; privateKeyPem: string }>;
     gatewaySigningIdentity: Readonly<{ keyId: string; spkiSha256: string }>;
     knowledge?: Readonly<{
@@ -836,6 +840,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       vendorSupport = Object.freeze({
         mode: support.mode,
         ...(support.launchGuidance === undefined ? {} : { launchGuidance: support.launchGuidance }),
+        ...(support.photoReminderEnabled === undefined
+          ? {}
+          : { photoReminderEnabled: support.photoReminderEnabled }),
         ...(support.knowledge === undefined
           ? {}
           : { knowledge: Object.freeze({ ...support.knowledge }) }),
@@ -1113,6 +1120,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       anishaV2 = Object.freeze({
         enabled: true,
         testNumberAllowlistEnabled: true,
+        ...(input.anishaV2.adEntryWelcomeEnabled === undefined
+          ? {}
+          : { adEntryWelcomeEnabled: input.anishaV2.adEntryWelcomeEnabled }),
         testNumberSha256: Object.freeze([...input.anishaV2.testNumberSha256]),
         ...(loopFlags === undefined ? {} : { toolLoop: Object.freeze(loopFlags) }),
         sealSha256: input.anishaV2.sealSha256,

@@ -1,4 +1,9 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { z } from 'zod';
+import {
+  ANISHA_SENSITIVE_IDENTITY_WORDING,
+  screenAnishaAadhaarGuidance,
+} from './aadhaar-guidance-v2.js';
 import { ANISHA_NEXT_STEPS, type VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 
 // Foundation only: not registered with the model or worker in WO-1A.
@@ -143,12 +148,19 @@ export function validateAnishaReplyV2(
   const answer = parsed.data;
   const reply = answer.reply.normalize('NFKC');
   const note = answer.team_note.normalize('NFKC');
-  const screenedReply = withoutSignupReference(answer.reply).normalize('NFKC');
+  const screenedReply = screenAnishaAadhaarGuidance(
+    withoutSignupReference(answer.reply),
+    answer.language,
+  ).normalize('NFKC');
   if (
+    hasAnishaLeadDeliveryTiming(answer.reply) ||
+    hasAnishaLeadDeliveryTiming(answer.team_note) ||
     hasDisallowedReplyReference(answer.reply, true) ||
     hasDisallowedReplyReference(answer.team_note, false) ||
     unsafe.test(screenedReply) ||
+    ANISHA_SENSITIVE_IDENTITY_WORDING.test(screenedReply) ||
     unsafe.test(note) ||
+    ANISHA_SENSITIVE_IDENTITY_WORDING.test(note) ||
     /\p{N}/u.test(note) ||
     hasCurrencyOrAmountWording(screenedReply) ||
     hasCurrencyOrAmountWording(note)
@@ -164,7 +176,7 @@ export function validateAnishaReplyV2(
   // Only the literal signup reference is allowed; Core still sends payment/dashboard links.
   // Numeric claims remain exact, except for complete signed pack-name tokens.
   const exact = numericSentences(card, answer.language);
-  const sentences = withoutSignupReference(answer.reply).split(/(?<=[.!?।])\s+/u);
+  const sentences = screenedReply.split(/(?<=[.!?।])\s+/u);
   if (
     sentences.some(
       (s) =>

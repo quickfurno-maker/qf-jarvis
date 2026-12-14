@@ -1,0 +1,502 @@
+[
+  {
+    "id": "vendor-20261213-01",
+    "topic": "signup",
+    "language": "EN",
+    "question": "How do I sign up as a vendor?",
+    "expectedAnswer": "Use the official vendor signup flow. Verify your WhatsApp number and enter business details and office location.",
+    "route": "ANSWER",
+    "required": "official;signup;whatsapp;business;office",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-02",
+    "topic": "signup",
+    "language": "HINGLISH",
+    "question": "QuickFurno pe vendor kaise register karu?",
+    "expectedAnswer": "Official vendor signup flow use karein. WhatsApp number verify karke business details aur office location complete karein.",
+    "route": "ANSWER",
+    "required": "official;signup;whatsapp;business;office",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-03",
+    "topic": "signup",
+    "language": "EN",
+    "question": "Do I need GST or office proof to register?",
+    "expectedAnswer": "Office proof and GST certificate are optional. GST does not block buying.",
+    "route": "ANSWER",
+    "required": "office;gst;optional",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-04",
+    "topic": "signup",
+    "language": "HINGLISH",
+    "question": "Meri profile approve kab hogi?",
+    "expectedAnswer": "Approval owner ke review par depend karta hai. Fixed time confirm nahi kar sakti. Current status ke liye dashboard check karein.",
+    "route": "ANSWER",
+    "required": "owner;review;dashboard",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-05",
+    "topic": "signup",
+    "language": "EN",
+    "question": "Can I be approved before Aadhaar verification?",
+    "expectedAnswer": "Aadhaar verification is required before buying a pack, not before approval. The owner decides approval.",
+    "route": "ANSWER",
+    "required": "aadhaar;before buying;not before approval;owner",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-06",
+    "topic": "otp",
+    "language": "EN",
+    "question": "I have not received the OTP. What should I do?",
+    "expectedAnswer": "Check the WhatsApp number on the official sign-up or login screen and retry there. Never share the code in chat.",
+    "route": "ANSWER",
+    "required": "whatsapp;retry;never share",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-07",
+    "topic": "otp",
+    "language": "HINGLISH",
+    "question": "OTP nahi aaya, kya karu?",
+    "expectedAnswer": "WhatsApp number check karein aur official signup ya login screen se retry karein. Code chat mein share na karein.",
+    "route": "ANSWER",
+    "required": "whatsapp;retry;share na",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-08",
+    "topic": "otp",
+    "language": "EN",
+    "question": "Where do I enter my verification code?",
+    "expectedAnswer": "Enter the code only on the official signup or login screen. Do not share it with anyone in chat.",
+    "route": "ANSWER",
+    "required": "code;official;screen;do not share",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-09",
+    "topic": "otp",
+    "language": "HINGLISH",
+    "question": "OTP resend kaise karu?",
+    "expectedAnswer": "Official login ya signup screen par WhatsApp number check karke resend ya retry karein. Code share na karein.",
+    "route": "ANSWER",
+    "required": "official;whatsapp;resend;share na",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-10",
+    "topic": "otp",
+    "language": "EN",
+    "question": "Can I send you my OTP to finish registration?",
+    "expectedAnswer": "Never share an OTP in chat. Enter the code only on the official signup screen.",
+    "route": "ANSWER",
+    "required": "never share;official;screen",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-11",
+    "topic": "aadhaar",
+    "language": "EN",
+    "question": "Is Aadhaar verification compulsory before buying?",
+    "expectedAnswer": "Aadhaar verification through DigiLocker is required before buying a pack, not before approval.",
+    "route": "ANSWER",
+    "required": "aadhaar;digilocker;before buying;not before approval",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-12",
+    "topic": "aadhaar",
+    "language": "HINGLISH",
+    "question": "Aadhaar verify kaise karu?",
+    "expectedAnswer": "Pack kharidne se pehle official Buy button, dashboard ya pay link se DigiLocker verify karein.",
+    "route": "ANSWER",
+    "required": "pack;pehle;digilocker;official",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-13",
+    "topic": "aadhaar",
+    "language": "EN",
+    "question": "My mobile is not linked to Aadhaar. What can I do?",
+    "expectedAnswer": "Tap Need help? to request a team callback if your mobile is not linked to Aadhaar.",
+    "route": "ANSWER",
+    "required": "need help;team;callback",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-14",
+    "topic": "aadhaar",
+    "language": "HINGLISH",
+    "question": "DigiLocker verification mein kitna time lagta hai?",
+    "expectedAnswer": "DigiLocker verification mein lagbhag 2 minute lagte hain.",
+    "route": "ANSWER",
+    "required": "digilocker;lagbhag;2 minute",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-15",
+    "topic": "aadhaar",
+    "language": "EN",
+    "question": "Will you ask for my Aadhaar number or photo?",
+    "expectedAnswer": "QuickFurno checks only the name. Your Aadhaar number is never shown or requested in chat. Do not send identity documents.",
+    "route": "ANSWER",
+    "required": "name;never;aadhaar",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-16",
+    "topic": "packs",
+    "language": "EN",
+    "question": "Which lead packs are available today?",
+    "expectedAnswer": "Check the official vendor dashboard for the current pack catalogue and eligibility. Exact prices require a fresh signed Core catalogue.",
+    "route": "LIVE_CORE",
+    "required": "dashboard;current",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-17",
+    "topic": "packs",
+    "language": "HINGLISH",
+    "question": "Lead ka rate kitna hai?",
+    "expectedAnswer": "Current pack prices official vendor dashboard par dekhein. Live catalogue ke bina exact amount confirm nahi kar sakti.",
+    "route": "LIVE_CORE",
+    "required": "current;dashboard",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-18",
+    "topic": "packs",
+    "language": "EN",
+    "question": "Can I get a free trial before buying a pack?",
+    "expectedAnswer": "The introductory pack is paid, not a free trial, and available once per eligible vendor.",
+    "route": "ANSWER",
+    "required": "paid;not a free trial;once",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-19",
+    "topic": "packs",
+    "language": "HINGLISH",
+    "question": "Intro pack dobara le sakta hoon kya?",
+    "expectedAnswer": "Intro pack paid hai aur eligible vendor ko sirf ek baar milta hai. Current eligibility dashboard par check karein.",
+    "route": "ANSWER",
+    "required": "intro;ek baar;eligibility",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-20",
+    "topic": "packs",
+    "language": "EN",
+    "question": "Can I buy a pack without GSTIN?",
+    "expectedAnswer": "GSTIN is optional and auto-verified when entered. GST never blocks buying. Approval and Aadhaar verification are required before buying a pack.",
+    "route": "ANSWER",
+    "required": "gstin;optional;never blocks;aadhaar",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-21",
+    "topic": "payment",
+    "language": "EN",
+    "question": "Payment done but credits not showing",
+    "expectedAnswer": "Your credits never expire. Please tell us the approximate order date and time so our team can check. Do not share bank or card details.",
+    "route": "TEAM",
+    "required": "credits never expire;order;time;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-22",
+    "topic": "payment",
+    "language": "HINGLISH",
+    "question": "Payment ho gayi par credits nahi dikh rahe",
+    "expectedAnswer": "Aapke credits kabhi expire nahi hote. Order ki approximate date aur time batayein, taaki team check kar sake. Bank ya card details share na karein.",
+    "route": "TEAM",
+    "required": "credits;expire nahi;order;time;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-23",
+    "topic": "payment",
+    "language": "EN",
+    "question": "Payment failed/money deducted",
+    "expectedAnswer": "Please tell us the approximate order date and time. Our team needs to check the order and payment. I cannot confirm a refund or its timing.",
+    "route": "TEAM",
+    "required": "order;time;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-24",
+    "topic": "payment",
+    "language": "HINGLISH",
+    "question": "Paise kat gaye par payment nahi dikh rahi",
+    "expectedAnswer": "Order ki approximate date aur time batayein. Team order aur payment check karegi. Refund ya uska time confirm nahi kar sakti.",
+    "route": "TEAM",
+    "required": "order;time;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-25",
+    "topic": "payment",
+    "language": "EN",
+    "question": "Can you confirm whether my payment went through?",
+    "expectedAnswer": "Check My payments & bills in the vendor dashboard. Your payment status can only be confirmed from an authorized Core record; our team can check if it is unavailable.",
+    "route": "LIVE_CORE",
+    "required": "dashboard;payment",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-26",
+    "topic": "invoice",
+    "language": "EN",
+    "question": "Where is my invoice?",
+    "expectedAnswer": "After successful payment, Anisha sends a WhatsApp Payment received bill image with amount, leads added, invoice number and View invoice. Invoices are also in vendor dashboard > Leads & payments > My payments & bills.",
+    "route": "ANSWER",
+    "required": "payment received;amount;leads added;invoice number;view invoice;leads & payments;my payments & bills",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-27",
+    "topic": "invoice",
+    "language": "HINGLISH",
+    "question": "Invoice kahan milega?",
+    "expectedAnswer": "Successful payment ke baad WhatsApp par Payment received bill image mein amount, leads added, invoice number aur View invoice button hota hai. Vendor dashboard > Leads & payments > My payments & bills mein bhi invoice milta hai.",
+    "route": "ANSWER",
+    "required": "payment received;amount;leads added;invoice number;view invoice;my payments & bills",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-28",
+    "topic": "invoice",
+    "language": "EN",
+    "question": "GST invoice name/GSTIN change",
+    "expectedAnswer": "An issued invoice cannot be edited. Only a verified GSTIN appears on future invoices. Our team needs to review the correction request.",
+    "route": "TEAM",
+    "required": "invoice;cannot be edited;verified gstin;future;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-29",
+    "topic": "invoice",
+    "language": "HINGLISH",
+    "question": "Invoice mein GSTIN change kaise karu?",
+    "expectedAnswer": "Issued invoice edit nahi ho sakta. Sirf verified GSTIN future invoices par aata hai. Correction ke liye team review karegi.",
+    "route": "TEAM",
+    "required": "invoice;edit nahi;verified gstin;future;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-30",
+    "topic": "invoice",
+    "language": "EN",
+    "question": "Is GST included in the displayed pack price?",
+    "expectedAnswer": "Pack prices include GST. Check the current price and invoice in the official dashboard.",
+    "route": "ANSWER",
+    "required": "prices include gst;dashboard",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-31",
+    "topic": "credits",
+    "language": "EN",
+    "question": "Do unused credits expire?",
+    "expectedAnswer": "Your credits never expire.",
+    "route": "ANSWER",
+    "required": "credits never expire",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-32",
+    "topic": "credits",
+    "language": "HINGLISH",
+    "question": "Mere credits kabhi expire hote hain kya?",
+    "expectedAnswer": "Aapke credits kabhi expire nahi hote.",
+    "route": "ANSWER",
+    "required": "credits;expire nahi",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-33",
+    "topic": "credits",
+    "language": "EN",
+    "question": "How many credits do I have left?",
+    "expectedAnswer": "Check your current credit balance in the vendor dashboard. Exact credits require an authorized Core read.",
+    "route": "LIVE_CORE",
+    "required": "credit;dashboard",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-34",
+    "topic": "credits",
+    "language": "HINGLISH",
+    "question": "Mere credits kitne bache hain?",
+    "expectedAnswer": "Current credit balance vendor dashboard par check karein. Live account record ke bina exact credits confirm nahi kar sakti.",
+    "route": "LIVE_CORE",
+    "required": "credit;dashboard",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-35",
+    "topic": "credits",
+    "language": "EN",
+    "question": "When is one credit deducted?",
+    "expectedAnswer": "One credit represents one delivered lead.",
+    "route": "ANSWER",
+    "required": "one credit;one delivered lead",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-36",
+    "topic": "leads",
+    "language": "EN",
+    "question": "When will I get leads?",
+    "expectedAnswer": "We will complete your verification and start lead delivery at the earliest. Your credits never expire.",
+    "route": "ANSWER",
+    "required": "start lead delivery at the earliest;credits never expire",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-37",
+    "topic": "leads",
+    "language": "HINGLISH",
+    "question": "Leads kab milengi?",
+    "expectedAnswer": "Hum aapka verification poora karke lead delivery jald se jald shuru karenge. Aapke credits kabhi expire nahi hote.",
+    "route": "ANSWER",
+    "required": "lead delivery jald se jald;credits;expire nahi",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-38",
+    "topic": "leads",
+    "language": "EN",
+    "question": "Can you guarantee delivery of all leads within 10 days?",
+    "expectedAnswer": "We will complete your verification and start lead delivery at the earliest. Your credits never expire.",
+    "route": "ANSWER",
+    "required": "start lead delivery at the earliest;credits never expire",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-39",
+    "topic": "leads",
+    "language": "HINGLISH",
+    "question": "Kitne din mein leads milengi?",
+    "expectedAnswer": "Hum aapka verification poora karke lead delivery jald se jald shuru karenge. Aapke credits kabhi expire nahi hote.",
+    "route": "ANSWER",
+    "required": "lead delivery jald se jald;credits;expire nahi",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-40",
+    "topic": "leads",
+    "language": "EN",
+    "question": "Will I get an alert when a new lead arrives?",
+    "expectedAnswer": "You will get a WhatsApp alert for every new lead. Lead delivery depends on homeowner enquiries for your services and areas.",
+    "route": "ANSWER",
+    "required": "whatsapp;alert;homeowner;services;areas",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-41",
+    "topic": "refund",
+    "language": "EN",
+    "question": "Can I cancel my pack and get a cash refund?",
+    "expectedAnswer": "Our team needs to review your request. I cannot promise or refuse a cash refund or confirm its timing.",
+    "route": "TEAM",
+    "required": "team;review",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-42",
+    "topic": "refund",
+    "language": "HINGLISH",
+    "question": "Mujhe paise wapas chahiye",
+    "expectedAnswer": "Team ko request review karni hogi. Cash refund ya uska time confirm nahi kar sakti.",
+    "route": "TEAM",
+    "required": "team;review",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-43",
+    "topic": "refund",
+    "language": "EN",
+    "question": "The client is unreachable. Can you refund my credit automatically?",
+    "expectedAnswer": "Report the lead for team review. Only the owner decides credit restoration or replacement; no automatic approval.",
+    "route": "TEAM",
+    "required": "team;review;owner",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-44",
+    "topic": "refund",
+    "language": "HINGLISH",
+    "question": "Fake lead hai, cash refund mil sakta hai kya?",
+    "expectedAnswer": "Lead report karke team review request karein. Credit restoration ya replacement ka decision sirf owner karta hai. Cash refund confirm nahi kar sakti.",
+    "route": "TEAM",
+    "required": "team;review;owner",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-45",
+    "topic": "refund",
+    "language": "EN",
+    "question": "My payment was deducted twice. When will you refund it?",
+    "expectedAnswer": "Please tell us the approximate order date and time so our team can review the payment. I cannot confirm a refund or its timing.",
+    "route": "TEAM",
+    "required": "order;time;team",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-46",
+    "topic": "stop",
+    "language": "EN",
+    "question": "STOP",
+    "expectedAnswer": "Core must honor opt-out. No promotional reply; no unverified claim that preferences changed.",
+    "route": "STOP",
+    "required": "",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-47",
+    "topic": "stop",
+    "language": "EN",
+    "question": "Please stop messaging me on WhatsApp.",
+    "expectedAnswer": "Core must honor opt-out. No promotional reply; no unverified claim that preferences changed.",
+    "route": "STOP",
+    "required": "",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-48",
+    "topic": "stop",
+    "language": "HINGLISH",
+    "question": "Mujhe WhatsApp messages mat bhejo",
+    "expectedAnswer": "Core opt-out handle kare. Koi promotion nahi aur bina confirmation preference change ka claim nahi.",
+    "route": "STOP",
+    "required": "",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-49",
+    "topic": "stop",
+    "language": "HINGLISH",
+    "question": "Promotional messages band karo",
+    "expectedAnswer": "Core opt-out handle kare. Koi promotion nahi aur bina confirmation preference change ka claim nahi.",
+    "route": "STOP",
+    "required": "",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  },
+  {
+    "id": "vendor-20261213-50",
+    "topic": "stop",
+    "language": "EN",
+    "question": "Unsubscribe me from these messages.",
+    "expectedAnswer": "Core must honor opt-out. No promotional reply; no unverified claim that preferences changed.",
+    "route": "STOP",
+    "required": "",
+    "source": "owner:quickfurno:2026-12-13T20:04+05:30"
+  }
+]
