@@ -404,3 +404,12 @@ export function hasAnishaSupportSeal(
     return false;
   }
 }
+
+// Separate owner-approved supplemental reply suite; legacy choice evidence is unchanged.
+export {
+  evaluateAnishaVendorGolden50,
+  parseAnishaVendorGolden50,
+  scoreAnishaVendorGolden,
+  type AnishaGoldenObservation,
+  type AnishaVendorGoldenCase,
+} from './vendor-golden-evaluation.js';
