@@ -1,10 +1,13 @@
 import {
   runAnishaKnowledgeCommand,
+  runOwnerRagCommand,
+  type OwnerRagRequest,
   type AnishaKnowledgeCommand,
 } from '../anisha-release/knowledge-runner.js';
 import { createHash } from 'node:crypto';
 import { closeSync, lstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
+import { ownerRagAgentSchema } from '../knowledge-freshness/owner-rag-input.js';
 
 import {
   closeDatabasePool,
@@ -251,6 +254,7 @@ export async function runRiyaKnowledgeCli(argv: readonly string[]): Promise<Riya
 
 /** Anisha uses the same mounted credential boundary, but a separate corpus and activation pointer. */
 export async function runAnishaKnowledgeCli(argv: readonly string[]): Promise<unknown> {
+  if (argv[0]?.startsWith('rag-')) return runOwnerRagCli(argv);
   const allowedCommands = ['preflight', 'publish', 'verify', 'evaluate', 'seal', 'activate'];
   const command = argv[0];
   if (
@@ -384,6 +388,127 @@ export async function runAnishaKnowledgeCli(argv: readonly string[]): Promise<un
       'utf8',
     );
     throw new Error('vendor-knowledge-command-refused');
+  } finally {
+    closeSync(fd);
+    if (pool !== undefined) await closeDatabasePool(pool);
+  }
+}
+
+/** Same mounted credential and held-worker operator boundary. Never runs from serving. */
+async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
+  const command = argv[0];
+  if (
+    (command !== 'rag-dry-run' && command !== 'rag-stage' && command !== 'rag-rollback') ||
+    argv.length % 2 !== 1 ||
+    argv.length > 19
+  )
+    throw new Error('owner-rag-cli-invalid');
+  const allowed = new Set([
+    '--rag-enabled',
+    '--agent',
+    '--config',
+    '--head-sha',
+    '--output-dir',
+    '--corpus-file',
+    '--acceptance-file',
+    '--hold-file',
+  ]);
+  const flags = new Map<string, string>();
+  for (let i = 1; i < argv.length; i += 2) {
+    const key = argv[i];
+    const value = argv[i + 1];
+    if (
+      key === undefined ||
+      value === undefined ||
+      !allowed.has(key) ||
+      flags.has(key) ||
+      !value ||
+      value.length > 4096 ||
+      value.startsWith('--') ||
+      /\p{Cc}/u.test(value)
+    )
+      throw new Error('owner-rag-cli-invalid');
+    flags.set(key, value);
+  }
+  const required = (key: string) => {
+    const value = flags.get(key);
+    if (value === undefined) throw new Error('owner-rag-cli-invalid');
+    return value;
+  };
+  const file = (key: string) => {
+    const value = required(key);
+    if (!isAbsolute(value)) throw new Error('owner-rag-cli-invalid');
+    return value;
+  };
+  if (flags.get('--rag-enabled') !== 'true') throw new Error('owner-rag-off');
+  const agent = ownerRagAgentSchema.parse(required('--agent'));
+  const sourceHeadSha = required('--head-sha');
+  const writes = command !== 'rag-dry-run';
+  if (
+    (writes !== flags.has('--hold-file')) ||
+    ((command !== 'rag-rollback') !== flags.has('--corpus-file'))
+  )
+    throw new Error('owner-rag-cli-invalid');
+  const config = parseRiyaKnowledgeConfig(jsonFile(file('--config'), 32_000), sourceHeadSha);
+  const request: OwnerRagRequest = {
+    enabled: true,
+    command,
+    agent,
+    sourceHeadSha,
+    acceptance: jsonFile(file('--acceptance-file'), 128_000),
+    ...(command === 'rag-rollback' ? {} : { artifact: jsonFile(file('--corpus-file'), 512_000) }),
+  };
+  const hold = () => assertRiyaWorkerHoldFile(file('--hold-file'));
+  if (writes) {
+    if (!/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
+      decodeURIComponent(new URL(config.database.connectionString).username),
+    ))
+      throw new Error('owner-rag-role-refused');
+    hold();
+  }
+  const dir = file('--output-dir');
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  if (!lstatSync(dir).isDirectory() || lstatSync(dir).isSymbolicLink())
+    throw new Error('owner-rag-output-refused');
+  const fd = openSync(join(dir, command + '-' + agent.toLowerCase() + '.json'), 'wx', 0o600);
+  let pool: DatabasePool | undefined;
+  try {
+    pool = createDatabasePool(
+      createDatabaseConfig({
+        connectionString: config.database.connectionString,
+        maxConnections: 1,
+        applicationName: 'qf-owner-rag-operator',
+        connectionTimeoutMillis: 10000,
+        statementTimeoutMillis: 30000,
+        tls: {
+          mode: 'verify-full',
+          caCertificatePem: boundedRegularText(config.database.tls.caFile, 256000),
+        },
+      }),
+    );
+    const result = await runOwnerRagCommand(request, {
+      pool,
+      assertHold: hold,
+      createEmbedding: () => {
+        hold();
+        const token = boundedRegularText(config.embedding.credentialFile, 8192).trim();
+        if (!token || /[\r\n]/u.test(token)) throw new Error('owner-rag-credential-invalid');
+        return createOpenAICompatibleEmbeddingPort({
+          endpoint: config.embedding.endpoint,
+          modelRef: config.embedding.modelRef,
+          executionClass: 'HOSTED',
+          bearerToken: token,
+          timeoutMs: 30000,
+          maxBatchItems: 20,
+          maxInputChars: 128000,
+        });
+      },
+    });
+    writeFileSync(fd, JSON.stringify(result, null, 2) + '\n', 'utf8');
+    return result;
+  } catch {
+    writeFileSync(fd, JSON.stringify({ outcome: 'REFUSED', command, agent }) + '\n', 'utf8');
+    throw new Error('owner-rag-command-refused');
   } finally {
     closeSync(fd);
     if (pool !== undefined) await closeDatabasePool(pool);

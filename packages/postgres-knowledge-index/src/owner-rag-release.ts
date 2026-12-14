@@ -88,13 +88,14 @@ async function transaction<T>(
   pool: Pool,
   write: boolean,
   run: (client: PoolClient) => Promise<T>,
+  requireWriteRole = write,
 ): Promise<T> {
   const client = await pool.connect();
   try {
     await client.query(
       write ? 'BEGIN' : 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY',
     );
-    await role(client, write);
+    await role(client, requireWriteRole);
     const value = await run(client);
     await client.query('COMMIT');
     return value;
@@ -107,7 +108,7 @@ async function transaction<T>(
 }
 async function pointer(client: PoolClient, agent: OwnerRagAgent): Promise<OwnerRagPointer> {
   const result = await client.query<OwnerRagPointer>(
-    'SELECT current_revision AS current,previous_revision AS previous,quality_sha256 AS "qualitySha256",previous_quality_sha256 AS "previousQualitySha256" FROM qf_jarvis_knowledge.owner_rag_pointer WHERE agent=$1',
+    'SELECT current_revision AS "current",previous_revision AS "previous",quality_sha256 AS "qualitySha256",previous_quality_sha256 AS "previousQualitySha256" FROM qf_jarvis_knowledge.owner_rag_pointer WHERE agent=$1',
     [agent],
   );
   return (
@@ -202,6 +203,7 @@ export async function readOwnerRagSnapshot(
   pool: Pool,
   agent: OwnerRagAgent,
   revision?: string,
+  requireWriteRole = false,
 ): Promise<OwnerRagSnapshot> {
   return transaction(pool, false, async (client) => {
     const lane = await pointer(client, agent);
@@ -210,7 +212,7 @@ export async function readOwnerRagSnapshot(
     if (target !== null && binding === null && revision === undefined) fail();
     const records = binding === null ? [] : await verifyRecords(client, binding);
     return { pointer: lane, binding, records };
-  });
+  }, requireWriteRole);
 }
 /** Registration pins the verified inactive release and prevents pruning it. No serving pointer move. */
 export async function registerOwnerRagRelease(

@@ -1,4 +1,9 @@
 import {
+  OWNER_RAG_MODEL,
+  readOwnerRagSnapshot,
+  registerOwnerRagRelease,
+  rollbackOwnerRagRelease,
+  type OwnerRagAgent,
   buildStreamingKnowledgeRelease,
   createPostgresKnowledgeIndexWriter,
   type PostgresKnowledgeIndexWriter,
@@ -14,6 +19,12 @@ import {
 } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
 import type { KnowledgeEmbeddingPort } from '@qf-jarvis/knowledge-index';
 import type { DatabasePool } from '@qf-jarvis/event-backbone';
+import {
+  OWNER_RAG_CHUNKING,
+  diffOwnerRag,
+  prepareOwnerRagInput,
+  prepareOwnerRagRollback,
+} from '../knowledge-freshness/owner-rag-input.js';
 import {
   prepareAcceptedVendorFaq,
   evaluateAcceptedFaq,
@@ -210,5 +221,103 @@ export async function runAnishaKnowledgeCommand(
     workerStarted: false,
     completedAt: now(),
     ...(output === undefined ? {} : { output }),
+  };
+}
+
+export interface OwnerRagRequest {
+  readonly enabled?: boolean;
+  readonly command: 'rag-dry-run' | 'rag-stage' | 'rag-rollback';
+  readonly agent: OwnerRagAgent;
+  readonly sourceHeadSha: string;
+  readonly artifact?: unknown;
+  readonly acceptance: unknown;
+}
+export async function runOwnerRagCommand(request: OwnerRagRequest, ports: AnishaKnowledgePorts) {
+  if (request.enabled !== true) return { outcome: 'OFF' as const };
+  const now = ports.now ?? (() => new Date().toISOString());
+  if (request.command === 'rag-rollback') {
+    const proof = prepareOwnerRagRollback({ ...request, now: now() });
+    ports.assertHold();
+    await rollbackOwnerRagRelease(
+      ports.pool,
+      request.agent,
+      proof.current,
+      proof.previous,
+      ports.assertHold,
+    );
+    const after = await readOwnerRagSnapshot(ports.pool, request.agent);
+    if (after.pointer.current !== proof.previous) throw new Error('owner-rag-rollback-refused');
+    return {
+      outcome: 'ROLLED_BACK' as const,
+      agent: request.agent,
+      pointer: after.pointer,
+      workerStarted: false,
+    };
+  }
+  if (request.command !== 'rag-dry-run' && request.command !== 'rag-stage')
+    throw new Error('owner-rag-command-refused');
+  const prepared = prepareOwnerRagInput({ ...request, artifact: request.artifact, now: now() });
+  const before = await readOwnerRagSnapshot(ports.pool, request.agent);
+  const diff = diffOwnerRag(before.records, prepared.records);
+  if (request.command === 'rag-dry-run') {
+    return {
+      outcome: 'DRY_RUN' as const,
+      binding: prepared.binding,
+      pointer: before.pointer,
+      diff,
+      workerStarted: false,
+    };
+  }
+  ports.assertHold();
+  const target = await readOwnerRagSnapshot(
+    ports.pool,
+    request.agent,
+    prepared.binding.revision,
+    true,
+  );
+  if (target.binding === null) {
+    const embedding = ports.createEmbedding();
+    if (
+      embedding.modelRef !== OWNER_RAG_MODEL ||
+      embedding.dimension !== 1536 ||
+      embedding.executionClass !== 'HOSTED'
+    )
+      throw new Error('owner-rag-embedding-refused');
+    const result = await buildStreamingKnowledgeRelease({
+      revision: prepared.binding.revision,
+      sources: prepared.documents,
+      embedding: {
+        modelRef: embedding.modelRef,
+        dimension: embedding.dimension,
+        executionClass: embedding.executionClass,
+        async embed(texts) {
+          ports.assertHold();
+          return embedding.embed(texts);
+        },
+      },
+      writer: guardedWriter(createPostgresKnowledgeIndexWriter(ports.pool), ports.assertHold),
+      chunking: OWNER_RAG_CHUNKING,
+      activateAfterSeal: false,
+    });
+    if (
+      result.activated ||
+      result.documentsPublished !== prepared.binding.recordCount ||
+      result.chunksStaged !== prepared.binding.recordCount
+    )
+      throw new Error('owner-rag-stage-refused');
+  }
+  await registerOwnerRagRelease(ports.pool, prepared.binding, ports.assertHold);
+  const after = await readOwnerRagSnapshot(ports.pool, request.agent, prepared.binding.revision);
+  if (
+    JSON.stringify(after.binding) !== JSON.stringify(prepared.binding) ||
+    JSON.stringify(after.pointer) !== JSON.stringify(before.pointer)
+  )
+    throw new Error('owner-rag-stage-verification-refused');
+  return {
+    outcome: 'SEALED_INACTIVE' as const,
+    binding: prepared.binding,
+    pointer: after.pointer,
+    diff,
+    workerStarted: false,
   };
 }
