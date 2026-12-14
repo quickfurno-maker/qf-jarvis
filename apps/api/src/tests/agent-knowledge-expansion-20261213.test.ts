@@ -46,7 +46,7 @@ describe('December 13 agent knowledge review candidates', () => {
     }
   });
 
-it.each([
+  it.each([
     ['riya', 'riya.v2.REVIEW_REQUIRED.json', 67, 50],
     ['anisha', 'anisha.v2.REVIEW_REQUIRED.json', 20, 0],
     ['aarohi', 'aarohi.v3.REVIEW_REQUIRED.json', 25, 5],
