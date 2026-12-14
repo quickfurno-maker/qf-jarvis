@@ -35,6 +35,8 @@ export async function pruneInactiveKnowledgeReleases(
         'FROM qf_jarvis_knowledge.knowledge_release r',
         'LEFT JOIN qf_jarvis_knowledge.active_release a ON a.revision=r.revision',
         "WHERE r.release_state='SEALED' AND a.revision IS NULL",
+        "AND r.revision NOT LIKE 'knowledge.quickfurno.anisha.rag.owner.%'",
+        "AND r.revision NOT LIKE 'knowledge.quickfurno.aarohi.rag.owner.%'",
         'ORDER BY r.sealed_at DESC, r.revision DESC',
         'OFFSET $1',
       ].join(' '),
