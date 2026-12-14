@@ -1,5 +1,7 @@
 import { createHash, sign, verify, type KeyObject } from 'node:crypto';
 import { z } from 'zod';
+import { adEntryFields } from './anisha-ad-entry.js';
+export { adEntryLanguage, adEntrySignupWelcome } from './anisha-ad-entry.js';
 
 export const VENDOR_SUPPORT_PROTOCOL = 'qfj.vendor-support' as const;
 export const VENDOR_SUPPORT_PATHS = {
@@ -280,6 +282,7 @@ const inbound = z.strictObject({
   messageType: z.literal('TEXT'),
   normalizedText: text(4096),
   receivedAt: instant,
+  ...adEntryFields,
 });
 const history = z
   .array(
