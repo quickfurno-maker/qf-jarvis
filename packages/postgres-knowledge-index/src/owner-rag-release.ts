@@ -31,6 +31,7 @@ export interface OwnerRagSnapshot {
   readonly pointer: OwnerRagPointer;
   readonly binding: OwnerRagBinding | null;
   readonly records: readonly OwnerRagRecord[];
+  readonly releaseState: 'ABSENT' | 'STAGING' | 'SEALED';
 }
 export const ownerRagSha = (text: string): string =>
   createHash('sha256').update(text, 'utf8').digest('hex');
@@ -92,9 +93,7 @@ async function transaction<T>(
 ): Promise<T> {
   const client = await pool.connect();
   try {
-    await client.query(
-      write ? 'BEGIN' : 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY',
-    );
+    await client.query(write ? 'BEGIN' : 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
     await role(client, requireWriteRole);
     const value = await run(client);
     await client.query('COMMIT');
@@ -205,14 +204,28 @@ export async function readOwnerRagSnapshot(
   revision?: string,
   requireWriteRole = false,
 ): Promise<OwnerRagSnapshot> {
-  return transaction(pool, false, async (client) => {
-    const lane = await pointer(client, agent);
-    const target = revision ?? lane.current;
-    const binding = target === null ? null : await bindingFor(client, agent, target);
-    if (target !== null && binding === null && revision === undefined) fail();
-    const records = binding === null ? [] : await verifyRecords(client, binding);
-    return { pointer: lane, binding, records };
-  }, requireWriteRole);
+  return transaction(
+    pool,
+    false,
+    async (client) => {
+      const lane = await pointer(client, agent);
+      const target = revision ?? lane.current;
+      const binding = target === null ? null : await bindingFor(client, agent, target);
+      if (target !== null && binding === null && revision === undefined) fail();
+      const records = binding === null ? [] : await verifyRecords(client, binding);
+      const state =
+        target === null
+          ? undefined
+          : (
+              await client.query<{ release_state: 'STAGING' | 'SEALED' }>(
+                'SELECT release_state FROM qf_jarvis_knowledge.knowledge_release WHERE revision=$1',
+                [target],
+              )
+            ).rows[0]?.release_state;
+      return { pointer: lane, binding, records, releaseState: state ?? 'ABSENT' };
+    },
+    requireWriteRole,
+  );
 }
 /** Registration pins the verified inactive release and prevents pruning it. No serving pointer move. */
 export async function registerOwnerRagRelease(

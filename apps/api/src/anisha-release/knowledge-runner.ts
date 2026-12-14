@@ -275,7 +275,7 @@ export async function runOwnerRagCommand(request: OwnerRagRequest, ports: Anisha
     prepared.binding.revision,
     true,
   );
-  if (target.binding === null) {
+  if (target.binding === null && target.releaseState !== 'SEALED') {
     const embedding = ports.createEmbedding();
     if (
       embedding.modelRef !== OWNER_RAG_MODEL ||

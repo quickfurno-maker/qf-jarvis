@@ -460,9 +460,11 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
   };
   const hold = () => assertRiyaWorkerHoldFile(file('--hold-file'));
   if (writes) {
-    if (!/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
-      decodeURIComponent(new URL(config.database.connectionString).username),
-    ))
+    if (
+      !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
+        decodeURIComponent(new URL(config.database.connectionString).username),
+      )
+    )
       throw new Error('owner-rag-role-refused');
     hold();
   }

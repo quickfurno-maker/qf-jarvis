@@ -83,7 +83,9 @@ function ordered(records: readonly OwnerApprovedRagRecord[]) {
   return [...records].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 export function approvedRagCorpusSha(records: readonly OwnerApprovedRagRecord[]): string {
-  return sha256Hex(JSON.stringify(ordered(records).map(({ id, text, sourceRef }) => ({ id, text, sourceRef }))));
+  return sha256Hex(
+    JSON.stringify(ordered(records).map(({ id, text, sourceRef }) => ({ id, text, sourceRef }))),
+  );
 }
 function laneRevision(agent: string, value: string): boolean {
   return value.startsWith('knowledge.quickfurno.' + agent.toLowerCase() + '.rag.owner.');
@@ -127,9 +129,10 @@ export function prepareOwnerRagInput(input: {
   }
   const version = Number(corpus.revision.split('.').at(-2)?.slice(1));
   if (!Number.isInteger(version) || version < 1 || version > 999999) refuse();
-  const rule = input.agent === 'ANISHA'
-    ? { scope: 'VENDOR', purpose: 'VENDOR_RESPONSE' } as const
-    : { scope: 'PROSPECT', purpose: 'PROSPECT_RESPONSE' } as const;
+  const rule =
+    input.agent === 'ANISHA'
+      ? ({ scope: 'VENDOR', purpose: 'VENDOR_RESPONSE' } as const)
+      : ({ scope: 'PROSPECT', purpose: 'PROSPECT_RESPONSE' } as const);
   const documents: readonly KnowledgeSourceDocumentInput[] = records.map((row) => ({
     knowledgeId: row.id,
     version,
@@ -156,10 +159,7 @@ export function prepareOwnerRagInput(input: {
   for (const document of documents) {
     const batch = prepareKnowledgeBatch([document], OWNER_RAG_CHUNKING);
     const normalized = normalizeSourceDocument(document);
-    if (
-      batch.chunks.length !== 1 ||
-      batch.chunks[0]?.record.content !== normalized.content
-    )
+    if (batch.chunks.length !== 1 || batch.chunks[0]?.record.content !== normalized.content)
       refuse();
   }
   return {
