@@ -22,6 +22,12 @@ import type {
 import { KNOWLEDGE_EMBEDDING_DIMENSION_V1 } from '@qf-jarvis/knowledge-index';
 
 import { PostgresKnowledgeIndexError } from './errors.js';
+import {
+  OWNER_RAG_MODEL,
+  OWNER_RAG_SCOPE,
+  assertOwnerRagSearchRevision,
+  type OwnerRagBinding,
+} from './owner-rag-release.js';
 
 interface CandidateRow {
   chunk_id: string;
@@ -325,6 +331,23 @@ export function createPostgresHybridCandidateStore(
   pool: Pool,
   knowledgeRevision: string,
 ): HybridCandidateStore {
+  return createRevisionCandidateStore(pool, knowledgeRevision);
+}
+
+/** Explicit operator evaluation or active-lane retrieval, never a Riya singleton fallback. */
+export function createOwnerRagCandidateStore(
+  pool: Pool,
+  binding: OwnerRagBinding,
+  mode: 'EVALUATION' | 'ACTIVE',
+): HybridCandidateStore {
+  return createRevisionCandidateStore(pool, binding.revision, { binding, mode });
+}
+
+function createRevisionCandidateStore(
+  pool: Pool,
+  knowledgeRevision: string,
+  lane?: Readonly<{ binding: OwnerRagBinding; mode: 'EVALUATION' | 'ACTIVE' }>,
+): HybridCandidateStore {
   if (
     !REVISION.test(knowledgeRevision) ||
     knowledgeRevision === '*' ||
@@ -349,7 +372,19 @@ export function createPostgresHybridCandidateStore(
         // One snapshot is load-bearing: lexical and vector search must rank the same immutable corpus,
         // even while an operator atomically switches the active release for future queries.
         await client.query('BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY');
-        await assertRevisionAndModel(client, knowledgeRevision, embeddingModelRef);
+        if (lane === undefined) {
+          await assertRevisionAndModel(client, knowledgeRevision, embeddingModelRef);
+        } else {
+          const rule = OWNER_RAG_SCOPE[lane.binding.agent];
+          if (
+            request.tenantId !== 'quickfurno' ||
+            request.agentScope !== rule.scope ||
+            request.purpose !== rule.purpose ||
+            embeddingModelRef !== OWNER_RAG_MODEL
+          )
+            throw new PostgresKnowledgeIndexError('knowledge-revision-mismatch');
+          await assertOwnerRagSearchRevision(client, lane.binding, lane.mode === 'ACTIVE');
+        }
 
         // pgvector 0.8+ iterative scans keep filtered HNSW useful when governance metadata removes many
         // neighbours. ef_search is bounded from the caller's already-bounded candidate pool.
