@@ -1,5 +1,7 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { describe, expect, it } from 'vitest';
 import { vendorJourneySchema, verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
+import { ANISHA_SAFE_AADHAAR_GUIDANCE } from '../anisha-release/aadhaar-guidance-v2.js';
 import {
   ANISHA_CONVERSATIONAL_V2_DEFAULT_ENABLED,
   modelJourneyProjection,
@@ -192,5 +194,64 @@ describe('WO-1B reviewed pack-name and signup-reference exceptions', () => {
         card,
       ),
     ).toBeNull();
+  });
+});
+
+describe('exact Aadhaar guidance exceptions at the foundation boundary', () => {
+  it.each(['EN', 'HI', 'HINGLISH'] as const)('accepts only the approved copy in %s', (language) => {
+    for (const reply of ANISHA_SAFE_AADHAAR_GUIDANCE[language]) {
+      expect(validateAnishaReplyV2({ ...base, language, reply }, card)).not.toBeNull();
+      expect(
+        validateAnishaReplyV2({ ...base, language, reply: reply + ' Send OTP.' }, card),
+      ).toBeNull();
+    }
+  });
+  it.each([
+    'Send your Aadhaar number.',
+    'Aadhaar ends in 1234.',
+    'आधार नंबर भेजें।',
+    'Please share your DOB.',
+    'Send your address.',
+    'Send a photo.',
+    'DigiLocker takes 2 days.',
+    'Aadhaar is not required before buying.',
+  ])('rejects unsafe verification text: %s', (reply) => {
+    expect(validateAnishaReplyV2({ ...base, reply }, card)).toBeNull();
+  });
+});
+
+describe('no lead delivery timing promise', () => {
+  it.each([
+    'Your leads will arrive in 3 days.',
+    'Lead delivery takes about two weeks.',
+    'You will get leads by Monday.',
+    'You will receive leads. Within 48 hours.',
+    'Your leads will arrive soon.',
+    'Lead delivery time is an estimate.',
+    'Leads milengi 3 din mein.',
+    'Kal leads aayengi.',
+    'Aapko leads agle hafte milengi.',
+    'लीड तीन दिन में मिलेगी।',
+    'लीड कल आएगी।',
+    'Leads will be delivered 2026-12-20.',
+    'Intro pack; estimated 12 days',
+    'deliveryDays: 10',
+  ])('blocks timing even if other text is approved: %s', (reply) => {
+    expect(hasAnishaLeadDeliveryTiming(reply)).toBe(true);
+    expect(validateAnishaReplyV2({ ...base, reply }, card)).toBeNull();
+  });
+
+  it.each([
+    'We will complete your verification and start lead delivery at the earliest. Your credits never expire.',
+    'Hum aapka verification poora karke lead delivery jald se jald shuru karenge. Aapke credits kabhi expire nahi hote.',
+    'Your credits never expire.',
+    'DigiLocker verification takes about 2 minutes.',
+    'Within 4 working hours, open the lead and tap Connected.',
+    'Your recent lead assignments:\nKitchen | Pune | 2026-12-12 | Connected',
+    'One credit represents one delivered lead.',
+    'Intro 5: 5 leads, ₹721',
+    'Payment was received on 2026-12-12.',
+  ])('does not conflate delivery with verified facts or unrelated timing: %s', (reply) => {
+    expect(hasAnishaLeadDeliveryTiming(reply)).toBe(false);
   });
 });

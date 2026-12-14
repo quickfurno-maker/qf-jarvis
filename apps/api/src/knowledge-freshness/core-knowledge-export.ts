@@ -264,7 +264,16 @@ export function createCoreKnowledgeExportConsumer(config: {
         return immutable({
           revision: valid.revision,
           expiresAt: valid.expiresAt,
-          packs: valid.content.packs,
+          packs:
+            agent === 'ANISHA'
+              ? valid.content.packs.map(({ packId, name, leads, pricePaise, oncePerVendor }) => ({
+                  packId,
+                  name,
+                  leads,
+                  pricePaise,
+                  oncePerVendor,
+                }))
+              : valid.content.packs,
         });
       } catch {
         return null;

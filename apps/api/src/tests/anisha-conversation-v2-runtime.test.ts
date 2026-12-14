@@ -8,6 +8,7 @@ import {
   type AnishaV2VerifiedTurn,
 } from '../anisha-release/conversation-v2-runtime.js';
 import { teamGuidance } from '../anisha-release/conversation-v2.js';
+import { ANISHA_SAFE_AADHAAR_GUIDANCE } from '../anisha-release/aadhaar-guidance-v2.js';
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const head = 'a'.repeat(40);
 const records = [
@@ -282,5 +283,75 @@ describe('WO-3 exact sealed policy prefix', () => {
     expect(b.message.startsWith(stable + ',"approved_turn_sentences":')).toBe(true);
     expect(a.message).not.toBe(b.message);
     expect(stable).not.toContain('available credits');
+  });
+});
+
+describe('Anisha V2 exact Aadhaar guidance and identity refusal', () => {
+  const approved = ANISHA_SAFE_AADHAAR_GUIDANCE;
+  const aadhaarRecords = [
+    {
+      id: 'anisha.quickfurno.v1.faq.ai-20261210-verification',
+      text:
+        'VERIFICATION\nEN: ' +
+        approved.EN.join(' ') +
+        '\nHI: ' +
+        approved.HI.join(' ') +
+        '\nHINGLISH: ' +
+        approved.HINGLISH.join(' '),
+    },
+  ];
+  const verifiedSeal = {
+    ...seal,
+    records: aadhaarRecords,
+    corpusDigest: anishaV2CorpusDigest(aadhaarRecords),
+  };
+  const run = async (message: string, result: unknown) => {
+    const model = vi.fn(async () => Promise.resolve(result));
+    const runtime = createAnishaV2Runtime({
+      enabled: true,
+      sourceHeadSha: head,
+      clock: () => now,
+      model,
+      readVerifiedSeal: async () => Promise.resolve(verifiedSeal),
+    });
+    const reply = await runtime.run({ ...turn, message });
+    return { reply, model };
+  };
+  it.each([
+    ['EN', 'How do I verify Aadhaar?'],
+    ['HI', 'आधार सत्यापन कैसे करें?'],
+    ['HINGLISH', 'Aadhaar verify kaise karu?'],
+  ] as const)('admits only sealed exact verification copy in %s', async (language, message) => {
+    const reply = approved[language].join(' ');
+    const expected = { ...answer, reply, language };
+    expect((await run(message, expected)).reply).toEqual(expected);
+  });
+  it.each([
+    'Please send your Aadhaar number.',
+    'Your Aadhaar ends in 1234.',
+    'Aadhaar verification takes 3 minutes.',
+    'DigiLocker verification takes about 2 days.',
+    'Send your date of birth.',
+    'Share a photo of your ID.',
+    'Please send your home address.',
+    'आधार नंबर १२३४ भेजें।',
+    'DigiLocker verification takes about 2 minutes. Send your OTP.',
+    'You can buy before Aadhaar verification.',
+    'Lead delivery takes about 2 minutes.',
+  ])('rejects unapproved or sensitive reply: %s', async (reply) => {
+    expect((await run('How do I verify Aadhaar?', { ...answer, reply })).reply).toEqual(
+      teamGuidance('EN'),
+    );
+  });
+  it.each([
+    'My Aadhaar is 1234',
+    'My Aadhaar is 1234 5678 9012',
+    'My DOB is 01-01-2000',
+    'My OTP is 123456',
+    'आधार नंबर १२३४',
+  ])('does not forward identity values to the model: %s', async (message) => {
+    const result = await run(message, answer);
+    expect(result.reply?.needs_team).toBe(true);
+    expect(result.model).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,6 @@
 import {
   anishaLeadPolicyAnswer,
+  anishaLeadWaitAnswer,
   leadPolicyText,
 } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 /** Source-reviewed public Day 1 guidance, separate from the sealed FAQ corpus.
@@ -151,9 +152,9 @@ const guidance = [
       'Credits expire hote hain kya',
     ],
     answer: [
-      'Packs never expire. Leads keep arriving until credits are used. Delivery times are estimates only.',
-      'पैक की वैधता खत्म नहीं होती। क्रेडिट इस्तेमाल होने तक लीड आती रहती हैं। डिलीवरी का समय केवल अनुमान है।',
-      'Packs kabhi expire nahi hote. Credits use hone tak leads aati rehti hain. Delivery time sirf estimate hai.',
+      'Packs never expire. Leads keep arriving until credits are used.',
+      'पैक की वैधता खत्म नहीं होती। क्रेडिट इस्तेमाल होने तक लीड आती रहती हैं।',
+      'Packs kabhi expire nahi hote. Credits use hone tak leads aati rehti hain.',
     ],
   },
   {
@@ -245,5 +246,5 @@ export function launchGuidanceAnswer(
     if (index >= 0 && answer !== undefined)
       return { text: answer, citations: ['anisha.quickfurno.launch.v1.' + row.id] };
   }
-  return anishaLeadPolicyAnswer(text);
+  return anishaLeadWaitAnswer(text) ?? anishaLeadPolicyAnswer(text);
 }

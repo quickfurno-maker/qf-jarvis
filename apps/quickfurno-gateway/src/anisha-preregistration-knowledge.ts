@@ -5,6 +5,9 @@
  */
 import {
   anishaLeadPolicyAnswer,
+  anishaLeadWaitAnswer,
+  hasAnishaLeadDeliveryTiming,
+  LEAD_WAIT_CITATION,
   leadPolicyText,
   LEAD_POLICY_CITATION,
 } from './anisha-lead-policy.js';
@@ -319,10 +322,10 @@ const topics: readonly Topic[] = [
       ],
     },
     answers: {
-      EN: 'Packs never expire. Once you buy a pack, leads cannot be paused and keep arriving as eligible enquiries are matched until credits are used. No delivery date is guaranteed.',
-      HI: 'पैक कभी खत्म नहीं होते। पैक खरीदने के बाद लीड रोक नहीं सकते। योग्य पूछताछ मिलने पर क्रेडिट इस्तेमाल होने तक लीड आती हैं; तारीख की गारंटी नहीं है।',
+      EN: 'Packs never expire. Once you buy a pack, leads cannot be paused and keep arriving as eligible enquiries are matched until credits are used.',
+      HI: 'पैक कभी खत्म नहीं होते। पैक खरीदने के बाद लीड रोक नहीं सकते। योग्य पूछताछ मिलने पर क्रेडिट इस्तेमाल होने तक लीड आती हैं।',
       HINGLISH:
-        'Packs kabhi expire nahi hote. Pack kharidne ke baad leads pause nahi kar sakte; eligible enquiries match hone par credits use hone tak leads aati hain. Delivery date guaranteed nahi hai.',
+        'Packs kabhi expire nahi hote. Pack kharidne ke baad leads pause nahi kar sakte; eligible enquiries match hone par credits use hone tak leads aati hain.',
     },
     citations: [launch + 'expiry', launch + 'pause', faq + 'do-packs-expire'],
   },
@@ -380,6 +383,7 @@ export const preregistrationCitations = Object.freeze([
     CATALOG_LIVE_CITATION,
     CATALOG_FALLBACK_CITATION,
     LEAD_POLICY_CITATION,
+    LEAD_WAIT_CITATION,
   ]),
 ]);
 const languages: readonly Language[] = ['EN', 'HI', 'HINGLISH'];
@@ -506,16 +510,6 @@ function renderCatalog(
             ? '; sirf ek baar'
             : '; once per vendor'
         : '';
-      const estimate =
-        p.deliveryDays === null
-          ? ''
-          : (language === 'HI'
-              ? '; अनुमान '
-              : language === 'HINGLISH'
-                ? '; estimate '
-                : '; estimated ') +
-            String(p.deliveryDays) +
-            (language === 'HI' ? ' दिन' : ' days');
       lines.push(
         p.name +
           ': ' +
@@ -529,8 +523,7 @@ function renderCatalog(
           ' ' +
           each +
           ')' +
-          once +
-          estimate,
+          once,
       );
     }
   } else if (topic.catalog === 'categories') {
@@ -594,11 +587,12 @@ export function decidePreregistration(
   // payloads and long turns. Never reflect user or history content in a response.
   if (message.length > 600 || /[\p{Cc}\p{Cf}@:/\\#=<>{}[\]]|\p{N}{6}/u.test(message))
     return handover(message);
-  const leadPolicy = anishaLeadPolicyAnswer(
-    message,
-    input.languageHint === 'UNKNOWN' ? undefined : input.languageHint,
-  );
-  if (leadPolicy !== null) return { kind: 'TEXT', ...leadPolicy };
+  const hint = input.languageHint === 'UNKNOWN' ? undefined : input.languageHint;
+  const leadPolicy = anishaLeadWaitAnswer(message, hint) ?? anishaLeadPolicyAnswer(message, hint);
+  if (leadPolicy !== null)
+    return hasAnishaLeadDeliveryTiming(leadPolicy.text)
+      ? handover(message)
+      : { kind: 'TEXT', ...leadPolicy };
   // Only an entire question or independently recognized question clauses qualify.
   // An unrecognized part escalates the entire turn; no partial answer to injections.
   const clauses = message
@@ -669,6 +663,7 @@ export function decidePreregistration(
   const verifiedParts = parts.filter((part) => part !== null);
   const answer = verifiedParts.map((part) => part.text).join('\n');
   const citations = [...new Set(verifiedParts.flatMap((part) => part.citations))];
-  if (answer.length > 670 || citations.length > 8) return handover(message);
+  if (answer.length > 670 || citations.length > 8 || hasAnishaLeadDeliveryTiming(answer))
+    return handover(message);
   return { kind: 'TEXT', text: answer, citations };
 }

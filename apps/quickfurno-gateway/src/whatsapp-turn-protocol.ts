@@ -32,6 +32,7 @@ export interface WhatsAppTurnV1 {
   readonly turnPurpose?: 'conversation' | 'lead_qualification';
   readonly qualificationRequestId?: string;
   readonly normalizedText?: string;
+  readonly ad_entry?: true;
   // Trusted internal admission only; the legacy wire parser rejects this field.
   readonly vendorSupport?: SupportAdmission;
 }
@@ -60,6 +61,7 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
     'qualificationRequestId',
     'normalizedText',
     'clientLeadId',
+    'ad_entry',
   ];
   if (
     !Object.keys(value).every((key) => allowed.includes(key)) ||
@@ -83,6 +85,7 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
   const qualificationRequestId = value['qualificationRequestId'];
   const normalizedText = value['normalizedText'];
   const clientLeadId = value['clientLeadId'];
+  const adEntry = value['ad_entry'];
 
   if (
     protocol !== WHATSAPP_TURN_PROTOCOL ||
@@ -129,6 +132,11 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
     return null;
   const purpose = turnPurpose === undefined ? 'conversation' : turnPurpose;
   if (purpose !== 'conversation' && purpose !== 'lead_qualification') return null;
+  if (
+    Object.hasOwn(value, 'ad_entry') &&
+    (adEntry !== true || assignedActor !== 'ANISHA' || purpose !== 'conversation')
+  )
+    return null;
   const validatedQualificationRequestId =
     typeof qualificationRequestId === 'string' && UUID.test(qualificationRequestId)
       ? qualificationRequestId
@@ -163,6 +171,7 @@ export function parseWhatsAppTurn(value: unknown): WhatsAppTurnV1 | null {
       : { qualificationRequestId: validatedQualificationRequestId }),
     ...(normalizedText === undefined ? {} : { normalizedText }),
     ...(typeof clientLeadId === 'string' ? { clientLeadId } : {}),
+    ...(adEntry === true ? { ad_entry: true as const } : {}),
   });
 }
 function digest(rawBody: Uint8Array): string {

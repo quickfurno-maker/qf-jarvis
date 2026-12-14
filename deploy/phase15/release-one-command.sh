@@ -54,6 +54,10 @@ const head = x => typeof x === "string" && /^[0-9a-f]{40}$/.test(x);
 const nonempty = x => typeof x === "string" && x.length > 0;
 const roles = ["jarvis-gateway","jarvis-os","jarvis-worker"];
 const lanes = x => Array.isArray(x) && JSON.stringify([...x].sort()) === "[\"ANISHA\",\"RIYA\"]";
+const launchPosture = x => (x.anishaV2==null || x.anishaV2.enabled===false) &&
+  (x.coreToolsV1==null || ((x.coreToolsV1.JARVIS_CORE_TOOLS_MODE??"OFF")==="OFF" &&
+    Object.values(x.coreToolsV1.flags??{}).every(v=>v===false))) &&
+  (x.decisionIntelligence==null || x.decisionIntelligence.mode==="DISABLED");
 const check = x => { if (x !== true) throw new Error("check"); };
 const out = x => { check(nonempty(x) && !/[\r\n]/.test(x)); process.stdout.write(x + "\n"); };
 try {
@@ -91,7 +95,7 @@ try {
     case "source":check(head(j.sourceSha));out(j.sourceSha);break;
     case "baseline":
       check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes) &&
-        j.openai?.sealFile==="/run/secrets/openai-v1-production-seal.json" &&
+        j.openai?.sealFile==="/run/secrets/openai-v1-production-seal.json" && launchPosture(j) &&
         (j.vendorSupport==null || (typeof j.vendorSupport==="object" && !Array.isArray(j.vendorSupport) && (j.vendorSupport.mode??"TICKET_ONLY")==="TICKET_ONLY")));break;
     case "seal-source":check(j.sourceHeadSha===a);break;
     case "anisha-baseline":
@@ -114,7 +118,7 @@ try {
           j.embeddingModelRef==="text-embedding-3-small" && j.embeddingDimension===1536)));break;
     case "schema-checksum":check(sha(j.schemaChecksum));out(j.schemaChecksum);break;
     case "candidate":
-      check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes));break;
+      check(j.revision===a && j.knowledge?.mode==="HYBRID" && j.knowledge.revision===b && lanes(j.agentLanes) && launchPosture(j));break;
     case "capabilities":
       check(j.automaticWorkerActivation===false && Array.isArray(j.heldCommands) &&
         ["promote-held","rollback-held","restore-current-held"].every(x=>j.heldCommands.includes(x)));break;
@@ -268,7 +272,7 @@ capture_baseline(){
   verify_manifest "$STATE/current-manifest.json" "$BASE_SHA"
   verify_runtime "$STATE/current-manifest.json" "$BASE_SHA"
   # This orchestrator deliberately refuses a different knowledge or AI mode.
-  release_json baseline "$CONFIG" "$BASE_SHA" "$REVISION"
+  release_json baseline "$CONFIG" "$BASE_SHA" "$REVISION" || die "unsupported baseline: require existing Riya HYBRID, RIYA/ANISHA only, TICKET_ONLY or absent, and all new canary/tool/decision lanes off; do not downgrade an active vendor mode"
   release_json seal-source "$SEAL" "$BASE_SHA"
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then
     release_json anisha-baseline "$CONFIG"
@@ -284,11 +288,15 @@ capture_baseline(){
   cp -a "$STATE/state.json" "$AUDIT/baseline-state.json"
   cp -a "$CONFIG" "$AUDIT/baseline-config.json"
   cp -a "$SEAL" "$AUDIT/baseline-seal.json"
-  (cd "$AUDIT" && sha256sum baseline-manifest.json baseline-state.json baseline-config.json baseline-seal.json > baseline.sha256)
+  local -a baseline_files=(baseline-manifest.json baseline-state.json baseline-config.json baseline-seal.json)
+  if regular "$AUDIT/baseline-previous-manifest.json"; then baseline_files+=(baseline-previous-manifest.json); fi
+  (cd "$AUDIT" && sha256sum "${baseline_files[@]}" > baseline.sha256)
   docker inspect qf-jarvis-whatsapp-worker --format '{{json .Mounts}}' > "$AUDIT/baseline-mounts.json"
   BASELINE_DIGEST="$(sha "$AUDIT/baseline.sha256")"
 }
 accept_owner(){
+  # GitHub checks and the Core peer are independently reviewed facts; signed publication alone is not acceptance.
+  gate release-ci-reviewed "$(sha "$PACKAGE/package-manifest.json")" signedPublicationPassed exactHeadCiGreen governedEvaluationGreen mandatoryRedTeamGreen corePeerCompatibilityReviewed noNewDefaultOnLanes
   install -o 10003 -g 10002 -m 0600 "$PACKAGE/owner-acceptance.REVIEW_REQUIRED.json" "$WORK/owner-acceptance.REVIEW_REQUIRED.json"
   wait_file "$WORK/owner-acceptance.json" 'Keshav must actually accept the signed source and corpus; do not modify the worksheet to simulate approval.'
   release_json owner "$WORK/owner-acceptance.json" "$SOURCE_SHA" "$REVISION" "$CORPUS_SHA"
@@ -307,10 +315,31 @@ accept_anisha_owner(){
   ANISHA_REVISION="$(release_json vendor-revision "$AUDIT/anisha-plan.json")"
   install -o 10003 -g 10002 -m 0400 "$AUDIT/anisha-owner-acceptance.json" "$WORK/anisha-owner-acceptance.json"
 }
+recheck_baseline(){
+  (cd "$AUDIT" && sha256sum -c baseline.sha256 >/dev/null) || return 1
+  local live backup
+  for live in "$STATE/current-manifest.json" "$STATE/state.json" "$CONFIG" "$SEAL"; do
+    case "$live" in
+      "$STATE/current-manifest.json") backup=baseline-manifest.json ;;
+      "$STATE/state.json") backup=baseline-state.json ;;
+      "$CONFIG") backup=baseline-config.json ;;
+      "$SEAL") backup=baseline-seal.json ;;
+      *) return 1 ;;
+    esac
+    regular "$live" && [[ "$(sha "$live")" == "$(sha "$AUDIT/$backup")" ]] || return 1
+  done
+  if regular "$AUDIT/baseline-previous-manifest.json"; then
+    regular "$STATE/previous-manifest.json" && [[ "$(sha "$STATE/previous-manifest.json")" == "$(sha "$AUDIT/baseline-previous-manifest.json")" ]] || return 1
+  else
+    [[ ! -e "$STATE/previous-manifest.json" && ! -L "$STATE/previous-manifest.json" ]] || return 1
+  fi
+  verify_runtime "$AUDIT/baseline-manifest.json" "$BASE_SHA"
+}
 hold_worker(){
   local -a checks=(admissionPaused inFlightReconciled outboxReconciled exclusiveOperator spoolSchemaCompatible)
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then checks+=(anishaAdmissionPaused anishaVendorKeyBindingVerified); fi
   gate core-held "$BASELINE_DIGEST" "${checks[@]}"
+  recheck_baseline || die "baseline drift after review; no hold or runtime mutation attempted"
   # Rollback responsibility begins before creating or changing the hold.
   MUTATION_STARTED=1
   bash "$PACKAGE/deploy/quickfurno-worker/disable.sh" >/dev/null
@@ -607,7 +636,7 @@ activate_and_accept(){
   [[ "$second" -gt "$first" && "$(worker --format '{{.Id}}')" == "$id" && "$(worker --format '{{.RestartCount}}')" == "$restarts" ]]
   verify_runtime "$PACKAGE/phase15-release.json" "$SOURCE_SHA"
   if docker logs --since "$((started/1000))" qf-jarvis-whatsapp-worker 2>&1 | grep 'qfj-whatsapp-worker REFUSED' >/dev/null; then die "worker refusal after activation"; fi
-  local -a live_checks=(tenRiyaRunsPassed faqGrounded consentSummaryCorrect replayIdempotency providerCoreAcknowledged testRecipientsOnly noAarohi noUnintendedAssignment agniBridgeReviewed)
+  local -a live_checks=(tenRiyaRunsPassed faqGrounded consentSummaryCorrect replayIdempotency providerCoreAcknowledged testRecipientsOnly noAarohi noUnintendedAssignment agniBridgeReviewed riyaLive01GreetingPassed riyaLive02HindiDiscoveryPassed riyaLive03SmallTalkPassed riyaLive04NoMenuLoopPassed coreRiyaFreeTextRouteVerified riyaFirstContactTextOnlyVerified)
   if [[ "$RELEASE_VENDOR_MODE" == AI_ASSISTED ]]; then live_checks+=(anishaActualModelPathVerified anishaSignedReadsVerified anishaVendorIsolationVerified anishaInvoiceGrounded anishaTicketHandoverVerified anishaFailureFallbackVerified anishaTestRecipientsOnly); fi
   gate live-accepted "$CANDIDATE_DIGEST" "${live_checks[@]}"
   observation HEALTHY "$activated" >/dev/null

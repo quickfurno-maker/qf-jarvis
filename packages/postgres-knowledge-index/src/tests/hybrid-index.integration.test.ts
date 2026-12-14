@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Pool } from 'pg';
+import { readFile } from 'node:fs/promises';
 
 import type { KnowledgeSourceDocumentInput } from '@qf-jarvis/knowledge-ingestion';
 import { prepareKnowledgeBatch } from '@qf-jarvis/knowledge-ingestion';
@@ -17,6 +18,13 @@ import {
   createPostgresHybridCandidateStore,
   createPostgresKnowledgeIndexWriter,
   pruneInactiveKnowledgeReleases,
+  ownerRagCorpusSha,
+  readOwnerRagSnapshot,
+  registerOwnerRagRelease,
+  promoteOwnerRagRelease,
+  rollbackOwnerRagRelease,
+  type OwnerRagAgent,
+  type OwnerRagBinding,
 } from '../index.js';
 
 const DATABASE_URL = process.env['DATABASE_URL'];
@@ -398,3 +406,125 @@ it('streams large releases in bounded stages and does not activate until explici
     expect(nowActive.hits.some((hit) => hit.content.includes('STREAM'))).toBe(true);
   }
 }, 60_000);
+
+describe('owner RAG releases stay separate from the legacy active pointer', () => {
+  it('registers exact scoped immutable releases and rolls back one lane transactionally', async () => {
+    await pool.query(
+      await readFile(
+        new URL('../owner-rag-migrations/0001_owner_rag_release.sql', import.meta.url),
+        'utf8',
+      ),
+    );
+    const hosted = {
+      ...embedding,
+      modelRef: 'text-embedding-3-small',
+      executionClass: 'HOSTED' as const,
+    };
+    await buildStreamingKnowledgeRelease({
+      revision: 'knowledge.riya.fixture',
+      sources: [source('riya.fixture', 1, 'Existing Riya fixture.')],
+      embedding: hosted,
+      writer: createPostgresKnowledgeIndexWriter(pool),
+      activateAfterSeal: true,
+    });
+    const ingestor = new Pool({
+      connectionString: DATABASE_URL,
+      options: '-c role=qf_jarvis_knowledge_ingestor',
+      max: 2,
+    });
+    const runtime = new Pool({
+      connectionString: DATABASE_URL,
+      options: '-c role=qf_jarvis_runtime',
+      max: 1,
+    });
+    const approvedAt = '2026-01-01T00:00:00.000Z';
+    const hold = () => undefined;
+    async function stage(agent: OwnerRagAgent, version: number): Promise<OwnerRagBinding> {
+      const lane = agent.toLowerCase();
+      const revision =
+        'knowledge.quickfurno.' + lane + '.rag.owner.v' + String(version) + '.20261214';
+      const row = {
+        id: lane + '.quickfurno.rag.faq.fixture',
+        text: 'Fixture release ' + String(version) + '.',
+        sourceRef: 'fixture://synthetic-not-owner-approval',
+      };
+      const binding: OwnerRagBinding = {
+        agent,
+        revision,
+        sourceHeadSha: 'a'.repeat(40),
+        corpusSha256: ownerRagCorpusSha([row]),
+        acceptanceSha256: 'b'.repeat(64),
+        approvedAt,
+        recordCount: 1,
+      };
+      const doc: KnowledgeSourceDocumentInput = {
+        ...source(row.id, version, row.text),
+        sourceLayer: 'POLICY_FAQ',
+        sourceType: 'FAQ',
+        authorityTier: 'APPROVED_BUSINESS_RULE',
+        sourceRef: row.sourceRef,
+        sourceRevision: revision,
+        approvedAt,
+        effectiveFrom: approvedAt,
+        permissions: {
+          tenantScope: 'quickfurno',
+          allowedAgentScopes: [agent === 'ANISHA' ? 'VENDOR' : 'PROSPECT'],
+          allowedPurposes: [agent === 'ANISHA' ? 'VENDOR_RESPONSE' : 'PROSPECT_RESPONSE'],
+        },
+      };
+      await buildStreamingKnowledgeRelease({
+        revision,
+        sources: [doc],
+        embedding: hosted,
+        writer: createPostgresKnowledgeIndexWriter(ingestor),
+        activateAfterSeal: false,
+      });
+      await expect(registerOwnerRagRelease(runtime, binding, hold)).rejects.toThrow();
+      await expect(
+        registerOwnerRagRelease(ingestor, { ...binding, corpusSha256: '0'.repeat(64) }, hold),
+      ).rejects.toThrow();
+      await registerOwnerRagRelease(ingestor, binding, hold);
+      await registerOwnerRagRelease(ingestor, binding, hold);
+      expect(await readOwnerRagSnapshot(runtime, agent, revision)).toMatchObject({
+        binding,
+        records: [row],
+        releaseState: 'SEALED',
+      });
+      return binding;
+    }
+    try {
+      const one = await stage('ANISHA', 1);
+      const two = await stage('ANISHA', 2);
+      const aarohi = await stage('AAROHI', 1);
+      expect((await readOwnerRagSnapshot(runtime, 'ANISHA')).pointer.current).toBeNull();
+      await promoteOwnerRagRelease(ingestor, one, null, 'c'.repeat(64), hold);
+      await promoteOwnerRagRelease(ingestor, aarohi, null, 'd'.repeat(64), hold);
+      await expect(
+        promoteOwnerRagRelease(ingestor, two, null, 'e'.repeat(64), hold),
+      ).rejects.toThrow();
+      await promoteOwnerRagRelease(ingestor, two, one.revision, 'e'.repeat(64), hold);
+      expect((await readOwnerRagSnapshot(runtime, 'ANISHA')).pointer).toMatchObject({
+        current: two.revision,
+        previous: one.revision,
+        qualitySha256: 'e'.repeat(64),
+        previousQualitySha256: 'c'.repeat(64),
+      });
+      await expect(
+        rollbackOwnerRagRelease(ingestor, 'ANISHA', one.revision, null, hold),
+      ).rejects.toThrow();
+      await rollbackOwnerRagRelease(ingestor, 'ANISHA', two.revision, one.revision, hold);
+      expect((await readOwnerRagSnapshot(runtime, 'ANISHA')).pointer).toMatchObject({
+        current: one.revision,
+        previous: null,
+        qualitySha256: 'c'.repeat(64),
+      });
+      expect((await readOwnerRagSnapshot(runtime, 'AAROHI')).pointer.current).toBe(aarohi.revision);
+      expect(
+        (await pool.query('SELECT revision FROM qf_jarvis_knowledge.active_release')).rows,
+      ).toEqual([{ revision: 'knowledge.riya.fixture' }]);
+    } finally {
+      await ingestor.end();
+      await runtime.end();
+    }
+  }, 60_000);
+});
