@@ -254,7 +254,7 @@ export async function runOwnerRagCommand(request: OwnerRagRequest, ports: Anisha
       workerStarted: false,
     };
   }
-  if (request.command !== 'rag-dry-run' && request.command !== 'rag-stage')
+  if (!['rag-dry-run', 'rag-stage'].includes(request.command))
     throw new Error('owner-rag-command-refused');
   const prepared = prepareOwnerRagInput({ ...request, artifact: request.artifact, now: now() });
   const before = await readOwnerRagSnapshot(ports.pool, request.agent);
