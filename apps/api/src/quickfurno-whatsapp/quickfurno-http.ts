@@ -448,6 +448,7 @@ function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2[
       'attachment',
       'selection',
       'replyContext',
+      'ad_entry',
       'referral',
       'reaction',
       'order',
@@ -457,6 +458,7 @@ function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2[
   )
     return null;
   if (value['version'] !== 1) return null;
+  if (Object.hasOwn(value, 'ad_entry') && value['ad_entry'] !== true) return null;
   const messageType = value['messageType'];
   if (
     typeof messageType !== 'string' ||
@@ -627,6 +629,7 @@ function parseInboundMaterial(value: unknown): QuickFurnoWhatsAppTurnMaterialV2[
     ...(attachment ? { attachment } : {}),
     ...(selection ? { selection } : {}),
     ...(replyContext ? { replyContext } : {}),
+    ...(value['ad_entry'] === true ? { ad_entry: true as const } : {}),
     ...(referral ? { referral } : {}),
     ...(reaction ? { reaction } : {}),
     ...(order ? { order } : {}),
@@ -1358,7 +1361,8 @@ function parseMaterial(value: unknown, requestId: string): QuickFurnoWhatsAppTur
   )
     return null;
   const inbound = parseInboundMaterial(value['inbound']);
-  if (!inbound) return null;
+  if (!inbound || (inbound.ad_entry === true && parsedAuthority.assignedActor !== 'ANISHA'))
+    return null;
   const localLocation =
     inbound.messageType === 'location' &&
     parsedAuthority.dataClass === 'LOCAL_ONLY' &&

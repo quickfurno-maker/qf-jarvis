@@ -282,6 +282,7 @@ const schema = z
         z.strictObject({
           enabled: z.literal(true),
           testNumberAllowlistEnabled: z.literal(true),
+          adEntryWelcomeEnabled: z.boolean().optional(),
           testNumberSha256: z
             .array(z.string().regex(/^[0-9a-f]{64}$/u))
             .min(1)
@@ -619,6 +620,7 @@ export interface QuickFurnoWhatsAppProductionWorkerConfig {
   readonly anishaV2?: Readonly<{
     enabled: true;
     testNumberAllowlistEnabled: true;
+    adEntryWelcomeEnabled?: boolean;
     testNumberSha256: readonly string[];
     toolLoop?: AnishaToolLoopFlags;
     sealSha256: string;
@@ -1118,6 +1120,9 @@ export function loadQuickFurnoWhatsAppProductionWorkerConfig(
       anishaV2 = Object.freeze({
         enabled: true,
         testNumberAllowlistEnabled: true,
+        ...(input.anishaV2.adEntryWelcomeEnabled === undefined
+          ? {}
+          : { adEntryWelcomeEnabled: input.anishaV2.adEntryWelcomeEnabled }),
         testNumberSha256: Object.freeze([...input.anishaV2.testNumberSha256]),
         ...(loopFlags === undefined ? {} : { toolLoop: Object.freeze(loopFlags) }),
         sealSha256: input.anishaV2.sealSha256,

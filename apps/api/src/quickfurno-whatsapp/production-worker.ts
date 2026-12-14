@@ -1137,6 +1137,9 @@ export async function createQuickFurnoWhatsAppProductionWorker(
               ...(loopCaller === undefined ? {} : { coreScopeCaller: loopCaller }),
               enabled: true,
               testNumberAllowlistEnabled: true,
+              ...(canary.adEntryWelcomeEnabled === undefined
+                ? {}
+                : { adEntryWelcomeEnabled: canary.adEntryWelcomeEnabled }),
               testNumberSha256: canary.testNumberSha256,
               clock: Date.now,
               signals: (text) => ({
