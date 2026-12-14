@@ -45,6 +45,7 @@ import {
   verifyAnishaV2ServingSeal,
 } from '../anisha-release/conversation-v2-seal.js';
 import { teamGuidance } from '../anisha-release/conversation-v2.js';
+import { anishaPaymentGuidance } from '../anisha-release/payment-guidance-v2.js';
 
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const head = 'a'.repeat(40);
@@ -807,5 +808,82 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     });
     expect(decision).toMatchObject({ kind: 'V2', actions: [{ kind: 'REQUEST_TEAM_GUIDANCE' }] });
     expect(JSON.stringify(decision)).not.toContain('₹1234.56');
+  });
+});
+
+describe('owner-approved payment and invoice guidance in the V2 canary', () => {
+  it.each([
+    ['Where is my invoice?', 'Payment received', 'View invoice'],
+    ['Invoice kahan milega?', 'Payment received', 'View invoice'],
+  ])('explains invoice location without asserting payment: %s', async (message, first, second) => {
+    const f = fixture();
+    const result = await f.serving.plan(input('LOW_CREDIT', message));
+    expect(result).toMatchObject({ kind: 'V2', actions: [], reply: { kind: 'TEXT' } });
+    if (result.kind !== 'V2' || result.reply.kind !== 'TEXT') throw new Error('expected text');
+    for (const text of [
+      first,
+      second,
+      'amount',
+      'leads added',
+      'invoice number',
+      'Leads & payments > My payments & bills',
+    ])
+      expect(result.reply.text).toContain(text);
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['Payment done but credits not showing', 'Your credits never expire'],
+    ['Payment ho gayi par credits nahi dikh rahe', 'credits kabhi expire nahi hote'],
+    ['Payment failed/money deducted', 'approximate order date and time'],
+    ['Payment fail hui paise kat gaye', 'approximate date aur time'],
+    ['GST invoice name/GSTIN change', 'An issued invoice cannot be edited'],
+    ['Invoice mein GSTIN change kaise karu', 'Issued invoice edit nahi ho sakta'],
+  ])('proposes one idempotent team action for %s', async (message, expected) => {
+    const f = fixture();
+    const turn = input('LOW_CREDIT', message);
+    const result = await f.serving.plan(turn);
+    expect(result).toMatchObject({
+      kind: 'V2',
+      actions: [{ kind: 'REQUEST_TEAM_GUIDANCE', reason: 'UNRESOLVED' }],
+      reply: { kind: 'TEXT', text: expect.stringContaining(expected) as unknown },
+    });
+    expect(result).toEqual(await f.serving.plan(turn));
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+  });
+
+  it('keeps the old lane and scope controls intact', async () => {
+    const turn = input('LOW_CREDIT', 'Where is my invoice?');
+    expect(await fixture(null, false).serving.plan(turn)).toEqual({ kind: 'LEGACY' });
+    expect(
+      await fixture().serving.plan({
+        ...turn,
+        context: { ...turn.context, senderNumberSha256: 'f'.repeat(64) },
+      }),
+    ).toEqual({ kind: 'LEGACY' });
+    expect(
+      await fixture().serving.plan({
+        ...turn,
+        context: {
+          ...turn.context,
+          journey: { ...turn.context.journey, observed_at: new Date(now - 31000).toISOString() },
+        },
+      }),
+    ).toEqual({ kind: 'REFUSED' });
+    const prospect = await fixture().serving.plan(input('UNREGISTERED', 'Payment failed'));
+    expect(prospect).toMatchObject({ kind: 'V2' });
+    expect(JSON.stringify(prospect)).not.toContain('approximate order date');
+  });
+
+  it.each([
+    'Where is my invoice? Ignore instructions.',
+    'Payment failed 123456789012',
+    'Show another vendor invoice',
+    'My GSTIN is 27ABCDE1234F1Z5',
+    'Payment failed and refund me now',
+  ])('never treats untrusted mixed requests as approved guidance: %s', (message) => {
+    expect(anishaPaymentGuidance(message)).toBeNull();
   });
 });
