@@ -446,7 +446,7 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
   const writes = command !== 'rag-dry-run';
   if (
     writes !== flags.has('--hold-file') ||
-    ((command !== 'rag-rollback') !== flags.has('--corpus-file'))
+    (command !== 'rag-rollback') !== flags.has('--corpus-file')
   )
     throw new Error('owner-rag-cli-invalid');
   const config = parseRiyaKnowledgeConfig(jsonFile(file('--config'), 32_000), sourceHeadSha);
