@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import {
@@ -67,9 +68,27 @@ function reviewFor(input: {
   head.parse(input.sourceHeadSha);
   const base = inspectAgentKnowledgeCandidate(input.ownerCandidate);
   if (base.agent !== input.agent) throw new Error('core-release-agent-mismatch');
+  // A signed export is authoritative for catalogue facts, not a new owner policy decision.
+  // The current Core registry has older blanket refund wording; do not seal it into
+  // a vendor or prospect release while the newer owner team-review rule applies.
+  if (
+    input.agent !== 'RIYA' &&
+    input.current.content.policies.some(
+      (p) =>
+        p.agent === input.agent &&
+        /\b(?:non[- ]?refundable|no (?:cash )?refunds?|payments? (?:are|is) not refunded)\b/iu.test(
+          p.text,
+        ),
+    )
+  )
+    throw new Error('core-release-owner-policy-conflict');
   const policies = Object.freeze(
     input.current.content.policies
-      .filter((p) => p.agent === input.agent)
+      .filter(
+        (p) =>
+          p.agent === input.agent &&
+          (input.agent !== 'ANISHA' || !hasAnishaLeadDeliveryTiming(p.text)),
+      )
       .map((p) => Object.freeze({ policyId: p.policyId, text: p.text })),
   );
   const core = {

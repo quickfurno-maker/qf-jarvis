@@ -119,7 +119,7 @@ export function createCoreKnowledgeSyncJob(input: {
               ownerCandidate: input.ownerCandidates[agent],
             };
             // Even on UNCHANGED retry candidates whose review/evaluation was pending.
-            const review = await input.pipeline.prepare(args);
+            const review = await input.pipeline.prepare(args).catch(() => null);
             if (review === null) {
               agents.push({ agent, outcome: 'HOLD' });
               continue;

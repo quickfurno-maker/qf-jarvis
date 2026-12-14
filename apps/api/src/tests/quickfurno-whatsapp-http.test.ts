@@ -1047,6 +1047,52 @@ describe('QuickFurno WhatsApp signed HTTP clients', () => {
     expect(post).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    [{ ad_entry: true }, 'ANISHA', true],
+    [{ referral: { sourceType: 'ad' } }, 'ANISHA', true],
+    [{ ad_entry: true, referral: { sourceId: 'ad-123' } }, 'ANISHA', true],
+    [{ ad_entry: false }, 'ANISHA', false],
+    [{ ad_entry: 'true' }, 'ANISHA', false],
+    [{ referral: { sourceId: 'ad-123', headline: 'not on wire' } }, 'ANISHA', false],
+    [{ ad_entry: true }, 'RIYA', false],
+  ] as const)(
+    'enforces Core ad-entry inbound material shape %j',
+    async (fields, actor, allowed) => {
+      const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
+        const request = JSON.parse(init.body) as Record<string, unknown>;
+        return Promise.resolve({
+          status: 200,
+          text: () =>
+            Promise.resolve(
+              JSON.stringify({
+                ...authorityResponse(
+                  request,
+                  actor === 'ANISHA'
+                    ? { assignedActor: 'ANISHA', subjectType: 'vendor', partyType: 'VENDOR' }
+                    : {},
+                ),
+                inboundMessageId: request['inboundMessageId'],
+                receivedAt: '2026-09-18T12:00:00.000Z',
+                inbound: { version: 1, messageType: 'text', normalizedText: 'Hello', ...fields },
+                normalizedText: 'Hello',
+              }),
+            ),
+        });
+      });
+      const reader = createQuickFurnoWhatsAppMaterialReader(config(post));
+      const call = reader.read({
+        conversationId: '22222222-2222-4222-8222-222222222222',
+        inboundMessageId: '33333333-3333-4333-8333-333333333333',
+        expectedRevision: 7,
+      });
+      if (allowed) {
+        expect(await call).toMatchObject({ assignedActor: actor, inbound: fields });
+      } else {
+        await expect(call).rejects.toMatchObject({ code: 'response-invalid' });
+      }
+    },
+  );
+
   it('accepts a bounded returning-client V2 journey without weakening the V1 authority checks', async () => {
     const post = vi.fn<QuickFurnoWhatsAppHttpPost>((_url, init) => {
       const request = JSON.parse(init.body) as Record<string, unknown>;

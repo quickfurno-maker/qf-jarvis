@@ -133,4 +133,19 @@ describe('Core knowledge ingestion cycle', () => {
     expect(f.golden).not.toHaveBeenCalled();
     expect(f.build).not.toHaveBeenCalled();
   });
+
+  it('isolates a refused policy review from other agents', async () => {
+    const f = fixture();
+    f.prepare.mockRejectedValueOnce(new Error('core-release-owner-policy-conflict'));
+    expect(await createCoreKnowledgeSyncJob(f.input).run()).toEqual({
+      outcome: 'CHECKED',
+      agents: [
+        { agent: 'RIYA', outcome: 'HOLD' },
+        { agent: 'ANISHA', outcome: 'REVIEW_REQUIRED' },
+        { agent: 'AAROHI', outcome: 'REVIEW_REQUIRED' },
+      ],
+    });
+    expect(f.prepare).toHaveBeenCalledTimes(3);
+    expect(f.build).not.toHaveBeenCalled();
+  });
 });

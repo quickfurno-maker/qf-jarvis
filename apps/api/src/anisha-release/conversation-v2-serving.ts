@@ -1,4 +1,10 @@
 import {
+  anishaLeadWaitAnswer,
+  hasAnishaLeadDeliveryTiming,
+} from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
+import {
+  adEntryLanguage,
+  adEntrySignupWelcome,
   anishaV2TurnContextSchema,
   type AnishaV2TurnContext,
   type SupportAction,
@@ -7,6 +13,7 @@ import {
 import { verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
 import type { AdaptiveComplexitySignals } from '@qf-jarvis/model-intelligence-control';
 import { languageForAnisha } from './ai-support.js';
+import { anishaPaymentGuidance } from './payment-guidance-v2.js';
 import { teamGuidance, type AnishaReplyV2 } from './conversation-v2.js';
 import { createAnishaV2Runtime, type AnishaV2RuntimeConfig } from './conversation-v2-runtime.js';
 import type { CoreToolsCaller } from '../core-tools-v1-client/caller.js';
@@ -35,6 +42,7 @@ function sameBinding(a: AnishaV2Binding, b: AnishaV2Binding): boolean {
  * The prospective ingress adapter must apply the same gates before using this shared planner. */
 export function createAnishaV2Serving(config: {
   readonly enabled: boolean;
+  readonly adEntryWelcomeEnabled?: boolean;
   readonly testNumberAllowlistEnabled: boolean;
   readonly testNumberSha256: readonly string[];
   readonly runtime: AnishaV2RuntimeConfig;
@@ -58,6 +66,8 @@ export function createAnishaV2Serving(config: {
       readonly binding: AnishaV2Binding;
       readonly context?: unknown;
       readonly message: string;
+      // Derived only from authenticated inbound material by the processor.
+      readonly adEntry?: boolean;
       readonly deadlineMs: number;
       readonly commitKey: string;
     }): Promise<AnishaV2ServingDecision> {
@@ -89,6 +99,42 @@ export function createAnishaV2Serving(config: {
       // Reserve the existing commit window; this planner must never switch to the old handover lane.
       const deadline = input.deadlineMs - 3500;
       if (!Number.isSafeInteger(deadline) || deadline <= now) return { kind: 'REFUSED' };
+      if (config.adEntryWelcomeEnabled === true && input.adEntry === true && lane === 'PROSPECT') {
+        const welcome = adEntrySignupWelcome(input.message, adEntryLanguage(input.message));
+        if (welcome !== null && !hasAnishaLeadDeliveryTiming(welcome.text))
+          return {
+            kind: 'V2',
+            actions: [],
+            reply: { kind: 'TEXT', ...welcome, readReceiptIds: [] },
+          };
+      }
+      // Only the admitted registered lane may request payment/invoice team attention.
+      // Generic directions never assert this vendor's payment or invoice exists.
+      const payment = lane === 'VENDOR' ? anishaPaymentGuidance(input.message) : null;
+      if (payment !== null) {
+        const actions: SupportAction[] = payment.needsTeam
+          ? [
+              {
+                kind: 'REQUEST_TEAM_GUIDANCE',
+                actionId: supportStableId(input.commitKey, 'needs-team-v2'),
+                reason: 'UNRESOLVED',
+                note: 'Team guidance required.',
+              },
+            ]
+          : [];
+        return {
+          kind: 'V2',
+          actions,
+          reply: { kind: 'TEXT', text: payment.text, citations: [], readReceiptIds: [] },
+        };
+      }
+      const wait = anishaLeadWaitAnswer(input.message);
+      if (wait !== null)
+        return {
+          kind: 'V2',
+          actions: [],
+          reply: { kind: 'TEXT', text: wait.text, citations: wait.citations, readReceiptIds: [] },
+        };
       // Public, exact prices may be shown at any verified journey stage.
       // This deterministic path never relaxes the model reply validator.
       const pricing = renderAnishaLivePackAnswer({
@@ -96,6 +142,7 @@ export function createAnishaV2Serving(config: {
         message: input.message,
       });
       if (pricing !== null) {
+        if (hasAnishaLeadDeliveryTiming(pricing.text)) return { kind: 'REFUSED' };
         const actions: SupportAction[] = pricing.needsTeam
           ? [
               {
@@ -140,7 +187,10 @@ export function createAnishaV2Serving(config: {
       if (config.clock() >= deadline) return { kind: 'REFUSED' };
       const safe = answer ?? teamGuidance(languageForAnisha(input.message));
       // WO-2C will attach tool execution; until then do not claim any tool has run.
-      const final = safe.tool_requests.length === 0 ? safe : teamGuidance(safe.language);
+      const final =
+        safe.tool_requests.length === 0 && !hasAnishaLeadDeliveryTiming(safe.reply)
+          ? safe
+          : teamGuidance(safe.language);
       const actions: SupportAction[] = final.needs_team
         ? [
             {

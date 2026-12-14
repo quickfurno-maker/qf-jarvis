@@ -7,7 +7,7 @@ export const CORE_KNOWLEDGE_EXPORT_DEFAULT_ENABLED = false;
 export const CORE_KNOWLEDGE_EXPORT_PROTOCOL = 'qfj.core-knowledge-export.v1';
 export const CORE_KNOWLEDGE_EXPORT_SIGNING_DOMAIN = 'qfj.core-knowledge-export.response.sig.v1';
 export const CORE_KNOWLEDGE_EXPORT_MAX_AGE_MS = 86_400_000;
-const MAX_PRICE_AGE_MS = 60_000;
+export const CORE_KNOWLEDGE_CATALOGUE_MAX_AGE_MS = 60_000;
 const MAX_BYTES = 512 * 1024;
 const CLOCK_SKEW_MS = 30_000;
 const id = z.string().regex(/^[A-Za-z0-9._:-]{1,128}$/u);
@@ -95,7 +95,7 @@ const contentSchema = z
       !unique(c.categories.map((p) => p.name)) ||
       !unique(c.cities) ||
       !unique(c.areas.map((a) => JSON.stringify([a.city, a.zone, a.name]))) ||
-      c.areas.some((a) => !c.cities.some((city) => city.toLowerCase() === a.city.toLowerCase())) ||
+      c.areas.some((a) => !c.cities.includes(a.city)) ||
       !unique(c.policies.map((p) => p.agent + ':' + p.policyId)) ||
       c.categories.some((p) => !unique(p.subcategories))
     )
@@ -221,6 +221,8 @@ function verifyExport(
   const decoded: unknown = JSON.parse(wire.raw);
   if (JSON.stringify(decoded) !== wire.raw) throw new Error('core-export-noncanonical');
   const parsed = coreKnowledgeExportSchema.parse(decoded);
+  if (Object.values(parsed.content.sectionRevisions).some((value) => value > parsed.revision))
+    throw new Error('core-export-section-revision-refused');
   if (
     new Date(Date.parse(parsed.issuedAt)).toISOString() !== parsed.issuedAt ||
     new Date(Date.parse(parsed.expiresAt)).toISOString() !== parsed.expiresAt
@@ -271,6 +273,22 @@ export function createCoreKnowledgeExportConsumer(config: {
 }) {
   if (config.enabled === true) trustKeys(config.keys);
   const keys = Object.freeze(config.keys.map((k) => Object.freeze({ ...k })));
+  async function freshCatalogue() {
+    if (config.enabled !== true) return null;
+    try {
+      const current = await config.checkpoint.read();
+      if (current === null) return null;
+      const now = config.clock();
+      const valid = verifyCoreKnowledgeExport(current, keys, now);
+      const expiry = Math.min(
+        Date.parse(valid.expiresAt),
+        Date.parse(valid.issuedAt) + CORE_KNOWLEDGE_CATALOGUE_MAX_AGE_MS,
+      );
+      return now >= expiry ? null : { valid, expiresAt: new Date(expiry).toISOString() };
+    } catch {
+      return null;
+    }
+  }
   return Object.freeze({
     async sync(): Promise<'OFF' | 'ACCEPTED' | 'UNCHANGED' | 'HOLD'> {
       if (config.enabled !== true) return 'OFF';
@@ -291,9 +309,11 @@ export function createCoreKnowledgeExportConsumer(config: {
             Date.parse(next.issuedAt) < Date.parse(prior.issuedAt)
           )
             return 'HOLD';
-          if (next.revision === prior.revision && next.issuedAt === prior.issuedAt) {
-            // Equal issue time is idempotent only, never permit changing the expiry.
-            return next.expiresAt === prior.expiresAt ? 'UNCHANGED' : 'HOLD';
+          if (next.issuedAt === prior.issuedAt) {
+            // Equal issue time is idempotent only, never a new revision or expiry.
+            return next.revision === prior.revision && next.expiresAt === prior.expiresAt
+              ? 'UNCHANGED'
+              : 'HOLD';
           }
         }
         if (config.clock() >= Date.parse(next.expiresAt)) return 'HOLD';
@@ -316,24 +336,56 @@ export function createCoreKnowledgeExportConsumer(config: {
         return null;
       }
     },
+    async readLiveCatalogue(agent: KnowledgeExportAgent) {
+      if (!['RIYA', 'ANISHA', 'AAROHI'].includes(agent)) return null;
+      const fresh = await freshCatalogue();
+      if (fresh === null) return null;
+      const { valid, expiresAt } = fresh;
+      const { categories, cities, areas, packs, sectionRevisions } = valid.content;
+      // Public catalogue only. No policies, account eligibility, price or delivery timing.
+      return immutable({
+        revision: valid.revision,
+        issuedAt: valid.issuedAt,
+        expiresAt,
+        sectionRevisions: {
+          categories: sectionRevisions.categories,
+          areas: sectionRevisions.areas,
+          packs: sectionRevisions.packs,
+          prices: sectionRevisions.prices,
+        },
+        categories,
+        cities,
+        areas,
+        packs:
+          agent === 'RIYA'
+            ? []
+            : packs.map(({ packId, name, leads, oncePerVendor }) => ({
+                packId,
+                name,
+                leads,
+                oncePerVendor,
+              })),
+      });
+    },
     async readLivePackPrices(agent: KnowledgeExportAgent) {
-      // Public pack prices are available to both acquisition and vendor-support lanes.
-      // Account eligibility and purchase authority remain separate signed Core facts.
-      if (config.enabled !== true || (agent !== 'ANISHA' && agent !== 'AAROHI')) return null;
-      try {
-        const current = await config.checkpoint.read();
-        if (current === null) return null;
-        const now = config.clock();
-        const valid = verifyCoreKnowledgeExport(current, keys, now);
-        if (now - Date.parse(valid.issuedAt) >= MAX_PRICE_AGE_MS) return null;
-        return immutable({
-          revision: valid.revision,
-          expiresAt: valid.expiresAt,
-          packs: valid.content.packs,
-        });
-      } catch {
-        return null;
-      }
+      // Only an already-authorized vendor/prospect answer may use this separate price read.
+      // Account eligibility and purchase authority remain signed per-turn Core facts.
+      if (agent !== 'ANISHA' && agent !== 'AAROHI') return null;
+      const fresh = await freshCatalogue();
+      if (fresh === null) return null;
+      return immutable({
+        revision: fresh.valid.revision,
+        expiresAt: fresh.expiresAt,
+        packs: fresh.valid.content.packs.map(
+          ({ packId, name, leads, pricePaise, oncePerVendor }) => ({
+            packId,
+            name,
+            leads,
+            pricePaise,
+            oncePerVendor,
+          }),
+        ),
+      });
     },
   });
 }

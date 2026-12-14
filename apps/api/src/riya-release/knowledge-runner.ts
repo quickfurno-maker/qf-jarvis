@@ -1,6 +1,24 @@
 import type { DatabasePool } from '@qf-jarvis/event-backbone';
-import type { KnowledgeEmbeddingPort } from '@qf-jarvis/knowledge-index';
 import {
+  createHybridKnowledgeRetriever,
+  type KnowledgeEmbeddingPort,
+} from '@qf-jarvis/knowledge-index';
+import { sha256Hex } from '@qf-jarvis/knowledge-ingestion';
+import {
+  evaluateOwnerRagQuality,
+  prepareRagPromotion,
+  prepareRagQualityPlan,
+  type RagQualityAgent,
+  type RagQualityCorpus,
+} from '../knowledge-freshness/owner-rag-quality.js';
+import {
+  OWNER_RAG_MODEL,
+  createOwnerRagCandidateStore,
+  createPostgresHybridCandidateStore,
+  ownerRagVersion,
+  readOwnerRagSnapshot,
+  promoteOwnerRagRelease,
+  type OwnerRagBinding,
   buildStreamingKnowledgeRelease,
   createPostgresKnowledgeIndexWriter,
   type PostgresKnowledgeIndexWriter,
@@ -227,4 +245,143 @@ export async function runRiyaKnowledgeCommand(
     workerHoldRequired: writes,
     workerStarted: false,
   };
+}
+
+export interface RagQualityRequest {
+  readonly enabled?: boolean;
+  readonly command: 'rag-evaluate' | 'rag-promote';
+  readonly agent: RagQualityAgent;
+  readonly sourceHeadSha: string;
+  readonly revision: string;
+  readonly schemaChecksum: string;
+  readonly golden: unknown;
+  readonly acceptance: unknown;
+  readonly riyaArtifact?: unknown;
+  readonly promotion?: unknown;
+}
+export async function runRagQualityCommand(request: RagQualityRequest, ports: RiyaKnowledgePorts) {
+  if (request.enabled !== true) return { outcome: 'OFF' as const };
+  const now = ports.now ?? (() => new Date().toISOString());
+  const at = now();
+  if (
+    !['rag-evaluate', 'rag-promote'].includes(request.command) ||
+    (request.agent === 'RIYA' && request.command !== 'rag-evaluate') ||
+    !validHeadSha(request.sourceHeadSha)
+  )
+    throw new Error('owner-rag-quality-command-refused');
+  ports.assertWorkerHold();
+  let corpus: RagQualityCorpus;
+  let binding: OwnerRagBinding | null = null;
+  if (request.agent === 'RIYA') {
+    if (request.revision !== RIYA_OWNER_KNOWLEDGE_V1_REVISION)
+      throw new Error('owner-rag-riya-revision-refused');
+    const records = readRiyaOwnerKnowledgeV1Artifact(request.riyaArtifact);
+    const snapshot = await readRiyaKnowledgeSnapshot(
+      ports.pool,
+      request.schemaChecksum,
+      false,
+      records.map((record) => record.id),
+    );
+    const verified = verifyRiyaKnowledgeSnapshot(
+      snapshot,
+      request.riyaArtifact,
+      undefined,
+      true,
+      at,
+    );
+    if (snapshot.activeRevision !== request.revision || verified.approvedAt === null)
+      throw new Error('owner-rag-riya-active-refused');
+    const documents = createRiyaOwnerKnowledgeV1(verified.approvedAt, request.riyaArtifact);
+    corpus = {
+      agent: 'RIYA',
+      revision: request.revision,
+      corpusSha256: RIYA_OWNER_KNOWLEDGE_V1_CONTENT_SHA256,
+      version: 1,
+      sourceRevision: 'owner-approved-2026-12-07.v1',
+      records: documents.map((document) => {
+        if (document.payload.kind !== 'TEXT') throw new Error('owner-rag-riya-document-refused');
+        return {
+          id: document.knowledgeId,
+          text: document.payload.text,
+          sourceRef: document.sourceRef,
+        };
+      }),
+    };
+  } else {
+    const snapshot = await readOwnerRagSnapshot(ports.pool, request.agent, request.revision);
+    binding = snapshot.binding;
+    if (binding?.sourceHeadSha !== request.sourceHeadSha)
+      throw new Error('owner-rag-quality-source-refused');
+    corpus = {
+      agent: request.agent,
+      revision: binding.revision,
+      corpusSha256: binding.corpusSha256,
+      version: ownerRagVersion(binding.agent, binding.revision),
+      sourceRevision: binding.revision,
+      records: snapshot.records,
+    };
+  }
+  const evaluationInput = {
+    golden: request.golden,
+    acceptance: request.acceptance,
+    corpus,
+    sourceHeadSha: request.sourceHeadSha,
+    now: at,
+  };
+  const plan = prepareRagQualityPlan(evaluationInput);
+  const proof =
+    request.command === 'rag-promote'
+      ? prepareRagPromotion({
+          acceptance: request.promotion,
+          corpus,
+          sourceHeadSha: request.sourceHeadSha,
+          planSha256: plan.planSha256,
+          now: at,
+        })
+      : null;
+  if (proof !== null && Date.parse(proof.acceptedAt) < Date.parse(plan.plan.acceptedAt))
+    throw new Error('owner-rag-promotion-time-refused');
+  ports.assertWorkerHold();
+  const embedding = ports.createEmbedding();
+  if (
+    embedding.modelRef !== OWNER_RAG_MODEL ||
+    embedding.dimension !== 1536 ||
+    embedding.executionClass !== 'HOSTED'
+  )
+    throw new Error('owner-rag-quality-embedding-refused');
+  const store =
+    binding === null
+      ? createPostgresHybridCandidateStore(ports.pool, request.revision)
+      : createOwnerRagCandidateStore(ports.pool, binding, 'EVALUATION');
+  const retriever = createHybridKnowledgeRetriever({ embedding, store });
+  const report = await evaluateOwnerRagQuality({
+    ...evaluationInput,
+    async retrieve(query) {
+      ports.assertWorkerHold();
+      return retriever.retrieve(query);
+    },
+  });
+  const reportSha256 = sha256Hex(JSON.stringify(report));
+  if (!report.passed) return { outcome: 'QUALITY_REFUSED' as const, report, reportSha256 };
+  if (proof !== null && binding !== null) {
+    ports.assertWorkerHold();
+    await promoteOwnerRagRelease(
+      ports.pool,
+      binding,
+      proof.expectedCurrent,
+      reportSha256,
+      ports.assertWorkerHold,
+    );
+    const after = await readOwnerRagSnapshot(ports.pool, binding.agent);
+    if (after.pointer.current !== binding.revision || after.pointer.qualitySha256 !== reportSha256)
+      throw new Error('owner-rag-promotion-verification-refused');
+    return {
+      outcome: 'PROMOTED' as const,
+      report,
+      reportSha256,
+      pointer: after.pointer,
+      workerStarted: false,
+    };
+  }
+  return { outcome: 'QUALITY_PASSED' as const, report, reportSha256, workerStarted: false };
 }

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { createFileDurableTurnSpool } from '../durable-turn-spool.js';
-import type { WhatsAppTurnV1 } from '../whatsapp-turn-protocol.js';
+import { parseWhatsAppTurn, type WhatsAppTurnV1 } from '../whatsapp-turn-protocol.js';
 
 const roots: string[] = [];
 afterEach(async () => {
@@ -244,4 +244,18 @@ it('reports only aggregate spool counts and oldest pending age', async () => {
   });
   expect(JSON.stringify(snapshot)).not.toContain(turn().conversationId);
   expect(JSON.stringify(snapshot)).not.toContain(turn().inboundMessageId);
+});
+
+describe('Core WO-AD1 signed admission shape', () => {
+  it('accepts the literal Anisha flag without trusting it as material authority', async () => {
+    const body = turn({ assignedActor: 'ANISHA', subjectType: 'vendor', ad_entry: true });
+    expect(parseWhatsAppTurn(body)).toMatchObject({ ad_entry: true });
+    expect(parseWhatsAppTurn({ ...body, ad_entry: false })).toBeNull();
+    expect(parseWhatsAppTurn({ ...body, ad_entry: 'true' })).toBeNull();
+    expect(parseWhatsAppTurn({ ...body, assignedActor: 'RIYA', subjectType: 'client' })).toBeNull();
+    expect(parseWhatsAppTurn({ ...body, referral: { sourceId: 'ad-123' } })).toBeNull();
+    const spool = await createFileDurableTurnSpool(await spoolRoot());
+    expect((await spool.accept(body, '2026-09-18T12:00:01.000Z')).outcome).toBe('accepted');
+    expect(await spool.claimNext()).not.toHaveProperty('ad_entry');
+  });
 });

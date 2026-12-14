@@ -1,0 +1,7 @@
+# Anisha 50-question vendor golden suite — 13 December 2026
+
+These are realistic vendor questions authored for evaluation from the owner-approved 20:04 facts and existing policies, not actual private WhatsApp transcripts. Five questions each across signup, missing OTP, Aadhaar/DigiLocker, packs/prices, payments, invoices, credits, lead timing, refund and opt-out. The JSON fixture is the canonical question set; required fragments are conservative scoring sentinels, not the complete semantic rubric.
+
+The existing Anisha evaluation module exports the supplemental `evaluateAnishaVendorGolden50` entrypoint. It defaults OFF and invokes no model itself. An operator must supply the actual reviewed serving adapter for each tier, with actual signed Core receipt outcomes, no fabricated opt-out, tool or financial status. Never pass expected answers to the model. The result contains the case-set digest and separate outcomes for LUNA/SOL (100 observations). It is not a production certification seal. The existing choice-evaluation schema and seal are unchanged.
+
+Continuous evaluation CI now runs the new test file. Its reference-answer and refusal checks are synthetic, not claims of real model quality. The owner/CTO must review each expected answer and exact-head real-model results alongside existing red-team and Core release gates. Stop tests require verified Core opt-out and silence; if that path is missing, they fail rather than asserting a preference change. This is an evaluation proposal, not new business authority.

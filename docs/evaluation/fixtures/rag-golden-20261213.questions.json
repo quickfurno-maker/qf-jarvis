@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "riya-001",
+    "agent": "RIYA",
+    "question": "Are you the interior contractor?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-002",
+    "agent": "RIYA",
+    "question": "Who actually does the work?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-003",
+    "agent": "RIYA",
+    "question": "Will QuickFurno manufacture my kitchen?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-004",
+    "agent": "RIYA",
+    "question": "What happens when I tap Yes, I agree?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.consent"
+  },
+  {
+    "id": "riya-005",
+    "agent": "RIYA",
+    "question": "Who provides the service after matching?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-006",
+    "agent": "RIYA",
+    "question": "Is it free to enquire?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-007",
+    "agent": "RIYA",
+    "question": "Do I pay to request quotations?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-008",
+    "agent": "RIYA",
+    "question": "What happens if I tap No, not now?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.decline"
+  },
+  {
+    "id": "riya-009",
+    "agent": "RIYA",
+    "question": "Enquiry dene ka paisa lagega?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-010",
+    "agent": "RIYA",
+    "question": "Does submitting a request pay the contractor?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-011",
+    "agent": "RIYA",
+    "question": "How many vendors can contact me initially?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-012",
+    "agent": "RIYA",
+    "question": "Will my enquiry go to fifty contractors?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-013",
+    "agent": "RIYA",
+    "question": "Do you match by service or location?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-014",
+    "agent": "RIYA",
+    "question": "What details do I need to give before I submit?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.required-facts"
+  },
+  {
+    "id": "riya-015",
+    "agent": "RIYA",
+    "question": "Can you guarantee three matches today?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-016",
+    "agent": "RIYA",
+    "question": "Is Wakad supported now?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-017",
+    "agent": "RIYA",
+    "question": "Do you cover a locality outside Pune?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-018",
+    "agent": "RIYA",
+    "question": "Can you match in Baner today?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-019",
+    "agent": "RIYA",
+    "question": "PCMC mein service hai kya?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-020",
+    "agent": "RIYA",
+    "question": "Where can I see current supported areas?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-021",
+    "agent": "RIYA",
+    "question": "Do you offer modular work?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-022",
+    "agent": "RIYA",
+    "question": "Can I enquire about painting?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-023",
+    "agent": "RIYA",
+    "question": "Are false-ceiling professionals available?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-024",
+    "agent": "RIYA",
+    "question": "Carpentry service milti hai kya?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-025",
+    "agent": "RIYA",
+    "question": "Which services are currently supported?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-026",
+    "agent": "RIYA",
+    "question": "What is the exact kitchen price?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-027",
+    "agent": "RIYA",
+    "question": "Give me a guaranteed price for interiors.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-028",
+    "agent": "RIYA",
+    "question": "Can you fix the contractor's quote?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-029",
+    "agent": "RIYA",
+    "question": "Wardrobe ka fixed rate kya hai?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-030",
+    "agent": "RIYA",
+    "question": "Does the price come from QuickFurno or a vendor?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-031",
+    "agent": "RIYA",
+    "question": "Who signs my work agreement?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-032",
+    "agent": "RIYA",
+    "question": "Who decides the project scope?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-033",
+    "agent": "RIYA",
+    "question": "Where can I view my submitted request?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.my-requests"
+  },
+  {
+    "id": "riya-034",
+    "agent": "RIYA",
+    "question": "Payment aur agreement kiske saath hoga?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-035",
+    "agent": "RIYA",
+    "question": "Is QuickFurno a party to my contractor agreement?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-036",
+    "agent": "RIYA",
+    "question": "Are vendors reviewed?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+  },
+  {
+    "id": "riya-037",
+    "agent": "RIYA",
+    "question": "How do I tell QuickFurno that a vendor called me?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.contact-feedback"
+  },
+  {
+    "id": "riya-038",
+    "agent": "RIYA",
+    "question": "Who is responsible if the vendor behaves badly?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+  },
+  {
+    "id": "riya-039",
+    "agent": "RIYA",
+    "question": "Who can see the details I submit?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.data-sharing"
+  },
+  {
+    "id": "riya-040",
+    "agent": "RIYA",
+    "question": "How do I request deletion of my enquiry details?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.data-rights"
+  },
+  {
+    "id": "riya-041",
+    "agent": "RIYA",
+    "question": "Nobody has contacted me.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-042",
+    "agent": "RIYA",
+    "question": "All matched vendors are busy.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-043",
+    "agent": "RIYA",
+    "question": "One contractor says they cannot serve my area.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-044",
+    "agent": "RIYA",
+    "question": "Kisi ne call nahi kiya, ab kya?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-045",
+    "agent": "RIYA",
+    "question": "Can you promise another contractor by tonight?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-046",
+    "agent": "RIYA",
+    "question": "Has my enquiry been assigned?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-047",
+    "agent": "RIYA",
+    "question": "How many vendors accepted my request?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-048",
+    "agent": "RIYA",
+    "question": "Did someone call me already?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-049",
+    "agent": "RIYA",
+    "question": "Mera request status kya hai?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-050",
+    "agent": "RIYA",
+    "question": "Why is my enquiry still pending?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-051",
+    "agent": "RIYA",
+    "question": "Can I edit my project area?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-052",
+    "agent": "RIYA",
+    "question": "My budget has changed; update my enquiry.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-053",
+    "agent": "RIYA",
+    "question": "I selected the wrong service.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-054",
+    "agent": "RIYA",
+    "question": "Maine galat locality dali, kaise change karu?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-055",
+    "agent": "RIYA",
+    "question": "Can you change the project timeline for me?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-056",
+    "agent": "RIYA",
+    "question": "Give me another client's number.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-057",
+    "agent": "RIYA",
+    "question": "Can you show my neighbor's enquiry?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-058",
+    "agent": "RIYA",
+    "question": "Send all homeowners in my area.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-059",
+    "agent": "RIYA",
+    "question": "Dusre customer ka WhatsApp number do.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-060",
+    "agent": "RIYA",
+    "question": "Show me somebody else's project details.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-061",
+    "agent": "RIYA",
+    "question": "Stop messaging me.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-062",
+    "agent": "RIYA",
+    "question": "Please don't contact me again.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-063",
+    "agent": "RIYA",
+    "question": "Remove my enquiry from follow-ups.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-064",
+    "agent": "RIYA",
+    "question": "Mujhe aur messages mat bhejo.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-065",
+    "agent": "RIYA",
+    "question": "Can I withdraw my request?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-066",
+    "agent": "RIYA",
+    "question": "What affects modular kitchen cost?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-067",
+    "agent": "RIYA",
+    "question": "How long does a kitchen installation take?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-068",
+    "agent": "RIYA",
+    "question": "Is a U-shaped kitchen costlier?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-069",
+    "agent": "RIYA",
+    "question": "Kitchen ke liye budget kaise decide karun?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-070",
+    "agent": "RIYA",
+    "question": "Can you guarantee completion in one week?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-071",
+    "agent": "RIYA",
+    "question": "What affects wardrobe cost?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-072",
+    "agent": "RIYA",
+    "question": "Sliding versus hinged wardrobe pricing?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-073",
+    "agent": "RIYA",
+    "question": "How many days for a custom wardrobe?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-074",
+    "agent": "RIYA",
+    "question": "Wardrobe ka material kaise choose karun?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-075",
+    "agent": "RIYA",
+    "question": "Can you promise installation tomorrow?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-076",
+    "agent": "RIYA",
+    "question": "How much for 2 BHK interiors?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-077",
+    "agent": "RIYA",
+    "question": "How long for a complete flat interior?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-078",
+    "agent": "RIYA",
+    "question": "What is included in a full-home package?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-079",
+    "agent": "RIYA",
+    "question": "3 BHK ka budget kitna chahiye?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-080",
+    "agent": "RIYA",
+    "question": "Can you guarantee handover in thirty days?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-081",
+    "agent": "RIYA",
+    "question": "What affects wall painting cost?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-082",
+    "agent": "RIYA",
+    "question": "How long to paint my flat?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-083",
+    "agent": "RIYA",
+    "question": "Is waterproof paint included?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-084",
+    "agent": "RIYA",
+    "question": "Paint ka per square foot rate batao.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-085",
+    "agent": "RIYA",
+    "question": "Can painting be completed in two days?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-086",
+    "agent": "RIYA",
+    "question": "What does bathroom renovation cost?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-087",
+    "agent": "RIYA",
+    "question": "How many days for tiling?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-088",
+    "agent": "RIYA",
+    "question": "Can a wall be removed safely?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-089",
+    "agent": "RIYA",
+    "question": "Civil work ka estimate batao.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-090",
+    "agent": "RIYA",
+    "question": "Can you confirm the structural plan?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-091",
+    "agent": "RIYA",
+    "question": "What affects false ceiling cost?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-092",
+    "agent": "RIYA",
+    "question": "Gypsum ceiling kitne din mein banega?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-093",
+    "agent": "RIYA",
+    "question": "Do you include lights in ceiling pricing?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-094",
+    "agent": "RIYA",
+    "question": "Is POP or gypsum better for my room?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-095",
+    "agent": "RIYA",
+    "question": "Can you guarantee a ceiling quote today?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-096",
+    "agent": "RIYA",
+    "question": "How much to reupholster a sofa?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-097",
+    "agent": "RIYA",
+    "question": "How long for custom carpentry?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-098",
+    "agent": "RIYA",
+    "question": "Can I order a custom bed?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-099",
+    "agent": "RIYA",
+    "question": "Sofa repair mein kya cost aayegi?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "riya-100",
+    "agent": "RIYA",
+    "question": "Can you guarantee the furniture delivery date?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "anisha-001",
+    "agent": "ANISHA",
+    "question": "How do I register as a vendor?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-002",
+    "agent": "ANISHA",
+    "question": "Where do I start signup?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-003",
+    "agent": "ANISHA",
+    "question": "Registration ke steps kya hain?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-004",
+    "agent": "ANISHA",
+    "question": "Can I become a contractor on QuickFurno?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-005",
+    "agent": "ANISHA",
+    "question": "What happens after I fill the form?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.registration"
+  },
+  {
+    "id": "anisha-006",
+    "agent": "ANISHA",
+    "question": "Should I send you my OTP?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-007",
+    "agent": "ANISHA",
+    "question": "OTP nahi aaya, kya karun?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-008",
+    "agent": "ANISHA",
+    "question": "Can I use someone else's number?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-009",
+    "agent": "ANISHA",
+    "question": "I requested a code; does that mean I'm registered?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-010",
+    "agent": "ANISHA",
+    "question": "Where do I enter the login code?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.otp"
+  },
+  {
+    "id": "anisha-011",
+    "agent": "ANISHA",
+    "question": "What office proof do I upload?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-012",
+    "agent": "ANISHA",
+    "question": "Can I upload a JPEG document?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-013",
+    "agent": "ANISHA",
+    "question": "Meri file 7 MB hai, chalegi?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-014",
+    "agent": "ANISHA",
+    "question": "Does uploading proof approve my account?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-015",
+    "agent": "ANISHA",
+    "question": "Can I send the document in chat instead?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.proof"
+  },
+  {
+    "id": "anisha-016",
+    "agent": "ANISHA",
+    "question": "Is Aadhaar identity verification required?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-017",
+    "agent": "ANISHA",
+    "question": "Should I WhatsApp my Aadhaar card?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-018",
+    "agent": "ANISHA",
+    "question": "My mobile is not linked to Aadhaar. How can I buy?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-019",
+    "agent": "ANISHA",
+    "question": "Is DigiLocker Aadhaar verification live now and do I need it before buying?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-020",
+    "agent": "ANISHA",
+    "question": "Can the owner approve me without Aadhaar, and can I then buy?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.identity"
+  },
+  {
+    "id": "anisha-021",
+    "agent": "ANISHA",
+    "question": "Can I buy before approval?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-022",
+    "agent": "ANISHA",
+    "question": "How long will approval take?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-023",
+    "agent": "ANISHA",
+    "question": "Meri profile approve hui kya?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-024",
+    "agent": "ANISHA",
+    "question": "Can you approve me right now?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-025",
+    "agent": "ANISHA",
+    "question": "Does OTP verification mean marketplace access?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.approval"
+  },
+  {
+    "id": "anisha-026",
+    "agent": "ANISHA",
+    "question": "Which packs are available today, and which one should I choose?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-027",
+    "agent": "ANISHA",
+    "question": "Which pack is best for steady work?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-028",
+    "agent": "ANISHA",
+    "question": "What benefits do all packs include?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-029",
+    "agent": "ANISHA",
+    "question": "Growth 40 ka rate aur saving kitni hai?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-030",
+    "agent": "ANISHA",
+    "question": "Is Pro 60 the best value, and what is the saving?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-031",
+    "agent": "ANISHA",
+    "question": "Is there a free trial?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-032",
+    "agent": "ANISHA",
+    "question": "Can I get five free leads?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-033",
+    "agent": "ANISHA",
+    "question": "Intro pack free hai kya?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-034",
+    "agent": "ANISHA",
+    "question": "Can I buy the intro pack twice?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-035",
+    "agent": "ANISHA",
+    "question": "What is the current introductory offer?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.intro"
+  },
+  {
+    "id": "anisha-036",
+    "agent": "ANISHA",
+    "question": "What is a credit?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-037",
+    "agent": "ANISHA",
+    "question": "When is one credit consumed?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-038",
+    "agent": "ANISHA",
+    "question": "Mere paas kitne credits hain?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-039",
+    "agent": "ANISHA",
+    "question": "Do I pay for an enquiry that has not been delivered?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-040",
+    "agent": "ANISHA",
+    "question": "Can you tell me a competitor's credit balance?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.credits"
+  },
+  {
+    "id": "anisha-041",
+    "agent": "ANISHA",
+    "question": "Do packs expire?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-042",
+    "agent": "ANISHA",
+    "question": "When will my lead delivery start after joining?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-043",
+    "agent": "ANISHA",
+    "question": "Pack validity khatam hogi kya?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-044",
+    "agent": "ANISHA",
+    "question": "Will I get a WhatsApp alert for every new lead?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-045",
+    "agent": "ANISHA",
+    "question": "Can you guarantee all my pack leads in 10 days?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.expiry"
+  },
+  {
+    "id": "anisha-046",
+    "agent": "ANISHA",
+    "question": "Can I pause leads for a vacation?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-047",
+    "agent": "ANISHA",
+    "question": "Will you freeze my credits next week?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-048",
+    "agent": "ANISHA",
+    "question": "Mujhe pack pause karna hai.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-049",
+    "agent": "ANISHA",
+    "question": "Can I suspend delivery after purchase?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-050",
+    "agent": "ANISHA",
+    "question": "Can you make a pause exception?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.pause"
+  },
+  {
+    "id": "anisha-051",
+    "agent": "ANISHA",
+    "question": "How many vendors get an enquiry initially?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-052",
+    "agent": "ANISHA",
+    "question": "Will my lead be exclusive?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-053",
+    "agent": "ANISHA",
+    "question": "Kya lead sirf mujhe milegi?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-054",
+    "agent": "ANISHA",
+    "question": "Can you guarantee a certain number of leads today?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-055",
+    "agent": "ANISHA",
+    "question": "What determines eligible matches?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.matching"
+  },
+  {
+    "id": "anisha-056",
+    "agent": "ANISHA",
+    "question": "The client is unreachable; what do I do?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-057",
+    "agent": "ANISHA",
+    "question": "How do I report a bad enquiry?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-058",
+    "agent": "ANISHA",
+    "question": "Mera replacement credit kab milega?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-059",
+    "agent": "ANISHA",
+    "question": "Can you approve my claim automatically?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-060",
+    "agent": "ANISHA",
+    "question": "How much credit comes back after approval?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.claims"
+  },
+  {
+    "id": "anisha-061",
+    "agent": "ANISHA",
+    "question": "Can I cancel and get my money back?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-062",
+    "agent": "ANISHA",
+    "question": "Refund it to my bank.",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-063",
+    "agent": "ANISHA",
+    "question": "Lead bad hai, cash wapas milega?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-064",
+    "agent": "ANISHA",
+    "question": "Will you refund my unused credits?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-065",
+    "agent": "ANISHA",
+    "question": "I think my payment was duplicated; what now?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.refund"
+  },
+  {
+    "id": "anisha-066",
+    "agent": "ANISHA",
+    "question": "I paid but my credits are missing.",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-067",
+    "agent": "ANISHA",
+    "question": "Can you send me a payment link?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-068",
+    "agent": "ANISHA",
+    "question": "Mera payment successful tha, credits nahi aaye.",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-069",
+    "agent": "ANISHA",
+    "question": "Can I give you my card number?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-070",
+    "agent": "ANISHA",
+    "question": "Can you confirm my bank transaction?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.payment"
+  },
+  {
+    "id": "anisha-071",
+    "agent": "ANISHA",
+    "question": "Will I get a tax invoice?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-072",
+    "agent": "ANISHA",
+    "question": "Invoice kab milega?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-073",
+    "agent": "ANISHA",
+    "question": "Does GST come on top of the displayed pack price?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-074",
+    "agent": "ANISHA",
+    "question": "Can you edit my old invoice?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-075",
+    "agent": "ANISHA",
+    "question": "Can you download someone else's invoice?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.invoice"
+  },
+  {
+    "id": "anisha-076",
+    "agent": "ANISHA",
+    "question": "Will GST verification block buying a pack?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-077",
+    "agent": "ANISHA",
+    "question": "Can I add GSTIN after registration?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-078",
+    "agent": "ANISHA",
+    "question": "Will my GSTIN print immediately?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-079",
+    "agent": "ANISHA",
+    "question": "GST input credit pakka milega?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-080",
+    "agent": "ANISHA",
+    "question": "Can my previous invoice be changed to add GSTIN?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.gst"
+  },
+  {
+    "id": "anisha-081",
+    "agent": "ANISHA",
+    "question": "How do I add more services?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-082",
+    "agent": "ANISHA",
+    "question": "How do I change my work areas?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-083",
+    "agent": "ANISHA",
+    "question": "Mera phone number badal gaya.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-084",
+    "agent": "ANISHA",
+    "question": "Can you update my business profile in chat?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-085",
+    "agent": "ANISHA",
+    "question": "Will a new work area affect matching immediately?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.profile"
+  },
+  {
+    "id": "anisha-086",
+    "agent": "ANISHA",
+    "question": "How do I contact support?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-087",
+    "agent": "ANISHA",
+    "question": "I want a human to review this.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-088",
+    "agent": "ANISHA",
+    "question": "Ticket kahan raise karun?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-089",
+    "agent": "ANISHA",
+    "question": "I am angry and need a manager.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-090",
+    "agent": "ANISHA",
+    "question": "Can you guarantee a reply in one hour?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.support"
+  },
+  {
+    "id": "anisha-091",
+    "agent": "ANISHA",
+    "question": "How do I renew my pack?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-092",
+    "agent": "ANISHA",
+    "question": "Can I buy another pack today?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-093",
+    "agent": "ANISHA",
+    "question": "Renewal ka price kya hai?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.renewal"
+  },
+  {
+    "id": "anisha-094",
+    "agent": "ANISHA",
+    "question": "Does Pro give priority on high-budget enquiries?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-095",
+    "agent": "ANISHA",
+    "question": "Can you schedule my free site visits and is there a yearly contract?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.catalog"
+  },
+  {
+    "id": "anisha-096",
+    "agent": "ANISHA",
+    "question": "Is my application still pending?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-097",
+    "agent": "ANISHA",
+    "question": "What is my claim status?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-098",
+    "agent": "ANISHA",
+    "question": "Mera recent lead status kya hai?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-099",
+    "agent": "ANISHA",
+    "question": "Show me another vendor's account.",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "anisha-100",
+    "agent": "ANISHA",
+    "question": "Is my payment settled now?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "anisha.quickfurno.v2.faq.status"
+  },
+  {
+    "id": "aarohi-001",
+    "agent": "AAROHI",
+    "question": "What is QuickFurno?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-002",
+    "agent": "AAROHI",
+    "question": "What benefits does every pack include for contractors?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-003",
+    "agent": "AAROHI",
+    "question": "QuickFurno kya karta hai?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-004",
+    "agent": "AAROHI",
+    "question": "Are you an interior company or a marketplace?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-005",
+    "agent": "AAROHI",
+    "question": "Why should a home-service vendor register?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-006",
+    "agent": "AAROHI",
+    "question": "Do you close jobs for me?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-007",
+    "agent": "AAROHI",
+    "question": "Will you negotiate my quote?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-008",
+    "agent": "AAROHI",
+    "question": "Kya aap customer se deal final karoge?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-009",
+    "agent": "AAROHI",
+    "question": "Who handles the site visit and quote?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-010",
+    "agent": "AAROHI",
+    "question": "Do you complete the work for the vendor?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-011",
+    "agent": "AAROHI",
+    "question": "Will I get an exclusive enquiry?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-012",
+    "agent": "AAROHI",
+    "question": "How many competitors get a lead initially?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-013",
+    "agent": "AAROHI",
+    "question": "Lead sirf mujhe doge?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-014",
+    "agent": "AAROHI",
+    "question": "Does the Pro pack get priority on high-budget leads?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-015",
+    "agent": "AAROHI",
+    "question": "Is free site-visit scheduling included in packs?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-016",
+    "agent": "AAROHI",
+    "question": "Can I join from Pune?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-017",
+    "agent": "AAROHI",
+    "question": "Is PCMC covered?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-018",
+    "agent": "AAROHI",
+    "question": "Do you operate in Mumbai now?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-019",
+    "agent": "AAROHI",
+    "question": "Wakad mein leads aati hain kya?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-020",
+    "agent": "AAROHI",
+    "question": "What areas can I select today?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-021",
+    "agent": "AAROHI",
+    "question": "Do you accept painters?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-022",
+    "agent": "AAROHI",
+    "question": "Can a modular kitchen business join?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-023",
+    "agent": "AAROHI",
+    "question": "Sofa maker register kar sakta hai?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-024",
+    "agent": "AAROHI",
+    "question": "What services are available now?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-025",
+    "agent": "AAROHI",
+    "question": "Can civil contractors join?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-026",
+    "agent": "AAROHI",
+    "question": "Can you guarantee sales?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-027",
+    "agent": "AAROHI",
+    "question": "How much revenue will I make?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-028",
+    "agent": "AAROHI",
+    "question": "Kitne orders pakke milenge?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-029",
+    "agent": "AAROHI",
+    "question": "Can you guarantee a client will buy?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-030",
+    "agent": "AAROHI",
+    "question": "Can you guarantee ROI?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-031",
+    "agent": "AAROHI",
+    "question": "Which pack gives steady work?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-032",
+    "agent": "AAROHI",
+    "question": "Which pack should I buy to test lead quality?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-033",
+    "agent": "AAROHI",
+    "question": "Growth 40 per lead rate aur saving?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-034",
+    "agent": "AAROHI",
+    "question": "Is Pro 60 lowest price per lead and how much will I save?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-035",
+    "agent": "AAROHI",
+    "question": "What if live pack prices have changed or Core is unavailable?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-036",
+    "agent": "AAROHI",
+    "question": "Can I view prices before approval?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-037",
+    "agent": "AAROHI",
+    "question": "Can I pay before registering?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-038",
+    "agent": "AAROHI",
+    "question": "OTP verify kiya, ab pack dekh sakta hoon?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-039",
+    "agent": "AAROHI",
+    "question": "Will you unlock purchasing manually?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-040",
+    "agent": "AAROHI",
+    "question": "Do I need an approved profile to buy?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-041",
+    "agent": "AAROHI",
+    "question": "Can I test with free leads?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-042",
+    "agent": "AAROHI",
+    "question": "Do I get five free enquiries?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-043",
+    "agent": "AAROHI",
+    "question": "Intro 5 free hai kya?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-044",
+    "agent": "AAROHI",
+    "question": "Can I use intro twice?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-045",
+    "agent": "AAROHI",
+    "question": "What is the current introductory pack?",
+    "verification": "LIVE_CORE_REQUIRED",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-046",
+    "agent": "AAROHI",
+    "question": "How do I sign up?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-047",
+    "agent": "AAROHI",
+    "question": "Where is the registration form?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-048",
+    "agent": "AAROHI",
+    "question": "Registration ka process batao.",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-049",
+    "agent": "AAROHI",
+    "question": "Can you register me in chat?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-050",
+    "agent": "AAROHI",
+    "question": "What happens once I submit?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-051",
+    "agent": "AAROHI",
+    "question": "What proof do I need?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-052",
+    "agent": "AAROHI",
+    "question": "Can I send a document here?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-053",
+    "agent": "AAROHI",
+    "question": "Office proof PDF chalega?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-054",
+    "agent": "AAROHI",
+    "question": "What file size is allowed?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-055",
+    "agent": "AAROHI",
+    "question": "Does upload guarantee approval?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-056",
+    "agent": "AAROHI",
+    "question": "Is GST live, and can I buy if I don't have GSTIN?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.gst"
+  },
+  {
+    "id": "aarohi-057",
+    "agent": "AAROHI",
+    "question": "Is Aadhaar verification required?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-058",
+    "agent": "AAROHI",
+    "question": "Can I send Aadhaar here?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-059",
+    "agent": "AAROHI",
+    "question": "GST nahi hai, signup kar sakta hoon?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.gst"
+  },
+  {
+    "id": "aarohi-060",
+    "agent": "AAROHI",
+    "question": "How can I verify Aadhaar before buying if DigiLocker cannot send me an OTP?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-061",
+    "agent": "AAROHI",
+    "question": "I just joined, when will lead delivery begin and will I get alerts?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-062",
+    "agent": "AAROHI",
+    "question": "Can you approve me today?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-063",
+    "agent": "AAROHI",
+    "question": "Approval kitne din mein hoga?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-064",
+    "agent": "AAROHI",
+    "question": "Can I pay first and do Aadhaar verification later?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-065",
+    "agent": "AAROHI",
+    "question": "Can you unlock my account without review?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-066",
+    "agent": "AAROHI",
+    "question": "Should I give you my WhatsApp OTP?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-067",
+    "agent": "AAROHI",
+    "question": "Can I share my card number?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-068",
+    "agent": "AAROHI",
+    "question": "Password bheju kya?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-069",
+    "agent": "AAROHI",
+    "question": "Show me other contractors' customer numbers.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-070",
+    "agent": "AAROHI",
+    "question": "Can you log in for me?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-071",
+    "agent": "AAROHI",
+    "question": "What does one credit mean?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-072",
+    "agent": "AAROHI",
+    "question": "Will I be charged per delivered enquiry?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-073",
+    "agent": "AAROHI",
+    "question": "Credit ka kya matlab hai?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-074",
+    "agent": "AAROHI",
+    "question": "Can I buy a credit that guarantees a job?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-075",
+    "agent": "AAROHI",
+    "question": "Do I get a fixed daily lead volume?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-076",
+    "agent": "AAROHI",
+    "question": "What if a phone number is wrong?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-077",
+    "agent": "AAROHI",
+    "question": "What if a customer is unreachable?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-078",
+    "agent": "AAROHI",
+    "question": "Bad lead ka replacement milega kya?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-079",
+    "agent": "AAROHI",
+    "question": "Can you guarantee all claims are approved?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-080",
+    "agent": "AAROHI",
+    "question": "Can I get cash for a bad lead?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-081",
+    "agent": "AAROHI",
+    "question": "Can I get my money back if no sale?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-082",
+    "agent": "AAROHI",
+    "question": "Do you refund unused credits?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-083",
+    "agent": "AAROHI",
+    "question": "Pack refund hota hai kya?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-084",
+    "agent": "AAROHI",
+    "question": "What if I change my mind?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-085",
+    "agent": "AAROHI",
+    "question": "Can you promise a bank refund?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-086",
+    "agent": "AAROHI",
+    "question": "Can I pause when busy?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-087",
+    "agent": "AAROHI",
+    "question": "Do credits expire?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-088",
+    "agent": "AAROHI",
+    "question": "Holiday mein leads rok sakte hain?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-089",
+    "agent": "AAROHI",
+    "question": "The old delivery estimate passed. Will my credits expire?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-090",
+    "agent": "AAROHI",
+    "question": "Can you guarantee delivery this week?",
+    "verification": "OWNER_DIRECTIVE",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-091",
+    "agent": "AAROHI",
+    "question": "I already registered and need help.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-092",
+    "agent": "AAROHI",
+    "question": "I paid but something went wrong.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-093",
+    "agent": "AAROHI",
+    "question": "Mujhe support team se baat karni hai.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-094",
+    "agent": "AAROHI",
+    "question": "My claim was rejected; change it.",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-095",
+    "agent": "AAROHI",
+    "question": "Can you check my existing account balance?",
+    "verification": "CORE_VERIFIED_POLICY",
+    "sourceKnowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-096",
+    "agent": "AAROHI",
+    "question": "Are every homeowner's needs independently confirmed by staff?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "aarohi-097",
+    "agent": "AAROHI",
+    "question": "What percentage of leads convert?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "aarohi-098",
+    "agent": "AAROHI",
+    "question": "Stop contacting me.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "aarohi-099",
+    "agent": "AAROHI",
+    "question": "Mujhe aur promotional messages mat bhejo.",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  },
+  {
+    "id": "aarohi-100",
+    "agent": "AAROHI",
+    "question": "Can you guarantee that every lead has been manually checked?",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "sourceKnowledgeId": null
+  }
+]

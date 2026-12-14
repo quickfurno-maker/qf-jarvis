@@ -1,3 +1,4 @@
+import { LEAD_WAIT_CITATION } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import type { VendorReleaseSnapshot } from '@qf-jarvis/postgres-knowledge-index/vendor-release';
 import { findExactVendorFaq, validateFaqRecords } from '../anisha-release/faq-contract.js';
 import type { ExactApprovedFaq, VendorSupportKnowledge } from './vendor-support-processor.js';
@@ -66,6 +67,9 @@ export function createSealedVendorKnowledge(
     const match = findExactVendorFaq(snapshot.records, material.inbound.normalizedText);
     const id = match?.citations[0];
     if (match === null || id === undefined) return null;
+    // Preserve the signed legacy record, but the newer owner rule supersedes its delivery estimate.
+    if (id === faqPrefix + 'do-packs-expire')
+      return { text: 'Your credits never expire.', citations: [LEAD_WAIT_CITATION] };
     const ticketTopic = ticketTopics.get(id);
     if (ticketTopic !== undefined) return { ...match, ticketTopic };
     return informationalIds.has(id) ? match : null;

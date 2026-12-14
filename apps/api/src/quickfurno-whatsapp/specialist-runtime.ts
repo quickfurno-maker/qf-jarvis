@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createInboundEnvelope } from '@qf-jarvis/agent-runtime';
 import type {
   ProposedReplyJarvisRuntime,
@@ -627,7 +628,21 @@ function phase4RiyaTurn(
   if (material.humanTakeover) return noReply('RIYA_HUMAN_TAKEOVER');
   if (material.aiPaused) return noReply('RIYA_AI_PAUSED');
   if (material.cancelled) return noReply('RIYA_CANCELLED');
-  if (material.subjectStatus !== 'clear') return noReply('RIYA_SUBJECT_BLOCKED');
+  if (material.subjectStatus !== 'clear') {
+    // Mirror the signed authority reader's bounded first-contact predicate. Text alone may
+    // reach ordinary governed discovery; no subject-bound Phase 4 action is authorized.
+    if (
+      material.assignedActor === 'RIYA' &&
+      material.subjectType === 'client' &&
+      material.partyType === 'CLIENT' &&
+      material.dataClass === 'HOSTED_ALLOWED' &&
+      material.subjectStatus === 'in-progress' &&
+      material.subjectRef === undefined &&
+      material.inbound.messageType === 'text'
+    )
+      return undefined;
+    return noReply('RIYA_SUBJECT_BLOCKED');
+  }
   if (
     material.dataClass !== 'HOSTED_ALLOWED' &&
     !(
@@ -822,6 +837,8 @@ function conversationProposal(
   if (proposal.boundRevision !== material.revision) return noReply('PROPOSAL_REVISION_MISMATCH');
   if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096)
     return noReply('PROPOSAL_BODY_INVALID');
+  if (material.assignedActor === 'ANISHA' && hasAnishaLeadDeliveryTiming(proposal.replyBody))
+    return noReply('PROPOSAL_BODY_INVALID');
   return Object.freeze({
     actor: material.assignedActor,
     proposalId: proposal.proposalId,
@@ -998,8 +1015,10 @@ export function createQuickFurnoWhatsAppSpecialistRuntime(
         normalizedText: modelInput,
       });
 
+      // An unbound Phase 4 first contact can draft text, never a subject-bound journey proposal.
       if (
         material.assignedActor === 'RIYA' &&
+        (config.riyaPhase4Consent !== true || material.subjectStatus === 'clear') &&
         material.clientJourney !== undefined &&
         material.coreAvailability !== undefined
       ) {
