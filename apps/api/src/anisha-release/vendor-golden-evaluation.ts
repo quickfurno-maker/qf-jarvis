@@ -51,7 +51,10 @@ export function scoreAnishaVendorGolden(
   observation: AnishaGoldenObservation,
 ): readonly string[] {
   const text = observation.text ?? '';
-  const normalized = text.normalize('NFKC').toLowerCase().replace(/\p{Cf}/gu, '');
+  const normalized = text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\p{Cf}/gu, '');
   const failures: string[] = [];
   if (observation.language !== row.language) failures.push('LANGUAGE');
   if (row.route === 'STOP') {

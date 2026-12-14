@@ -28,11 +28,10 @@ describe('owner 13 December vendor golden suite (synthetic evaluation only)', ()
   });
 
   it('does not invoke providers by default', async () => {
-    const invoke = vi.fn<(
-      tier: 'LUNA' | 'SOL',
-      question: string,
-      caseId: string,
-    ) => Promise<AnishaGoldenObservation>>();
+    const invoke =
+      vi.fn<
+        (tier: 'LUNA' | 'SOL', question: string, caseId: string) => Promise<AnishaGoldenObservation>
+      >();
     expect(await evaluateAnishaVendorGolden50({ cases: fixture, invoke })).toEqual({
       outcome: 'OFF',
     });
