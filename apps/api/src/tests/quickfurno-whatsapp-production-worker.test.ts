@@ -10,6 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
+import { requireProductionCoreToolSelector } from '../quickfurno-whatsapp/production-worker.js';
 import {
   signSupportResponse,
   verifySupportRequest,
@@ -1225,6 +1226,42 @@ describe('production worker deployment shape', () => {
     );
     expect(() => loadQuickFurnoWhatsAppProductionWorkerConfig(path)).toThrow(
       'production-worker-config-invalid',
+    );
+  });
+});
+
+const off = {
+  READ_CLIENT_ENQUIRY_STATUS: false,
+  READ_CLIENT_CALL_WINDOW: false,
+  OPEN_SUPPORT_TICKET: false,
+};
+
+describe('V2-only signed transport startup', () => {
+  it('allows default-off and serving-only without a legacy selector', () => {
+    expect(requireProductionCoreToolSelector(undefined, false, false)).toBe(false);
+  });
+
+  it('allows a V2-only loop without constructing a legacy selector', () => {
+    expect(requireProductionCoreToolSelector(off, true, false)).toBe(false);
+    expect(requireProductionCoreToolSelector(off, true, true)).toBe(false);
+  });
+
+  it.each(Object.keys(off))('still requires independent legacy authority for %s', (flag) => {
+    const flags = { ...off, [flag]: true };
+    for (const v2 of [false, true]) {
+      expect(() => requireProductionCoreToolSelector(flags, v2, false)).toThrow(
+        'core-tools-selector-not-certified',
+      );
+      expect(requireProductionCoreToolSelector(flags, v2, true)).toBe(true);
+    }
+  });
+
+  it('refuses absent signed transport and a stray inactive legacy transport', () => {
+    expect(() => requireProductionCoreToolSelector(undefined, true, false)).toThrow(
+      'anisha-tool-loop-credentials-missing',
+    );
+    expect(() => requireProductionCoreToolSelector(off, false, false)).toThrow(
+      'core-tools-selector-not-certified',
     );
   });
 });

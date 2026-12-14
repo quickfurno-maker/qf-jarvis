@@ -331,12 +331,29 @@ export interface QuickFurnoWhatsAppProductionWorkerHooks {
   ) => void;
 }
 
+/** The shared signed transport is not itself legacy model-selection authority. */
+export function requireProductionCoreToolSelector(
+  legacyFlags: Readonly<Record<string, boolean>> | undefined,
+  v2LoopConfigured: boolean,
+  selectorAvailable: boolean,
+): boolean {
+  const legacyEnabled = legacyFlags !== undefined && Object.values(legacyFlags).some(Boolean);
+  if (v2LoopConfigured && legacyFlags === undefined)
+    throw new Error('anisha-tool-loop-credentials-missing');
+  if (legacyFlags !== undefined && !selectorAvailable && (legacyEnabled || !v2LoopConfigured))
+    throw new Error('core-tools-selector-not-certified');
+  return legacyEnabled;
+}
+
 export async function createQuickFurnoWhatsAppProductionWorker(
   config: QuickFurnoWhatsAppProductionWorkerConfig,
   hooks: QuickFurnoWhatsAppProductionWorkerHooks = {},
 ): Promise<QuickFurnoWhatsAppProductionWorker> {
-  if (config.coreSelection !== undefined && hooks.selectCoreTool === undefined)
-    throw new Error('core-tools-selector-not-certified');
+  const legacyCoreSelectionEnabled = requireProductionCoreToolSelector(
+    config.coreSelection?.flags,
+    config.anishaV2?.toolLoop !== undefined,
+    hooks.selectCoreTool !== undefined,
+  );
   // Seal verification happens before credential resolution, database I/O or spool claims.
   // Knowledge is part of the certified binding only when this deployment actually enables it.
   const expectedKnowledgeRevision =
@@ -1147,7 +1164,9 @@ export async function createQuickFurnoWhatsAppProductionWorker(
             });
           })();
     const coreSelection =
-      config.coreSelection === undefined || hooks.selectCoreTool === undefined
+      !legacyCoreSelectionEnabled ||
+      config.coreSelection === undefined ||
+      hooks.selectCoreTool === undefined
         ? undefined
         : Object.freeze({
             caller: createCoreToolsCaller({
