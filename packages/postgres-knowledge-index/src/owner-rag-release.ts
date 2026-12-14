@@ -303,7 +303,9 @@ export async function rollbackOwnerRagRelease(
 ): Promise<void> {
   hold();
   await transaction(pool, true, async (client) => {
-    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', ['owner-rag:' + agent]);
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [
+      'owner-rag:' + agent,
+    ]);
     const lane = await pointer(client, agent);
     if (lane.current !== expectedCurrent || lane.previous !== expectedPrevious) fail();
     if (lane.previous !== null) {

@@ -244,7 +244,9 @@ export async function evaluateOwnerRagQuality(input: {
   const hits = outcomes.filter((entry) => entry.outcome === 'HIT').length;
   const unmapped = outcomes.filter((entry) => entry.outcome === 'UNMAPPED').length;
   const faults = outcomes.filter((entry) => entry.outcome === 'FAULT').length;
-  const isolationFailures = outcomes.filter((entry) => entry.outcome === 'ISOLATION_REFUSED').length;
+  const isolationFailures = outcomes.filter(
+    (entry) => entry.outcome === 'ISOLATION_REFUSED',
+  ).length;
   const hitRate = hits / outcomes.length;
   return {
     schemaVersion: 1 as const,

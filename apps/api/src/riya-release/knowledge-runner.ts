@@ -282,7 +282,13 @@ export async function runRagQualityCommand(request: RagQualityRequest, ports: Ri
       false,
       records.map((record) => record.id),
     );
-    const verified = verifyRiyaKnowledgeSnapshot(snapshot, request.riyaArtifact, undefined, true, at);
+    const verified = verifyRiyaKnowledgeSnapshot(
+      snapshot,
+      request.riyaArtifact,
+      undefined,
+      true,
+      at,
+    );
     if (snapshot.activeRevision !== request.revision || verified.approvedAt === null)
       throw new Error('owner-rag-riya-active-refused');
     const documents = createRiyaOwnerKnowledgeV1(verified.approvedAt, request.riyaArtifact);

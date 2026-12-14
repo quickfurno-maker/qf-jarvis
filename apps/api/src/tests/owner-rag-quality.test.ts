@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import type { HybridKnowledgeHit, HybridKnowledgeRetrievalResult } from '@qf-jarvis/knowledge-index';
+import type {
+  HybridKnowledgeHit,
+  HybridKnowledgeRetrievalResult,
+} from '@qf-jarvis/knowledge-index';
 import { sha256Hex } from '@qf-jarvis/knowledge-ingestion';
 import {
   OWNER_RAG_GOLDEN_SHA256,
@@ -14,7 +17,10 @@ import {
 
 const golden: unknown = JSON.parse(
   readFileSync(
-    new URL('../../../../docs/evaluation/fixtures/rag-golden-20261213.questions.json', import.meta.url),
+    new URL(
+      '../../../../docs/evaluation/fixtures/rag-golden-20261213.questions.json',
+      import.meta.url,
+    ),
     'utf8',
   ),
 );
@@ -96,25 +102,23 @@ describe('owner-gated retrieval quality', () => {
     ['RIYA', 35, 15, 50],
     ['ANISHA', 80, 20, 0],
     ['AAROHI', 72, 23, 5],
-  ] as const)('checks %s independently without counting live or held cases', async (
-    agent,
-    eligible,
-    liveCoreExcluded,
-    heldExcluded,
-  ) => {
-    const f = fixture(agent);
-    const result = await evaluateOwnerRagQuality(f);
-    expect(result).toMatchObject({
-      agent,
-      eligible,
-      hits: eligible,
-      liveCoreExcluded,
-      heldExcluded,
-      hitRate: 1,
-      passed: true,
-    });
-    expect(f.retrieve).toHaveBeenCalledTimes(eligible);
-  });
+  ] as const)(
+    'checks %s independently without counting live or held cases',
+    async (agent, eligible, liveCoreExcluded, heldExcluded) => {
+      const f = fixture(agent);
+      const result = await evaluateOwnerRagQuality(f);
+      expect(result).toMatchObject({
+        agent,
+        eligible,
+        hits: eligible,
+        liveCoreExcluded,
+        heldExcluded,
+        hitRate: 1,
+        passed: true,
+      });
+      expect(f.retrieve).toHaveBeenCalledTimes(eligible);
+    },
+  );
   it('counts unmapped static cases as misses, never shrinks the denominator', async () => {
     const f = fixture();
     const report = await evaluateOwnerRagQuality({
@@ -196,9 +200,9 @@ describe('owner-gated retrieval quality', () => {
       acceptedAt: now,
       reviewRef: 'fixture://promotion-not-real-owner-approval',
     };
-    expect(
-      prepareRagPromotion({ ...f, acceptance: proof, planSha256: plan.planSha256 }),
-    ).toEqual(proof);
+    expect(prepareRagPromotion({ ...f, acceptance: proof, planSha256: plan.planSha256 })).toEqual(
+      proof,
+    );
     expect(() =>
       prepareRagPromotion({
         ...f,

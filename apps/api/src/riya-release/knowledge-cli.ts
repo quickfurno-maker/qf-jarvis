@@ -452,7 +452,7 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
   const writes = command !== 'rag-dry-run';
   if (
     writes !== flags.has('--hold-file') ||
-    ((command !== 'rag-rollback') !== flags.has('--corpus-file'))
+    (command !== 'rag-rollback') !== flags.has('--corpus-file')
   )
     throw new Error('owner-rag-cli-invalid');
   const config = parseRiyaKnowledgeConfig(jsonFile(file('--config'), 32_000), sourceHeadSha);
@@ -573,7 +573,8 @@ async function runRagQualityCli(argv: readonly string[]): Promise<unknown> {
   };
   if (flags.get('--rag-enabled') !== 'true') throw new Error('owner-rag-off');
   const selected = required('--agent');
-  const agent: RagQualityAgent = selected === 'RIYA' ? selected : ownerRagAgentSchema.parse(selected);
+  const agent: RagQualityAgent =
+    selected === 'RIYA' ? selected : ownerRagAgentSchema.parse(selected);
   if (
     (agent === 'RIYA') !== flags.has('--corpus-file') ||
     (command === 'rag-promote') !== flags.has('--promotion-file') ||
