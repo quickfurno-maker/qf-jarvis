@@ -6,9 +6,9 @@ type Language = 'EN' | 'HINGLISH';
 type Topic = 'INVOICE' | 'CREDITS_MISSING' | 'PAYMENT_FAILED' | 'INVOICE_CHANGE';
 
 const invoice = {
-  EN: 'After a successful payment, Anisha sends a WhatsApp “Payment received” bill image with the amount, leads added, invoice number and a View invoice button. You can also find invoices in the vendor dashboard > Leads & payments > My payments & bills.',
+  EN: 'After a successful payment, Anisha sends a “Payment received” message in this chat with a bill image with the amount, leads added, invoice number and a View invoice button. You can also find invoices in the vendor dashboard > Leads & payments > My payments & bills.',
   HINGLISH:
-    'Successful payment ke baad Anisha WhatsApp par “Payment received” bill image bhejti hai, jisme amount, leads added, invoice number aur View invoice button hota hai. Vendor dashboard > Leads & payments > My payments & bills mein bhi invoice milta hai.',
+    'Successful payment ke baad Anisha isi chat mein “Payment received” message bill image ke saath bhejti hai, jisme amount, leads added, invoice number aur View invoice button hota hai. Vendor dashboard > Leads & payments > My payments & bills mein bhi invoice milta hai.',
 };
 const missing = {
   EN: 'Your credits never expire. If payment was made but credits are not showing, please tell us the approximate order date and time so our team can check. Do not share bank or card details.',
