@@ -137,6 +137,26 @@ describe('disabled scheduled signed catalogue refresh', () => {
     expect(await service.readLivePackPrices('ANISHA')).toBeNull();
   });
 
+  it('clears the real cadence timer on abort and refuses a second loop', async () => {
+    vi.useFakeTimers();
+    const stop = new AbortController();
+    try {
+      const f = fixture();
+      const service = createCoreKnowledgeCatalogueService({ ...f, enabled: true });
+      const run = service.run(stop.signal);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(f.post).toHaveBeenCalledTimes(1);
+      expect(await service.run(stop.signal)).toBe('LOCKED');
+      expect(vi.getTimerCount()).toBe(1);
+      stop.abort();
+      expect(await run).toBe('STOPPED');
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      stop.abort();
+      vi.useRealTimers();
+    }
+  });
+
   it('does not call Core when the durable refresh lease is busy', async () => {
     const f = fixture();
     const service = createCoreKnowledgeCatalogueService({

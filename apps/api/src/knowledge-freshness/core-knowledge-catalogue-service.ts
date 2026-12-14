@@ -1,5 +1,3 @@
-import { setTimeout as delay } from 'node:timers/promises';
-
 import {
   createCoreKnowledgeExportConsumer,
   createCoreKnowledgeExportSource,
@@ -18,6 +16,22 @@ export interface CoreCatalogueStore {
   withCheckpoint<T>(
     work: (checkpoint: CoreKnowledgeExportCheckpoint) => Promise<T>,
   ): Promise<T | null>;
+}
+
+function waitForNextPoll(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = setTimeout(done, ms);
+    const onAbort = () => {
+      done();
+    };
+    function done() {
+      clearTimeout(timer);
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 /** Explicit source/read-side composition. No background work starts on creation.
@@ -47,7 +61,7 @@ export function createCoreKnowledgeCatalogueService(input: {
     },
   });
   let running = false;
-  async function refresh(): Promise<RefreshResult> {
+  async function pollOnce(): Promise<RefreshResult> {
     if (!enabled) return 'OFF';
     try {
       const result = await input.store.withCheckpoint((checkpoint) =>
@@ -59,7 +73,7 @@ export function createCoreKnowledgeCatalogueService(input: {
     }
   }
   return Object.freeze({
-    refresh,
+    refresh: pollOnce,
     readLiveCatalogue: reader.readLiveCatalogue,
     readLivePackPrices: reader.readLivePackPrices,
     async run(signal: AbortSignal): Promise<'OFF' | 'STOPPED' | 'LOCKED' | 'HOLD'> {
@@ -68,12 +82,9 @@ export function createCoreKnowledgeCatalogueService(input: {
       running = true;
       try {
         while (!signal.aborted) {
-          await refresh();
+          await pollOnce();
           if (signal.aborted) break;
-          await (input.pause ?? ((ms, abort) => delay(ms, undefined, { signal: abort })))(
-            CORE_KNOWLEDGE_CATALOGUE_POLL_MS,
-            signal,
-          );
+          await (input.pause ?? waitForNextPoll)(CORE_KNOWLEDGE_CATALOGUE_POLL_MS, signal);
         }
         return 'STOPPED';
       } catch {

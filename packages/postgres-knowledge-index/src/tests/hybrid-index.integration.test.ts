@@ -530,7 +530,7 @@ describe('owner RAG releases stay separate from the legacy active pointer', () =
   }, 60_000);
 });
 
-it('keeps the signed Core checkpoint durable, exclusive, replay-safe and read-only to runtime', async () => {
+it('keeps the Core checkpoint durable, exclusive and read-only to runtime', async () => {
   const sql = await readFile(
     new URL('../core-export-migrations/0001_core_export_checkpoint.sql', import.meta.url),
     'utf8',
@@ -561,9 +561,7 @@ it('keeps the signed Core checkpoint durable, exclusive, replay-safe and read-on
     ).toBe(true);
     expect(await reader.read()).toEqual(wire);
     expect(await writer.withCheckpoint((cp) => cp.compareAndSet(null, wire))).toBe(false);
-    expect(
-      await writer.withCheckpoint((cp) => cp.compareAndSet('f'.repeat(64), wire)),
-    ).toBe(false);
+    expect(await writer.withCheckpoint((cp) => cp.compareAndSet('f'.repeat(64), wire))).toBe(false);
     await pool.query(sql);
     expect(await reader.read()).toEqual(wire);
     await pool.query(
