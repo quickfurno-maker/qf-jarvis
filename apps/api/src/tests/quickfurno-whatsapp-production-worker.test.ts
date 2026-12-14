@@ -208,6 +208,20 @@ describe('dedicated vendor-support worker request signing identity', () => {
     const { vendorSupport: _support, ...withoutSupport } = f.input;
     expect(f.load(withoutSupport).vendorSupport).toBeUndefined();
   });
+  it('keeps the work-photo reminder off unless explicitly enabled', () => {
+    const f = fixture();
+    const support = f.input.vendorSupport;
+    expect(f.load().vendorSupport?.photoReminderEnabled).toBeUndefined();
+    for (const enabled of [false, true]) {
+      expect(
+        f.load({ ...f.input, vendorSupport: { ...support, photoReminderEnabled: enabled } })
+          .vendorSupport?.photoReminderEnabled,
+      ).toBe(enabled);
+    }
+    expect(() =>
+      f.load({ ...f.input, vendorSupport: { ...support, photoReminderEnabled: 'true' } }),
+    ).toThrow('production-worker-config-invalid');
+  });
   it('loads separate signers without changing the ordinary Core signer', () => {
     const f = fixture();
     const config = f.load();
