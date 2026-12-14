@@ -264,7 +264,7 @@ export async function runRagQualityCommand(request: RagQualityRequest, ports: Ri
   const now = ports.now ?? (() => new Date().toISOString());
   const at = now();
   if (
-    (request.command !== 'rag-evaluate' && request.command !== 'rag-promote') ||
+    !['rag-evaluate', 'rag-promote'].includes(request.command) ||
     (request.agent === 'RIYA' && request.command !== 'rag-evaluate') ||
     !validHeadSha(request.sourceHeadSha)
   )
@@ -310,7 +310,7 @@ export async function runRagQualityCommand(request: RagQualityRequest, ports: Ri
   } else {
     const snapshot = await readOwnerRagSnapshot(ports.pool, request.agent, request.revision);
     binding = snapshot.binding;
-    if (binding === null || binding.sourceHeadSha !== request.sourceHeadSha)
+    if (binding?.sourceHeadSha !== request.sourceHeadSha)
       throw new Error('owner-rag-quality-source-refused');
     corpus = {
       agent: request.agent,
