@@ -134,6 +134,7 @@ export function createAarohiCanaryServing(
     });
 
   const settings = config.lane;
+  const post = config.post;
   // The 12 Dec content-only seal is historic and still lacks operational/localized
   // review. Never treat it, or a new review-only FAQ draft, as serving approval.
   const sealed = verifyAarohiInboundSeal(settings.seal, settings.sealPolicy);
@@ -192,7 +193,7 @@ export function createAarohiCanaryServing(
       request.key,
     ).toString('base64url');
     const result = await runWithinDeadline(clock, deadline, 5000, (signal) =>
-      config.post(ORIGIN + PATH + operation, {
+      post(ORIGIN + PATH + operation, {
         method: 'POST',
         body: raw,
         redirect: 'error',
