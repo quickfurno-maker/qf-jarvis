@@ -14,6 +14,7 @@ import {
 } from '../anisha-release/ai-support.js';
 import { createAnishaSupportModel } from '../anisha-release/ai-support-model.js';
 import { createRiyaModelReleaseTestFixture } from './fixtures/riya-model-release-fixture.js';
+import { readV2Corpus } from './fixtures/anisha-v2-20261213.js';
 import type { ModelGatewayInvoker } from '@qf-jarvis/model-reply-adapter';
 import {
   existsSync,
@@ -835,7 +836,13 @@ describe('AI-assisted model evidence', () => {
 });
 
 describe('evaluation-only model comparison', () => {
-  const common = { sourceHeadSha: HEAD, acceptance, corpus, now: EVALUATED_AT };
+  const common = {
+    sourceHeadSha: HEAD,
+    acceptance,
+    corpus,
+    now: EVALUATED_AT,
+    anishaV2Corpus: { records: readV2Corpus() },
+  };
   const usage = {
     actualModel: null,
     inputTokens: 1000,
