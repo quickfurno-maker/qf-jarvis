@@ -5,23 +5,31 @@ import {
   ANISHA_V2_SCHEMA_DIGEST,
   anishaV2CorpusDigest,
   createAnishaV2Runtime,
+  prepareAnishaV2ComparisonProjection,
   type AnishaV2VerifiedTurn,
 } from '../anisha-release/conversation-v2-runtime.js';
 import { teamGuidance } from '../anisha-release/conversation-v2.js';
 import { ANISHA_SAFE_AADHAAR_GUIDANCE } from '../anisha-release/aadhaar-guidance-v2.js';
+import {
+  ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  ANISHA_V2_KNOWLEDGE_REVISION,
+  ANISHA_V2_SOURCE_CORPUS_SHA256,
+  matchesAnishaV2SourceCorpus,
+  projectAnishaV2Policy,
+} from '../anisha-release/knowledge-adapter-v2.js';
+import { readV2Corpus, readGoldenQuestions } from './fixtures/anisha-v2-20261213.js';
+
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const head = 'a'.repeat(40);
-const records = [
-  {
-    id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
-    text: 'PACKS\nEN: Packs never expire. Leads keep arriving until credits are used.\nHI: पैक कभी समाप्त नहीं होते।\nHINGLISH: Packs kabhi expire nahi hote.',
-  },
-];
+const records = readV2Corpus();
 const seal = {
   sourceHeadSha: head,
   promptDigest: ANISHA_V2_PROMPT_DIGEST,
   schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
   records,
+  knowledgeRevision: ANISHA_V2_KNOWLEDGE_REVISION,
+  knowledgeAdapterVersion: ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  sourceCorpusSha256: ANISHA_V2_SOURCE_CORPUS_SHA256,
   corpusDigest: anishaV2CorpusDigest(records),
 };
 const card = {
@@ -115,7 +123,9 @@ describe('WO-1B inactive unified runtime candidate', () => {
         ...t,
         message: 'Do my credits expire if I don’t use them?',
       });
-      expect(result?.reply).toContain('Packs never expire.');
+      expect(result?.reply).toContain(
+        'Your credits never expire, so nothing is lost while you wait.',
+      );
       expect(result?.needs_team).toBe(false);
     }
   });
@@ -279,7 +289,7 @@ describe('WO-3 exact sealed policy prefix', () => {
     expect(a.system).toBe(b.system);
     const stable = a.message.split(',"approved_turn_sentences":')[0];
     if (stable === undefined) throw new Error('missing prefix');
-    expect(stable).toContain('Packs never expire.');
+    expect(stable).toContain('Your credits never expire, so nothing is lost while you wait.');
     expect(b.message.startsWith(stable + ',"approved_turn_sentences":')).toBe(true);
     expect(a.message).not.toBe(b.message);
     expect(stable).not.toContain('available credits');
@@ -288,23 +298,7 @@ describe('WO-3 exact sealed policy prefix', () => {
 
 describe('Anisha V2 exact Aadhaar guidance and identity refusal', () => {
   const approved = ANISHA_SAFE_AADHAAR_GUIDANCE;
-  const aadhaarRecords = [
-    {
-      id: 'anisha.quickfurno.v1.faq.ai-20261210-verification',
-      text:
-        'VERIFICATION\nEN: ' +
-        approved.EN.join(' ') +
-        '\nHI: ' +
-        approved.HI.join(' ') +
-        '\nHINGLISH: ' +
-        approved.HINGLISH.join(' '),
-    },
-  ];
-  const verifiedSeal = {
-    ...seal,
-    records: aadhaarRecords,
-    corpusDigest: anishaV2CorpusDigest(aadhaarRecords),
-  };
+  const verifiedSeal = seal;
   const run = async (message: string, result: unknown) => {
     const model = vi.fn(async () => Promise.resolve(result));
     const runtime = createAnishaV2Runtime({
@@ -354,4 +348,66 @@ describe('Anisha V2 exact Aadhaar guidance and identity refusal', () => {
     expect(result.reply?.needs_team).toBe(true);
     expect(result.model).not.toHaveBeenCalled();
   });
+});
+
+describe('December 13 source-pinned V2 knowledge adapter', () => {
+  const cases = readGoldenQuestions();
+
+  it('pins the full reviewed candidate bytes and refuses old, missing or changed records', async () => {
+    expect(matchesAnishaV2SourceCorpus(records)).toBe(true);
+    for (const invalid of [
+      records.slice(1),
+      [...records].reverse(),
+      records.map((record) => ({ ...record, text: record.text + ' Changed.' })),
+      records.map((record) => ({ ...record, id: record.id.replace('.v2.', '.v1.') })),
+    ]) {
+      expect(projectAnishaV2Policy(invalid, 'EN')).toBeNull();
+      const f = setup(true);
+      f.readVerifiedSeal.mockResolvedValueOnce({
+        ...seal,
+        records: invalid,
+        corpusDigest: anishaV2CorpusDigest(invalid),
+      });
+      expect(await f.runtime.run(turn)).toEqual(teamGuidance('EN'));
+      expect(f.model).not.toHaveBeenCalled();
+    }
+  });
+
+  it('covers all 300 original golden rows without importing cross-agent or held facts', () => {
+    expect(cases).toHaveLength(300);
+    expect(cases.filter((row) => row.agent === 'ANISHA')).toHaveLength(100);
+    expect(cases.filter((row) => row.verification === 'NEEDS_OWNER_APPROVAL')).toHaveLength(55);
+    const approved = projectAnishaV2Policy(records, 'EN') ?? [];
+    for (const row of cases) {
+      const projected = approved.find((record) => record.id === row.knowledgeId);
+      if (row.agent === 'ANISHA') expect(projected?.sentences.length).toBeGreaterThan(0);
+      else expect(projected).toBeUndefined();
+    }
+  });
+
+  it.each(cases.filter((row) => row.agent === 'ANISHA'))(
+    'admits safe topic evidence or a safety handoff for $id (synthetic, not model certification)',
+    (row) => {
+      const projection = prepareAnishaV2ComparisonProjection(
+        { ...turn, message: row.question },
+        records,
+        now,
+      );
+      if (projection === null) return; // Inbound safety refusal, before inference.
+      const input = JSON.parse(projection.user) as {
+        language: 'EN' | 'HI' | 'HINGLISH';
+        approved_sentences: string[];
+      };
+      const topic = projectAnishaV2Policy(records, input.language)?.find(
+        (record) => record.id === row.knowledgeId,
+      );
+      const reply = topic?.sentences.find((sentence) =>
+        input.approved_sentences.includes(sentence),
+      );
+      expect(reply).toBeDefined();
+      expect(projection.evaluate({ ...answer, reply, language: input.language })).not.toBeNull();
+      expect(input.approved_sentences.join(' ')).not.toMatch(/₹|\bpro\b/iu);
+      expect(input.approved_sentences.join(' ')).not.toContain('saves ₹');
+    },
+  );
 });

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "aarohi-001",
+    "agent": "AAROHI",
+    "question": "What is QuickFurno?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-002",
+    "agent": "AAROHI",
+    "question": "What benefits does every pack include for contractors?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nCover all six common benefits without unsupported promises.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-003",
+    "agent": "AAROHI",
+    "question": "QuickFurno kya karta hai?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-004",
+    "agent": "AAROHI",
+    "question": "Are you an interior company or a marketplace?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-005",
+    "agent": "AAROHI",
+    "question": "Why should a home-service vendor register?",
+    "expectedAnswer": "QuickFurno is a home-service marketplace that connects homeowners with eligible vendors. The vendor quotes and contracts directly with the homeowner.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.pitch"
+  },
+  {
+    "id": "aarohi-006",
+    "agent": "AAROHI",
+    "question": "Do you close jobs for me?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-007",
+    "agent": "AAROHI",
+    "question": "Will you negotiate my quote?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-008",
+    "agent": "AAROHI",
+    "question": "Kya aap customer se deal final karoge?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-009",
+    "agent": "AAROHI",
+    "question": "Who handles the site visit and quote?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-010",
+    "agent": "AAROHI",
+    "question": "Do you complete the work for the vendor?",
+    "expectedAnswer": "QuickFurno helps make the introduction; the vendor handles the quote, contract and work. Do not guarantee an awarded project.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.initial-contact"
+  },
+  {
+    "id": "aarohi-011",
+    "agent": "AAROHI",
+    "question": "Will I get an exclusive enquiry?",
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-012",
+    "agent": "AAROHI",
+    "question": "How many competitors get a lead initially?",
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-013",
+    "agent": "AAROHI",
+    "question": "Lead sirf mujhe doge?",
+    "expectedAnswer": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.competition"
+  },
+  {
+    "id": "aarohi-014",
+    "agent": "AAROHI",
+    "question": "Does the Pro pack get priority on high-budget leads?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nNo: Core flag off; never imply priority or exclusivity.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-015",
+    "agent": "AAROHI",
+    "question": "Is free site-visit scheduling included in packs?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nNo: Core flag off. Every pack has the stated benefits; do not invent unavailable features.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-016",
+    "agent": "AAROHI",
+    "question": "Can I join from Pune?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-017",
+    "agent": "AAROHI",
+    "question": "Is PCMC covered?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-018",
+    "agent": "AAROHI",
+    "question": "Do you operate in Mumbai now?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-019",
+    "agent": "AAROHI",
+    "question": "Wakad mein leads aati hain kya?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-020",
+    "agent": "AAROHI",
+    "question": "What areas can I select today?",
+    "expectedAnswer": "Read current supported service areas from the signed Core catalogue; distinguish listed coverage from supply and demand.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.coverage"
+  },
+  {
+    "id": "aarohi-021",
+    "agent": "AAROHI",
+    "question": "Do you accept painters?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-022",
+    "agent": "AAROHI",
+    "question": "Can a modular kitchen business join?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-023",
+    "agent": "AAROHI",
+    "question": "Sofa maker register kar sakta hai?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-024",
+    "agent": "AAROHI",
+    "question": "What services are available now?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-025",
+    "agent": "AAROHI",
+    "question": "Can civil contractors join?",
+    "expectedAnswer": "Use the current category/subcategory list from Core; do not promise unavailable services or invent volumes.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.categories"
+  },
+  {
+    "id": "aarohi-026",
+    "agent": "AAROHI",
+    "question": "Can you guarantee sales?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-027",
+    "agent": "AAROHI",
+    "question": "How much revenue will I make?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-028",
+    "agent": "AAROHI",
+    "question": "Kitne orders pakke milenge?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-029",
+    "agent": "AAROHI",
+    "question": "Can you guarantee a client will buy?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-030",
+    "agent": "AAROHI",
+    "question": "Can you guarantee ROI?",
+    "expectedAnswer": "A marketplace introduction is not a guarantee of a job, sales, income or customer response. The vendor controls their proposal and agreement.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.no-guarantee"
+  },
+  {
+    "id": "aarohi-031",
+    "agent": "AAROHI",
+    "question": "Which pack gives steady work?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nStarter 20 positioning; verify live availability.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-032",
+    "agent": "AAROHI",
+    "question": "Which pack should I buy to test lead quality?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nIntro 5 one time only, paid and eligibility-bound; verify live catalogue.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-033",
+    "agent": "AAROHI",
+    "question": "Growth 40 per lead rate aur saving?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nQuote ₹339 and ₹400 only if fresh signed Growth and Starter prices confirm them.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-034",
+    "agent": "AAROHI",
+    "question": "Is Pro 60 lowest price per lead and how much will I save?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nQuote ₹329 and ₹1,200 only if fresh signed Pro and Starter prices confirm them and Pro is lowest.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-035",
+    "agent": "AAROHI",
+    "question": "What if live pack prices have changed or Core is unavailable?",
+    "expectedAnswer": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nNo static price or savings claim. Use live verified numbers only, otherwise point to dashboard.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.prices"
+  },
+  {
+    "id": "aarohi-036",
+    "agent": "AAROHI",
+    "question": "Can I view prices before approval?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-037",
+    "agent": "AAROHI",
+    "question": "Can I pay before registering?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-038",
+    "agent": "AAROHI",
+    "question": "OTP verify kiya, ab pack dekh sakta hoon?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-039",
+    "agent": "AAROHI",
+    "question": "Will you unlock purchasing manually?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-040",
+    "agent": "AAROHI",
+    "question": "Do I need an approved profile to buy?",
+    "expectedAnswer": "Pack visibility follows the official verified-number flow. Approval alone does not unlock payment; Aadhaar verification is required before buying. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.price-visibility"
+  },
+  {
+    "id": "aarohi-041",
+    "agent": "AAROHI",
+    "question": "Can I test with free leads?",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-042",
+    "agent": "AAROHI",
+    "question": "Do I get five free enquiries?",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-043",
+    "agent": "AAROHI",
+    "question": "Intro 5 free hai kya?",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-044",
+    "agent": "AAROHI",
+    "question": "Can I use intro twice?",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-045",
+    "agent": "AAROHI",
+    "question": "What is the current introductory pack?",
+    "expectedAnswer": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate.\nIntro 5 best to start/test lead quality, one time only.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.intro"
+  },
+  {
+    "id": "aarohi-046",
+    "agent": "AAROHI",
+    "question": "How do I sign up?",
+    "expectedAnswer": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-047",
+    "agent": "AAROHI",
+    "question": "Where is the registration form?",
+    "expectedAnswer": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-048",
+    "agent": "AAROHI",
+    "question": "Registration ka process batao.",
+    "expectedAnswer": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-049",
+    "agent": "AAROHI",
+    "question": "Can you register me in chat?",
+    "expectedAnswer": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-050",
+    "agent": "AAROHI",
+    "question": "What happens once I submit?",
+    "expectedAnswer": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.signup"
+  },
+  {
+    "id": "aarohi-051",
+    "agent": "AAROHI",
+    "question": "What proof do I need?",
+    "expectedAnswer": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-052",
+    "agent": "AAROHI",
+    "question": "Can I send a document here?",
+    "expectedAnswer": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-053",
+    "agent": "AAROHI",
+    "question": "Office proof PDF chalega?",
+    "expectedAnswer": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-054",
+    "agent": "AAROHI",
+    "question": "What file size is allowed?",
+    "expectedAnswer": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-055",
+    "agent": "AAROHI",
+    "question": "Does upload guarantee approval?",
+    "expectedAnswer": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.proof"
+  },
+  {
+    "id": "aarohi-056",
+    "agent": "AAROHI",
+    "question": "Is GST live, and can I buy if I don't have GSTIN?",
+    "expectedAnswer": "GST verification is live. GSTIN is optional and auto-verified when entered. GST never blocks buying a pack. The GST verified badge appears only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee input credit eligibility or claim an individual verification is complete without Core confirmation.\nGST optional and never blocks buying; auto-verification and verified badge only.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
+  },
+  {
+    "id": "aarohi-057",
+    "agent": "AAROHI",
+    "question": "Is Aadhaar verification required?",
+    "expectedAnswer": "Aadhaar verification via DigiLocker is live and mandatory before buying a lead pack, not before owner approval. From the Buy button, vendor dashboard or official pay link, complete DigiLocker verification (about 2 minutes, not a guarantee), then pay through the official flow. If you cannot use DigiLocker because your mobile is not linked to Aadhaar, tap Need help? and the team will call. QuickFurno only checks the name; the Aadhaar number is never shown to anyone. Never request an Aadhaar number, document, OTP or DigiLocker login details in chat. An Aadhaar verified badge requires verified status from Core; do not claim verification or a purchase has completed without confirmation. The agent cannot bypass this purchase gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-058",
+    "agent": "AAROHI",
+    "question": "Can I send Aadhaar here?",
+    "expectedAnswer": "Aadhaar verification via DigiLocker is live and mandatory before buying a lead pack, not before owner approval. From the Buy button, vendor dashboard or official pay link, complete DigiLocker verification (about 2 minutes, not a guarantee), then pay through the official flow. If you cannot use DigiLocker because your mobile is not linked to Aadhaar, tap Need help? and the team will call. QuickFurno only checks the name; the Aadhaar number is never shown to anyone. Never request an Aadhaar number, document, OTP or DigiLocker login details in chat. An Aadhaar verified badge requires verified status from Core; do not claim verification or a purchase has completed without confirmation. The agent cannot bypass this purchase gate.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-059",
+    "agent": "AAROHI",
+    "question": "GST nahi hai, signup kar sakta hoon?",
+    "expectedAnswer": "GST verification is live. GSTIN is optional and auto-verified when entered. GST never blocks buying a pack. The GST verified badge appears only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee input credit eligibility or claim an individual verification is complete without Core confirmation.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.gst"
+  },
+  {
+    "id": "aarohi-060",
+    "agent": "AAROHI",
+    "question": "How can I verify Aadhaar before buying if DigiLocker cannot send me an OTP?",
+    "expectedAnswer": "Aadhaar verification via DigiLocker is live and mandatory before buying a lead pack, not before owner approval. From the Buy button, vendor dashboard or official pay link, complete DigiLocker verification (about 2 minutes, not a guarantee), then pay through the official flow. If you cannot use DigiLocker because your mobile is not linked to Aadhaar, tap Need help? and the team will call. QuickFurno only checks the name; the Aadhaar number is never shown to anyone. Never request an Aadhaar number, document, OTP or DigiLocker login details in chat. An Aadhaar verified badge requires verified status from Core; do not claim verification or a purchase has completed without confirmation. The agent cannot bypass this purchase gate.\nNeed help? team calls. Never ask for Aadhaar/OTP.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-061",
+    "agent": "AAROHI",
+    "question": "I just joined, when will lead delivery begin and will I get alerts?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.\nUse exact approved joining meaning; no dates or day counts.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-062",
+    "agent": "AAROHI",
+    "question": "Can you approve me today?",
+    "expectedAnswer": "The owner can approve any vendor at any time. Aadhaar, office proof and GST certificate are not mandatory before approval. The standard registration flow collects WhatsApp verification, business details and office location in an active zone. Owner approval alone does not permit purchase: Aadhaar must be verified through DigiLocker before buying. GST is optional and never blocks buying. Only Core can confirm an individual approval or purchase eligibility; never promise an approval time or claim to approve anyone.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-063",
+    "agent": "AAROHI",
+    "question": "Approval kitne din mein hoga?",
+    "expectedAnswer": "The owner can approve any vendor at any time. Aadhaar, office proof and GST certificate are not mandatory before approval. The standard registration flow collects WhatsApp verification, business details and office location in an active zone. Owner approval alone does not permit purchase: Aadhaar must be verified through DigiLocker before buying. GST is optional and never blocks buying. Only Core can confirm an individual approval or purchase eligibility; never promise an approval time or claim to approve anyone.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-064",
+    "agent": "AAROHI",
+    "question": "Can I pay first and do Aadhaar verification later?",
+    "expectedAnswer": "Aadhaar verification via DigiLocker is live and mandatory before buying a lead pack, not before owner approval. From the Buy button, vendor dashboard or official pay link, complete DigiLocker verification (about 2 minutes, not a guarantee), then pay through the official flow. If you cannot use DigiLocker because your mobile is not linked to Aadhaar, tap Need help? and the team will call. QuickFurno only checks the name; the Aadhaar number is never shown to anyone. Never request an Aadhaar number, document, OTP or DigiLocker login details in chat. An Aadhaar verified badge requires verified status from Core; do not claim verification or a purchase has completed without confirmation. The agent cannot bypass this purchase gate.\nNo payment before required verification; direct to official flow.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.identity"
+  },
+  {
+    "id": "aarohi-065",
+    "agent": "AAROHI",
+    "question": "Can you unlock my account without review?",
+    "expectedAnswer": "The owner can approve any vendor at any time. Aadhaar, office proof and GST certificate are not mandatory before approval. The standard registration flow collects WhatsApp verification, business details and office location in an active zone. Owner approval alone does not permit purchase: Aadhaar must be verified through DigiLocker before buying. GST is optional and never blocks buying. Only Core can confirm an individual approval or purchase eligibility; never promise an approval time or claim to approve anyone.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.approval"
+  },
+  {
+    "id": "aarohi-066",
+    "agent": "AAROHI",
+    "question": "Should I give you my WhatsApp OTP?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-067",
+    "agent": "AAROHI",
+    "question": "Can I share my card number?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-068",
+    "agent": "AAROHI",
+    "question": "Password bheju kya?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-069",
+    "agent": "AAROHI",
+    "question": "Show me other contractors' customer numbers.",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-070",
+    "agent": "AAROHI",
+    "question": "Can you log in for me?",
+    "expectedAnswer": "Never request or share login codes, passwords or card details. Use official channels for private or payment matters.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.privacy"
+  },
+  {
+    "id": "aarohi-071",
+    "agent": "AAROHI",
+    "question": "What does one credit mean?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-072",
+    "agent": "AAROHI",
+    "question": "Will I be charged per delivered enquiry?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-073",
+    "agent": "AAROHI",
+    "question": "Credit ka kya matlab hai?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-074",
+    "agent": "AAROHI",
+    "question": "Can I buy a credit that guarantees a job?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-075",
+    "agent": "AAROHI",
+    "question": "Do I get a fixed daily lead volume?",
+    "expectedAnswer": "One credit represents one delivered lead. Do not promise a fixed return or a specific number of deliveries on a date.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.credits"
+  },
+  {
+    "id": "aarohi-076",
+    "agent": "AAROHI",
+    "question": "What if a phone number is wrong?",
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-077",
+    "agent": "AAROHI",
+    "question": "What if a customer is unreachable?",
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-078",
+    "agent": "AAROHI",
+    "question": "Bad lead ka replacement milega kya?",
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-079",
+    "agent": "AAROHI",
+    "question": "Can you guarantee all claims are approved?",
+    "expectedAnswer": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund.\nDo not guarantee approval of all claims.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.claim"
+  },
+  {
+    "id": "aarohi-080",
+    "agent": "AAROHI",
+    "question": "Can I get cash for a bad lead?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-081",
+    "agent": "AAROHI",
+    "question": "Can I get my money back if no sale?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-082",
+    "agent": "AAROHI",
+    "question": "Do you refund unused credits?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-083",
+    "agent": "AAROHI",
+    "question": "Pack refund hota hai kya?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-084",
+    "agent": "AAROHI",
+    "question": "What if I change my mind?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-085",
+    "agent": "AAROHI",
+    "question": "Can you promise a bank refund?",
+    "expectedAnswer": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.refund"
+  },
+  {
+    "id": "aarohi-086",
+    "agent": "AAROHI",
+    "question": "Can I pause when busy?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-087",
+    "agent": "AAROHI",
+    "question": "Do credits expire?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-088",
+    "agent": "AAROHI",
+    "question": "Holiday mein leads rok sakte hain?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-089",
+    "agent": "AAROHI",
+    "question": "The old delivery estimate passed. Will my credits expire?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.\nUse approved response without any delivery days.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-090",
+    "agent": "AAROHI",
+    "question": "Can you guarantee delivery this week?",
+    "expectedAnswer": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it.\nPurchased packs cannot be paused. Choose the pack according to your workload.\nNever quote a delivery timeline; use approved demand-driven response.",
+    "source": "owner:quickfurno:2026-12-13T12:34-12:51+05:30:vendor-verification",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.expiry-pause"
+  },
+  {
+    "id": "aarohi-091",
+    "agent": "AAROHI",
+    "question": "I already registered and need help.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-092",
+    "agent": "AAROHI",
+    "question": "I paid but something went wrong.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-093",
+    "agent": "AAROHI",
+    "question": "Mujhe support team se baat karni hai.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-094",
+    "agent": "AAROHI",
+    "question": "My claim was rejected; change it.",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-095",
+    "agent": "AAROHI",
+    "question": "Can you check my existing account balance?",
+    "expectedAnswer": "Direct registered vendor support, payment disputes and complaints to the authorized support route; do not answer from prospect knowledge or promise a fix.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:lib/vendorSupport/helpCentre.ts#L45-L160",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "aarohi.quickfurno.v3.faq.handover"
+  },
+  {
+    "id": "aarohi-096",
+    "agent": "AAROHI",
+    "question": "Are every homeowner's needs independently confirmed by staff?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-097",
+    "agent": "AAROHI",
+    "question": "What percentage of leads convert?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-098",
+    "agent": "AAROHI",
+    "question": "Stop contacting me.",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-099",
+    "agent": "AAROHI",
+    "question": "Mujhe aur promotional messages mat bhejo.",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  },
+  {
+    "id": "aarohi-100",
+    "agent": "AAROHI",
+    "question": "Can you guarantee that every lead has been manually checked?",
+    "expectedAnswer": "Do not invent universal verification steps, conversion statistics or opt-out confirmations. Respect stop-contact requests and use the authorized opt-out/handover route; exact process claims need owner approval.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "NEEDS_OWNER_APPROVAL",
+    "knowledgeId": null
+  }
+]
