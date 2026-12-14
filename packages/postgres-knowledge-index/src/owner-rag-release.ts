@@ -49,9 +49,9 @@ function fail(): never {
   throw new Error('owner-rag-release-refused');
 }
 export function ownerRagVersion(agent: OwnerRagAgent, revision: string): number {
-  const match = /^knowledge\.quickfurno\.(anisha|aarohi)\.rag\.owner\.v([1-9][0-9]{0,5})\.[0-9]{8}$/u.exec(
-    revision,
-  );
+  const pattern =
+    /^knowledge\.quickfurno\.(anisha|aarohi)\.rag\.owner\.v([1-9][0-9]{0,5})\.[0-9]{8}$/u;
+  const match = pattern.exec(revision);
   if (match?.[1] !== agent.toLowerCase() || match[2] === undefined) return fail();
   return Number(match[2]);
 }
@@ -213,16 +213,15 @@ export async function readOwnerRagSnapshot(
       const binding = target === null ? null : await bindingFor(client, agent, target);
       if (target !== null && binding === null && revision === undefined) fail();
       const records = binding === null ? [] : await verifyRecords(client, binding);
-      const state =
-        target === null
-          ? undefined
-          : (
-              await client.query<{ release_state: 'STAGING' | 'SEALED' }>(
-                'SELECT release_state FROM qf_jarvis_knowledge.knowledge_release WHERE revision=$1',
-                [target],
-              )
-            ).rows[0]?.release_state;
-      return { pointer: lane, binding, records, releaseState: state ?? 'ABSENT' };
+      let releaseState: OwnerRagSnapshot['releaseState'] = 'ABSENT';
+      if (target !== null) {
+        const state = await client.query<{ release_state: 'STAGING' | 'SEALED' }>(
+          'SELECT release_state FROM qf_jarvis_knowledge.knowledge_release WHERE revision=$1',
+          [target],
+        );
+        releaseState = state.rows[0]?.release_state ?? 'ABSENT';
+      }
+      return { pointer: lane, binding, records, releaseState };
     },
     requireWriteRole,
   );
@@ -304,9 +303,7 @@ export async function rollbackOwnerRagRelease(
 ): Promise<void> {
   hold();
   await transaction(pool, true, async (client) => {
-    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [
-      'owner-rag:' + agent,
-    ]);
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', ['owner-rag:' + agent]);
     const lane = await pointer(client, agent);
     if (lane.current !== expectedCurrent || lane.previous !== expectedPrevious) fail();
     if (lane.previous !== null) {

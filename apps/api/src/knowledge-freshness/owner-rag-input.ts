@@ -77,7 +77,9 @@ function refuse(): never {
   throw new Error('owner-rag-approval-refused');
 }
 export function ownerRagRowSha(record: OwnerApprovedRagRecord): string {
-  return sha256Hex(JSON.stringify({ id: record.id, text: record.text, sourceRef: record.sourceRef }));
+  return sha256Hex(
+    JSON.stringify({ id: record.id, text: record.text, sourceRef: record.sourceRef }),
+  );
 }
 function ordered(records: readonly OwnerApprovedRagRecord[]) {
   return [...records].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -131,8 +133,8 @@ export function prepareOwnerRagInput(input: {
   if (!Number.isInteger(version) || version < 1 || version > 999999) refuse();
   const rule =
     input.agent === 'ANISHA'
-      ? ({ scope: 'VENDOR', purpose: 'VENDOR_RESPONSE' } as const)
-      : ({ scope: 'PROSPECT', purpose: 'PROSPECT_RESPONSE' } as const);
+      ? { scope: 'VENDOR' as const, purpose: 'VENDOR_RESPONSE' as const }
+      : { scope: 'PROSPECT' as const, purpose: 'PROSPECT_RESPONSE' as const };
   const documents: readonly KnowledgeSourceDocumentInput[] = records.map((row) => ({
     knowledgeId: row.id,
     version,

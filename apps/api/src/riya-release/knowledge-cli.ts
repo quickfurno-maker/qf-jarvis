@@ -445,7 +445,7 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
   const sourceHeadSha = required('--head-sha');
   const writes = command !== 'rag-dry-run';
   if (
-    (writes !== flags.has('--hold-file')) ||
+    writes !== flags.has('--hold-file') ||
     ((command !== 'rag-rollback') !== flags.has('--corpus-file'))
   )
     throw new Error('owner-rag-cli-invalid');
