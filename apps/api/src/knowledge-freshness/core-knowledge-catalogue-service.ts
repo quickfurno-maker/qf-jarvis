@@ -80,10 +80,11 @@ export function createCoreKnowledgeCatalogueService(input: {
       if (!enabled) return 'OFF';
       if (running) return 'LOCKED';
       running = true;
+      const stopped = () => signal.aborted;
       try {
-        while (!signal.aborted) {
+        while (!stopped()) {
           await pollOnce();
-          if (signal.aborted) break;
+          if (stopped()) break;
           await (input.pause ?? waitForNextPoll)(CORE_KNOWLEDGE_CATALOGUE_POLL_MS, signal);
         }
         return 'STOPPED';
