@@ -20,6 +20,11 @@ import {
   createAnishaV2Runtime,
   type AnishaV2VerifiedTurn,
 } from '../anisha-release/conversation-v2-runtime.js';
+import {
+  ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  ANISHA_V2_KNOWLEDGE_REVISION,
+  ANISHA_V2_SOURCE_CORPUS_SHA256,
+} from '../anisha-release/knowledge-adapter-v2.js';
 import { createMastraCoreRequest } from '../core-tools-v1-client/mastra-core-loop.js';
 
 const now = Date.parse('2026-12-11T09:00:00.000Z');
@@ -295,6 +300,9 @@ describe('WO-2C sealed gateway to Mastra tool scope', () => {
           schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
           records,
           corpusDigest: anishaV2CorpusDigest(records),
+          knowledgeRevision: ANISHA_V2_KNOWLEDGE_REVISION,
+          knowledgeAdapterVersion: ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+          sourceCorpusSha256: ANISHA_V2_SOURCE_CORPUS_SHA256,
           ...(options.off || options.wrongSeal
             ? {}
             : { toolLoopPolicyDigest: anishaToolLoopPolicyDigest(flags) }),
