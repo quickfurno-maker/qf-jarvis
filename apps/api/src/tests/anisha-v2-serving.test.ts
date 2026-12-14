@@ -196,7 +196,7 @@ function sealFixture(toolLoopPolicyDigest?: string) {
   };
   return { wire, policy, seal: verifyAnishaV2ServingSeal(wire, policy) };
 }
-function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0) {
+function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0, adEntry = false) {
   const { seal } = sealFixture();
   function gateway(tier: 'LUNA' | 'SOL') {
     return vi.fn<ModelGatewayInvoker['invoke']>((request) =>
@@ -231,6 +231,7 @@ function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0) {
   const readVerifiedSeal = vi.fn(() => Promise.resolve(seal));
   const serving = createAnishaV2Serving({
     enabled,
+    adEntryWelcomeEnabled: adEntry,
     testNumberAllowlistEnabled: true,
     testNumberSha256: [fingerprint],
     clock: () => now,
@@ -711,7 +712,7 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
         actions: [],
         reply: {
           kind: 'TEXT',
-          text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack once your QuickFurno profile is approved.',
+          text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack after your QuickFurno profile is approved and Aadhaar is verified.',
           citations: [],
           readReceiptIds: [],
         },
@@ -725,17 +726,17 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     [
       'Price list',
       'Current pack prices:',
-      'You can buy a pack once your QuickFurno profile is approved.',
+      'You can buy a pack after your QuickFurno profile is approved and Aadhaar is verified.',
     ],
     [
       'packages kitne ka hai',
       'Current pack prices:',
-      'Aapki QuickFurno profile approve hone ke baad hi pack kharid sakte hain.',
+      'Aapki QuickFurno profile approve aur Aadhaar verify hone ke baad hi pack kharid sakte hain.',
     ],
     [
       'लीड की कीमत क्या है',
       'मौजूदा पैक की कीमतें:',
-      'आपकी QuickFurno प्रोफ़ाइल मंज़ूर होने के बाद आप पैक खरीद सकते हैं।',
+      'QuickFurno प्रोफ़ाइल मंज़ूर होने और आधार सत्यापन के बाद ही आप पैक खरीद सकते हैं।',
     ],
   ])('uses current prices for multilingual intent %s', async (message, title, buying) => {
     const f = fixture();
@@ -758,6 +759,26 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     expect(decision.reply.text.endsWith(buying)).toBe(true);
     expect(decision.reply.text).not.toMatch(/Core|owner approval|Owner approval/u);
     expect(f.luna).not.toHaveBeenCalled();
+  });
+  it('uses interior wording without changing the signed price or credit count', async () => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', 'Price list');
+    const decision = await f.serving.plan({
+      ...turn,
+      context: {
+        ...turn.context,
+        journey: {
+          ...turn.context.journey,
+          packs: [{ ...pack, name: 'Pro 60', credits: 60, once_per_vendor: false }],
+        },
+      },
+    });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected pricing text');
+    expect(decision.reply.text).toContain('Interior 60: 60 credits — ₹1234.56.');
+    expect(decision.reply.text).not.toMatch(/\bpro\b/iu);
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
   });
   it('does not invent prices for an unavailable catalogue; never bypasses signed admission', async () => {
     const f = fixture();
@@ -905,4 +926,67 @@ describe('owner lead delivery timing refusal', () => {
       expect(f.sol).not.toHaveBeenCalled();
     },
   );
+});
+
+describe('ad entry signup golden cases in the admitted prospect lane', () => {
+  it.each([
+    ['Hello', 'Welcome to QuickFurno!'],
+    ['नमस्ते', 'QuickFurno में आपका स्वागत है!'],
+    ['Mujhe vendor banna hai', 'QuickFurno mein aapka swagat hai!'],
+  ])('welcomes %s without model or tools', async (message, greeting) => {
+    const f = fixture(null, true, 0, true);
+    const turn = { ...input('UNREGISTERED', message), adEntry: true };
+    const decision = await f.serving.plan(turn);
+    expect(decision).toMatchObject({ kind: 'V2', actions: [], reply: { kind: 'TEXT' } });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected signup text');
+    expect(decision.reply.text).toContain(greeting);
+    expect(decision.reply.text).toContain('quickfurno.in/vendor');
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+    expect(await fixture(null, false, 0, true).serving.plan(turn)).toEqual({ kind: 'LEGACY' });
+    expect(
+      await f.serving.plan({
+        ...turn,
+        context: { ...turn.context, senderNumberSha256: 'f'.repeat(64) },
+      }),
+    ).toEqual({ kind: 'LEGACY' });
+  });
+
+  it('does not infer ad entry from text or override signed price intent', async () => {
+    const f = fixture(null, true, 0, true);
+    const noFlag = await f.serving.plan(input('UNREGISTERED', 'Hello'));
+    expect(JSON.stringify(noFlag)).not.toContain('Welcome to QuickFurno');
+    const disabled = await fixture().serving.plan({
+      ...input('UNREGISTERED', 'Hello'),
+      adEntry: true,
+    });
+    expect(JSON.stringify(disabled)).not.toContain('Welcome to QuickFurno');
+    const turn = input('UNREGISTERED', 'Price list');
+    const price = await f.serving.plan({
+      ...turn,
+      adEntry: true,
+      context: {
+        ...turn.context,
+        journey: {
+          ...turn.context.journey,
+          packs: [
+            {
+              pack_id: 'ad-fixture',
+              name: 'Intro 5',
+              credits: 5,
+              price_paise: 123456,
+              eligible: false,
+              once_per_vendor: true,
+            },
+          ],
+        },
+      },
+    });
+    expect(price).toMatchObject({
+      kind: 'V2',
+      reply: { kind: 'TEXT', text: expect.stringContaining('₹1234.56') as unknown },
+    });
+    expect(f.luna).toHaveBeenCalledOnce();
+  });
 });

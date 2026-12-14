@@ -128,6 +128,11 @@ function requireResultMatches(
     throw new VendorSupportCoreError('INVALID_RESPONSE');
   }
   if (proposal === undefined) return;
+  const requestedTip =
+    proposal.reply.kind === 'TEXT' && proposal.reply.workPhotoReminder !== undefined;
+  const tipOutcome =
+    result.delivery.kind === 'QUEUED' && result.delivery.workPhotoReminderOutcome !== undefined;
+  if (requestedTip !== tipOutcome) throw new VendorSupportCoreError('INVALID_RESPONSE');
   if (
     result.actionReceipts.length !== proposal.actions.length ||
     proposal.actions.some(

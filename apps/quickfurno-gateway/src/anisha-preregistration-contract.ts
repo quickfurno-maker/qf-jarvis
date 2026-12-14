@@ -5,6 +5,7 @@ import {
   CATALOG_FALLBACK_CITATION,
   preregistrationCitations,
 } from './anisha-preregistration-knowledge.js';
+import { adEntryFields, adEntryLanguage, adEntrySignupWelcome } from './anisha-ad-entry.js';
 import type { VendorCatalogReader } from './vendor-catalog.js';
 import type { GatewayConfig } from './config.js';
 import type { ReplayGuard } from './replay-cache.js';
@@ -47,6 +48,7 @@ export const preregistrationRequest = z
     audience: z.literal('qf-jarvis'),
     deadlineAt: instant,
     message: text(4096),
+    ...adEntryFields,
     history: z
       .array(
         z.strictObject({
@@ -350,6 +352,16 @@ export async function admitPreregistration(input: {
   if (input.config.anishaPreregistrationEnabled !== true) return error(403, 'CHANNEL_DISABLED');
   if (!input.replayGuard.claim('anisha-preregistration:' + request.requestId, now))
     return error(409, 'REPLAY');
+  // This branch is reachable only after signature, scope, deadline and replay checks.
+  const languageHint = request.languageHint === 'UNKNOWN' ? undefined : request.languageHint;
+  const welcome =
+    input.config.anishaAdEntryWelcomeEnabled === true &&
+    request.ad_entry === true &&
+    !request.history.some((row) => row.role === 'ANISHA')
+      ? adEntrySignupWelcome(request.message, adEntryLanguage(request.message, languageHint))
+      : null;
+  if (welcome !== null)
+    return respond(200, { ...response, outcome: 'TEXT', reply: { kind: 'TEXT', ...welcome } });
   let decision = decidePreregistration(request);
   if (
     decision.kind === 'TEXT' &&

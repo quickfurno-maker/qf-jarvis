@@ -1,0 +1,15 @@
+# WO-AD1 — trusted Anisha ad-entry welcome proposal
+
+Default OFF. Aligned to merged Core [#833](https://github.com/quickfurno-maker/quickfurno-marketplace/pull/833), exact Core head `d7a9828cedc5a3fbb648b94bb7eff021e5c7e8eb`. No sender, campaign, conversion or provider action is performed by JARVIS.
+
+## Actual Core wire contract
+
+- [whatsAppTurnContract.ts](https://github.com/quickfurno-maker/quickfurno-marketplace/blob/d7a9828cedc5a3fbb648b94bb7eff021e5c7e8eb/lib/jarvis/whatsAppTurnContract.ts): optional literal `ad_entry: true` on the signed general turn. No false value, no referral object on this outer turn. JARVIS admits it for ANISHA conversation turns only. The durable queue remains an opaque routing reference; this hint is not proof of inbound material.
+- [whatsAppInboundMaterial.ts](https://github.com/quickfurno-maker/quickfurno-marketplace/blob/d7a9828cedc5a3fbb648b94bb7eff021e5c7e8eb/lib/jarvis/whatsAppInboundMaterial.ts): independently optional literal `ad_entry: true` and optional referral `{sourceType?: string, sourceId?: string}`, lengths 40/128, respectively. The existing JARVIS bounded identifier validation remains. A flag need not have referral identifiers, and a referral by itself is not an ad-entry flag. Core projects no headline on this contract. Unexpected fields, false/string flag and other-actor flag refuse; no ad metadata reaches inference or vendor copy.
+- Core currently renders its own welcome on its unverified dedicated-number ad path. The specialized Core preregistration producer and prospect support material producer were not extended by #833 to send these fields. This PR supports their same additive optional shape for a future paired Core handoff; do not assume actual live delivery on those routes. No changes to Core or its attribution storage.
+
+## Welcome and authority
+
+The synchronous gateway flag `anishaAdEntryWelcomeEnabled` requires the existing preregistration gate and a signed request; an existing ANISHA reply in authenticated history suppresses it. The worker flag `anishaV2.adEntryWelcomeEnabled` requires the existing independently sealed, allowlisted V2 lane. The prospect processor derives only a boolean from authenticated, bound inbound material; it never copies the outer queue hint or referral into the model. Only admitted prospect UNREGISTERED/DRAFT turns use signup copy; registered support remains unchanged. Core owns per-ad entry eligibility and idempotent admission; existing durable turn/commit keys suppress retries.
+
+Warm EN/HI/Hinglish welcome uses existing approved signup facts, with no invented price, lead schedule or private identity. Explicit price, payment, complaint, lead-wait, opt-out and mixed questions retain existing routing. Tests cover signed optional-field shape, language cases, tamper, default OFF, prior reply, no model for welcome, and existing price handling. Core must prove the actual signed producer/consumer parity and live admission before activation. This is a proposal, not a new policy approval or a live deployment.
