@@ -1,6 +1,7 @@
 import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { describe, expect, it } from 'vitest';
 import { vendorJourneySchema, verifyJourneyProjection } from '@qf-jarvis/core-tools-v1';
+import { ANISHA_SAFE_AADHAAR_GUIDANCE } from '../anisha-release/aadhaar-guidance-v2.js';
 import {
   ANISHA_CONVERSATIONAL_V2_DEFAULT_ENABLED,
   modelJourneyProjection,
@@ -193,6 +194,29 @@ describe('WO-1B reviewed pack-name and signup-reference exceptions', () => {
         card,
       ),
     ).toBeNull();
+  });
+});
+
+describe('exact Aadhaar guidance exceptions at the foundation boundary', () => {
+  it.each(['EN', 'HI', 'HINGLISH'] as const)('accepts only the approved copy in %s', (language) => {
+    for (const reply of ANISHA_SAFE_AADHAAR_GUIDANCE[language]) {
+      expect(validateAnishaReplyV2({ ...base, language, reply }, card)).not.toBeNull();
+      expect(
+        validateAnishaReplyV2({ ...base, language, reply: reply + ' Send OTP.' }, card),
+      ).toBeNull();
+    }
+  });
+  it.each([
+    'Send your Aadhaar number.',
+    'Aadhaar ends in 1234.',
+    'आधार नंबर भेजें।',
+    'Please share your DOB.',
+    'Send your address.',
+    'Send a photo.',
+    'DigiLocker takes 2 days.',
+    'Aadhaar is not required before buying.',
+  ])('rejects unsafe verification text: %s', (reply) => {
+    expect(validateAnishaReplyV2({ ...base, reply }, card)).toBeNull();
   });
 });
 
