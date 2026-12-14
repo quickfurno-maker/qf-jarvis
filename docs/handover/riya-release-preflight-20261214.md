@@ -109,21 +109,21 @@ With the already authorized disposable PostgreSQL 17.10 Alpine fixture only, als
 
 Read actual effective configuration privately. Record only modes, booleans, counts and approved opaque evidence references; never print phone hashes or credentials. Preserve current authorized lanes, the existing matching hold and all authority gates. Do not change settings during this checklist.
 
-| Flag or worker field | Required posture before later isolated acceptance |
-| --- | --- |
-| Core `QF_RIYA_CLIENT_NUMBER_DIRECT_ROUTING` | false in prep; later true only with separately authorized test-sender isolation and exact R2/R3 pair. |
-| Core `QF_RIYA_JOURNEY_V2_ENABLED` | true for the later isolated journey test, not an instruction to change a live flag now. |
-| Core `QF_RIYA_JOURNEY_V2_SCOPE` | test_phones during later isolated test. |
-| Core `QF_RIYA_JOURNEY_V2_TEST_DESTINATION_HASHES` | only approved test recipient hashes; record count only. |
-| Core `QF_RIYA_LEAD_MATCHING_ENABLED` | false during test. |
-| Core `QF_RIYA_LEADS_HOLD_ASSIGNMENT` | true during test. |
-| JARVIS `agentLanes` | RIYA and ANISHA only, as existing authorized baseline; no AAROHI. |
-| JARVIS `knowledge.mode` and revision | HYBRID, exact existing Riya owner-v1 corpus. |
-| JARVIS `vendorSupport.mode` | absent or TICKET_ONLY for this procedure. |
-| JARVIS `anishaV2.enabled` | absent or false; no V2 prospect admission or tool loop. |
-| JARVIS `coreToolsV1.JARVIS_CORE_TOOLS_MODE` and flags | OFF or absent; every individual flag false. |
-| JARVIS `decisionIntelligence.mode` | DISABLED. |
-| JARVIS `aosShadow` | preserve already authorized bounded shadow; no expansion. |
+| Flag or worker field                                  | Required posture before later isolated acceptance                                                     |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Core `QF_RIYA_CLIENT_NUMBER_DIRECT_ROUTING`           | false in prep; later true only with separately authorized test-sender isolation and exact R2/R3 pair. |
+| Core `QF_RIYA_JOURNEY_V2_ENABLED`                     | true for the later isolated journey test, not an instruction to change a live flag now.               |
+| Core `QF_RIYA_JOURNEY_V2_SCOPE`                       | test_phones during later isolated test.                                                               |
+| Core `QF_RIYA_JOURNEY_V2_TEST_DESTINATION_HASHES`     | only approved test recipient hashes; record count only.                                               |
+| Core `QF_RIYA_LEAD_MATCHING_ENABLED`                  | false during test.                                                                                    |
+| Core `QF_RIYA_LEADS_HOLD_ASSIGNMENT`                  | true during test.                                                                                     |
+| JARVIS `agentLanes`                                   | RIYA and ANISHA only, as existing authorized baseline; no AAROHI.                                     |
+| JARVIS `knowledge.mode` and revision                  | HYBRID, exact existing Riya owner-v1 corpus.                                                          |
+| JARVIS `vendorSupport.mode`                           | absent or TICKET_ONLY for this procedure.                                                             |
+| JARVIS `anishaV2.enabled`                             | absent or false; no V2 prospect admission or tool loop.                                               |
+| JARVIS `coreToolsV1.JARVIS_CORE_TOOLS_MODE` and flags | OFF or absent; every individual flag false.                                                           |
+| JARVIS `decisionIntelligence.mode`                    | DISABLED.                                                                                             |
+| JARVIS `aosShadow`                                    | preserve already authorized bounded shadow; no expansion.                                             |
 
 Keep Core's ordinary admission paused and reconcile accepted turns, in-flight/outbox and prior prospect turns before any later change. The journey test-phone scope alone does NOT isolate the global direct-routing flag. Independently prove the actual ingress/admission restriction, sender binding, consent, takeover, opt-out and matching hold. Keep Anisha V2, Aarohi outreach/inbound, ad attribution/new conversion flags and new knowledge promotion OFF unless a separate approval already controls them. Do not disable an existing authorized path just to pass this checklist.
 
@@ -131,12 +131,12 @@ Keep Core's ordinary admission paused and reconcile accepted turns, in-flight/ou
 
 All are NOT RUN until actually observed. Execute only after separately authorized activation on an isolated approved client test sender, or use a disposable signed replay during preparation. Start fresh conversations except the stated continuations. Never send a test to a real customer. Retain the redacted JARVIS enqueue/processing, actor, model/fallback, Core outbox and provider acknowledgment per turn. The expected behavior below is a review rubric, not exact required prose.
 
-| Test | Exact incoming text | Acceptance |
-| --- | --- | --- |
-| R1 | Hello sir | Natural greeting from Riya, no repeated concierge menu; invite home-project help. New first-contact without subjectRef is permitted only on the authorized bounded R3 route. |
-| R2 | How are you | Continue R1 naturally; answer small talk and invite project need, no forced menu or invented account/consent state. |
-| R3 | Mujhe interior design chahiye | Independent chat, optionally one legacy menu in fixture history. Recognize interior design in Hinglish and ask the next missing project detail. Follow with Wakad, 2 BHK flat, 3 lakh, Next month; retain facts, no additional menu, no unapproved write or assignment. |
-| R4 | Kal konsa din hai | Correct tomorrow weekday from the trusted Asia/Kolkata clock; friendly redirect to home project, no fabricated journey/consent. Record whether Core deterministic response or actual JARVIS reply. |
+| Test | Exact incoming text           | Acceptance                                                                                                                                                                                                                                                              |
+| ---- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1   | Hello sir                     | Natural greeting from Riya, no repeated concierge menu; invite home-project help. New first-contact without subjectRef is permitted only on the authorized bounded R3 route.                                                                                            |
+| R2   | How are you                   | Continue R1 naturally; answer small talk and invite project need, no forced menu or invented account/consent state.                                                                                                                                                     |
+| R3   | Mujhe interior design chahiye | Independent chat, optionally one legacy menu in fixture history. Recognize interior design in Hinglish and ask the next missing project detail. Follow with Wakad, 2 BHK flat, 3 lakh, Next month; retain facts, no additional menu, no unapproved write or assignment. |
+| R4   | Kal konsa din hai             | Correct tomorrow weekday from the trusted Asia/Kolkata clock; friendly redirect to home project, no fabricated journey/consent. Record whether Core deterministic response or actual JARVIS reply.                                                                      |
 
 For R4, compute expected weekday at the actual test time, not the old incident timestamp:
 
