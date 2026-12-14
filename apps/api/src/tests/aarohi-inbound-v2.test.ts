@@ -400,7 +400,7 @@ describe('WO-A4 dedicated inbound canary', () => {
     const f = fixture();
     expect(await plan(f, { message: 'Price list' })).toEqual({
       kind: 'REPLY',
-      text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack once your QuickFurno profile is approved.',
+      text: 'Current pack prices: Intro 5: 5 credits — ₹1234.56 (once per vendor). You can buy a pack after your QuickFurno profile is approved and Aadhaar is verified.',
       needsTeam: false,
     });
     expect(f.readLivePackPrices).toHaveBeenCalledWith('AAROHI');
