@@ -192,7 +192,7 @@ function sealFixture(toolLoopPolicyDigest?: string) {
   };
   return { wire, policy, seal: verifyAnishaV2ServingSeal(wire, policy) };
 }
-function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0) {
+function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0, adEntry = false) {
   const { seal } = sealFixture();
   function gateway(tier: 'LUNA' | 'SOL') {
     return vi.fn<ModelGatewayInvoker['invoke']>((request) =>
@@ -227,6 +227,7 @@ function fixture(result: unknown = null, enabled = true, ambiguitySignals = 0) {
   const readVerifiedSeal = vi.fn(() => Promise.resolve(seal));
   const serving = createAnishaV2Serving({
     enabled,
+    adEntryWelcomeEnabled: adEntry,
     testNumberAllowlistEnabled: true,
     testNumberSha256: [fingerprint],
     clock: () => now,
@@ -921,4 +922,67 @@ describe('owner lead delivery timing refusal', () => {
       expect(f.sol).not.toHaveBeenCalled();
     },
   );
+});
+
+describe('ad entry signup golden cases in the admitted prospect lane', () => {
+  it.each([
+    ['Hello', 'Welcome to QuickFurno!'],
+    ['नमस्ते', 'QuickFurno में आपका स्वागत है!'],
+    ['Mujhe vendor banna hai', 'QuickFurno mein aapka swagat hai!'],
+  ])('welcomes %s without model or tools', async (message, greeting) => {
+    const f = fixture(null, true, 0, true);
+    const turn = { ...input('UNREGISTERED', message), adEntry: true };
+    const decision = await f.serving.plan(turn);
+    expect(decision).toMatchObject({ kind: 'V2', actions: [], reply: { kind: 'TEXT' } });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected signup text');
+    expect(decision.reply.text).toContain(greeting);
+    expect(decision.reply.text).toContain('quickfurno.in/vendor');
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+    expect(await fixture(null, false, 0, true).serving.plan(turn)).toEqual({ kind: 'LEGACY' });
+    expect(
+      await f.serving.plan({
+        ...turn,
+        context: { ...turn.context, senderNumberSha256: 'f'.repeat(64) },
+      }),
+    ).toEqual({ kind: 'LEGACY' });
+  });
+
+  it('does not infer ad entry from text or override signed price intent', async () => {
+    const f = fixture(null, true, 0, true);
+    const noFlag = await f.serving.plan(input('UNREGISTERED', 'Hello'));
+    expect(JSON.stringify(noFlag)).not.toContain('Welcome to QuickFurno');
+    const disabled = await fixture().serving.plan({
+      ...input('UNREGISTERED', 'Hello'),
+      adEntry: true,
+    });
+    expect(JSON.stringify(disabled)).not.toContain('Welcome to QuickFurno');
+    const turn = input('UNREGISTERED', 'Price list');
+    const price = await f.serving.plan({
+      ...turn,
+      adEntry: true,
+      context: {
+        ...turn.context,
+        journey: {
+          ...turn.context.journey,
+          packs: [
+            {
+              pack_id: 'ad-fixture',
+              name: 'Intro 5',
+              credits: 5,
+              price_paise: 123456,
+              eligible: false,
+              once_per_vendor: true,
+            },
+          ],
+        },
+      },
+    });
+    expect(price).toMatchObject({
+      kind: 'V2',
+      reply: { kind: 'TEXT', text: expect.stringContaining('₹1234.56') as unknown },
+    });
+    expect(f.luna).toHaveBeenCalledOnce();
+  });
 });
