@@ -458,7 +458,9 @@ async function runOwnerRagCli(argv: readonly string[]): Promise<unknown> {
     acceptance: jsonFile(file('--acceptance-file'), 128_000),
     ...(command === 'rag-rollback' ? {} : { artifact: jsonFile(file('--corpus-file'), 512_000) }),
   };
-  const hold = () => assertRiyaWorkerHoldFile(file('--hold-file'));
+  const hold = () => {
+    assertRiyaWorkerHoldFile(file('--hold-file'));
+  };
   if (writes) {
     if (
       !/^qf_jarvis_knowledge_ingestor(?:\.|$)/u.test(
