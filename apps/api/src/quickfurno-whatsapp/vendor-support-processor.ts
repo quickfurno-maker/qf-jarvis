@@ -1,4 +1,8 @@
 import {
+  anishaLeadWaitAnswer,
+  hasAnishaLeadDeliveryTiming,
+} from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
+import {
   NO_REPLY_CODES,
   type SUPPORT_TOPICS,
   type NoReplyCode,
@@ -139,7 +143,7 @@ function vendorReadableSummary(topic: Topic, text: string): string {
   const rules = vendorPolicyKeys(text);
   const notice = vendorPolicyNotice(text);
   // Do not echo a message containing credentials, even if the vendor typed them voluntarily.
-  const safe = (rules.includes('NO_SECRETS') ? '' : text)
+  const safe = (rules.includes('NO_SECRETS') || hasAnishaLeadDeliveryTiming(text) ? '' : text)
     .replace(/\b(?:https?:\/\/|www\.)\S+/giu, '[link removed]')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/giu, '[email removed]')
     .replace(
@@ -281,6 +285,14 @@ async function plan(
     if (decision.kind === 'V2') return { actions: decision.actions, reply: decision.reply };
     if (decision.kind === 'REFUSED')
       return { actions: [], reply: { kind: 'NONE', reasonCode: 'INVALID_RESPONSE' } };
+  }
+  if (binding.channel === 'WHATSAPP' && config.launchGuidance === 'OWNER_20261209') {
+    const wait = anishaLeadWaitAnswer(material.inbound.normalizedText);
+    if (wait !== null)
+      return {
+        actions: [],
+        reply: { kind: 'TEXT', text: wait.text, citations: wait.citations, readReceiptIds: [] },
+      };
   }
   const scoped = config.coreSelection;
   if (scoped !== undefined) {
@@ -576,6 +588,15 @@ export function createVendorSupportProcessor(config: SupportProcessorConfig) {
         } catch (error) {
           prepared = { actions: [], reply: { kind: 'NONE', reasonCode: closedCoreNoReply(error) } };
         }
+      }
+      if (
+        (prepared.reply.kind === 'TEXT' && hasAnishaLeadDeliveryTiming(prepared.reply.text)) ||
+        prepared.actions.some(
+          (action) =>
+            action.kind === 'OPEN_SUPPORT_TICKET' && hasAnishaLeadDeliveryTiming(action.summary),
+        )
+      ) {
+        prepared = { actions: [], reply: { kind: 'NONE', reasonCode: 'INVALID_RESPONSE' } };
       }
       if (config.clock() >= deadline - 250 && prepared.reply.kind !== 'NONE') {
         prepared = { actions: [], reply: { kind: 'NONE', reasonCode: 'DEADLINE_EXCEEDED' } };

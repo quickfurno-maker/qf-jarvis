@@ -1,4 +1,8 @@
 import {
+  anishaLeadWaitAnswer,
+  hasAnishaLeadDeliveryTiming,
+} from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
+import {
   anishaV2TurnContextSchema,
   type AnishaV2TurnContext,
   type SupportAction,
@@ -110,6 +114,13 @@ export function createAnishaV2Serving(config: {
           reply: { kind: 'TEXT', text: payment.text, citations: [], readReceiptIds: [] },
         };
       }
+      const wait = anishaLeadWaitAnswer(input.message);
+      if (wait !== null)
+        return {
+          kind: 'V2',
+          actions: [],
+          reply: { kind: 'TEXT', text: wait.text, citations: wait.citations, readReceiptIds: [] },
+        };
       // Public, exact prices may be shown at any verified journey stage.
       // This deterministic path never relaxes the model reply validator.
       const pricing = renderAnishaLivePackAnswer({
@@ -117,6 +128,7 @@ export function createAnishaV2Serving(config: {
         message: input.message,
       });
       if (pricing !== null) {
+        if (hasAnishaLeadDeliveryTiming(pricing.text)) return { kind: 'REFUSED' };
         const actions: SupportAction[] = pricing.needsTeam
           ? [
               {
@@ -161,7 +173,10 @@ export function createAnishaV2Serving(config: {
       if (config.clock() >= deadline) return { kind: 'REFUSED' };
       const safe = answer ?? teamGuidance(languageForAnisha(input.message));
       // WO-2C will attach tool execution; until then do not claim any tool has run.
-      const final = safe.tool_requests.length === 0 ? safe : teamGuidance(safe.language);
+      const final =
+        safe.tool_requests.length === 0 && !hasAnishaLeadDeliveryTiming(safe.reply)
+          ? safe
+          : teamGuidance(safe.language);
       const actions: SupportAction[] = final.needs_team
         ? [
             {

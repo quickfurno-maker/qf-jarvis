@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createInboundEnvelope } from '@qf-jarvis/agent-runtime';
 import type {
   ProposedReplyJarvisRuntime,
@@ -835,6 +836,8 @@ function conversationProposal(
   if (proposal === undefined) return noReply('RUNTIME_NO_PROPOSAL', result.runtimeResult);
   if (proposal.boundRevision !== material.revision) return noReply('PROPOSAL_REVISION_MISMATCH');
   if (proposal.replyBody.length < 1 || proposal.replyBody.length > 4096)
+    return noReply('PROPOSAL_BODY_INVALID');
+  if (material.assignedActor === 'ANISHA' && hasAnishaLeadDeliveryTiming(proposal.replyBody))
     return noReply('PROPOSAL_BODY_INVALID');
   return Object.freeze({
     actor: material.assignedActor,

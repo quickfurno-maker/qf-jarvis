@@ -1,3 +1,4 @@
+import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { noopObserve } from '@mastra/core/tools';
@@ -193,6 +194,7 @@ function unsafeReplyText(value: string, allowSignup: boolean): boolean {
   // Keep the original non-link safety rules, but screen the one exact reference separately.
   const screened = allowSignup ? value.replace(ANISHA_SIGNUP_REFERENCE, 'signup page') : value;
   return (
+    hasAnishaLeadDeliveryTiming(value) ||
     hasDisallowedReplyReference(value, allowSignup) ||
     outputUnsafe.test(screened) ||
     hasCurrencyOrAmountWording(value)

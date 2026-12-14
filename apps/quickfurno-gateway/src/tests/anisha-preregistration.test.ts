@@ -21,6 +21,7 @@ import {
   CATALOG_LIVE_CITATION,
   CATALOG_FALLBACK_CITATION,
 } from '../anisha-preregistration-knowledge.js';
+import { LEAD_WAIT_CITATION } from '../anisha-lead-policy.js';
 
 import type { VendorCatalog, VendorCatalogReader } from '../vendor-catalog.js';
 
@@ -230,6 +231,7 @@ describe('approved source binding', () => {
           'anisha.quickfurno.preregistration.v1.paid-intro-policy',
           'anisha.quickfurno.preregistration.v1.replacement-policy',
           'anisha.quickfurno.lead-policy.v1.owner-20261210',
+          LEAD_WAIT_CITATION,
           CATALOG_LIVE_CITATION,
           CATALOG_FALLBACK_CITATION,
         ]).toContain(citation);
@@ -517,6 +519,7 @@ describe('live public catalog and revised owner policy', () => {
       expectText(result, '₹721');
       expectText(result, '₹103');
       expectText(result, 'Example pack');
+      if (result.kind === 'TEXT') expect(result.text).not.toMatch(/12\s*(?:days|दिन)|estimate/iu);
       expect(result.kind === 'TEXT' && result.citations.includes(CATALOG_LIVE_CITATION)).toBe(true);
       const changed = {
         ...sample,
@@ -728,4 +731,15 @@ describe('stage guidance without unverified account claims', () => {
   ])('hands over rather than guessing status: %s', (message) => {
     expect(decision(message).kind).toBe('HANDOVER_TO_HUMAN');
   });
+});
+
+describe('owner no lead-delivery timing', () => {
+  it.each(['When will I get leads?', 'Leads kab milengi?', 'लीड कब आएगी?'])(
+    'returns only owner wait guidance for %s',
+    (message) => {
+      const result = decidePreregistration({ message, history: [], languageHint: 'UNKNOWN' });
+      expect(result.kind).toBe('TEXT');
+      if (result.kind === 'TEXT') expect(result.text).not.toMatch(/\p{N}/u);
+    },
+  );
 });

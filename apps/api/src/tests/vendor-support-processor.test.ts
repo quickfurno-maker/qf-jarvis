@@ -250,11 +250,7 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)('vendor support %s', (c
       'A replacement is not guaranteed before review.',
     ],
     ['Pause my leads after buying the pack', 'PAYMENT_CREDITS', 'leads cannot be paused'],
-    [
-      'When does my pack expire?',
-      'PAYMENT_CREDITS',
-      'Packs do not expire. Lead delivery times are estimates only.',
-    ],
+    ['When does my pack expire?', 'PAYMENT_CREDITS', 'Your credits never expire.'],
     [
       'My login code is 123456 and my password is abcdef',
       'TECHNICAL_PROBLEM',
@@ -414,7 +410,17 @@ describe.each(['VENDOR_DASHBOARD', 'WHATSAPP'] as const)(
         expect(await f.processor.process(f.ref)).toBe('completed-queued');
         const result = f.commitFn.mock.calls[0]?.[2];
         const topic = ticketIds.get(record.id);
-        if (supersededFaqIds.has(record.id)) {
+        if (record.id === 'anisha.quickfurno.v1.faq.do-packs-expire') {
+          expect(result).toMatchObject({
+            actions: [],
+            reply: {
+              kind: 'TEXT',
+              text: 'Your credits never expire.',
+              citations: ['anisha.quickfurno.lead-wait.owner-20261213'],
+              readReceiptIds: [],
+            },
+          });
+        } else if (supersededFaqIds.has(record.id)) {
           expect(result?.reply.kind).toBe('SUPPORT_TICKET_RECEIPT');
           expect(result?.reply.kind).not.toBe('TEXT');
         } else if (topic !== undefined) {
