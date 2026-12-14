@@ -27,3 +27,22 @@ export type {
   StreamingKnowledgeReleaseOptions,
   StreamingKnowledgeReleaseResult,
 } from './publisher.js';
+
+export {
+  OWNER_RAG_MODEL,
+  OWNER_RAG_SCOPE,
+  ownerRagSha,
+  ownerRagCorpusSha,
+  ownerRagVersion,
+  readOwnerRagSnapshot,
+  registerOwnerRagRelease,
+  promoteOwnerRagRelease,
+  rollbackOwnerRagRelease,
+} from './owner-rag-release.js';
+export type {
+  OwnerRagAgent,
+  OwnerRagBinding,
+  OwnerRagRecord,
+  OwnerRagPointer,
+  OwnerRagSnapshot,
+} from './owner-rag-release.js';
