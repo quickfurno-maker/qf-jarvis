@@ -584,13 +584,13 @@ describe('dedicated inbound serving boundary (synthetic signed peer only)', () =
       expectedRevision: binding.expectedRevision,
     };
     const queue = { binding: stable, senderNumberSha256: numberHash, receivedAt: instant };
-    type Receipt = {
+    interface Receipt {
       idempotencyKey: string;
       proposalSha256: string;
       resultingRevision: number;
       delivery: 'QUEUED';
       teamActionId: string | null;
-    };
+    }
     let receipt: Receipt | null = null;
     const calls: string[] = [];
     const post = vi.fn<CoreToolsPost>((url, init) => {
