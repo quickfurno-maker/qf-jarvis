@@ -13,6 +13,10 @@
     "./vendor-release": {
       "types": "./dist/vendor-release.d.ts",
       "default": "./dist/vendor-release.js"
+    },
+    "./core-export-checkpoint": {
+      "types": "./dist/core-export-checkpoint.d.ts",
+      "default": "./dist/core-export-checkpoint.js"
     }
   },
   "scripts": {

@@ -94,3 +94,7 @@ serving integration is permitted. Current Riya release and its original
 digest stay unchanged. Live activation, actual durable checkpoint adapter,
 exact operational acceptance/evaluation and per-agent serving seal selection
 require separate CTO review. No changes to other agent functionality.
+
+## Superseding coordinated extension
+
+See [the Core export v1 work order](core-knowledge-export-v1-work-order.md) for required section revisions, areas, the durable checkpoint and default-OFF catalogue poller. The original v1 description above is historical; do not serve the legacy shape or reset a previous rollback fence. Mutable catalogue facts expire independently of policy and are not embedded; vendor/prospect projections omit legacy delivery days. Separate owner and evaluation evidence still gates inactive policy candidates.

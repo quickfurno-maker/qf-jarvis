@@ -895,6 +895,9 @@ describe('(69, 70) no network, shell, terminal, store, logger, timer or watcher'
       // AOS marketplace intelligence owns one reviewed abortable cadence delay. The loop is SHADOW-only,
       // arms only after a completed cycle, clears on abort, and grants no execution or business authority.
       'src/quickfurno-whatsapp/production-worker.ts': 1,
+      // Signed public catalogue poller: one explicit abortable one-shot cadence, OFF by default.
+      // No repeating timer, provider invocation, release activation or serving startup edge.
+      'src/knowledge-freshness/core-knowledge-catalogue-service.ts': 1,
       // Single bounded fatal cleanup deadline; callback is only process exit, never work/retry.
       'src/quickfurno-whatsapp/production-worker-failure.ts': 1,
       // Offline OpenAI launch smoke owns one hard provider-call deadline and clears it in finally.

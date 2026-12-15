@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { Pool } from 'pg';
 import { readFile } from 'node:fs/promises';
+import { createPostgresCoreExportStore } from '../core-export-checkpoint.js';
 
 import type { KnowledgeSourceDocumentInput } from '@qf-jarvis/knowledge-ingestion';
 import { prepareKnowledgeBatch } from '@qf-jarvis/knowledge-ingestion';
@@ -528,3 +529,53 @@ describe('owner RAG releases stay separate from the legacy active pointer', () =
     }
   }, 60_000);
 });
+
+it('keeps the Core checkpoint durable, exclusive and read-only to runtime', async () => {
+  const sql = await readFile(
+    new URL('../core-export-migrations/0001_core_export_checkpoint.sql', import.meta.url),
+    'utf8',
+  );
+  await pool.query(sql);
+  const writerPool = new Pool({
+    connectionString: DATABASE_URL,
+    options: '-c role=qf_jarvis_knowledge_ingestor',
+    max: 2,
+  });
+  const readerPool = new Pool({
+    connectionString: DATABASE_URL,
+    options: '-c role=qf_jarvis_runtime',
+    max: 1,
+  });
+  const wire = { raw: 'fixture signed bytes', keyId: 'fixture', signature: 'a'.repeat(86) };
+  const writer = createPostgresCoreExportStore(writerPool);
+  const reader = createPostgresCoreExportStore(readerPool);
+  try {
+    expect(await reader.read()).toBeNull();
+    await expect(reader.withCheckpoint(() => Promise.resolve(true))).rejects.toThrow();
+    expect(
+      await writer.withCheckpoint(async (checkpoint) => {
+        expect(await writer.withCheckpoint(() => Promise.resolve(true))).toBeNull();
+        expect(await checkpoint.read()).toBeNull();
+        return checkpoint.compareAndSet(null, wire);
+      }),
+    ).toBe(true);
+    expect(await reader.read()).toEqual(wire);
+    expect(await writer.withCheckpoint((cp) => cp.compareAndSet(null, wire))).toBe(false);
+    expect(await writer.withCheckpoint((cp) => cp.compareAndSet('f'.repeat(64), wire))).toBe(false);
+    await pool.query(sql);
+    expect(await reader.read()).toEqual(wire);
+    await pool.query(
+      'ALTER TABLE qf_jarvis_knowledge.core_export_checkpoint DISABLE ROW LEVEL SECURITY',
+    );
+    const admin = await pool.connect();
+    try {
+      await expect(admin.query(sql)).rejects.toThrow('core export checkpoint schema drift');
+      await admin.query('ROLLBACK');
+    } finally {
+      admin.release();
+    }
+  } finally {
+    await writerPool.end();
+    await readerPool.end();
+  }
+}, 60_000);
