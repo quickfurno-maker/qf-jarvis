@@ -456,6 +456,9 @@ describe('(127-132) no live model id, tool, workflow or database path', () => {
     'src/riya-release/worker-config.ts',
     'src/tests/riya-model-release.test.ts',
     'src/tests/riya-reference-knowledge-policy.test.ts',
+    // Offline golden fixture assertions quote owner-approved alert wording only.
+    // This test reads reviewed files and the pure candidate inspector; no send capability.
+    'src/tests/agent-knowledge-expansion-20261213.test.ts',
     'src/tests/riya-release-worker-config.test.ts',
   ]);
   const QUICKFURNO_WHATSAPP_WORKFLOW_FILES: readonly string[] = Object.freeze([
