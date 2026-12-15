@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-12
 
-The contracts for what an agent remembers, how it was run, and what may ever be learned from any of it. See [ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md).
+The contracts for what an agent remembers, how it was run, and what may ever be learned from any of it. See [ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md).
 
 ---
 
@@ -13,7 +13,7 @@ Every other artifact in this system is a **statement about a moment**: a recomme
 
 Memory **persists and is reused**. And a persistent, agent-owned, reused store of business facts is — whatever the design document calls it — **a second copy of QuickFurno Core's data**: one that drifts, that nobody reconciles, and that an agent will eventually reason from in preference to the truth.
 
-[ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md) forbids that. So either memory is bounded **structurally**, or ADR-0001 quietly stops being true the day the first agent remembers something.
+[ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md) forbids that. So either memory is bounded **structurally**, or ADR-0001 quietly stops being true the day the first agent remembers something.
 
 ---
 

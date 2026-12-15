@@ -31,22 +31,22 @@ Specific review blockers, beyond correctness:
 - A recommendation that can execute without an approval decision.
 - A timeout-to-approve, in any form, under any name.
 - An approval path shortened by model confidence.
-- **Optimistic or local approval state** — Jarvis rendering or recording an action as approved before QuickFurno Core's authoritative response arrives. This includes the ordinary frontend habit of optimistically rendering success on click ([ADR-0007](../decisions/ADR-0007-founder-approval-interface-and-authority.md)).
+- **Optimistic or local approval state** — Jarvis rendering or recording an action as approved before QuickFurno Core's authoritative response arrives. This includes the ordinary frontend habit of optimistically rendering success on click ([ADR-0007](../archive/decisions/ADR-0007-founder-approval-interface-and-authority.md)).
 - A **composite recommendation with no attributable contributing agents** — a Jarvis conclusion in disguise ([agent-model.md](../architecture/agent-model.md)).
 - A **hard-coded retention period**. Retention is configurable policy, and its durations are a future decision ([data-ownership.md](../architecture/data-ownership.md)).
-- **Any WhatsApp, telephony, or provider credential inside QF Jarvis**, or any direct call to a communication provider from Jarvis ([ADR-0008](../decisions/ADR-0008-controlled-communication-capability.md)).
+- **Any WhatsApp, telephony, or provider credential inside QF Jarvis**, or any direct call to a communication provider from Jarvis ([ADR-0008](../archive/decisions/ADR-0008-controlled-communication-capability.md)).
 - **Jarvis claiming delivery, call completion, or success before authoritative execution results return** — including a UI that collapses `execution submitted`, `provider accepted`, and `delivered` into one "sent" state.
 - **A retry that dials again.** One execution intent may produce at most one provider call initiation; a legitimate later attempt is a **new intent**, not a retry ([communication-model.md](../architecture/communication-model.md)).
 - **A consent, opt-out, or do-not-contact check treated as authoritative inside Jarvis.** It is a courtesy check. QuickFurno Core enforces.
 - **Jarvis keeping a communication that Riya or Anisha would normally own, without recording the routing reason.**
 - Chain-of-thought written to a log or a store.
 - Personal data in a log line.
-- A cross-module import that bypasses an interface ([ADR-0004](../decisions/ADR-0004-modular-monolith-first.md)).
-- **An agent importing or calling a model provider directly**, instead of the internal model gateway ([model-runtime-and-governance.md](../architecture/model-runtime-and-governance.md), [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+- A cross-module import that bypasses an interface ([ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md)).
+- **An agent importing or calling a model provider directly**, instead of the internal model gateway ([model-runtime-and-governance.md](../architecture/model-runtime-and-governance.md), [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
 - **An open-ended capability** — arbitrary SQL, arbitrary shell, unrestricted filesystem access, arbitrary URL fetching, generic provider invocation, or unrestricted document retrieval ([governed-knowledge-and-capabilities.md](../architecture/governed-knowledge-and-capabilities.md)).
-- **A consumer AI subscription used as a production model backend**, or **raw chat, model output, or business conversation becoming training data automatically** ([ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
+- **A consumer AI subscription used as a production model backend**, or **raw chat, model output, or business conversation becoming training data automatically** ([ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
 - **Chain-of-thought, a raw personal-data prompt, complete raw model output, a secret, a phone number, a message body, or a call transcript written to an AI trace** ([ai-evaluation-observability-and-data-quality.md](../architecture/ai-evaluation-observability-and-data-quality.md)).
-- **Governed knowledge treated as business authority** rather than evidence, or approval capability exposed to people without the Phase 8.5 identity controls, or live data placed on infrastructure whose restore drill has not succeeded ([ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+- **Governed knowledge treated as business authority** rather than evidence, or approval capability exposed to people without the Phase 8.5 identity controls, or live data placed on infrastructure whose restore drill has not succeeded ([ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
 
 ## 3. CI before merge — once CI exists
 
@@ -88,7 +88,7 @@ A phase whose ADRs read `Accepted` while the phase itself is "pending review" is
 
 ## 6. Contract-breaking changes require versioning
 
-Every contract is versioned ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)) — the canonical event envelope, recommendation, recommendation lifecycle, **approval request**, approval decision, execution intent, execution result, **communication request, authorization, result, and state**, the **assignment, reassignment, and linked-lead** contracts, and the **agent memory and learning** contracts.
+Every contract is versioned ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)) — the canonical event envelope, recommendation, recommendation lifecycle, **approval request**, approval decision, execution intent, execution result, **communication request, authorization, result, and state**, the **assignment, reassignment, and linked-lead** contracts, and the **agent memory and learning** contracts.
 
 - A breaking change is a **new version**, never an edit in place.
 - Both versions are supported through a stated migration window.
@@ -101,7 +101,7 @@ A silent contract change is a data-loss bug with a delayed fuse: it works in sta
 
 **Every change ships with an answer to "how do we undo this?"** — written down before the merge, not improvised during the incident.
 
-Rollback is achievable here precisely because Jarvis owns no business state ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)):
+Rollback is achievable here precisely because Jarvis owns no business state ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)):
 
 - An **agent version** rolls back — recommendations are inert, so nothing needs unwinding.
 - A **read model** is destroyed and rebuilt from events.
@@ -134,7 +134,7 @@ This applies to **new versions of existing agents**, not only to new agents. A K
 
 ## 11. No silent policy changes
 
-Policies authorize actions against real people and real money ([ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md)). A policy change is a change to who is allowed to do what.
+Policies authorize actions against real people and real money ([ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md)). A policy change is a change to who is allowed to do what.
 
 Therefore:
 

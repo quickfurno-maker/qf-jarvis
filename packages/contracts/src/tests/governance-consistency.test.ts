@@ -68,12 +68,12 @@ const MANIFEST_URL = new URL(
 );
 
 const ADR_0025_URL = new URL(
-  '../../../../docs/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md',
+  '../../../../docs/archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md',
   import.meta.url,
 );
 
 const ADR_0026_URL = new URL(
-  '../../../../docs/decisions/ADR-0026-canonical-payload-privacy-boundary.md',
+  '../../../../docs/archive/decisions/ADR-0026-canonical-payload-privacy-boundary.md',
   import.meta.url,
 );
 

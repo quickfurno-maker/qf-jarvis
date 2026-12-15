@@ -1,6 +1,6 @@
 # Riya candidate comparison playbook
 
-**Slice:** RWC-P10 · **Decision:** [ADR-0106](../decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md) · **Companions:** [rubric](./riya-quality-review-rubric.md), [prompt optimization](./riya-prompt-optimization-playbook.md)
+**Slice:** RWC-P10 · **Decision:** [ADR-0106](../archive/decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md) · **Companions:** [rubric](./riya-quality-review-rubric.md), [prompt optimization](./riya-prompt-optimization-playbook.md)
 
 How to answer "is this candidate better than what we have?" without fooling ourselves.
 

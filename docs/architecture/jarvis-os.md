@@ -9,7 +9,7 @@
 > pull request lands. The same reasoning applies to the roadmap markers the surface renders: the
 > running slice is `current`, never `next`.
 
-**Relates to:** [ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md) · [ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md) · [ADR-0007](../decisions/ADR-0007-approval-request-submission-model.md) · [ADR-0083](../decisions/ADR-0083-qfj-p08-communication-authorization-correlation-runtime.md) · [ADR-0084](../decisions/ADR-0084-qfj-p09-01-execution-intent-correlation-runtime.md) · [communication-model.md](./communication-model.md) · [system-boundary.md](./system-boundary.md)
+**Relates to:** [ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md) · [ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md) · [ADR-0007](../archive/decisions/ADR-0007-approval-request-submission-model.md) · [ADR-0083](../archive/decisions/ADR-0083-qfj-p08-communication-authorization-correlation-runtime.md) · [ADR-0084](../archive/decisions/ADR-0084-qfj-p09-01-execution-intent-correlation-runtime.md) · [communication-model.md](./communication-model.md) · [system-boundary.md](./system-boundary.md)
 
 ## Purpose
 
@@ -206,7 +206,7 @@ prospect exists, no outreach has been attempted, and no channel is attached. Thi
 no Aarohi runtime and broadens no Anisha behaviour.
 
 > **JOS merge dependency — satisfied.** Canonical Aarohi / QuickFurno Vendor Growth Engine
-> governance is **merged**: [ADR-0085](../decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
+> governance is **merged**: [ADR-0085](../archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
 > (PR #89, merge commit `22f48b09`) adopts Aarohi as the fourth governed agent under **QFJ-P12**,
 > narrows Anisha to the registered-vendor lifecycle, and records the AVG-0…AVG-12 overlay.
 > This surface therefore now agrees with the constitution rather than anticipating it.

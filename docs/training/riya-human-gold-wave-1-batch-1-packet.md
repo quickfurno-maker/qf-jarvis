@@ -22,7 +22,7 @@ metadata: a writing assignment, a situation and a goal. **The words are yours to
 variant appears below, deliberately. A packet that showed you a good answer would be handing you the
 thing it asked you to produce.
 
-Owning decision: [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md).
+Owning decision: [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md).
 Order and batching: [Wave-1 batch schedule](./riya-human-gold-wave-1-batch-schedule.md).
 Companions: [wave plan](./riya-human-gold-wave-plan.md) ·
 [authoring rubric](./riya-human-gold-authoring-rubric.md) ·

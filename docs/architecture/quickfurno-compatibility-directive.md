@@ -24,13 +24,13 @@ Those revisions had not been written down anywhere. An audit of the Phase 2 impl
 - **No Jarvis-to-provider path.** No WhatsApp API call, no telephony connection, no provider credential inside the Jarvis trust zone.
 - **No Jarvis write path into any QuickFurno business table.** Not permanently, not temporarily, not "just as a cache."
 
-Nothing in this directive weakens that rule, and nothing may. It is enforced structurally in `@qf-jarvis/contracts` — `ExecutionIntentV1.issuer` is the literal `quickfurno-core` and its `executor` the literal `QuickFurno Core Automation`, so **Jarvis cannot construct a valid execution intent** ([ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md), [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md)).
+Nothing in this directive weakens that rule, and nothing may. It is enforced structurally in `@qf-jarvis/contracts` — `ExecutionIntentV1.issuer` is the literal `quickfurno-core` and its `executor` the literal `QuickFurno Core Automation`, so **Jarvis cannot construct a valid execution intent** ([ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md), [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md)).
 
 ---
 
 ## 2. QuickFurno Core authority
 
-QuickFurno Core is the single source of business truth. It owns leads, clients, vendors, assignments, packages, wallets, payments, and campaigns, and it alone mutates them ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)).
+QuickFurno Core is the single source of business truth. It owns leads, clients, vendors, assignments, packages, wallets, payments, and campaigns, and it alone mutates them ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)).
 
 Jarvis holds **derived, non-authoritative views**. When a derived view and Core disagree, **Core wins, always, without discussion** — and the derived view is rebuilt, not reconciled toward.
 
@@ -121,7 +121,7 @@ The failure this prevents is concrete: three new vendors are contacted about a r
 
 A client who wanted a wardrobe and now also wants a kitchen has not spent their wardrobe vendors exploring kitchens. Counting the two together starves a legitimate second requirement; counting them as one lead lets a client walk past an unbounded number of vendors by renaming what they wanted. **The lead-category pair is the unit that makes both of those wrong.**
 
-Enforced in `AssignmentBatchV1` ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
+Enforced in `AssignmentBatchV1` ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
 
 ---
 
@@ -145,7 +145,7 @@ The tempting shortcut — widen the existing lead, add a category, offer it to a
 
 Agent memory is the most dangerous artifact in the system, because it is the only one that **persists and is reused**. A persistent, agent-owned store of business facts is — however it is described — a second copy of Core's data that drifts and that an agent will eventually reason from in preference to the truth.
 
-So memory is bounded structurally ([ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)):
+So memory is bounded structurally ([ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)):
 
 | Property | How |
 | --- | --- |
@@ -209,7 +209,7 @@ So the two are separate contracts (`RecommendationEvaluationV1` and `OutcomeFeed
 
 ## 9. Phase sequencing for live communication
 
-Corrected, and load-bearing ([ADR-0017](../decisions/ADR-0017-live-communication-sequencing.md)):
+Corrected, and load-bearing ([ADR-0017](../archive/decisions/ADR-0017-live-communication-sequencing.md)):
 
 ### Phase 10 — QuickFurno Core Automation Execution Bridge: **TEST ONLY**
 

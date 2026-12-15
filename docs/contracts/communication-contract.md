@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-11
 
-Channels, the eighteen authoritative states, and the three contracts that carry a communication from request to result. Authoritative source: [communication-model.md](../architecture/communication-model.md). Decision: [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md).
+Channels, the eighteen authoritative states, and the three contracts that carry a communication from request to result. Authoritative source: [communication-model.md](../architecture/communication-model.md). Decision: [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md).
 
 ---
 
@@ -209,7 +209,7 @@ A free-text body is where a compromised agent — or a careless one — writes s
 
 The obvious escape hatch is closed too. `variables` is a **governed container**: the always-forbidden set (credentials, contact details, raw provider content, model internals) applies and cannot be opted out of, and it additionally refuses `body`, `message`, `text`, `content`, and `script` — because **a message body smuggled in as a variable is still a message body**. Contact-shaped _values_ are refused as well, so a recipient's name is Core's to substitute, not Jarvis's to supply.
 
-The template registry lives in the QF Communications Runtime, on the far side of the boundary. Phase 2 carries the reference; Phase 10 tests the runtime that resolves it; **Phase 11A is the first time one is ever resolved for a real person** ([ADR-0017](../decisions/ADR-0017-live-communication-sequencing.md)).
+The template registry lives in the QF Communications Runtime, on the far side of the boundary. Phase 2 carries the reference; Phase 10 tests the runtime that resolves it; **Phase 11A is the first time one is ever resolved for a real person** ([ADR-0017](../archive/decisions/ADR-0017-live-communication-sequencing.md)).
 
 ### What the schema enforces
 

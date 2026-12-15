@@ -21,12 +21,12 @@ the controlled rebuild is Stage 3.4.5C (a distinct slice from Stage 3.6's `rm_su
 This guide is the contract a handler MUST satisfy, locked now so the foundation, the registry, the
 runner, the worker, and the handlers agree.
 
-**Governing decisions:** [ADR-0021](../decisions/ADR-0021-processing-retries-dead-letters-and-replay.md),
-[ADR-0022](../decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md),
-[ADR-0034](../decisions/ADR-0034-stage-3-4-projections-checkpoints-and-bounded-retries.md),
-[ADR-0035](../decisions/ADR-0035-stage-3-4-2-projection-registry.md),
-[ADR-0036](../decisions/ADR-0036-stage-3-4-3-gap-free-projection-ordering.md),
-[ADR-0037](../decisions/ADR-0037-stage-3-4-4-projection-runner.md).
+**Governing decisions:** [ADR-0021](../archive/decisions/ADR-0021-processing-retries-dead-letters-and-replay.md),
+[ADR-0022](../archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md),
+[ADR-0034](../archive/decisions/ADR-0034-stage-3-4-projections-checkpoints-and-bounded-retries.md),
+[ADR-0035](../archive/decisions/ADR-0035-stage-3-4-2-projection-registry.md),
+[ADR-0036](../archive/decisions/ADR-0036-stage-3-4-3-gap-free-projection-ordering.md),
+[ADR-0037](../archive/decisions/ADR-0037-stage-3-4-4-projection-runner.md).
 
 > **Managed database.** Managed PostgreSQL remains **`0001`-only**. Migrations `0002`, `0003`, `0004`
 > and `0005` remain **unapplied**, and **no managed migration is authorized** (ADR-0034 §13a, ADR-0036).
@@ -65,7 +65,7 @@ A projection handler is `apply(client, event)`. It MUST:
 ## How a handler is registered (Stage 3.4.2)
 
 A handler reaches the runner only through the **internal, immutable projection registry**
-([ADR-0035](../decisions/ADR-0035-stage-3-4-2-projection-registry.md)). What that means for an author:
+([ADR-0035](../archive/decisions/ADR-0035-stage-3-4-2-projection-registry.md)). What that means for an author:
 
 - A definition is `{ name, version, apply }`. The `name` is repository-owned, bounded lowercase
   kebab-case; the `version` is a positive safe integer.

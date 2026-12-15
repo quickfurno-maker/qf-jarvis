@@ -1,6 +1,6 @@
 # Projection Failure Operations — QF Jarvis (QFJ-P03.07 design)
 
-**Status:** Design and planning (QFJ-P03.07A). Adopted 2026-07-21 under [ADR-0040](../decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md). **This document is the design; runtime is delivered slice by slice.** Canonical phase: **QFJ-P03.07 — Projection Failure Operations** ([qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md); historical alias Stage 3.5).
+**Status:** Design and planning (QFJ-P03.07A). Adopted 2026-07-21 under [ADR-0040](../archive/decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md). **This document is the design; runtime is delivered slice by slice.** Canonical phase: **QFJ-P03.07 — Projection Failure Operations** ([qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md); historical alias Stage 3.5).
 
 > **Implementation status.** QFJ-P03.07B (taxonomy/contracts), QFJ-P03.07C (persistence + migration 0006), QFJ-P03.07D (atomic retry-exhaustion integration), and QFJ-P03.07E (failure inspection and quarantine operations) are merged and locked. **QFJ-P03.07F (authorized projection replay execution) is implemented** as an internal replay service: authorize (quarantined → replay-authorized), execute (lease-protected one-shot claim → apply the registered handler to the exact blocked event → atomic success resumes the checkpoint one position, resolves the failure, consumes the authorization), deterministic replay-failure recording (checkpoint stays blocked, failure returns to quarantined), expired-lease takeover, and reconciliation. Every step is authorized, generation-guarded, idempotent, and audited; there is **no automatic scheduler, poller, or bulk replay**. **QFJ-P03.07G (observability, runbook, exit audit) is implemented**: the internal closed-vocabulary structured logger and in-process metrics registry (no third-party dependency, no exporter), the derived health readers and the startup schema gate, post-commit telemetry across the runner, worker, inspection/quarantine and replay paths, a **read-only** inspection CLI on a narrowly scoped internal subpath, the alerting specification, the operational query surface, and the rewritten runbook with ratified recovery objectives. Telemetry never participates in a correctness transaction and a blocked projection never fails liveness, readiness, or deployment health. Migration 0006 is unchanged and applied local/CI only (not managed, not deployed); migration 0007 does not exist.
 
@@ -208,7 +208,7 @@ Only closed safe codes and bounded sanitized digests are stored — never raw pa
 
 ## Schema decision — **SCHEMA_REQUIRED**
 
-The `blocked` checkpoint and immutable attempt log cannot represent the durable lifecycle, actor-attributed action ledger, replay authorization (expiry/consumption/idempotency), or replay evidence without overloading and damaging their invariants. ADR-0021 already specified new tables for this work; migration 0004 excluded them. Full assessment and conceptual objects/constraints/grants: [report 04](../reports/qfj-p03-07-planning/04-schema-assessment-and-migration-0006-verdict.md).
+The `blocked` checkpoint and immutable attempt log cannot represent the durable lifecycle, actor-attributed action ledger, replay authorization (expiry/consumption/idempotency), or replay evidence without overloading and damaging their invariants. ADR-0021 already specified new tables for this work; migration 0004 excluded them. Full assessment and conceptual objects/constraints/grants: [report 04](../archive/reports/qfj-p03-07-planning/04-schema-assessment-and-migration-0006-verdict.md).
 
 ## Migration 0006 decision
 
@@ -223,11 +223,11 @@ The `blocked` checkpoint and immutable attempt log cannot represent the durable 
 
 ## Implementation slices
 
-See [ADR-0040](../decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md) and [report 05](../reports/qfj-p03-07-planning/05-implementation-slices-test-plan-and-readiness-verdict.md): QFJ-P03.07B contracts → C persistence (migration 0006, separately authorized) → D retry-exhaustion integration → E inspection/quarantine → F authorized replay → G observability/runbook/exit audit.
+See [ADR-0040](../archive/decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md) and [report 05](../archive/reports/qfj-p03-07-planning/05-implementation-slices-test-plan-and-readiness-verdict.md): QFJ-P03.07B contracts → C persistence (migration 0006, separately authorized) → D retry-exhaustion integration → E inspection/quarantine → F authorized replay → G observability/runbook/exit audit.
 
 ## Test matrix
 
-The 38-case matrix (first failure → exhaustion → restart → concurrency → checkpoint safety → isolation → operator idempotency → replay authorization/execution → redaction → rollback safety → least privilege → API containment → rebuild compatibility) is enumerated in [report 05](../reports/qfj-p03-07-planning/05-implementation-slices-test-plan-and-readiness-verdict.md).
+The 38-case matrix (first failure → exhaustion → restart → concurrency → checkpoint safety → isolation → operator idempotency → replay authorization/execution → redaction → rollback safety → least privilege → API containment → rebuild compatibility) is enumerated in [report 05](../archive/reports/qfj-p03-07-planning/05-implementation-slices-test-plan-and-readiness-verdict.md).
 
 ## Exit criteria (QFJ-P03.07)
 

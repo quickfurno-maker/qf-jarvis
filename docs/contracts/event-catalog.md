@@ -15,7 +15,7 @@ qf.<aggregate>.<past-tense-fact>
 
 Lowercase, dot-separated, always past tense. `qf.` names the QuickFurno canonical namespace, so an event from anywhere else is distinguishable on sight.
 
-**Past tense is not a style preference.** An event is a statement that something _happened_. `qf.communication.state-recorded` is a fact. `qf.communication.send` would be an instruction — and the moment a consumer can be instructed by an event, the event bus has become a command channel, and any producer on it has become an authority. The naming convention is the first line of defence against that, and it is recorded in [ADR-0013](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
+**Past tense is not a style preference.** An event is a statement that something _happened_. `qf.communication.state-recorded` is a fact. `qf.communication.send` would be an instruction — and the moment a consumer can be instructed by an event, the event bus has become a command channel, and any producer on it has become an authority. The naming convention is the first line of defence against that, and it is recorded in [ADR-0013](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md).
 
 ---
 

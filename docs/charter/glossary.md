@@ -25,7 +25,7 @@ A cluster of business data treated as a single unit of consistency and ownership
 
 ### Source of truth
 
-The single system whose state is authoritative for a given piece of data. For all QuickFurno business data, that system is QuickFurno Core — permanently. See [ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md).
+The single system whose state is authoritative for a given piece of data. For all QuickFurno business data, that system is QuickFurno Core — permanently. See [ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md).
 
 ### Recommendation
 
@@ -41,7 +41,7 @@ The stated reasoning connecting evidence to recommendation, written to be read b
 
 ### Approval request
 
-What the QF Jarvis Control Plane submits when a human clicks approve, reject, or request changes. **A request is not a decision.** QuickFurno Core validates it — identity, authority, current state, risk policy, expiry, recommendation eligibility — and may reject it. Jarvis records what it asked for; Core records what was decided ([ADR-0007](../decisions/ADR-0007-founder-approval-interface-and-authority.md)).
+What the QF Jarvis Control Plane submits when a human clicks approve, reject, or request changes. **A request is not a decision.** QuickFurno Core validates it — identity, authority, current state, risk policy, expiry, recommendation eligibility — and may reject it. Jarvis records what it asked for; Core records what was decided ([ADR-0007](../archive/decisions/ADR-0007-founder-approval-interface-and-authority.md)).
 
 ### Approval decision
 

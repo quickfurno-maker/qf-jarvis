@@ -5,7 +5,7 @@
 
 One workflow: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml). It runs the quality gate and does nothing else.
 
-The decision behind it is [ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md). Phase 0 required it: _"CI arrives in Phase 1. From that point, it runs on every pull request and blocks merge on failure."_
+The decision behind it is [ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md). Phase 0 required it: _"CI arrives in Phase 1. From that point, it runs on every pull request and blocks merge on failure."_
 
 ---
 

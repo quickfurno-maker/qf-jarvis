@@ -1,6 +1,6 @@
 # Riya prompt optimization playbook
 
-**Slice:** RWC-P10 · **Decision:** [ADR-0106](../decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md) · **Companions:** [rubric](./riya-quality-review-rubric.md), [comparison](./riya-candidate-comparison-playbook.md)
+**Slice:** RWC-P10 · **Decision:** [ADR-0106](../archive/decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md) · **Companions:** [rubric](./riya-quality-review-rubric.md), [comparison](./riya-candidate-comparison-playbook.md)
 
 How to improve Riya's prompt without breaking anything, and without measuring the improvement with the
 thing being improved.

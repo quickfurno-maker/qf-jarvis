@@ -33,7 +33,8 @@ const ROADMAP = 'docs/architecture/qf-jarvis-roadmap-v3.md';
 const CONSTITUTION = 'docs/governance/agent-constitution.md';
 const MATRIX = 'docs/governance/authority-routing-data-access-matrix.md';
 const OVERLAY = 'docs/architecture/aarohi-vendor-growth-roadmap-overlay.md';
-const ADR = 'docs/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md';
+const ADR =
+  'docs/archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md';
 const JARVIS_OS = 'docs/architecture/jarvis-os.md';
 
 const CANONICAL: readonly string[] = Object.freeze([ROADMAP, CONSTITUTION, MATRIX, OVERLAY, ADR]);
@@ -124,7 +125,7 @@ describe('QFJ-P12 (ADR-0085) canonical governance consistency', () => {
       expect(roadmap).toContain('QFJ-P09.04');
       expect(roadmap).toContain('ADR-0109-qfj-p09-04-durable-execution-dispatch-composition.md');
       expect(
-        readdirSync(join(REPO_ROOT, 'docs/decisions')).some((entry) =>
+        readdirSync(join(REPO_ROOT, 'docs/archive/decisions')).some((entry) =>
           entry.startsWith('ADR-0109-qfj-p09-04'),
         ),
       ).toBe(true);

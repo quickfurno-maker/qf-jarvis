@@ -3,7 +3,7 @@
 **Status:** Phase 0 — Approved
 **Date:** 2026-07-11
 
-> **This document is authoritative** for how QF Jarvis supports calling and WhatsApp communication. Other documents cross-reference it rather than restating it. Ownership follows [system-boundary.md](./system-boundary.md); the decision is recorded in [ADR-0008](../decisions/ADR-0008-controlled-communication-capability.md).
+> **This document is authoritative** for how QF Jarvis supports calling and WhatsApp communication. Other documents cross-reference it rather than restating it. Ownership follows [system-boundary.md](./system-boundary.md); the decision is recorded in [ADR-0008](../archive/decisions/ADR-0008-controlled-communication-capability.md).
 >
 > **Nothing here is implemented.** Phase 0 documents compatibility and governance only. No WhatsApp integration, telephony, speech-to-text, text-to-speech, provider API, QuickFurno Core Automation workflow, or UI exists or may be built in this phase.
 
@@ -194,7 +194,7 @@ Jarvis, Riya, and Anisha may all use this runtime. Each nonetheless retains **se
 - evaluation datasets
 - escalation rules
 
-**Shared plumbing must not become a shared identity.** If Anisha's vendor win-back templates are reachable by Riya, or Jarvis inherits the union of every agent's recipient eligibility, then four bounded agents ([ADR-0006](../decisions/ADR-0006-agent-responsibility-boundaries.md)) have quietly become one unbounded agent with four names — and it now has a phone line.
+**Shared plumbing must not become a shared identity.** If Anisha's vendor win-back templates are reachable by Riya, or Jarvis inherits the union of every agent's recipient eligibility, then four bounded agents ([ADR-0006](../archive/decisions/ADR-0006-agent-responsibility-boundaries.md)) have quietly become one unbounded agent with four names — and it now has a phone line.
 
 ---
 
@@ -258,7 +258,7 @@ Core owns all of the following. Jarvis may hold **derived, non-authoritative** v
 
 ## The communication contracts
 
-Three contracts carry a communication from *asking* to *truth*. They are separate on purpose: each is a different actor making a different claim, and the separations are what make the rules above enforceable rather than merely stated ([communication-contract.md](../contracts/communication-contract.md), [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md)).
+Three contracts carry a communication from *asking* to *truth*. They are separate on purpose: each is a different actor making a different claim, and the separations are what make the rules above enforceable rather than merely stated ([communication-contract.md](../contracts/communication-contract.md), [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md)).
 
 | Contract | Produced by | What it claims |
 | --- | --- | --- |
@@ -275,7 +275,7 @@ A request is powerless by **shape**, not by convention:
 - **No destination.** The recipient is an **opaque Core entity reference** — never a phone number, never an email address; the identifier character set excludes `@` and `+`, so neither will parse. **The object cannot reach a person.** This is what degrades a prompt-injection attack from *"make the system call me"* to *"make the system suggest something odd to a human who can see the evidence."*
 - **Content is a reference, never a body.** It names an approved **template** (messaging) or an approved **script** (voice), *with its version*. There is no message-body field, because a free-text body is where a careless or compromised agent writes something nobody approved, and where personal data arrives by accident. Template variables live in a governed container that refuses credentials, contact details, raw provider content, and model internals by key *and* by value shape — so the "just put it in the variables" escape hatch is closed too.
 - **Expiry is mandatory**, and an unanswered request dies rather than ripening.
-- **`requiredApproval` is never `none`** — a communication always reaches a person. On the **voice** channel it must be `stronger-approval` or `founder`: explicit human approval on **every** call ([ADR-0017](../decisions/ADR-0017-live-communication-sequencing.md)).
+- **`requiredApproval` is never `none`** — a communication always reaches a person. On the **voice** channel it must be `stronger-approval` or `founder`: explicit human approval on **every** call ([ADR-0017](../archive/decisions/ADR-0017-live-communication-sequencing.md)).
 
 ### `CommunicationAuthorizationV1` — the Communication Core decides
 
@@ -438,7 +438,7 @@ Future Jarvis buttons — **Call client**, **Call vendor**, **Send WhatsApp**, *
 
 **A user-facing Send or Call action may initiate the governed flow. The action is not considered delivered or completed merely because the button was clicked.**
 
-The UI shows the authoritative lifecycle states above. In flight renders as **authorization requested** or **execution submitted** — never as *sent*, never as *delivered*, never as a green tick. A refusal renders as **rejected**, with Core's reason. This is the communication instance of the general rule in [ADR-0007](../decisions/ADR-0007-founder-approval-interface-and-authority.md): a button click inside Jarvis initiates a governed request, not an authorization — and here, not a delivery either.
+The UI shows the authoritative lifecycle states above. In flight renders as **authorization requested** or **execution submitted** — never as *sent*, never as *delivered*, never as a green tick. A refusal renders as **rejected**, with Core's reason. This is the communication instance of the general rule in [ADR-0007](../archive/decisions/ADR-0007-founder-approval-interface-and-authority.md): a button click inside Jarvis initiates a governed request, not an authorization — and here, not a delivery either.
 
 The failure mode is concrete and worth naming: the founder clicks **Call vendor**, the UI shows a confident tick, and Core refused because the vendor is on do-not-contact. The founder now believes a conversation happened. Nothing did — and every subsequent decision rests on a fiction the interface invented.
 

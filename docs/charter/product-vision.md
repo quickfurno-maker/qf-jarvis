@@ -49,7 +49,7 @@ Jitin reads campaigns against the metric that actually matters: cost per **verif
 
 Nothing reaches a real client, vendor, or ad account without an explicit authorization decision recorded in QuickFurno Core. Approval is either a human decision or an explicit policy — never an implicit default, never an agent's own judgment.
 
-The founder will be able to approve **from the Jarvis Control Plane**, because that is where the evidence is — but the click submits an approval *request*. QuickFurno Core validates it, decides, records the authoritative decision, and emits it; Jarvis then displays a result it did not choose. Hosting the button is not holding the authority ([ADR-0007](../decisions/ADR-0007-founder-approval-interface-and-authority.md)).
+The founder will be able to approve **from the Jarvis Control Plane**, because that is where the evidence is — but the click submits an approval *request*. QuickFurno Core validates it, decides, records the authoritative decision, and emits it; Jarvis then displays a result it did not choose. Hosting the button is not holding the authority ([ADR-0007](../archive/decisions/ADR-0007-founder-approval-interface-and-authority.md)).
 
 ### 9. Explainable recommendations
 

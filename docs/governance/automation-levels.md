@@ -63,7 +63,7 @@ The first level where Jarvis's output can reach a real client, vendor, or ad acc
 
 One **narrow, low-risk, reversible** recommendation class at a time may be promoted, after passing its evaluation gates, with the business owner's explicit approval. The policy authorizing it is explicit, versioned, and **attributable in the audit trail exactly as a human approver would be**.
 
-**Never money.** Not recharges, not payments, not wallet effects, not package changes, not ad spend ([ADR-0005](../decisions/ADR-0005-human-and-policy-approval.md)).
+**Never money.** Not recharges, not payments, not wallet effects, not package changes, not ad spend ([ADR-0005](../archive/decisions/ADR-0005-human-and-policy-approval.md)).
 
 **Voice is not automated by this ADR, and cannot be automated by extension of it.** See "Where voice sits" below. A **templated, consent-checked, low-risk WhatsApp message** may become a Level 4 candidate — one narrow class at a time, after passing its gates.
 
@@ -125,7 +125,7 @@ Note what they share: in every case **the recipient asked for the call**. That i
 
 ## Revocation
 
-Every automated class can be **switched off**, and switching it off must cost nothing and break nothing. This is achievable precisely because Jarvis owns no business state ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md)) — turning off a policy returns the class to human approval, and QuickFurno Core does not notice.
+Every automated class can be **switched off**, and switching it off must cost nothing and break nothing. This is achievable precisely because Jarvis owns no business state ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md)) — turning off a policy returns the class to human approval, and QuickFurno Core does not notice.
 
 Revocation is **automatic** on breach of the incorrect-automated-action threshold, and **manual** at any time, by the founder, an administrator with authority, or whoever holds compliance responsibility — without needing to justify it first.
 

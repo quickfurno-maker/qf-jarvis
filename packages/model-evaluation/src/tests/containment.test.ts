@@ -180,7 +180,7 @@ describe('observability and authority', () => {
 
   it('(54) documents the Conversation Operations Center as mandatory-later but implements none of it', () => {
     const adr = readRepo(
-      'docs/decisions/ADR-0052-qfj-p04-04-evaluation-and-red-team-foundation.md',
+      'docs/archive/decisions/ADR-0052-qfj-p04-04-evaluation-and-red-team-foundation.md',
     );
     expect(adr).toMatch(/Conversation Operations Center/);
     expect(adr).toMatch(/mandatory later phase/i);

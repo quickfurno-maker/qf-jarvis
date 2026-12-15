@@ -49,7 +49,7 @@
  * for validation only). Contract validation still runs *behind* signature verification, never in
  * front of it.
  *
- * See docs/decisions/ADR-0027 (Stage 3.2 protocol), ADR-0029 (semantic digest), ADR-0030
+ * See docs/archive/decisions/ADR-0027 (Stage 3.2 protocol), ADR-0029 (semantic digest), ADR-0030
  * (validated event preparation), and ADR-0020 (the parent design).
  */
 

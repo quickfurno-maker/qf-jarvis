@@ -29,7 +29,7 @@ Owned by QuickFurno Core. QF Jarvis may **read derived views** of these and may 
 | **leads** | Lead records, verification status, qualification, lifecycle |
 | **clients** | Client identity, requirements, relationship state |
 | **vendors** | Vendor identity, qualification, onboarding and activation state, service areas, categories, performance |
-| **assignments** | Which vendors received which lead, in batches. Enforces the vendor cap: an **initial batch of at most 3**, **one replacement batch of at most 3 additional unique vendors** (on explicit client confirmation), and a **lifetime maximum of 6 unique vendors per lead-category**. This rule is QuickFurno Core's, not Jarvis's ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)) |
+| **assignments** | Which vendors received which lead, in batches. Enforces the vendor cap: an **initial batch of at most 3**, **one replacement batch of at most 3 additional unique vendors** (on explicit client confirmation), and a **lifetime maximum of 6 unique vendors per lead-category**. This rule is QuickFurno Core's, not Jarvis's ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)) |
 | **packages** | Package definitions, eligibility, purchase, state, expiry |
 | **wallets** | Balances, debits, credits |
 | **payments** | Money movement |

@@ -2,7 +2,7 @@
 
 **Status:** Ratified 2026-07-24 — QFJ-P03.07G.
 **Owner:** Engineering.
-**Relates to:** [ADR-0040](../decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md) · [projection-failure-operations.md](../architecture/projection-failure-operations.md) · [projection-failure-operations-runbook.md](./projection-failure-operations-runbook.md) · [projection-failure-queries.md](./projection-failure-queries.md)
+**Relates to:** [ADR-0040](../archive/decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md) · [projection-failure-operations.md](../architecture/projection-failure-operations.md) · [projection-failure-operations-runbook.md](./projection-failure-operations-runbook.md) · [projection-failure-queries.md](./projection-failure-queries.md)
 
 > **This is a specification, not an integration.** QFJ-P03.07G ships **no** pager, webhook, email, or
 > Slack delivery, and **no** metrics exporter. It defines the conditions, severities, windows,

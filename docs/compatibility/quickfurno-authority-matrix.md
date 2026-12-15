@@ -3,7 +3,7 @@
 **Status:** Compatibility baseline. **Read-only analysis.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 ---
 
@@ -15,7 +15,7 @@
 - **No Jarvis→provider path.** No WhatsApp API call, no telephony, no provider credential inside the Jarvis trust zone.
 - **No Jarvis write path into any QuickFurno business table.** Not permanently, not temporarily, **not "just as a cache."**
 
-**This is enforced structurally, not by policy.** `ExecutionIntentV1.issuer` is the literal `quickfurno-core` and `executor` the literal `QuickFurno Core Automation` — so **Jarvis cannot construct a valid execution intent**, even in error, even if an agent tried ([ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md), [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md)).
+**This is enforced structurally, not by policy.** `ExecutionIntentV1.issuer` is the literal `quickfurno-core` and `executor` the literal `QuickFurno Core Automation` — so **Jarvis cannot construct a valid execution intent**, even in error, even if an agent tried ([ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md), [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md)).
 
 **Every action has exactly one authoritative owner, and it is never Jarvis.**
 
@@ -99,12 +99,12 @@ These are places where **Core's implemented reality conflicts with the accepted 
 
 ### Conflict 1 — the vendor cap. **9 in code, 3 in Core's docs, 6 in the canonical policy.**
 
-| Source                                                                                                      | Value                                                                                                   |
-| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Core code — `ADMIN_MANUAL_TOTAL_VENDOR_LIMIT` (`lib/config.ts:113`)                                         | **9 per lead**                                                                                          |
-| Core code — `NORMAL_PRIMARY_VENDOR_LIMIT` (`lib/config.ts:112`)                                             | 3 (auto-match only)                                                                                     |
-| Core docs — `quickfurno-aos-flow.md:195`                                                                    | _"Maximum 3 vendors."_ ← **stale**                                                                      |
-| **Canonical policy** ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)) | **3 initial + 3 replacement = 6 lifetime per lead-category, no overlap, exactly one replacement batch** |
+| Source                                                                                                              | Value                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Core code — `ADMIN_MANUAL_TOTAL_VENDOR_LIMIT` (`lib/config.ts:113`)                                                 | **9 per lead**                                                                                          |
+| Core code — `NORMAL_PRIMARY_VENDOR_LIMIT` (`lib/config.ts:112`)                                                     | 3 (auto-match only)                                                                                     |
+| Core docs — `quickfurno-aos-flow.md:195`                                                                            | _"Maximum 3 vendors."_ ← **stale**                                                                      |
+| **Canonical policy** ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)) | **3 initial + 3 replacement = 6 lifetime per lead-category, no overlap, exactly one replacement batch** |
 
 Core has **no batch number, no replacement concept, and no lifetime cap.** Its `primary` and `recovery` counts are **derived slices of one `DISTINCT COUNT`**, and a **bad-lead-reported assignment still occupies a slot**.
 

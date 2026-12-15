@@ -3,7 +3,7 @@
 **Status:** Compatibility baseline. **Read-only analysis. No emitter, ingester or endpoint was built.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 ---
 
@@ -21,7 +21,7 @@ Not "emits them in a different shape" — **emits none of them.** The canonical 
 
 ## Shared envelope facts
 
-Every canonical event carries the same envelope ([ADR-0013](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md)):
+Every canonical event carries the same envelope ([ADR-0013](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md)):
 
 | Field               | Rule                                                                                                                                                                                                                  |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,13 +94,13 @@ Legend — **Status**: ✅ canonical event exists · ⚠️ exists but Core lack
 
 ## B. Ordering, idempotency and delivery
 
-| Property                    | Requirement                                                                                                                                                                                                                                                                               | Core today                                           |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| **Idempotency key**         | `eventId`, generated **once**, in the business transaction                                                                                                                                                                                                                                | ❌ Fabricated from `Date.now()` + `Math.random()`    |
-| **Delivery**                | **At-least-once, durable, acknowledged.** Redelivery expected and safe                                                                                                                                                                                                                    | ❌ **Best-effort. A failed webhook is a lost event** |
-| **Ordering**                | **Deterministic ingestion order only.** Jarvis does **not** claim business or per-aggregate ordering — the envelope carries **no aggregate sequence**, so **there is no sequence to detect a gap in** ([ADR-0022](../decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)) | ❌ No ordering guarantee                             |
-| **Correlation / causation** | Preserved end to end                                                                                                                                                                                                                                                                      | ❌ Not threaded                                      |
-| **Signature**               | Ed25519, verified before parsing                                                                                                                                                                                                                                                          | ❌ Unsigned                                          |
+| Property                    | Requirement                                                                                                                                                                                                                                                                                       | Core today                                           |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Idempotency key**         | `eventId`, generated **once**, in the business transaction                                                                                                                                                                                                                                        | ❌ Fabricated from `Date.now()` + `Math.random()`    |
+| **Delivery**                | **At-least-once, durable, acknowledged.** Redelivery expected and safe                                                                                                                                                                                                                            | ❌ **Best-effort. A failed webhook is a lost event** |
+| **Ordering**                | **Deterministic ingestion order only.** Jarvis does **not** claim business or per-aggregate ordering — the envelope carries **no aggregate sequence**, so **there is no sequence to detect a gap in** ([ADR-0022](../archive/decisions/ADR-0022-projections-ordering-and-rebuild-determinism.md)) | ❌ No ordering guarantee                             |
+| **Correlation / causation** | Preserved end to end                                                                                                                                                                                                                                                                              | ❌ Not threaded                                      |
+| **Signature**               | Ed25519, verified before parsing                                                                                                                                                                                                                                                                  | ❌ Unsigned                                          |
 
 **Reducers must be late-event-safe.** Per-aggregate ordering would require a future versioned envelope carrying a sequence, **which requires Core to emit one — a Phase 11 decision that must not be invented here.**
 

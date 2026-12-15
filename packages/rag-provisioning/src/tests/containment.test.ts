@@ -120,7 +120,7 @@ describe('authority and Conversation Operations boundary', () => {
   });
 
   it('(27) documents the Conversation Operations Center as mandatory-later but implements none of it', () => {
-    const adr = readRepo('docs/decisions/ADR-0053-qfj-p04-05-no-op-rag-provisioning.md');
+    const adr = readRepo('docs/archive/decisions/ADR-0053-qfj-p04-05-no-op-rag-provisioning.md');
     expect(adr).toMatch(/Conversation Operations Center/);
     expect(adr).toMatch(/mandatory later phase/i);
     for (const file of productionFiles()) {

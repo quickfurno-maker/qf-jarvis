@@ -3,7 +3,7 @@
 **Status:** Phase 2 — Contracts and Canonical Events (complete and approved, 2026-07-12)
 **Date:** 2026-07-12
 
-The contracts that encode the vendor assignment policy. See [ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md) for the decision and the rejected alternatives.
+The contracts that encode the vendor assignment policy. See [ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md) for the decision and the rejected alternatives.
 
 ---
 

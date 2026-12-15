@@ -49,7 +49,7 @@ Provide the evaluation machinery that lets a narrow, low-risk recommendation cla
 
 ### N1 — Replacing QuickFurno Core
 
-QF Jarvis is a layer beside QuickFurno Core, not a successor to it. Core owns business truth and authorization permanently. See [ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md).
+QF Jarvis is a layer beside QuickFurno Core, not a successor to it. Core owns business truth and authorization permanently. See [ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md).
 
 ### N2 — Allowing Jarvis to own money or wallet truth
 
@@ -57,7 +57,7 @@ Wallets, packages, payments, recharges, and every balance in the system are owne
 
 ### N3 — Direct provider execution by Jarvis
 
-Jarvis holds no provider credentials and makes no calls to WhatsApp, SMS, email, voice, CRM, Google Ads, Meta Ads, or any other provider. Execution belongs to QuickFurno Core Automation, and only for authorized execution intents. See [ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md).
+Jarvis holds no provider credentials and makes no calls to WhatsApp, SMS, email, voice, CRM, Google Ads, Meta Ads, or any other provider. Execution belongs to QuickFurno Core Automation, and only for authorized execution intents. See [ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md).
 
 ### N4 — Uncontrolled autonomous decisions
 
@@ -65,7 +65,7 @@ No agent authorizes its own recommendation. High confidence is not authority. Au
 
 ### N5 — Premature microservices
 
-We start as a modular monolith. Service extraction happens when a real scaling or ownership boundary demands it, with evidence. See [ADR-0004](../decisions/ADR-0004-modular-monolith-first.md).
+We start as a modular monolith. Service extraction happens when a real scaling or ownership boundary demands it, with evidence. See [ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md).
 
 ### N6 — Building all agents simultaneously
 

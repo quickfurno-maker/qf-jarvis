@@ -1,7 +1,7 @@
 # Projection Failure — Operational Query Surface (QFJ-P03.07G)
 
 **Status:** Ratified 2026-07-24 — QFJ-P03.07G.
-**Relates to:** [projection-failure-operations-runbook.md](./projection-failure-operations-runbook.md) · [projection-failure-alerting.md](./projection-failure-alerting.md) · [ADR-0040](../decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md)
+**Relates to:** [projection-failure-operations-runbook.md](./projection-failure-operations-runbook.md) · [projection-failure-alerting.md](./projection-failure-alerting.md) · [ADR-0040](../archive/decisions/ADR-0040-projection-failure-operations-quarantine-and-authorized-replay.md)
 
 > **Read-only. Every statement here is a `SELECT`.** There is no `UPDATE`, `INSERT`, `DELETE`, or DDL in
 > this document, and there must never be. Repairing projection-failure state by hand is a prohibited

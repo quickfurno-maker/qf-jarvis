@@ -3,7 +3,7 @@
 **Status:** Phase 1 — Engineering Foundation
 **Date:** 2026-07-11
 
-The working reference for where code goes and why. The decision behind it is [ADR-0010](../decisions/ADR-0010-workspace-and-module-structure.md); the architecture it serves is [ADR-0004](../decisions/ADR-0004-modular-monolith-first.md).
+The working reference for where code goes and why. The decision behind it is [ADR-0010](../archive/decisions/ADR-0010-workspace-and-module-structure.md); the architecture it serves is [ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md).
 
 ---
 
@@ -134,7 +134,7 @@ apps/*  ──depends on──▶  packages/*
 - A package **may never** depend on an application, or reach back into one.
 - An application **may never** depend on another application. If `api` and `worker` need the same thing, that thing is a package — that is what the word means.
 
-This is not merely a convention that review has to police. pnpm's isolated `node_modules` means a workspace project can import only what it **declares** ([ADR-0009](../decisions/ADR-0009-runtime-language-and-package-manager.md)). An undeclared cross-boundary import does not resolve. The package manager enforces the rule; review does not have to remember it.
+This is not merely a convention that review has to police. pnpm's isolated `node_modules` means a workspace project can import only what it **declares** ([ADR-0009](../archive/decisions/ADR-0009-runtime-language-and-package-manager.md)). An undeclared cross-boundary import does not resolve. The package manager enforces the rule; review does not have to remember it.
 
 **The direction still holds, unchanged, with three packages in the tree.** `@qf-jarvis/event-backbone` depends on **nothing in this workspace** — not on `contracts`, not on an application. Its only dependency is `pg`. `@qf-jarvis/event-ingestion` (Stage 3.2) also depends on **nothing in this workspace** and has **no third-party runtime dependency at all** — `node:crypto` only. And `apps/api` and `apps/worker` still import nothing: none has grown a dependency on any package. A shared module that already reached across to another shared module in its first stage would have told you the boundary was drawn in the wrong place.
 
@@ -171,7 +171,7 @@ Phase 3's event backbone is _"the load-bearing infrastructure of the entire syst
 
 ### `@qf-jarvis/contracts` — the first
 
-Phase 2 created it: the versioned, runtime-validatable data contracts — canonical events, recommendations, approval decisions, execution intents, execution results, and governed communication lifecycle records ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md), [ADR-0012](../decisions/ADR-0012-runtime-contract-validation.md), [ADR-0013](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md), [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md)).
+Phase 2 created it: the versioned, runtime-validatable data contracts — canonical events, recommendations, approval decisions, execution intents, execution results, and governed communication lifecycle records ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md), [ADR-0012](../archive/decisions/ADR-0012-runtime-contract-validation.md), [ADR-0013](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md), [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md)).
 
 It clears the bar without argument: every later phase depends on it, and a contract two systems must agree on is exactly what a versioning obligation and a review surface are for.
 
@@ -181,7 +181,7 @@ Documentation: [docs/contracts/](../contracts/).
 
 ### `@qf-jarvis/event-backbone` — the second
 
-Phase 3, Stage 3.1 created it, and it currently holds **the PostgreSQL persistence foundation and nothing else**: a validated database configuration, a connection pool, a transaction helper, a forward-only migration runner with checksum verification, and the immutable canonical event log ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md)).
+Phase 3, Stage 3.1 created it, and it currently holds **the PostgreSQL persistence foundation and nothing else**: a validated database configuration, a connection pool, a transaction helper, a forward-only migration runner with checksum verification, and the immutable canonical event log ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md)).
 
 **What is deliberately not in it: no ingestion, no signature verification, no deduplication behaviour, no projections, no checkpoints, no retries, no dead letters, no replay, no test emitter, and no worker loop.** Those are later stages of Phase 3, each with its own Accepted ADR. The `UNIQUE (event_id)` constraint lays the _foundation_ for eventId idempotency; it is not yet the behaviour that distinguishes a benign duplicate from a conflicting one, and the package does not claim it is.
 
@@ -192,7 +192,7 @@ Two structural properties are worth naming, because they are what keep this pack
 
 **No application imports it yet**, and that is correct: Stage 3.1 provides persistence. Stage 3.2 adds pure signature verification in a **separate** package (`event-ingestion`) that does **not** touch persistence; **Stage 3.3** is where ingestion composes the verifier, contract validation, and this persistence. `apps/api` and `apps/worker` remain `export {};`.
 
-The database it talks to is **Jarvis's own** — never QuickFurno Core's database, **never QuickFurno Core's Supabase project**, never a QuickFurno business table ([ADR-0001](../decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §2). Deployment uses a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)), as a Postgres host and nothing more — **the package's only dependency is still `pg`, and there is no `@supabase/supabase-js` in this repository.**
+The database it talks to is **Jarvis's own** — never QuickFurno Core's database, **never QuickFurno Core's Supabase project**, never a QuickFurno business table ([ADR-0001](../archive/decisions/ADR-0001-source-of-truth-boundary.md), [ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §2). Deployment uses a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)), as a Postgres host and nothing more — **the package's only dependency is still `pg`, and there is no `@supabase/supabase-js` in this repository.**
 
 **Every object it creates lives in the private `qf_jarvis` schema, never in `public`**, and every reference to one is fully qualified — nothing depends on an ambient `search_path`. The schema is revoked from `PUBLIC`, and from the provider's own roles wherever those roles exist, on **every** migration run.
 
@@ -200,13 +200,13 @@ Documentation: [packages/event-backbone/README.md](../../packages/event-backbone
 
 ### `@qf-jarvis/event-ingestion` — the third
 
-Phase 3, Stage 3.2 created it, and it currently holds **pure Ed25519 signature verification and nothing else**: the `verifySignature` function, a validated public-key registry, the strict envelope parser, and the protocol constants ([ADR-0027](../decisions/ADR-0027-stage-3-2-signature-verification-protocol.md)). It is the **trust boundary in front of the event log** — the layer that authenticates what arrives from Core before anything believes it.
+Phase 3, Stage 3.2 created it, and it currently holds **pure Ed25519 signature verification and nothing else**: the `verifySignature` function, a validated public-key registry, the strict envelope parser, and the protocol constants ([ADR-0027](../archive/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md)). It is the **trust boundary in front of the event log** — the layer that authenticates what arrives from Core before anything believes it.
 
 **What is deliberately not in it: no ingest function, no persistence, no contract parsing, no idempotency, no deduplication, no dead letters, no replay, no HTTP endpoint, and no worker loop.** Those are **Stage 3.3 (validated signed ingestion) and later**, which _compose_ this verifier with `@qf-jarvis/contracts` (validation) and `@qf-jarvis/event-backbone` (persistence). Stage 3.2 refuses a forged, altered, stale, or wrongly-keyed body; it does not yet decide what a good one becomes.
 
 **It depends on nothing** — not `contracts`, not `event-backbone`, not `pg`; `node:crypto` only. It reads no environment, file, or network: time and keys are injected. Importing it causes no effect.
 
-**Reconciling the "two or more real consumers" bar.** This package is created ahead of its consumers, which is normally exactly what the bar forbids. It is justified not by "it feels shared" but by an **owner-approved architectural decision**: [ADR-0020](../decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) §10 already established that _"ingestion is a package,"_ and [ADR-0027](../decisions/ADR-0027-stage-3-2-signature-verification-protocol.md) accepts the staged boundary in which Stage 3.2 seeds the package with the verifier and its two real consumers arrive next — the Stage 3.3 ingest path in `worker`, and `apps/api` in Phase 11. A new package remains an architectural change reviewed as one; here that review happened, and it is recorded. **No application imports it yet**, and `apps/api` and `apps/worker` remain `export {};`.
+**Reconciling the "two or more real consumers" bar.** This package is created ahead of its consumers, which is normally exactly what the bar forbids. It is justified not by "it feels shared" but by an **owner-approved architectural decision**: [ADR-0020](../archive/decisions/ADR-0020-event-ingestion-signature-verification-and-idempotency.md) §10 already established that _"ingestion is a package,"_ and [ADR-0027](../archive/decisions/ADR-0027-stage-3-2-signature-verification-protocol.md) accepts the staged boundary in which Stage 3.2 seeds the package with the verifier and its two real consumers arrive next — the Stage 3.3 ingest path in `worker`, and `apps/api` in Phase 11. A new package remains an architectural change reviewed as one; here that review happened, and it is recorded. **No application imports it yet**, and `apps/api` and `apps/worker` remain `export {};`.
 
 Documentation: [packages/event-ingestion/README.md](../../packages/event-ingestion/README.md).
 
@@ -220,7 +220,7 @@ There will be no `packages/utils`. A package with no boundary attracts everythin
 
 ## How ADR-0004 is applied here
 
-[ADR-0004](../decisions/ADR-0004-modular-monolith-first.md) requires that **module boundaries be drawn where a service boundary would go**, so that extraction is later a deployment change rather than a rewrite. This layout is that instruction, made concrete:
+[ADR-0004](../archive/decisions/ADR-0004-modular-monolith-first.md) requires that **module boundaries be drawn where a service boundary would go**, so that extraction is later a deployment change rather than a rewrite. This layout is that instruction, made concrete:
 
 | ADR-0004 says                                          | This repository does                                                                        |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |

@@ -25,6 +25,7 @@ import {
 
 import {
   CANONICAL_AOS_SHADOW_DEPLOYMENT,
+  assertActiveProductionProvider,
   enableCanonicalAosShadow,
   loadQuickFurnoWhatsAppProductionWorkerConfig,
 } from '../quickfurno-whatsapp/production-worker-config.js';
@@ -1276,6 +1277,46 @@ describe('V2-only signed transport startup', () => {
     );
     expect(() => requireProductionCoreToolSelector(off, false, false)).toThrow(
       'core-tools-selector-not-certified',
+    );
+  });
+});
+
+describe('parked runtime boundaries', () => {
+  it('keeps standalone Temporal parked and the proactive duties inside the existing worker', () => {
+    expect(source('../../../../apps/temporal-worker/src/run-temporal-worker.ts')).toContain(
+      'QFJ_TEMPORAL_WORKER_PARKED',
+    );
+    expect(source('../../../../apps/temporal-worker/src/run-temporal-worker.ts')).not.toContain(
+      'worker.run()',
+    );
+    expect(source('../../../../apps/api/src/quickfurno-whatsapp/production-worker.ts')).toContain(
+      'runAosSupervisorShadowCycle',
+    );
+    expect(source('../../../../deploy/quickfurno-worker/Dockerfile')).toContain(
+      '--enable-aos-shadow',
+    );
+    expect(source('../../../../compose.yml')).not.toContain('temporal-worker:');
+    expect(source('../../../../compose.yml')).not.toContain('livekit-voice-agent:');
+    expect(source('../../../../compose.yml')).not.toContain('proactive-worker:');
+  });
+
+  it('refuses non-OpenAI production provider before serving composition', () => {
+    const root = tempRoot();
+    const path = join(root, 'worker.json');
+    writeFileSync(path, JSON.stringify(validConfig(root)));
+    const loaded = loadQuickFurnoWhatsAppProductionWorkerConfig(path);
+    expect(() => {
+      assertActiveProductionProvider(loaded);
+    }).toThrow('production-non-openai-provider-parked');
+    expect(() => {
+      assertActiveProductionProvider({ ...loaded, environment: 'staging' });
+    }).not.toThrow();
+    const entrypoint = source(
+      '../../../../apps/api/src/bin/run-quickfurno-whatsapp-production-worker.ts',
+    );
+    expect(entrypoint).toContain('assertActiveProductionProvider(config)');
+    expect(entrypoint.indexOf('assertActiveProductionProvider(config)')).toBeLessThan(
+      entrypoint.indexOf('worker = await createQuickFurnoWhatsAppProductionWorker'),
     );
   });
 });

@@ -1,6 +1,6 @@
 # Jarvis Autonomy & Operations (JAO) capability overlay (JAO-0 ... JAO-7)
 
-**Document status:** Canonical capability overlay owned by **QFJ-P12 - Advanced Intelligence and Future Agents**. Adopted under [ADR-0114](../decisions/ADR-0114-qfj-p12-jarvis-autonomy-operations-mastra-boundary.md). Read with [qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md), [mvp-post-mvp-delivery-overlay.md](./mvp-post-mvp-delivery-overlay.md), and [ADR-0002](../decisions/ADR-0002-recommend-authorize-execute-model.md).
+**Document status:** Canonical capability overlay owned by **QFJ-P12 - Advanced Intelligence and Future Agents**. Adopted under [ADR-0114](../archive/decisions/ADR-0114-qfj-p12-jarvis-autonomy-operations-mastra-boundary.md). Read with [qf-jarvis-roadmap-v3.md](./qf-jarvis-roadmap-v3.md), [mvp-post-mvp-delivery-overlay.md](./mvp-post-mvp-delivery-overlay.md), and [ADR-0002](../archive/decisions/ADR-0002-recommend-authorize-execute-model.md).
 
 **Runtime status: DEFAULT-OFF / SHADOW.** JAO-0 is governance. **JAO-1 through JAO-6 have merged
 OFFLINE, default-off proofs**: an exact-pinned `@mastra/core` dependency, two supervisor
@@ -140,7 +140,7 @@ Exit requires deterministic fixtures for healthy operation, one explainable anom
 
 
 **The offline SHADOW proof for this stage is recorded by
-[ADR-0115](../decisions/ADR-0115-jao1-mastra-shadow-operations-supervisor-proof.md).**
+[ADR-0115](../archive/decisions/ADR-0115-jao1-mastra-shadow-operations-supervisor-proof.md).**
 Framework-specific Mastra code is confined to `apps/worker/src/jao/mastra-supervisor/`; the app root
 does not activate it. The proof parses one injected control-plane snapshot, invokes one bounded L1
 read capability, may make at most one provider-neutral call through the existing QF Model Gateway,
@@ -153,7 +153,7 @@ execution, deployment or production rollout. JAO-1 remains **SHADOW / DEFAULT-OF
 Delegate bounded analysis only to independently governed and active specialists/capabilities. A PLANNED/DISABLED specialist remains unavailable. Delegation never transfers authority.
 
 **The offline SHADOW proof for this stage is recorded by
-[ADR-0116](../decisions/ADR-0116-jao2-governed-specialist-delegation-proof.md).** It lives at
+[ADR-0116](../archive/decisions/ADR-0116-jao2-governed-specialist-delegation-proof.md).** It lives at
 `apps/worker/src/jao/governed-specialist-delegation/` and is activated by nothing. One synthetic
 delegation envelope reaches a local governed registry; availability is decided before invocation, so
 PLANNED, DISABLED, unknown and wrong-capability requests are refused without the specialist being
@@ -175,7 +175,7 @@ Add non-authoritative durable investigation memory: evidence references, hypothe
 It must not become a second CRM, consent database, package catalog, payment ledger, vendor registry, assignment table, or activation source. A remembered authorization is not current permission.
 
 **The offline SHADOW proof for this stage is recorded by
-[ADR-0117](../decisions/ADR-0117-jao3-operational-memory-resumable-investigations.md).** It lives at
+[ADR-0117](../archive/decisions/ADR-0117-jao3-operational-memory-resumable-investigations.md).** It lives at
 `apps/worker/src/jao/operational-memory/` and is activated by nothing. Investigation state is
 durable in PostgreSQL and proved to survive a genuine restart: a checkpoint written through one pool
 is resumed through a NEW pool, adapter and operations layer, and read back through a third.
@@ -204,7 +204,7 @@ managed adoption requires a separate production-activation review.
 Add higher-power tools only inside isolated, least-privilege sandboxes and typed QF capability boundaries. Each tool class requires its own threat model, network/secret/filesystem policy, resource ceiling, approval posture, and rollback.
 
 **The offline SHADOW proof for this stage is recorded by
-[ADR-0118](../decisions/ADR-0118-jao4-sandbox-tool-workbench.md).** It lives at
+[ADR-0118](../archive/decisions/ADR-0118-jao4-sandbox-tool-workbench.md).** It lives at
 `apps/worker/src/jao/sandbox-tool-workbench/` and is activated by nothing.
 
 The first tool class is **VIRTUAL_ARTIFACT_READ_ONLY**: a caller injects a bounded bundle of
@@ -233,7 +233,7 @@ JAO-6 / JAO-7 territory.
 Add scheduled/event-triggered investigations over approved operational signals. Every monitor has a named owner, cadence/trigger, scope, budget, deduplication rule, expiry, quieting rule, and kill switch. Observation may create attention; it does not create business authority.
 
 **The offline SHADOW proof for this stage is recorded by
-[ADR-0119](../decisions/ADR-0119-jao5-controlled-ambient-operations.md).** It lives at
+[ADR-0119](../archive/decisions/ADR-0119-jao5-controlled-ambient-operations.md).** It lives at
 `apps/worker/src/jao/controlled-ambient-operations/` and is activated by nothing.
 
 **There is no scheduler.** `runJao5AmbientCycle` is an explicit function; no timer, cron, queue,
@@ -265,7 +265,7 @@ specialist delegation. The JAO-5 schema is LOCAL and is not managed migration hi
 Permit the supervisor to construct proposals that enter the **existing** recommendation -> Core/human authorization -> execution-intent path. No parallel execution system is introduced. Communication remains subject to execution-time consent/suppression eligibility.
 
 **Implementation proof MERGED (PR #162)**
-([ADR-0120](../decisions/ADR-0120-jao6-governed-business-action-proposals.md)). It remains OFFLINE
+([ADR-0120](../archive/decisions/ADR-0120-jao6-governed-business-action-proposals.md)). It remains OFFLINE
 and DEFAULT-OFF: it submits nothing to Core, creates no approval decision and no execution intent,
 calls no QuickFurno Core Automation, provider or channel, persists nothing, and is imported by no production entry point.
 Exact first-proof boundaries:
@@ -312,7 +312,7 @@ Policy-bounded multi-agent planning, long-running operations, capacity optimizat
 Advanced autonomy does not relax the permanent authority ceiling. Irreversible, financial, identity, consent, entitlement, destructive, or externally binding actions remain behind their governed authority class.
 
 **Implementation proof PROPOSED in `qfj-jao7-advanced-governed-autonomy`, not merged**
-([ADR-0121](../decisions/ADR-0121-jao7-advanced-governed-autonomy.md)). Exact first-proof boundaries:
+([ADR-0121](../archive/decisions/ADR-0121-jao7-advanced-governed-autonomy.md)). Exact first-proof boundaries:
 
 - The loop is `bounded mission -> static policy-bounded plan -> bounded evidence / governed
   specialist work -> continuous evaluation -> canonical RecommendationV1 -> canonical powerless

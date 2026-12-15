@@ -37,7 +37,7 @@ Jarvis is an agent, but not a domain adviser. It sits above the specialists and 
 
 **Jarvis explicitly does not**
 
-- Make a domain judgment of its own. If Jarvis starts making lead-quality judgments itself, Kabir is redundant and the boundary between them is gone. See [ADR-0006](../decisions/ADR-0006-agent-responsibility-boundaries.md).
+- Make a domain judgment of its own. If Jarvis starts making lead-quality judgments itself, Kabir is redundant and the boundary between them is gone. See [ADR-0006](../archive/decisions/ADR-0006-agent-responsibility-boundaries.md).
 - Remember a domain fact. Its memory holds recommendations, agent runs, evaluations, and founder-attention state — and **no client, vendor, or lead context at all**. An agent that accumulates domain context is an agent that has begun to conclude. See [Agent memory](#agent-memory).
 - Authorize anything. Coordination is not authority.
 
@@ -53,7 +53,7 @@ Lead quality. Lead completeness. Spam and fraud signals. Budget plausibility. Ur
 
 **Kabir never replaces LeadLens, TrustShield, MatchForge, or LeadFlow.** Those are QuickFurno Core's systems and they remain **authoritative** — they are what actually scores, screens, matches, and routes a lead. Kabir advises *alongside* them; he does not substitute for them, and where Kabir and Core disagree, **Core is right**. The disagreement is worth surfacing to a human, but it is a signal, never a veto and never an override. An advisory system that quietly becomes the scorer is a second source of truth that nobody decided to create.
 
-*May* assess whether a lead is ready to be matched and whether a vendor profile suits it. *May not* assign a lead, and may not decide how many vendors receive it — the assignment and reassignment policy is a QuickFurno Core business rule, enforced by Core ([responsibility-matrix.md](./responsibility-matrix.md), [ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
+*May* assess whether a lead is ready to be matched and whether a vendor profile suits it. *May not* assign a lead, and may not decide how many vendors receive it — the assignment and reassignment policy is a QuickFurno Core business rule, enforced by Core ([responsibility-matrix.md](./responsibility-matrix.md), [ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)).
 
 ### Riya — the complete client journey
 
@@ -67,7 +67,7 @@ Those are three different failures, and each is worth being concrete about:
 - **Never changes consent.** Consent, preferences, suppressions, and STOP/START belong to the QuickFurno Communication Core, exclusively ([communication-model.md](./communication-model.md)). Unknown or stale consent is **not permission**, and a client who tolerated a delivery update has not agreed to be marketed to.
 - **Never sends directly.** A message reaches a client only after Core authorizes it and QuickFurno Core Automation executes it through an approved provider. Riya recommends what to say, when, and through which channel — and that is the end of her reach.
 
-Dissatisfaction is **evidence**, never confirmation. A replacement requires a confirmation artifact that points at the canonical event in which the client **actually asked**; a model's confidence is not a substitute for that, and may never be promoted into one ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)). Riya will therefore sometimes be right and unable to act — she will spot a dissatisfied client who never asks — and that is the correct outcome, because the failure in the other direction is unrecoverable.
+Dissatisfaction is **evidence**, never confirmation. A replacement requires a confirmation artifact that points at the canonical event in which the client **actually asked**; a model's confidence is not a substitute for that, and may never be promoted into one ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)). Riya will therefore sometimes be right and unable to act — she will spot a dissatisfied client who never asks — and that is the correct outcome, because the failure in the other direction is unrecoverable.
 
 ### Anisha — the complete vendor journey
 
@@ -131,7 +131,7 @@ A composite recommendation with no attributable contributors is a Jarvis conclus
 
 ### Communication routing follows the same rule
 
-Communication does not get a looser rule than reasoning. Client lifecycle communication normally routes to **Riya**; vendor lifecycle to **Anisha**; lead-quality investigation to **Kabir**; marketing-originated communication normally **includes Jitin**. Cross-domain and founder-directed communication **may remain with Jarvis** — and when it does, **Jarvis records which specialists contributed context, and records the routing reason**. Overriding a specialist's ownership silently is prohibited ([communication-model.md](./communication-model.md), [ADR-0008](../decisions/ADR-0008-controlled-communication-capability.md)).
+Communication does not get a looser rule than reasoning. Client lifecycle communication normally routes to **Riya**; vendor lifecycle to **Anisha**; lead-quality investigation to **Kabir**; marketing-originated communication normally **includes Jitin**. Cross-domain and founder-directed communication **may remain with Jarvis** — and when it does, **Jarvis records which specialists contributed context, and records the routing reason**. Overriding a specialist's ownership silently is prohibited ([communication-model.md](./communication-model.md), [ADR-0008](../archive/decisions/ADR-0008-controlled-communication-capability.md)).
 
 ### Out-of-domain observations are raised, not acted upon
 
@@ -160,7 +160,7 @@ An agent receives the **minimum data necessary for its domain**. Kabir does not 
 
 Memory is the only artifact in this system that **persists and is reused**. Everything else — a recommendation, an approval, a result — is a statement about a moment. Memory is a belief carried forward. And a persistent, agent-owned store of business facts is, whatever the design document calls it, **a second copy of QuickFurno Core's data**: one that drifts, that nobody reconciles, and that an agent will eventually reason from in preference to the truth.
 
-Memory nevertheless exists, because relationship intelligence is a real product goal and cannot be reconstructed from a single run's context window. So it is bounded by **shape**, not by policy — the constraints below are literals in the schema, not rules a reviewer has to remember ([ADR-0016](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
+Memory nevertheless exists, because relationship intelligence is a real product goal and cannot be reconstructed from a single run's context window. So it is bounded by **shape**, not by policy — the constraints below are literals in the schema, not rules a reviewer has to remember ([ADR-0016](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)).
 
 ### Who may remember what
 
@@ -257,7 +257,7 @@ Examples: *"the lead has no phone number"* is a rule. *"the stated budget is imp
 
 ### Model reasoning goes through the gateway, never a provider directly
 
-When model reasoning *is* warranted, **the agent calls the internal model gateway; it never imports or calls a model provider directly.** The gateway — a **Gemma-first, model-independent** runtime introduced in **Phase 4.0**, ahead of the first specialist — owns model routing, local-versus-remote placement, privacy classification before any remote call, token and cost budgets, concurrency and queue limits, timeouts and circuit breakers, retry budgets, structured-output validation, prompt and model versioning, provenance, provider fallback, and an emergency kill switch ([model-runtime-and-governance.md](./model-runtime-and-governance.md), [ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+When model reasoning *is* warranted, **the agent calls the internal model gateway; it never imports or calls a model provider directly.** The gateway — a **Gemma-first, model-independent** runtime introduced in **Phase 4.0**, ahead of the first specialist — owns model routing, local-versus-remote placement, privacy classification before any remote call, token and cost budgets, concurrency and queue limits, timeouts and circuit breakers, retry budgets, structured-output validation, prompt and model versioning, provenance, provider fallback, and an emergency kill switch ([model-runtime-and-governance.md](./model-runtime-and-governance.md), [ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
 
 That is the same containment argument the whole architecture rests on, applied to model invocation: capability you distribute is capability you cannot govern, so there is exactly one place a prompt becomes a model call. **No consumer AI subscription is a production model backend**, and **no raw chat, model output, or business conversation becomes training data automatically.** All of this is **approved architecture; none of it is implemented.**
 
@@ -285,7 +285,7 @@ An agent that is not evaluated is an agent nobody should trust.
 
 Evaluation is what turns "the agent seems good" into the evidence required to promote an automation level. See [success-metrics.md](../charter/success-metrics.md).
 
-**Two layers of evaluation, and they answer different questions.** The **engineering evaluation harness** — golden cases, hard negatives, adversarial and multilingual prompt injection, routing correctness, domain-boundary refusal, evidence grounding, structured-output compliance, stale- and incomplete-context behaviour, cost and latency regressions, and the Hindi/Hinglish/Romanized-Hindi and Indian-market categories — is built in **Phase 4.2, before the first specialist**, so each agent is graded by a harness that can fail it ([ai-evaluation-observability-and-data-quality.md](./ai-evaluation-observability-and-data-quality.md)). The **real-world business evaluation** above — acceptance, outcome correlation, calibration, shadow comparison, and automation-candidate evidence — remains **Phase 14**. A correct, grounded agent that moves no business metric has passed the first and failed the second, and that is a valid result ([ADR-0028](../decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
+**Two layers of evaluation, and they answer different questions.** The **engineering evaluation harness** — golden cases, hard negatives, adversarial and multilingual prompt injection, routing correctness, domain-boundary refusal, evidence grounding, structured-output compliance, stale- and incomplete-context behaviour, cost and latency regressions, and the Hindi/Hinglish/Romanized-Hindi and Indian-market categories — is built in **Phase 4.2, before the first specialist**, so each agent is graded by a harness that can fail it ([ai-evaluation-observability-and-data-quality.md](./ai-evaluation-observability-and-data-quality.md)). The **real-world business evaluation** above — acceptance, outcome correlation, calibration, shadow comparison, and automation-candidate evidence — remains **Phase 14**. A correct, grounded agent that moves no business metric has passed the first and failed the second, and that is a valid result ([ADR-0028](../archive/decisions/ADR-0028-ai-runtime-foundations-and-roadmap-sequencing.md)).
 
 ---
 

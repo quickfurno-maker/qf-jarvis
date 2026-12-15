@@ -5,7 +5,7 @@
 
 The exact versions this repository runs on, why each is pinned, and the rules for changing them.
 
-The decisions behind them: [ADR-0009](../decisions/ADR-0009-runtime-language-and-package-manager.md) (runtime, language, package manager), [ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) (quality toolchain and CI), and [ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) (the database and its driver).
+The decisions behind them: [ADR-0009](../archive/decisions/ADR-0009-runtime-language-and-package-manager.md) (runtime, language, package manager), [ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) (quality toolchain and CI), and [ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) (the database and its driver).
 
 ---
 
@@ -38,7 +38,7 @@ Strict mode in full, native ESM, `module: nodenext` ([tsconfig.base.json](../../
 >
 > TypeScript 6.0.3 is a **stable release**, and the newest version the whole toolchain supports at once.
 >
-> **Exit condition: upgrade to TypeScript 7 when typescript-eslint's peer range admits it.** Reviewed at every phase gate. [ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) owns this.
+> **Exit condition: upgrade to TypeScript 7 when typescript-eslint's peer range admits it.** Reviewed at every phase gate. [ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md) owns this.
 
 ## Database
 
@@ -53,23 +53,23 @@ Local and CI pin the exact image, and that buys **one specific thing**: a laptop
 
 **It must not be over-read as a claim about the deployed database.** The managed QF-Jarvis project runs a provider-chosen build — 17.6.x at the time of writing, against 17.10 locally — and **that divergence is expected and permitted**. Local/CI patch equality does not imply Supabase patch equality, and asserting otherwise would be asserting something this repository cannot enforce.
 
-What _is_ required: **migrations and queries must remain compatible across supported PostgreSQL 17 minor releases**, and nothing here may depend on behaviour introduced in a specific 17.x patch. **A provider patch upgrade must not require a change to this repository** — and if one ever does, that is a finding worth an ADR rather than a quiet edit ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §7).
+What _is_ required: **migrations and queries must remain compatible across supported PostgreSQL 17 minor releases**, and nothing here may depend on behaviour introduced in a specific 17.x patch. **A provider patch upgrade must not require a change to this repository** — and if one ever does, that is a finding worth an ADR rather than a quiet edit ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §7).
 
-PostgreSQL is required from Stage 3.1 — the full quality gate does not pass without one, and the integration tests **fail rather than skip** when `DATABASE_URL` is absent ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §6, [development-setup.md](./development-setup.md)).
+PostgreSQL is required from Stage 3.1 — the full quality gate does not pass without one, and the integration tests **fail rather than skip** when `DATABASE_URL` is absent ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §6, [development-setup.md](./development-setup.md)).
 
-**Docker Compose runs the local database, and that is all it does.** `compose.yml` is **local-development infrastructure, not a deployment artifact**: no application container, no reverse proxy, no TLS, no backup, no resource limit, no secret management. Phase 0 excluded Docker as a deployment artifact and that exclusion stands; a local database for a developer is a different thing, and [ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §6 is where the distinction is recorded rather than assumed. Nothing in this repository deploys from it.
+**Docker Compose runs the local database, and that is all it does.** `compose.yml` is **local-development infrastructure, not a deployment artifact**: no application container, no reverse proxy, no TLS, no backup, no resource limit, no secret management. Phase 0 excluded Docker as a deployment artifact and that exclusion stands; a local database for a developer is a different thing, and [ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §6 is where the distinction is recorded rather than assumed. Nothing in this repository deploys from it.
 
 ### The deployment provider — and why it changes nothing in this file
 
-Deployed PostgreSQL is a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — **not QuickFurno Core's Supabase project**, which remains forbidden.
+Deployed PostgreSQL is a **dedicated, Supabase-managed QF-Jarvis project** ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md)) — **not QuickFurno Core's Supabase project**, which remains forbidden.
 
 **Supabase is a Postgres host and nothing else.** The driver is still `pg`, the configuration is still `DATABASE_URL`, and **the dependency list below does not change by a single line**. That is the test of whether this is a provider decision or an architecture decision, and it passes: nothing above the driver knows who the host is.
 
 **`@supabase/supabase-js` must not be added.** It is a client for Auth, Storage, Realtime, and PostgREST — every one of which is a capability the architecture withholds from Jarvis, which authorizes nothing, executes nothing, and delivers nothing. The database is already reachable with a driver that is pinned, audited, and script-free; a second way to reach it would add a dependency in order to gain nothing.
 
-**No Supabase project ref, hostname, connection URL, database password, service-role key, `anon` key, or API key appears in this repository**, and none may. The deployment target is identified **outside** the repository, through controlled deployment configuration ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §9). Any Supabase-shaped hostname in the tree is a **synthetic placeholder in a unit test** and is deliberately not a valid ref.
+**No Supabase project ref, hostname, connection URL, database password, service-role key, `anon` key, or API key appears in this repository**, and none may. The deployment target is identified **outside** the repository, through controlled deployment configuration ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §9). Any Supabase-shaped hostname in the tree is a **synthetic placeholder in a unit test** and is deliberately not a valid ref.
 
-**The persistence package supports direct and session-mode connections only** — a Supavisor **transaction-mode** pooler is refused at config construction, because advisory locks and session-level settings do not survive it ([ADR-0023](../decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §6).
+**The persistence package supports direct and session-mode connections only** — a Supavisor **transaction-mode** pooler is refused at config construction, because advisory locks and session-level settings do not survive it ([ADR-0023](../archive/decisions/ADR-0023-dedicated-supabase-managed-postgresql.md) §6).
 
 ## Quality toolchain
 
@@ -97,16 +97,16 @@ One further development dependency lives in the package that needs it rather tha
 
 ## Runtime dependencies
 
-| Package | Version    | Belongs to                           | Why                                                                                                               |
-| ------- | ---------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `zod`   | **4.4.3**  | `@qf-jarvis/contracts` **only**      | Runtime validation at trust boundaries ([ADR-0012](../decisions/ADR-0012-runtime-contract-validation.md))         |
-| `pg`    | **8.22.0** | `@qf-jarvis/event-backbone` **only** | The PostgreSQL driver. Raw SQL, no ORM ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md)) |
+| Package | Version    | Belongs to                           | Why                                                                                                                       |
+| ------- | ---------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `zod`   | **4.4.3**  | `@qf-jarvis/contracts` **only**      | Runtime validation at trust boundaries ([ADR-0012](../archive/decisions/ADR-0012-runtime-contract-validation.md))         |
+| `pg`    | **8.22.0** | `@qf-jarvis/event-backbone` **only** | The PostgreSQL driver. Raw SQL, no ORM ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md)) |
 
 **The root package still has zero runtime dependencies**, and every application still has zero. A dependency belongs to the package that needs it, not to the workspace that happens to contain it.
 
 Zod earns its place by turning an architecture boundary from prose into a parser: TypeScript types are erased at runtime, so at a boundary where the value is `unknown`, `as CanonicalEvent` checks nothing at all.
 
-**`pg` is the second runtime dependency this repository has ever had, and the only one Phase 3 introduces.** There is no ORM, no query builder, and no migration framework. The queries that matter here — `ON CONFLICT DO NOTHING`, advisory locks, ordered scans by identity column, a transactional checkpoint write — are precisely the ones an ORM abstracts away, and precisely the ones that must stay readable in a diff ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §3).
+**`pg` is the second runtime dependency this repository has ever had, and the only one Phase 3 introduces.** There is no ORM, no query builder, and no migration framework. The queries that matter here — `ON CONFLICT DO NOTHING`, advisory locks, ordered scans by identity column, a transactional checkpoint write — are precisely the ones an ORM abstracts away, and precisely the ones that must stay readable in a diff ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §3).
 
 > ### `pg`'s supply-chain profile
 >
@@ -172,7 +172,7 @@ Peer ranges were read from the registry **before** versions were selected — no
 
 The install runs with **`strictPeerDependencies: true`** — verified active via `pnpm config get`, not merely written down — and produces **no peer warnings**. Vitest's optional peers (`jsdom`, `happy-dom`, `@vitest/ui`, coverage providers) are declared optional and are deliberately not installed.
 
-**Two versions are held back on purpose** — TypeScript (6, not 7) and ESLint (10.6.0, not 10.7.0). Both are explained above, both are recorded in [ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md), and the TypeScript one has a named exit condition.
+**Two versions are held back on purpose** — TypeScript (6, not 7) and ESLint (10.6.0, not 10.7.0). Both are explained above, both are recorded in [ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md), and the TypeScript one has a named exit condition.
 
 **Nothing was forced.** `--force`, `--legacy-peer-deps`, and any relaxation of peer validation are prohibited. An unsatisfiable peer combination is a signal that a version choice is wrong — not an obstacle to route around.
 
@@ -206,7 +206,7 @@ There are **no cooldown exemptions** in this repository. `minimumReleaseAgeExclu
 
 **Zero packages in this dependency tree require an install or build script.** `onlyBuiltDependencies` is empty and no approval has been granted to anything.
 
-**Adding a database driver did not change that**, and that is not luck. `pg` was chosen _because_ it is pure JavaScript and declares no lifecycle script; the drivers that would have required one were ruled out by the policy before they were compared on merit ([ADR-0019](../decisions/ADR-0019-durable-event-store-and-persistence.md) §4). The control decided the dependency, rather than the dependency being an argument for relaxing the control.
+**Adding a database driver did not change that**, and that is not luck. `pg` was chosen _because_ it is pure JavaScript and declares no lifecycle script; the drivers that would have required one were ruled out by the policy before they were compared on merit ([ADR-0019](../archive/decisions/ADR-0019-durable-event-store-and-persistence.md) §4). The control decided the dependency, rather than the dependency being an argument for relaxing the control.
 
 If a future install reports an ignored build script, **do not run `pnpm approve-builds` to make the message disappear.** Approving a build script grants that package **arbitrary code execution at install time**, on every developer machine and in CI. It is a supply-chain decision:
 
@@ -214,7 +214,7 @@ If a future install reports an ignored build script, **do not run `pnpm approve-
 2. If it is genuinely required, add **that package alone** to `onlyBuiltDependencies` — never a blanket approval, and never `dangerouslyAllowAllBuilds`.
 3. Record it here, with the reason.
 
-**This repository defines no lifecycle scripts of its own** — no `preinstall`, no `install`, no `postinstall`, no `prepare`. Cloning and installing this repository executes none of our code. There are no Git hooks in Phase 1 ([ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)).
+**This repository defines no lifecycle scripts of its own** — no `preinstall`, no `install`, no `postinstall`, no `prepare`. Cloning and installing this repository executes none of our code. There are no Git hooks in Phase 1 ([ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)).
 
 ### Blast radius
 

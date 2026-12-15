@@ -75,7 +75,7 @@ describe('LiveKit operator voice transport containment', () => {
       'utf8',
     );
     const compose = readFileSync(
-      join(REPO_ROOT, 'deploy', 'livekit-voice-agent', 'compose.production.yml'),
+      join(REPO_ROOT, 'docs', 'archive', 'runtime', 'livekit', 'compose.production.yml'),
       'utf8',
     );
     expect(dockerfile).toContain('USER 10004:10004');

@@ -1,6 +1,6 @@
 # QF Jarvis — MVP Capability Activation Matrix
 
-**Status:** Canonical governance matrix for MVP capability activation. **Not implementation.** Adopted 2026-07-22 under [ADR-0042](../decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). Read with [qf-jarvis-mvp-post-mvp-delivery-overlay.md](../architecture/qf-jarvis-mvp-post-mvp-delivery-overlay.md) and [authority-routing-data-access-matrix.md](./authority-routing-data-access-matrix.md).
+**Status:** Canonical governance matrix for MVP capability activation. **Not implementation.** Adopted 2026-07-22 under [ADR-0042](../archive/decisions/ADR-0042-mvp-and-post-mvp-delivery-overlay-and-controlled-launch-sequencing.md). Read with [qf-jarvis-mvp-post-mvp-delivery-overlay.md](../architecture/qf-jarvis-mvp-post-mvp-delivery-overlay.md) and [authority-routing-data-access-matrix.md](./authority-routing-data-access-matrix.md).
 
 ## Activation states
 

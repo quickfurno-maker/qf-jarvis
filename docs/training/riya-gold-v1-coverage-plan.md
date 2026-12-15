@@ -1,6 +1,6 @@
 # Riya HUMAN GOLD V1 — coverage plan
 
-**Slice:** RID-F1 (plan) · HGV1-A (authored as data) · **Decisions:** [ADR-0107](../decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0108](../decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [wave plan](./riya-human-gold-wave-plan.md), [authoring rubric](./riya-human-gold-authoring-rubric.md), [review workflow](./riya-human-gold-review-workflow.md), [governance](./riya-intelligence-dataset-governance.md), [roadmap](./riya-post-training-roadmap.md)
+**Slice:** RID-F1 (plan) · HGV1-A (authored as data) · **Decisions:** [ADR-0107](../archive/decisions/ADR-0107-riya-intelligence-dataset-foundation-and-leakage-firewall.md), [ADR-0108](../archive/decisions/ADR-0108-riya-human-gold-v1-authoring-and-calibration.md) · **Companions:** [wave plan](./riya-human-gold-wave-plan.md), [authoring rubric](./riya-human-gold-authoring-rubric.md), [review workflow](./riya-human-gold-review-workflow.md), [governance](./riya-intelligence-dataset-governance.md), [roadmap](./riya-post-training-roadmap.md)
 
 **No Gold conversation exists yet.** This is the target authors write against. The `360` is now
 authored as data in the Gold V1 coverage policy, exactly as ADR-0107 §22 required, and it appears in

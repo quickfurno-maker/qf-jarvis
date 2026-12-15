@@ -13,7 +13,7 @@
  *
  * An earlier revision of this note cited ADR-0006 §1 as giving Anisha "acquisition, qualification"
  * among the above. That was the governance at the time and it is no longer current.
- * [ADR-0085](../../../../docs/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
+ * [ADR-0085](../../../../docs/archive/decisions/ADR-0085-qfj-p12-aarohi-vendor-growth-and-roadmap-reconciliation.md)
  * moves cold acquisition of genuinely UNREGISTERED prospects to **Aarohi**, and leaves Anisha the
  * REGISTERED / EXISTING vendor relationship and success lifecycle.
  *

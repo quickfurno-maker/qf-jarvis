@@ -72,15 +72,15 @@ Even a fully compromised agent, emitting a maliciously crafted recommendation, h
 
 All seven were **Accepted** by the business owner on **2026-07-12**, alongside Phase 2 itself.
 
-- [ADR-0012 — Runtime contract validation](../decisions/ADR-0012-runtime-contract-validation.md)
-- [ADR-0013 — Canonical event envelope and versioning](../decisions/ADR-0013-canonical-event-envelope-and-versioning.md)
-- [ADR-0014 — Governed lifecycle contracts](../decisions/ADR-0014-governed-lifecycle-contracts.md) — the authorized-effect chain
-- [ADR-0015 — Complete client journey and reassignment policy](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)
-- [ADR-0016 — Agent memory and learning boundaries](../decisions/ADR-0016-agent-memory-and-learning-boundaries.md)
-- [ADR-0017 — Live communication sequencing](../decisions/ADR-0017-live-communication-sequencing.md)
-- [ADR-0018 — Governed request, communication-authority, and control contracts](../decisions/ADR-0018-governed-request-communication-and-control-contracts.md) — asking is not deciding; eligibility is not authorization
+- [ADR-0012 — Runtime contract validation](../archive/decisions/ADR-0012-runtime-contract-validation.md)
+- [ADR-0013 — Canonical event envelope and versioning](../archive/decisions/ADR-0013-canonical-event-envelope-and-versioning.md)
+- [ADR-0014 — Governed lifecycle contracts](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md) — the authorized-effect chain
+- [ADR-0015 — Complete client journey and reassignment policy](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md)
+- [ADR-0016 — Agent memory and learning boundaries](../archive/decisions/ADR-0016-agent-memory-and-learning-boundaries.md)
+- [ADR-0017 — Live communication sequencing](../archive/decisions/ADR-0017-live-communication-sequencing.md)
+- [ADR-0018 — Governed request, communication-authority, and control contracts](../archive/decisions/ADR-0018-governed-request-communication-and-control-contracts.md) — asking is not deciding; eligibility is not authorization
 
-**Every contract in the package is governed by exactly one of ADR-0014, ADR-0015, ADR-0016, or ADR-0018.** The scope table is in [ADR-0014](../decisions/ADR-0014-governed-lifecycle-contracts.md#scope--what-this-adr-governs-and-what-it-does-not).
+**Every contract in the package is governed by exactly one of ADR-0014, ADR-0015, ADR-0016, or ADR-0018.** The scope table is in [ADR-0014](../archive/decisions/ADR-0014-governed-lifecycle-contracts.md#scope--what-this-adr-governs-and-what-it-does-not).
 
 ## Who produces and consumes what
 

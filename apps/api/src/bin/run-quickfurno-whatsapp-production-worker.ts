@@ -4,6 +4,7 @@ import { isAbsolute } from 'node:path';
 import { startObservability, type ObservabilityRuntime } from '@qf-jarvis/observability';
 
 import {
+  assertActiveProductionProvider,
   enableCanonicalAosShadow,
   loadQuickFurnoWhatsAppProductionWorkerConfig,
 } from '../quickfurno-whatsapp/production-worker-config.js';
@@ -42,6 +43,7 @@ async function main(): Promise<void> {
     const options = optionsOf(process.argv.slice(2));
     const loadedConfig = loadQuickFurnoWhatsAppProductionWorkerConfig(options.configPath);
     const config = options.enableAosShadow ? enableCanonicalAosShadow(loadedConfig) : loadedConfig;
+    assertActiveProductionProvider(config);
     stage = 'STARTUP';
     observability = startObservability({
       serviceName: config.serviceId,

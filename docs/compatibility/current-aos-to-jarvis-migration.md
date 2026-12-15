@@ -3,7 +3,7 @@
 **Status:** Analysis. **The current AOS bridge is untouched, and stays untouched until Phase 11.**
 **Date:** 2026-07-13
 **QuickFurno snapshot:** `quickfurno-maker/quickfurno-marketplace` @ **`00706899b46ae16fa6170c70125708b63e0926a9`**
-**Decision:** [ADR-0025](../decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
+**Decision:** [ADR-0025](../archive/decisions/ADR-0025-quickfurno-compatibility-boundary-and-core-adapter-baseline.md) (Proposed)
 
 > **The current AOS bridge is TRANSITIONAL. It is not the final integration, and this document does not call it one.**
 
@@ -121,7 +121,7 @@ Disposition legend: **retain** (a canonical event exists) · **rename** · **ver
 
 These are **not** naming problems, and an adapter cannot paper over them.
 
-**Assignment is not batched in Core.** The canonical model is a **two-batch policy** — initial batch of at most 3 (`batchNumber: 1`), exactly one replacement batch of at most 3 (`batchNumber: 2`), **6 unique vendors per lead-category for all time, no overlap** ([ADR-0015](../decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), [compatibility directive §4](../architecture/quickfurno-compatibility-directive.md)). Core has **no batch number, no replacement batch, and no lifetime cap.** For Core to emit `qf.assignment.batch-created`, Core must **acquire batch semantics** — a Core change, not a mapping.
+**Assignment is not batched in Core.** The canonical model is a **two-batch policy** — initial batch of at most 3 (`batchNumber: 1`), exactly one replacement batch of at most 3 (`batchNumber: 2`), **6 unique vendors per lead-category for all time, no overlap** ([ADR-0015](../archive/decisions/ADR-0015-complete-client-journey-and-reassignment-policy.md), [compatibility directive §4](../architecture/quickfurno-compatibility-directive.md)). Core has **no batch number, no replacement batch, and no lifetime cap.** For Core to emit `qf.assignment.batch-created`, Core must **acquire batch semantics** — a Core change, not a mapping.
 
 **Replacement/reassignment does not exist in Core.** There is no replacement flow to map. The canonical model requires an explicit `ClientConfirmationV1` pointing at the event in which the client **actually asked**. Core has no such artifact.
 

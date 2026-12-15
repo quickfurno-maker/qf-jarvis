@@ -1,6 +1,6 @@
 # Riya quality review rubric
 
-**Slice:** RWC-P10 · **Decision:** [ADR-0106](../decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md)
+**Slice:** RWC-P10 · **Decision:** [ADR-0106](../archive/decisions/ADR-0106-rwc-p10-riya-quality-evaluation-and-sales-optimization.md)
 
 This is for the two people reviewing each candidate reply. It assumes no knowledge of the codebase.
 

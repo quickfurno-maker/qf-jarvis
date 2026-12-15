@@ -105,13 +105,13 @@ A test asserts that **every registered `type@version` has a valid fixture**, and
 
 ## What these tests deliberately do not do
 
-**No placeholder tests.** No `expect(true).toBe(true)`. No test that asserts a constant it invented. No test that exists to make a suite look non-empty. A suite that verifies nothing while claiming to verify something is worse than no suite, because it turns a green build into a signal that means nothing ([ADR-0011](../decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)).
+**No placeholder tests.** No `expect(true).toBe(true)`. No test that asserts a constant it invented. No test that exists to make a suite look non-empty. A suite that verifies nothing while claiming to verify something is worse than no suite, because it turns a green build into a signal that means nothing ([ADR-0011](../archive/decisions/ADR-0011-quality-toolchain-and-continuous-integration.md)).
 
 **No snapshots as the sole evidence for business-critical behavior.** A snapshot records what the code _did_, not what it _should_ do — and it is updated with a keystroke when it goes red. The authority rules are asserted explicitly, against the approved documents.
 
 **No external dependencies.** No network, no database, no filesystem, no environment variable, no randomness, and **no clock**.
 
-That last one is tested rather than assumed: a suite runs validation with the system time set to 2030 and again to 2000, and the same intent parses both times. **Contract validity must not depend on when you happen to ask** — an event that was valid when it was emitted must not become invalid because it was replayed tomorrow. Replay is a first-class feature ([ADR-0003](../decisions/ADR-0003-event-driven-integration.md)).
+That last one is tested rather than assumed: a suite runs validation with the system time set to 2030 and again to 2000, and the same intent parses both times. **Contract validity must not depend on when you happen to ask** — an event that was valid when it was emitted must not become invalid because it was replayed tomorrow. Replay is a first-class feature ([ADR-0003](../archive/decisions/ADR-0003-event-driven-integration.md)).
 
 ---
 
