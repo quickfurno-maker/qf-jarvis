@@ -293,6 +293,78 @@ describe('WO-1C separate serving seal', () => {
       expect(() => verifyAnishaV2ServingSeal(changed, policy)).toThrow();
   });
 });
+describe('owner RAG companion seal', () => {
+  it('requires separate RAG evidence, exact mapping and exact reviewed bytes', () => {
+    const { wire, policy } = sealFixture();
+    const { review, ...base } = wire;
+    const first = records[0];
+    if (first === undefined) throw new Error('fixture missing');
+    const recordId = 'anisha.quickfurno.rag.faq.expiry';
+    const pin = {
+      revision: 'knowledge.quickfurno.anisha.rag.owner.v1.20261215',
+      corpusSha256: 'a'.repeat(64),
+      acceptanceSha256: 'b'.repeat(64),
+      qualitySha256: 'c'.repeat(64),
+      topK: 1,
+      mapping: [{ recordId, policyIds: [first.id] }],
+    };
+    const candidate = { ...base, ownerRag: pin };
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...candidate,
+          review: { ...review, candidateSha256: anishaV2ArtifactDigest(candidate) },
+        },
+        policy,
+      ),
+    ).toThrow();
+    const bind = (tier: 'LUNA' | 'SOL') => ({
+      ...base.evidence[tier],
+      binding: {
+        ...base.evidence[tier].binding,
+        knowledgeRevision: pin.revision,
+        evaluationSuiteId: 'qfj.anisha-v2-rag-serving-evaluation',
+        redTeamSuiteId: 'qfj.anisha-v2-rag-serving-red-team',
+      },
+    });
+    const evidence = { LUNA: bind('LUNA'), SOL: bind('SOL') };
+    const ragCandidate = { ...candidate, evidence };
+    const reviewed = {
+      ...ragCandidate,
+      review: {
+        ...review,
+        evidenceSha256: anishaV2ArtifactDigest(evidence),
+        candidateSha256: anishaV2ArtifactDigest(ragCandidate),
+      },
+    };
+    expect(verifyAnishaV2ServingSeal(reviewed, policy).ownerRag).toEqual(pin);
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...reviewed,
+          ownerRag: { ...pin, qualitySha256: 'd'.repeat(64) },
+        },
+        policy,
+      ),
+    ).toThrow();
+    const invalid = {
+      ...ragCandidate,
+      ownerRag: {
+        ...pin,
+        mapping: [{ recordId, policyIds: ['anisha.quickfurno.v2.faq.unknown'] }],
+      },
+    };
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...invalid,
+          review: { ...reviewed.review, candidateSha256: anishaV2ArtifactDigest(invalid) },
+        },
+        policy,
+      ),
+    ).toThrow();
+  });
+});
 describe('WO-1C canary serving planner', () => {
   it('does not call the model or seal when off, absent or not on the allowlist', async () => {
     const off = fixture(null, false);
@@ -760,7 +832,7 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     expect(decision.reply.text).not.toMatch(/Core|owner approval|Owner approval/u);
     expect(f.luna).not.toHaveBeenCalled();
   });
-  it('uses interior wording without changing the signed price or credit count', async () => {
+  it('preserves Pro 60 without changing the signed price or credit count', async () => {
     const f = fixture();
     const turn = input('UNREGISTERED', 'Price list');
     const decision = await f.serving.plan({
@@ -775,8 +847,33 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     });
     if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
       throw new Error('expected pricing text');
-    expect(decision.reply.text).toContain('Interior 60: 60 credits — ₹1234.56.');
-    expect(decision.reply.text).not.toMatch(/\bpro\b/iu);
+    expect(decision.reply.text).toContain('Pro 60: 60 credits — ₹1234.56.');
+    expect(decision.reply.text).not.toMatch(/\bpros\b/iu);
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+  });
+  it('refuses the entire live catalogue when a pack contains banned plural copy', async () => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', 'Price list');
+    const decision = await f.serving.plan({
+      ...turn,
+      context: {
+        ...turn.context,
+        journey: {
+          ...turn.context.journey,
+          packs: [{ ...pack, name: 'Pros 60', credits: 60, once_per_vendor: false }],
+        },
+      },
+    });
+    expect(decision).toMatchObject({
+      kind: 'V2',
+      actions: [{ kind: 'REQUEST_TEAM_GUIDANCE' }],
+      reply: { kind: 'TEXT' },
+    });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected team guidance');
+    expect(decision.reply.text).not.toMatch(/\bpros\b/iu);
+    expect(decision.reply.text).not.toContain('1234');
     expect(f.luna).not.toHaveBeenCalled();
     expect(f.sol).not.toHaveBeenCalled();
   });

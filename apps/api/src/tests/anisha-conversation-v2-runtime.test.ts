@@ -99,6 +99,69 @@ function setup(enabled?: boolean, result: unknown = answer) {
     }),
   };
 }
+describe('owner RAG sentence projection', () => {
+  const policyId = 'anisha.quickfurno.v2.faq.expiry';
+  const pin = {
+    revision: 'knowledge.quickfurno.anisha.rag.owner.v1.20261215',
+    corpusSha256: 'a'.repeat(64),
+    acceptanceSha256: 'b'.repeat(64),
+    qualitySha256: 'c'.repeat(64),
+    topK: 1,
+    mapping: [{ recordId: 'anisha.quickfurno.rag.faq.expiry', policyIds: [policyId] }],
+  };
+  it('uses only selected reviewed sentences for the admitted vendor lane', async () => {
+    const retrieveOwnerPolicyIds = vi.fn(() => Promise.resolve([policyId]));
+    const model = vi.fn((_input: { message: string }) => Promise.resolve(answer));
+    const runtime = createAnishaV2Runtime({
+      enabled: true,
+      sourceHeadSha: head,
+      clock: () => now,
+      model,
+      readVerifiedSeal: () => Promise.resolve({ ...seal, ownerRag: pin }),
+      retrieveOwnerPolicyIds,
+    });
+    expect(await runtime.run(turn)).toEqual(answer);
+    expect(retrieveOwnerPolicyIds).toHaveBeenCalledOnce();
+    const request = model.mock.calls[0]?.[0];
+    const policy = projectAnishaV2Policy(records, 'EN');
+    const other = policy?.find((row) => row.id !== policyId)?.sentences[0];
+    if (request === undefined || other === undefined) throw new Error('fixture missing');
+    const input = JSON.parse(request.message) as { approved_sentences: string[] };
+    expect(input.approved_sentences).toContain(
+      'Your credits never expire, so nothing is lost while you wait.',
+    );
+    expect(input.approved_sentences).not.toContain(other);
+  });
+  it('fails closed on missing or out-of-mapping retrieval without calling the model', async () => {
+    for (const ids of [null, [], ['anisha.quickfurno.v2.faq.approval']]) {
+      const model = vi.fn((_input: { message: string }) => Promise.resolve(answer));
+      const runtime = createAnishaV2Runtime({
+        enabled: true,
+        sourceHeadSha: head,
+        clock: () => now,
+        model,
+        readVerifiedSeal: () => Promise.resolve({ ...seal, ownerRag: pin }),
+        retrieveOwnerPolicyIds: () => Promise.resolve(ids),
+      });
+      expect(await runtime.run(turn)).toEqual(teamGuidance('EN'));
+      expect(model).not.toHaveBeenCalled();
+    }
+  });
+  it('never retrieves vendor-scoped records for a prospect', async () => {
+    const retrieveOwnerPolicyIds = vi.fn(() => Promise.resolve([policyId]));
+    const runtime = createAnishaV2Runtime({
+      enabled: true,
+      sourceHeadSha: head,
+      clock: () => now,
+      model: () => Promise.resolve(null),
+      readVerifiedSeal: () => Promise.resolve({ ...seal, ownerRag: pin }),
+      retrieveOwnerPolicyIds,
+    });
+    await runtime.run({ ...turn, lane: 'PROSPECT', journey: prospect });
+    expect(retrieveOwnerPolicyIds).not.toHaveBeenCalled();
+  });
+});
+
 describe('WO-1B inactive unified runtime candidate', () => {
   it('does no work when disabled', async () => {
     const f = setup();
@@ -406,7 +469,7 @@ describe('December 13 source-pinned V2 knowledge adapter', () => {
       );
       expect(reply).toBeDefined();
       expect(projection.evaluate({ ...answer, reply, language: input.language })).not.toBeNull();
-      expect(input.approved_sentences.join(' ')).not.toMatch(/₹|\bpro\b/iu);
+      expect(input.approved_sentences.join(' ')).not.toMatch(/₹|\bpros\b/iu);
       expect(input.approved_sentences.join(' ')).not.toContain('saves ₹');
     },
   );

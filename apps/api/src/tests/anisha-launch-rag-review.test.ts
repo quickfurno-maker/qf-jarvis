@@ -34,7 +34,7 @@ describe('launch-day review-only RAG worksheet', () => {
     }
     for (const row of artifact.records) {
       expect(row.id).toMatch(/^anisha\.quickfurno\.rag\./u);
-      expect(row.text).not.toMatch(/[\p{Sc}]|\b(?:rs|inr)\s*\d|\bpros?\b/iu);
+      expect(row.text).not.toMatch(/[\p{Sc}]|\b(?:rs|inr)\s*\d|\bpros\b/iu);
     }
     expect(artifact.reviewStatus).toBe('REVIEW_REQUIRED');
     expect(approvedRagCorpusSha(artifact.records)).toBe(artifact.corpusSha256);

@@ -1,3 +1,4 @@
+import { hasForbiddenVendorCopy } from '../anisha-release/conversation-v2.js';
 import type { VendorJourneyCard } from '@qf-jarvis/core-tools-v1';
 import type { AnishaCoreTurnMaterialV2 } from './contracts.js';
 import { assessAnishaCorePreflight } from './anisha-vendor-preflight.js';
@@ -250,7 +251,7 @@ export function renderAnishaLivePackAnswer(input: {
     const paise = p.price_paise % 100;
     const total = rupees + (paise === 0 ? '' : '.' + String(paise).padStart(2, '0'));
     return (
-      p.name.replace(/\bpro\b/giu, 'Interior') +
+      p.name +
       ': ' +
       String(p.credits) +
       ' ' +
@@ -264,6 +265,11 @@ export function renderAnishaLivePackAnswer(input: {
   const answer = [copy.title, ...lines, copy.buying].join(' ');
   // Never truncate an amount, infer eligibility, create a payment link, or
   // quote a partial catalogue as though complete.
-  if (lines.length === 0 || answer.length > 670) return { text: copy.unavailable, needsTeam: true };
+  if (
+    input.packs.some((pack) => hasForbiddenVendorCopy(pack.name)) ||
+    lines.length === 0 ||
+    answer.length > 670
+  )
+    return { text: copy.unavailable, needsTeam: true };
   return { text: answer, needsTeam: false };
 }

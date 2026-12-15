@@ -69,7 +69,11 @@ import {
   JARVIS_V1_PRODUCTION_MAX_INPUT_TOKENS,
   JARVIS_V1_PRODUCTION_PROMPT_BY_AGENT,
 } from '@qf-jarvis/jarvis-v1-production-profile';
-import { createHybridKnowledgeRetriever } from '@qf-jarvis/knowledge-index';
+import {
+  createHybridKnowledgeRetriever,
+  type KnowledgeEmbeddingPort,
+} from '@qf-jarvis/knowledge-index';
+import { createPostgresAnishaOwnerRagReader } from '../anisha-release/owner-rag-serving-v2.js';
 import { createOpenAICompatibleEmbeddingPort } from '@qf-jarvis/openai-compatible-embedding-adapter';
 import {
   assertPostgresKnowledgeReleaseReady,
@@ -609,6 +613,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
 
   let closed = false;
   try {
+    let ownerRagEmbedding: KnowledgeEmbeddingPort | undefined;
     let agentHybridKnowledge: Parameters<typeof createJarvisRuntime>[0]['agentHybridKnowledge'];
     if (config.knowledge.mode === 'HYBRID') {
       if (pool === undefined) throw new Error('production-worker-config-invalid');
@@ -633,6 +638,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
           return baseEmbedding.embed(texts);
         },
       });
+      ownerRagEmbedding = embedding;
       await assertPostgresKnowledgeReleaseReady(
         pool,
         hybridConfig.revision,
@@ -1117,6 +1123,24 @@ export async function createQuickFurnoWhatsAppProductionWorker(
         ? undefined
         : (() => {
             const seal = v2Seal;
+            if (
+              seal.ownerRag !== undefined &&
+              (pool === undefined ||
+                ownerRagEmbedding === undefined ||
+                config.knowledge.mode !== 'HYBRID' ||
+                config.knowledge.embedding.endpoint !== 'https://api.openai.com/v1/embeddings')
+            )
+              throw new Error('anisha-rag-production-prerequisites-missing');
+            const retrieveOwnerPolicyIds =
+              seal.ownerRag !== undefined && pool !== undefined && ownerRagEmbedding !== undefined
+                ? createPostgresAnishaOwnerRagReader({
+                    pin: seal.ownerRag,
+                    sourceHeadSha: config.revision,
+                    clock: Date.now,
+                    pool,
+                    embedding: ownerRagEmbedding,
+                  })
+                : undefined;
             const luna = runtimeStacks.find((stack) => stack.tier === 'LUNA');
             const sol = runtimeStacks.find((stack) => stack.tier === 'SOL');
             if (luna === undefined || sol === undefined) throw new Error('anisha-v2-tier-missing');
@@ -1153,6 +1177,7 @@ export async function createQuickFurnoWhatsAppProductionWorker(
                 sourceHeadSha: config.revision,
                 ...(canary.toolLoop === undefined ? {} : { toolLoopFlags: canary.toolLoop }),
                 clock: Date.now,
+                ...(retrieveOwnerPolicyIds === undefined ? {} : { retrieveOwnerPolicyIds }),
                 readVerifiedSeal: (_deadline, signal) =>
                   Promise.resolve(signal.aborted ? null : seal),
                 model: createAnishaV2ModelPort({

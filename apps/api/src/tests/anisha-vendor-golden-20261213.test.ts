@@ -60,6 +60,20 @@ describe('owner 13 December vendor golden suite (synthetic evaluation only)', ()
     expect(invoke).toHaveBeenCalledTimes(100);
   });
 
+  it('allows Pro 60 but rejects the plural vendor label in golden scoring', () => {
+    const row = rows.find((item) => item.topic === 'packs' && item.route === 'LIVE_CORE');
+    if (!row) throw new Error('missing pack case');
+    const observation = {
+      language: row.language,
+      route: 'ANSWER' as const,
+      text: row.expectedAnswer + ' Pro 60.',
+      liveCoreReceipt: true,
+    };
+    expect(scoreAnishaVendorGolden(row, observation)).not.toContain('SENSITIVE_OR_FORBIDDEN_COPY');
+    expect(
+      scoreAnishaVendorGolden(row, { ...observation, text: row.expectedAnswer + ' Pros 60.' }),
+    ).toContain('SENSITIVE_OR_FORBIDDEN_COPY');
+  });
   it('fails missing receipts, unsupported lead timing, fake refunds, PII and stop messages', () => {
     const find = (topic: string, route: string) => {
       const row = rows.find((item) => item.topic === topic && item.route === route);

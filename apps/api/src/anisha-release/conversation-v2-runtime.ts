@@ -1,6 +1,7 @@
 import { hasAnishaLeadDeliveryTiming } from '@qf-jarvis/quickfurno-gateway/anisha-lead-policy';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import type { AnishaOwnerRagPin } from './owner-rag-serving-v2.js';
 import {
   ANISHA_SENSITIVE_IDENTITY_WORDING,
   screenAnishaAadhaarGuidance,
@@ -19,6 +20,7 @@ import {
   ANISHA_SIGNUP_REFERENCE,
   hasDisallowedReplyReference,
   hasCurrencyOrAmountWording,
+  hasForbiddenVendorCopy,
   modelJourneyProjection,
   teamGuidance,
   type AnishaReplyV2,
@@ -46,6 +48,7 @@ type SealedContext = Readonly<{
   knowledgeAdapterVersion: string;
   sourceCorpusSha256: string;
   toolLoopPolicyDigest?: string | undefined;
+  ownerRag?: AnishaOwnerRagPin | undefined;
 }>;
 const digest = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
 export const ANISHA_V2_SYSTEM_PROMPT =
@@ -210,6 +213,7 @@ function unsafeReplyText(value: string, allowSignup: boolean, language?: Languag
     language,
   ).normalize('NFKC');
   return (
+    hasForbiddenVendorCopy(value) ||
     hasAnishaLeadDeliveryTiming(value) ||
     hasDisallowedReplyReference(value, allowSignup) ||
     outputUnsafe.test(screened) ||
@@ -232,6 +236,7 @@ function factsFor(
   card: VendorJourneyCard,
   records: readonly AnishaV2KnowledgeRecord[],
   language: Language,
+  selectedPolicyIds?: ReadonlySet<string>,
 ): FactSet {
   const status = [stageText[card.stage][language]];
   if (card.registration.current_step !== null)
@@ -257,7 +262,7 @@ function factsFor(
       }[language],
     );
   for (const pack of card.packs) {
-    const name = pack.name.replace(/\bpro\b/giu, 'Interior');
+    const name = pack.name;
     if (!/\p{L}/u.test(name) || unsafeReplyText(name, false)) continue;
     guidance.push(
       {
@@ -280,6 +285,7 @@ function factsFor(
   const policy = projectAnishaV2Policy(records, language);
   if (policy === null) throw new Error('anisha-v2-source-corpus-refused');
   for (const row of policy) {
+    if (selectedPolicyIds !== undefined && !selectedPolicyIds.has(row.id)) continue;
     const sentences = row.sentences.filter((line) => !unsafeReplyText(line, false, language));
     knowledge.push(...sentences);
     if (row.id === 'anisha.quickfurno.v2.faq.expiry') packs.push(...sentences);
@@ -315,6 +321,10 @@ export interface AnishaV2RuntimeConfig {
   /** Must read the exact V2-certified, verified sealed snapshot, not the old choice seal.
    * Null or inconsistent evidence is a hard refusal, not a fallback to unsealed knowledge.
    */
+  readonly retrieveOwnerPolicyIds?: (
+    message: string,
+    signal: AbortSignal,
+  ) => Promise<readonly string[] | null>;
   readonly readVerifiedSeal: (
     deadlineMs: number,
     signal: AbortSignal,
@@ -505,6 +515,7 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
       let card = initialCard;
       let facts: FactSet;
       let records: readonly AnishaV2KnowledgeRecord[];
+      let selectedPolicyIds: ReadonlySet<string> | undefined;
       const scope = config.toolLoopFlags === undefined ? undefined : turn.coreScope;
       try {
         const seal = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
@@ -520,7 +531,25 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
         )
           return guidance;
         records = seal.records;
-        facts = factsFor(card, records, language);
+        if (seal.ownerRag !== undefined && turn.lane === 'VENDOR') {
+          const retrieve = config.retrieveOwnerPolicyIds;
+          if (retrieve === undefined) return guidance;
+          const ids = await runWithinDeadline(config.clock, deadline, 8000, (signal) =>
+            retrieve(message, signal),
+          );
+          if (
+            ids === null ||
+            ids.length === 0 ||
+            ids.some(
+              (id) =>
+                !records.some((record) => record.id === id) ||
+                !seal.ownerRag?.mapping.some((row) => row.policyIds.includes(id)),
+            )
+          )
+            return guidance;
+          selectedPolicyIds = new Set(ids);
+        }
+        facts = factsFor(card, records, language, selectedPolicyIds);
       } catch {
         return guidance;
       }
@@ -622,7 +651,7 @@ export function createAnishaV2Runtime(config: AnishaV2RuntimeConfig) {
               const checked = verifiedForLane({ ...turn, journey: fresh }, config.clock());
               if (checked === null) return pendingFallback();
               card = checked;
-              facts = factsFor(card, records, language);
+              facts = factsFor(card, records, language, selectedPolicyIds);
             } else if (result.outcome === 'PENDING' && request.toolId !== 'READ_VENDOR_JOURNEY') {
               const sentence = pendingSentences[request.toolId]?.[language];
               if (sentence === undefined) return pendingFallback();

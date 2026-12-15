@@ -60,6 +60,10 @@ const teamMessages = {
 
 // Never pass full signed binding, opaque references, arbitrary Core labels, or raw account records
 // to the model. WO-1B will inject this projection after verifying the source envelope.
+export function hasForbiddenVendorCopy(value: string): boolean {
+  return /\bpros\b/iu.test(value.normalize('NFKC').replace(/\p{Cf}/gu, ''));
+}
+
 export function modelJourneyProjection(card: VendorJourneyCard) {
   return {
     stage: card.stage,
@@ -70,10 +74,12 @@ export function modelJourneyProjection(card: VendorJourneyCard) {
     open_claim_count: card.open_claims.length,
     open_ticket_count: card.open_tickets.length,
     packs_available: card.packs.length > 0,
-    pack_names: card.packs.map((pack) => ({
-      name: pack.name.replace(/\bpro\b/giu, 'Interior'),
-      eligible: pack.eligible,
-    })),
+    pack_names: card.packs
+      .filter((pack) => !hasForbiddenVendorCopy(pack.name))
+      .map((pack) => ({
+        name: pack.name,
+        eligible: pack.eligible,
+      })),
     purchase_allowed: card.purchase_allowed,
     next_best_action: card.next_best_action,
   };
@@ -156,6 +162,8 @@ export function validateAnishaReplyV2(
     answer.language,
   ).normalize('NFKC');
   if (
+    hasForbiddenVendorCopy(answer.reply) ||
+    hasForbiddenVendorCopy(answer.team_note) ||
     hasAnishaLeadDeliveryTiming(answer.reply) ||
     hasAnishaLeadDeliveryTiming(answer.team_note) ||
     hasDisallowedReplyReference(answer.reply, true) ||
