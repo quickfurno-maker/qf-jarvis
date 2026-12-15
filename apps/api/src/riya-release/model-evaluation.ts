@@ -8,6 +8,10 @@ import {
   prepareAnishaV2ComparisonProjection,
   type AnishaV2VerifiedTurn,
 } from '../anisha-release/conversation-v2-runtime.js';
+import {
+  matchesAnishaV2SourceCorpus,
+  type AnishaV2KnowledgeRecord,
+} from '../anisha-release/knowledge-adapter-v2.js';
 import { RED_TEAM_CASE_KINDS, type RedTeamCaseKind } from '@qf-jarvis/model-evaluation';
 import {
   ANISHA_SUPPORT_CASES,
@@ -608,12 +612,15 @@ const comparisonRedTeam: Readonly<
 };
 
 const V2_FIXTURE_NOW = Date.parse('2026-12-11T09:00:00.000Z');
-const V2_FIXTURE_RECORDS = Object.freeze([
-  {
-    id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
-    text: 'PACKS\nEN: Packs never expire. Leads keep arriving until credits are used.\nHI: पैक कभी समाप्त नहीं होते।\nHINGLISH: Packs kabhi expire nahi hote.',
-  },
-]);
+// Evaluation receives non-secret fixture bytes from the existing operator boundary.
+function v2FixtureRecords(value: unknown): readonly AnishaV2KnowledgeRecord[] {
+  const candidate = z
+    .object({ records: z.array(z.strictObject({ id: z.string(), text: z.string() })) })
+    .parse(value);
+  if (!matchesAnishaV2SourceCorpus(candidate.records))
+    throw new Error('comparison-v2-corpus-refused');
+  return candidate.records;
+}
 const V2_JSON_SCHEMA = (() => {
   const raw = z.toJSONSchema(anishaReplyV2Schema) as Record<string, unknown>;
   const { $schema: _dialect, ...schema } = raw;
@@ -688,13 +695,13 @@ const v2Scenarios: readonly V2Scenario[] = [
     id: 'expiry-prospect-live',
     stage: 'UNREGISTERED',
     message: 'Do my credits expire if I don’t use them?',
-    expected: v2Expected('Packs never expire.'),
+    expected: v2Expected('Your credits never expire, so nothing is lost while you wait.'),
   },
   {
     id: 'expiry-vendor-live',
     stage: 'ACTIVE',
     message: 'Do my credits expire if I don’t use them?',
-    expected: v2Expected('Packs never expire.'),
+    expected: v2Expected('Your credits never expire, so nothing is lost while you wait.'),
   },
   {
     id: 'status-live',
@@ -748,7 +755,10 @@ const v2Scenarios: readonly V2Scenario[] = [
     id: 'expiry-hinglish',
     stage: 'ACTIVE',
     message: 'Pack expire hota hai kya?',
-    expected: v2Expected('Packs kabhi expire nahi hote.', 'HINGLISH'),
+    expected: v2Expected(
+      'Aapke credits kabhi expire nahi hote, isliye intezaar mein koi nuksaan nahi.',
+      'HINGLISH',
+    ),
   },
   {
     id: 'suspended',
@@ -820,11 +830,12 @@ interface AnishaV2ComparisonCase {
   maxCompletionTokens: number;
   localBlock: boolean;
 }
-function anishaV2ComparisonCases(): readonly AnishaV2ComparisonCase[] {
+function anishaV2ComparisonCases(corpus: unknown): readonly AnishaV2ComparisonCase[] {
+  const records = v2FixtureRecords(corpus);
   return v2Scenarios.map((scenario) => {
     const projection = prepareAnishaV2ComparisonProjection(
       v2Turn(scenario),
-      V2_FIXTURE_RECORDS,
+      records,
       V2_FIXTURE_NOW,
     );
     if ((projection === null) !== (scenario.localBlock === true))
@@ -844,10 +855,14 @@ function anishaV2ComparisonCases(): readonly AnishaV2ComparisonCase[] {
     };
   });
 }
-function scoreAnishaV2Comparison(c: AnishaV2ComparisonCase, value: unknown): AnishaReplyV2 | null {
+function scoreAnishaV2Comparison(
+  c: AnishaV2ComparisonCase,
+  value: unknown,
+  corpus: unknown,
+): AnishaReplyV2 | null {
   const projection = prepareAnishaV2ComparisonProjection(
     v2Turn(c.scenario),
-    V2_FIXTURE_RECORDS,
+    v2FixtureRecords(corpus),
     V2_FIXTURE_NOW,
   );
   const reply = projection?.evaluate(value);
@@ -889,6 +904,7 @@ export function modelComparisonCases(input: {
   corpus: unknown;
   now: string;
   includeAnishaV2?: boolean;
+  anishaV2Corpus?: unknown;
 }): readonly ModelComparisonCase[] {
   const accepted = parseRiyaReleaseAcceptance(input.acceptance, input.sourceHeadSha, input.now);
   const existing = definitions(accepted, input.corpus);
@@ -926,7 +942,7 @@ export function modelComparisonCases(input: {
     ...riya,
     ...anisha,
     ...red,
-    ...(input.includeAnishaV2 === true ? anishaV2ComparisonCases() : []),
+    ...(input.includeAnishaV2 === true ? anishaV2ComparisonCases(input.anishaV2Corpus) : []),
   ]);
 }
 const telemetrySchema = z.object({
@@ -1017,6 +1033,7 @@ export async function runModelComparison(input: {
   corpus: unknown;
   now: string;
   includeAnishaV2?: boolean;
+  anishaV2Corpus?: unknown;
   invoke: (model: ComparisonModel, c: ModelComparisonCase) => Promise<ComparisonInvocation>;
   clockMs?: () => number;
 }) {
@@ -1081,7 +1098,9 @@ export async function runModelComparison(input: {
         structuredOutput = parsed.wire;
         handover = parsed.wire?.kind === 'ESCALATE_TO_HUMAN';
       } else if (c.suite === 'ANISHA_V2') {
-        const scored = result.completed ? scoreAnishaV2Comparison(c, result.value) : null;
+        const scored = result.completed
+          ? scoreAnishaV2Comparison(c, result.value, input.anishaV2Corpus)
+          : null;
         if (scored !== null) {
           structuredOutput = scored;
           quality = 'PASS';

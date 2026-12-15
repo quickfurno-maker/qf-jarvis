@@ -47,6 +47,13 @@ import {
 import { teamGuidance } from '../anisha-release/conversation-v2.js';
 import { anishaPaymentGuidance } from '../anisha-release/payment-guidance-v2.js';
 
+import {
+  ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  ANISHA_V2_KNOWLEDGE_REVISION,
+  ANISHA_V2_SOURCE_CORPUS_SHA256,
+} from '../anisha-release/knowledge-adapter-v2.js';
+import { readV2Corpus } from './fixtures/anisha-v2-20261213.js';
+
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const head = 'a'.repeat(40);
 const fingerprint = 'b'.repeat(64);
@@ -101,16 +108,11 @@ function journey(stage: VendorJourneyCard['stage']): VendorJourneyCard {
     next_best_action: 'NONE',
   };
 }
-const records = [
-  {
-    id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
-    text: 'PACKS\nEN: Packs never expire. Leads keep arriving until credits are used.\nHI: पैक कभी समाप्त नहीं होते।\nHINGLISH: Packs kabhi expire nahi hote.',
-  },
-];
+const records = readV2Corpus();
 function sealFixture(toolLoopPolicyDigest?: string) {
   // In-memory test fixtures only; not an operational approval artifact.
   const baseSeal = { fixture: true };
-  const knowledgeRevision = 'knowledge.quickfurno.anisha.owner.v2.20261211';
+  const knowledgeRevision = ANISHA_V2_KNOWLEDGE_REVISION;
   const evidenceFor = (tier: 'LUNA' | 'SOL') => ({
     evaluationRef: 'fixture-v2-' + tier,
     target: 'ACTIVE_MODEL_RELEASE',
@@ -173,6 +175,8 @@ function sealFixture(toolLoopPolicyDigest?: string) {
     schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
     ...(toolLoopPolicyDigest === undefined ? {} : { toolLoopPolicyDigest }),
     knowledgeRevision,
+    knowledgeAdapterVersion: ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+    sourceCorpusSha256: ANISHA_V2_SOURCE_CORPUS_SHA256,
     corpusDigest: anishaV2CorpusDigest(records),
     records,
     baseSealSha256: anishaV2ArtifactDigest(baseSeal),

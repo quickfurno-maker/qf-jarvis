@@ -70,7 +70,10 @@ export function modelJourneyProjection(card: VendorJourneyCard) {
     open_claim_count: card.open_claims.length,
     open_ticket_count: card.open_tickets.length,
     packs_available: card.packs.length > 0,
-    pack_names: card.packs.map((pack) => ({ name: pack.name, eligible: pack.eligible })),
+    pack_names: card.packs.map((pack) => ({
+      name: pack.name.replace(/\bpro\b/giu, 'Interior'),
+      eligible: pack.eligible,
+    })),
     purchase_allowed: card.purchase_allowed,
     next_best_action: card.next_best_action,
   };

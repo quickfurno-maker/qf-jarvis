@@ -18,6 +18,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, isAbsolute, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 import {
@@ -595,7 +596,25 @@ async function runComparisonCli(
   );
   const acceptance = readJson(args.acceptanceFile);
   const corpus = readJson(args.corpusFile);
-  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now, includeAnishaV2 };
+  const common = {
+    sourceHeadSha: args.headSha,
+    acceptance,
+    corpus,
+    now,
+    includeAnishaV2,
+    ...(includeAnishaV2
+      ? {
+          anishaV2Corpus: readJson(
+            fileURLToPath(
+              new URL(
+                '../../../../docs/evaluation/fixtures/anisha-v2-20261213.REVIEW_REQUIRED.json',
+                import.meta.url,
+              ),
+            ),
+          ),
+        }
+      : {}),
+  };
   modelComparisonCases(common);
   const name = 'model-comparison.REVIEW_REQUIRED.json';
   prepareOutput(args.outputDir, [name]);

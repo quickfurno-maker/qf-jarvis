@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "agent": "ANISHA",
+  "revision": "knowledge.quickfurno.anisha.owner.v2.20261213",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 20,
+  "corpusSha256": "f2ea8f94ce9527aa0567e3164a177fa4fe1c538f6f40a4cab367a551fdfb5a6c",
+  "records": [
+    {
+      "id": "anisha.quickfurno.v2.faq.registration",
+      "text": "Use the official vendor signup at quickfurno.in/vendor: complete WhatsApp verification, business details and office location. Office proof and GST certificate are optional. The owner can approve any vendor at any time; Aadhaar verification is mandatory before buying, not before approval. GST is optional and never blocks buying. Follow the official Buy/dashboard/pay-link DigiLocker step before payment."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.otp",
+      "text": "Enter the WhatsApp verification code only on the official flow. Never share it in chat; a requested OTP is not proof of delivery."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.proof",
+      "text": "Office proof and GST certificate are optional. Use the official registration or dashboard flow if you choose to provide them; never send identity documents in chat. The owner can approve any vendor at any time. Aadhaar verification through DigiLocker is required before buying a pack, not for approval."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.identity",
+      "text": "Aadhaar verification via DigiLocker is live and mandatory before buying a lead pack, not before owner approval. From the Buy button, vendor dashboard or official pay link, complete DigiLocker verification (about 2 minutes, not a guarantee), then pay through the official flow. If you cannot use DigiLocker because your mobile is not linked to Aadhaar, tap Need help? and the team will call. QuickFurno only checks the name; the Aadhaar number is never shown to anyone. Never request an Aadhaar number, document, OTP or DigiLocker login details in chat. An Aadhaar verified badge requires verified status from Core; do not claim verification or a purchase has completed without confirmation. The agent cannot bypass this purchase gate."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.approval",
+      "text": "The owner can approve any vendor at any time. Aadhaar, office proof and GST certificate are not mandatory before approval. The standard registration flow collects WhatsApp verification, business details and office location in an active zone. Owner approval alone does not permit purchase: Aadhaar must be verified through DigiLocker before buying. GST is optional and never blocks buying. Only Core can confirm an individual approval or purchase eligibility; never promise an approval time or claim to approve anyone."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.catalog",
+      "text": "Use the fresh signed Core pack catalogue for actual active pack names, sizes, availability, eligibility and prices. Never invent prices, use static figures as current, or quote numeric pricing if the read fails, is stale or incomplete; direct the vendor to the official dashboard instead. Position Intro 5 as best to start or test lead quality, one time only; Starter 20 for steady work; Growth 40 to grow faster; Pro 60 as best value and lowest per-lead cost when confirmed by the live catalogue. The owner-approved positioning examples are Growth ₹339 per lead, saves ₹400, and Pro ₹329 per lead, saves ₹1,200, compared with Starter's per-lead rate for the same number of leads. These are conditional examples, NOT live prices: state each numeric claim only if the fresh Core catalogue independently confirms the exact pack size and price and verifies the savings calculation against the current Starter rate; otherwise compute only supported current comparisons or omit numbers. Do not claim lowest or best value if the live comparison does not support it. No delivery days or timelines may be quoted, regardless of catalogue fields. Every pack includes OTP-verified homeowners, leads only for your services and areas, credits that never expire, wrong-lead credit back after team check, no yearly contract, and a GST invoice. Team review is required; only the owner decides claims. Do not imply every enquiry has been manually checked. High-budget lead priority and free site-visit scheduling are not built or available (Core flags off); never advertise or promise either. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.intro",
+      "text": "Intro 5 is best to start or test lead quality, one time only, when the current Core catalogue confirms this active offer and eligibility. It is a paid introductory pack, not a free trial. Current price and pack eligibility come from the live signed Core catalogue; if unavailable, direct to the official dashboard without numbers. Do not promise delivery days or timelines. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.credits",
+      "text": "One credit represents one delivered lead. Own balance and payment history require a current authorized account read; never invent credits."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.pause",
+      "text": "Purchased lead packs cannot be paused. Choose pack size according to workload. Do not change availability or claim an exception without authority."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.payment",
+      "text": "For a missing credit or payment issue, check payment history and raise a Payment & credits ticket. Use only the official purchase flow; never ask for card details or promise resolution. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.invoice",
+      "text": "An invoice is issued for a paid and activated pack. The invoice is immutable; prices are GST-inclusive. An account-specific invoice lookup requires authorized Core access."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.gst",
+      "text": "GST verification is live. GSTIN is optional and auto-verified when entered. GST never blocks buying a pack. The GST verified badge appears only after verification, and only a verified GSTIN is printed on future invoices. Existing invoices remain immutable. Do not guarantee input credit eligibility or claim an individual verification is complete without Core confirmation."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.profile",
+      "text": "Request service or work-area changes from Profile; review happens before matching is affected. Phone changes require verification. Do not claim a change has been made."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.support",
+      "text": "Use the dashboard Inbox for a support ticket when a matter needs the team. Never promise resolution by a particular time; keep private account details in authorized channels."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.renewal",
+      "text": "After approval, use the official vendor dashboard to view current available packs and eligibility. Current price, credit balance and renewal eligibility require Core reads. Before any purchase or renewal, the vendor must be owner-approved and Aadhaar-verified via DigiLocker; use the official Buy button, dashboard or pay link. GST is optional and never blocks buying. Core is the authority for individual eligibility, payment and verification; never bypass the gate."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.status",
+      "text": "For current application, claim, payment or credit state, use the authorized own-account Core read if available; otherwise hand over. Never disclose another vendor's data."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.expiry",
+      "text": "EN: Thank you for joining QuickFurno! We will complete your verification and start lead delivery at the earliest, as homeowner enquiries come in for your services and areas. Your credits never expire, so nothing is lost while you wait. You'll get a WhatsApp alert for every new lead.\nHI: QuickFurno se judne ke liye dhanyavaad! Hum aapka verification poora karke leads ki delivery jald se jald shuru karenge, jaise hi aapki services aur areas mein homeowners ki enquiry aayegi. Aapke credits kabhi expire nahi hote, isliye intezaar mein kuch nuksaan nahi. Har nayi lead ka WhatsApp alert aayega.\nNever quote delivery dates, days, estimated timelines or guaranteed volumes, even if legacy catalogue fields contain them. For an existing account, do not imply verification is pending if Core confirms it is complete. Do not claim an alert has been sent unless Core confirms it."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.matching",
+      "text": "EN: Homeowners usually compare a few vendors before they finalise. So we share each enquiry with the nearest verified vendors who do that work. The client gets good options close by, and you get a fair chance to win the job. A quick call and a clear quote improve your chances.\nHI: Client final karne se pehle aam taur par kuch vendors se baat karta hai. Isliye hum har enquiry paas ke verified vendors ko bhejte hain. Client ko achhe options milte hain aur aapko kaam jeetne ka sahi mauka. Jaldi call aur saaf quote se chance badhta hai.\nDo not disclose a numerical sharing count in vendor-facing answers. Never state a count above 3, use absolute matching promises or imply exclusivity. Do not guarantee a lead volume, sale or assignment."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.claims",
+      "text": "EN: Your money won't go to waste. If a lead is not genuine (wrong number, fake enquiry, different work or outside your area), report it. Our team checks it and returns your lead credit or gives you a replacement lead.\nHI: Aapka paisa waste nahi hoga. Agar lead genuine nahi hai (galat number, fake enquiry, alag kaam ya aapke area se bahar), to report kijiye. Team check karke aapka lead credit wapas karegi ya uski jagah nayi lead degi.\nThis is genuine-lead protection after team review, not a guarantee of work, automatic approval, or compensation for every unanswered call. Only the owner decides the claim; the agent never approves, restores credit, makes an assignment, or promises a decision time. Any cash-refund request goes to the team without promising or refusing a cash refund."
+    },
+    {
+      "id": "anisha.quickfurno.v2.faq.refund",
+      "text": "Hand any request for a cash refund, including a pack cancellation or duplicate-payment dispute, to the team. Acknowledge the question and explain that the team will review it. Do not promise or refuse a cash refund, quote a refund amount or timing, or make an account or payment change. Do not replace a requested cash-refund handover with a blanket no-refund statement."
+    }
+  ]
+}

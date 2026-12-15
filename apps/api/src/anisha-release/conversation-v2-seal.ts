@@ -12,15 +12,22 @@ import {
   anishaV2CorpusDigest,
 } from './conversation-v2-runtime.js';
 
+import {
+  ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  ANISHA_V2_KNOWLEDGE_REVISION,
+  ANISHA_V2_SOURCE_CORPUS_SHA256,
+  matchesAnishaV2SourceCorpus,
+} from './knowledge-adapter-v2.js';
+
 export const ANISHA_V2_PROMPT_ID = 'qfj.anisha.conversation.v2';
 export const ANISHA_V2_PROMPT_VERSION = 2;
-export const ANISHA_V2_SEAL_PROTOCOL = 'qfj.anisha-v2-serving-seal.v1';
+export const ANISHA_V2_SEAL_PROTOCOL = 'qfj.anisha-v2-serving-seal.v2';
 const sha = z.string().regex(/^[0-9a-f]{64}$/u);
 const head = z.string().regex(/^[0-9a-f]{40}$/u);
 const ref = z.string().regex(/^[A-Za-z0-9._:/-]{1,240}$/u);
 const instant = z.iso.datetime({ precision: 3 });
 const record = z.strictObject({
-  id: z.string().regex(/^anisha\.quickfurno\.v1\.faq\.[a-z0-9][a-z0-9.-]{0,95}$/u),
+  id: z.string().regex(/^anisha\.quickfurno\.v2\.faq\.[a-z0-9][a-z0-9.-]{0,95}$/u),
   text: z
     .string()
     .min(1)
@@ -43,9 +50,9 @@ const schema = z.strictObject({
   promptDigest: sha,
   schemaDigest: sha,
   toolLoopPolicyDigest: sha.optional(),
-  knowledgeRevision: z
-    .string()
-    .regex(/^knowledge\.quickfurno\.anisha\.owner\.v(?:[2-9]|[1-9][0-9]+)\.[0-9]{8}$/u),
+  knowledgeRevision: z.literal(ANISHA_V2_KNOWLEDGE_REVISION),
+  knowledgeAdapterVersion: z.literal(ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION),
+  sourceCorpusSha256: z.literal(ANISHA_V2_SOURCE_CORPUS_SHA256),
   corpusDigest: sha,
   baseSealSha256: sha,
   providerDataControlsRef: ref,
@@ -120,6 +127,7 @@ export function verifyAnishaV2ServingSeal(
     value.toolLoopPolicyDigest !== policy.toolLoopPolicyDigest ||
     value.baseSealSha256 !== anishaV2ArtifactDigest(policy.baseSeal) ||
     value.providerDataControlsRef !== policy.dataControlsRef ||
+    !matchesAnishaV2SourceCorpus(value.records) ||
     value.corpusDigest !== anishaV2CorpusDigest(value.records) ||
     new Set(value.records.map((r) => r.id)).size !== value.records.length ||
     value.review.evidenceSha256 !== anishaV2ArtifactDigest(value.evidence) ||
