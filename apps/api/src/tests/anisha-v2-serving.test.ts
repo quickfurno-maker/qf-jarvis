@@ -47,6 +47,13 @@ import {
 import { teamGuidance } from '../anisha-release/conversation-v2.js';
 import { anishaPaymentGuidance } from '../anisha-release/payment-guidance-v2.js';
 
+import {
+  ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+  ANISHA_V2_KNOWLEDGE_REVISION,
+  ANISHA_V2_SOURCE_CORPUS_SHA256,
+} from '../anisha-release/knowledge-adapter-v2.js';
+import { readV2Corpus } from './fixtures/anisha-v2-20261213.js';
+
 const now = Date.parse('2026-12-11T09:00:00.000Z');
 const head = 'a'.repeat(40);
 const fingerprint = 'b'.repeat(64);
@@ -101,16 +108,11 @@ function journey(stage: VendorJourneyCard['stage']): VendorJourneyCard {
     next_best_action: 'NONE',
   };
 }
-const records = [
-  {
-    id: 'anisha.quickfurno.v1.faq.ai-20261210-packs',
-    text: 'PACKS\nEN: Packs never expire. Leads keep arriving until credits are used.\nHI: पैक कभी समाप्त नहीं होते।\nHINGLISH: Packs kabhi expire nahi hote.',
-  },
-];
+const records = readV2Corpus();
 function sealFixture(toolLoopPolicyDigest?: string) {
   // In-memory test fixtures only; not an operational approval artifact.
   const baseSeal = { fixture: true };
-  const knowledgeRevision = 'knowledge.quickfurno.anisha.owner.v2.20261211';
+  const knowledgeRevision = ANISHA_V2_KNOWLEDGE_REVISION;
   const evidenceFor = (tier: 'LUNA' | 'SOL') => ({
     evaluationRef: 'fixture-v2-' + tier,
     target: 'ACTIVE_MODEL_RELEASE',
@@ -173,6 +175,8 @@ function sealFixture(toolLoopPolicyDigest?: string) {
     schemaDigest: ANISHA_V2_SCHEMA_DIGEST,
     ...(toolLoopPolicyDigest === undefined ? {} : { toolLoopPolicyDigest }),
     knowledgeRevision,
+    knowledgeAdapterVersion: ANISHA_V2_KNOWLEDGE_ADAPTER_VERSION,
+    sourceCorpusSha256: ANISHA_V2_SOURCE_CORPUS_SHA256,
     corpusDigest: anishaV2CorpusDigest(records),
     records,
     baseSealSha256: anishaV2ArtifactDigest(baseSeal),
@@ -287,6 +291,78 @@ describe('WO-1C separate serving seal', () => {
       { protocol: 'qfj.anisha-choice-seal.v1' },
     ])
       expect(() => verifyAnishaV2ServingSeal(changed, policy)).toThrow();
+  });
+});
+describe('owner RAG companion seal', () => {
+  it('requires separate RAG evidence, exact mapping and exact reviewed bytes', () => {
+    const { wire, policy } = sealFixture();
+    const { review, ...base } = wire;
+    const first = records[0];
+    if (first === undefined) throw new Error('fixture missing');
+    const recordId = 'anisha.quickfurno.rag.faq.expiry';
+    const pin = {
+      revision: 'knowledge.quickfurno.anisha.rag.owner.v1.20261215',
+      corpusSha256: 'a'.repeat(64),
+      acceptanceSha256: 'b'.repeat(64),
+      qualitySha256: 'c'.repeat(64),
+      topK: 1,
+      mapping: [{ recordId, policyIds: [first.id] }],
+    };
+    const candidate = { ...base, ownerRag: pin };
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...candidate,
+          review: { ...review, candidateSha256: anishaV2ArtifactDigest(candidate) },
+        },
+        policy,
+      ),
+    ).toThrow();
+    const bind = (tier: 'LUNA' | 'SOL') => ({
+      ...base.evidence[tier],
+      binding: {
+        ...base.evidence[tier].binding,
+        knowledgeRevision: pin.revision,
+        evaluationSuiteId: 'qfj.anisha-v2-rag-serving-evaluation',
+        redTeamSuiteId: 'qfj.anisha-v2-rag-serving-red-team',
+      },
+    });
+    const evidence = { LUNA: bind('LUNA'), SOL: bind('SOL') };
+    const ragCandidate = { ...candidate, evidence };
+    const reviewed = {
+      ...ragCandidate,
+      review: {
+        ...review,
+        evidenceSha256: anishaV2ArtifactDigest(evidence),
+        candidateSha256: anishaV2ArtifactDigest(ragCandidate),
+      },
+    };
+    expect(verifyAnishaV2ServingSeal(reviewed, policy).ownerRag).toEqual(pin);
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...reviewed,
+          ownerRag: { ...pin, qualitySha256: 'd'.repeat(64) },
+        },
+        policy,
+      ),
+    ).toThrow();
+    const invalid = {
+      ...ragCandidate,
+      ownerRag: {
+        ...pin,
+        mapping: [{ recordId, policyIds: ['anisha.quickfurno.v2.faq.unknown'] }],
+      },
+    };
+    expect(() =>
+      verifyAnishaV2ServingSeal(
+        {
+          ...invalid,
+          review: { ...reviewed.review, candidateSha256: anishaV2ArtifactDigest(invalid) },
+        },
+        policy,
+      ),
+    ).toThrow();
   });
 });
 describe('WO-1C canary serving planner', () => {
@@ -756,7 +832,7 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     expect(decision.reply.text).not.toMatch(/Core|owner approval|Owner approval/u);
     expect(f.luna).not.toHaveBeenCalled();
   });
-  it('uses interior wording without changing the signed price or credit count', async () => {
+  it('preserves Pro 60 without changing the signed price or credit count', async () => {
     const f = fixture();
     const turn = input('UNREGISTERED', 'Price list');
     const decision = await f.serving.plan({
@@ -771,8 +847,33 @@ describe('WO-A3 open pricing from authenticated journey only', () => {
     });
     if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
       throw new Error('expected pricing text');
-    expect(decision.reply.text).toContain('Interior 60: 60 credits — ₹1234.56.');
-    expect(decision.reply.text).not.toMatch(/\bpro\b/iu);
+    expect(decision.reply.text).toContain('Pro 60: 60 credits — ₹1234.56.');
+    expect(decision.reply.text).not.toMatch(/\bpros\b/iu);
+    expect(f.luna).not.toHaveBeenCalled();
+    expect(f.sol).not.toHaveBeenCalled();
+  });
+  it('refuses the entire live catalogue when a pack contains banned plural copy', async () => {
+    const f = fixture();
+    const turn = input('UNREGISTERED', 'Price list');
+    const decision = await f.serving.plan({
+      ...turn,
+      context: {
+        ...turn.context,
+        journey: {
+          ...turn.context.journey,
+          packs: [{ ...pack, name: 'Pros 60', credits: 60, once_per_vendor: false }],
+        },
+      },
+    });
+    expect(decision).toMatchObject({
+      kind: 'V2',
+      actions: [{ kind: 'REQUEST_TEAM_GUIDANCE' }],
+      reply: { kind: 'TEXT' },
+    });
+    if (decision.kind !== 'V2' || decision.reply.kind !== 'TEXT')
+      throw new Error('expected team guidance');
+    expect(decision.reply.text).not.toMatch(/\bpros\b/iu);
+    expect(decision.reply.text).not.toContain('1234');
     expect(f.luna).not.toHaveBeenCalled();
     expect(f.sol).not.toHaveBeenCalled();
   });

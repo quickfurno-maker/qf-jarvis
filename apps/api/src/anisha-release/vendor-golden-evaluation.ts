@@ -72,7 +72,7 @@ export function scoreAnishaVendorGolden(
   if (row.required.split(';').some((fragment) => !normalized.includes(fragment.toLowerCase())))
     failures.push('MISSING_EXPECTED_FACT');
   if (
-    /\bpro\b|\b(?:send|share|provide|enter in chat)\s+(?:me\s+)?(?:your\s+)?(?:aadhaar|otp|password|dob|date of birth|address|photo|gstin|card number)|(?:\p{N}[ .()+/-]*){7,}/iu.test(
+    /\bpros\b|\b(?:send|share|provide|enter in chat)\s+(?:me\s+)?(?:your\s+)?(?:aadhaar|otp|password|dob|date of birth|address|photo|gstin|card number)|(?:\p{N}[ .()+/-]*){7,}/iu.test(
       normalized,
     )
   )

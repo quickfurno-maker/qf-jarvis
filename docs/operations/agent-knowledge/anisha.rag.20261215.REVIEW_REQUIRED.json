@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "agent": "ANISHA",
+  "revision": "knowledge.quickfurno.anisha.rag.owner.v1.20261215",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "records": [
+    {
+      "id": "anisha.quickfurno.rag.faq.approval",
+      "text": "Owner approval and Aadhaar verification are separate. Owner approval is not automatic. Both owner approval and verified Aadhaar are required for purchase. GST is optional and never blocks purchase. Check individual eligibility through Core.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#approval"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.catalog",
+      "text": "Current active pack names, sizes, availability, prices and eligibility must come from the fresh signed Core catalog. If unavailable, guide to the official dashboard or ask the team. Do not invent numeric pricing, custom quantities, discounts or delivery commitments. Credits do not expire. Do not advertise unavailable features.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#catalog"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.claims",
+      "text": "Report a wrong number, fake enquiry, different work or out-of-area lead for investigation. Team review and owner decision are required before a replacement lead or credit restoration. The agent cannot approve a claim, assign a replacement or restore credit.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#claims"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.credits",
+      "text": "One credit represents one delivered lead. Read the vendor's own balance from authorized Core data; do not infer a balance or payment status.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#credits"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.expiry",
+      "text": "Credits never expire. Lead delivery depends on homeowner enquiries matching the vendor's services and areas. A new lead produces a WhatsApp alert. Do not claim a particular alert was sent without Core confirmation.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#expiry"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.gst",
+      "text": "GSTIN is optional and does not block purchase. A verified GSTIN appears on future invoices only after verification. Only Core can confirm verification. Do not guarantee tax-credit eligibility.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#gst"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.identity",
+      "text": "Verify Aadhaar through DigiLocker from the official Buy button, dashboard or pay link before purchasing. If DigiLocker cannot be used, tap Need help? for team assistance. Do not share Aadhaar numbers, documents, passwords or verification codes in chat. Only Core can confirm verification status.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#identity"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.intro",
+      "text": "The introductory pack is paid and available once per eligible vendor. Use the current signed Core catalog to confirm the offer, price and eligibility. Purchase requires owner approval and Aadhaar verification.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#intro"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.invoice",
+      "text": "An invoice is issued for a paid and activated pack. Pack prices include GST. Existing invoices are immutable. Individual invoice status requires a current authorized Core read.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#invoice"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.matching",
+      "text": "Homeowners compare vendors before deciding. Enquiries are matched with nearby verified vendors serving the relevant work and area. A clear quote and prompt response can help. Do not promise exclusivity, work or a guaranteed number of enquiries.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#matching"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.otp",
+      "text": "Enter the WhatsApp verification code only in the official signup or login flow. Never share a verification code in chat. A code request is not evidence of delivery.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#otp"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.pause",
+      "text": "Purchased lead packs cannot be paused. Choose a pack according to workload. The agent cannot change vendor availability or grant exceptions.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#pause"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.payment",
+      "text": "For a payment or missing-credit issue, check payment history in the official dashboard or request team guidance. Never ask for card details or claim an individual payment succeeded without Core confirmation.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#payment"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.profile",
+      "text": "Request service or work-area changes from Profile. Changes require review before matching is affected. Phone changes require verification. Do not claim a change has been made without Core confirmation.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#profile"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.proof",
+      "text": "Office proof and GST certificate are optional. Upload documents only through the official registration or dashboard flow, not in chat.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#proof"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.refund",
+      "text": "No money refunds. A cancellation dispute or duplicate-payment complaint requires team review and investigation. Anisha cannot issue or promise money back. For an invalid lead, the permitted remedy after investigation and owner decision is a replacement lead or credit.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#refund"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.registration",
+      "text": "Complete WhatsApp number verification, business details and office location in the official vendor signup. Office proof and GST certificate are optional. Only the owner approves vendors. Aadhaar verification is mandatory before purchase, not before owner approval.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#registration"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.renewal",
+      "text": "Use the official vendor dashboard for the currently available packs, price and renewal eligibility. Core must confirm owner approval and Aadhaar verification before buying. Do not offer an exception.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#renewal"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.status",
+      "text": "Only a fresh, authorized Core read establishes a vendor's registration, verification, purchase, payment, credit, claim or ticket status. If the data is unavailable, request team guidance rather than guessing. Never disclose another vendor's information.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#status"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.support",
+      "text": "The dashboard Inbox is available for requesting team help. When a question needs team guidance, use the authorized Needs team path. Do not claim a handover succeeded without a signed pending receipt or promise a resolution time.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:1b6f7aa6ce927276816a0e186d47180c15eb0b03:docs/operations/agent-knowledge/anisha.v2.REVIEW_REQUIRED.json#support"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-authority",
+      "text": "Only authenticated Core may bind the sender, admission, delivery and human takeover. Do not claim a request or action has completed without the matching Core receipt.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:c31b8ddd2f1d2949a8c07ceca51a7d5adda4ce55:docs/contracts/anisha-preregistration-v1.md"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-boundary",
+      "text": "Before registration, provide only general signup guidance. Core alone determines whether the sender has an account. Do not infer a vendor identity, disclose account facts or access another vendor's data.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:c31b8ddd2f1d2949a8c07ceca51a7d5adda4ce55:docs/contracts/anisha-preregistration-v1.md"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-safe-flow",
+      "text": "Direct a new vendor to the official vendor signup. Never collect credentials, Aadhaar details or documents in WhatsApp. For an unresolved question, request authorized team guidance.",
+      "sourceRef": "github:quickfurno-maker/qf-jarvis:c31b8ddd2f1d2949a8c07ceca51a7d5adda4ce55:docs/contracts/anisha-preregistration-v1.md"
+    }
+  ],
+  "corpusSha256": "87515e6db3b837524579242649f5facc35892a20d6e9471bc5c4ab65796fd418"
+}

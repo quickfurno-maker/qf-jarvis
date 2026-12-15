@@ -70,6 +70,24 @@ describe('Anisha conversational v2 foundation, never activated', () => {
     expect(projected).not.toContain('50000');
     expect(projected).not.toContain('pack_id');
   });
+  it('preserves a signed Pro 60 label and rejects the standalone banned plural', () => {
+    const withPro = vendorJourneySchema.parse({
+      ...sample,
+      packs: [{ ...sample.packs[0], name: 'Pro 60', credits: 60, once_per_vendor: false }],
+    });
+    expect(modelJourneyProjection(withPro).pack_names).toEqual([
+      { name: 'Pro 60', eligible: false },
+    ]);
+    expect(validateAnishaReplyV2({ ...base, reply: 'Ask about Pro 60.' }, withPro)).not.toBeNull();
+    expect(validateAnishaReplyV2({ ...base, reply: 'Ask our pros.' }, withPro)).toBeNull();
+    expect(validateAnishaReplyV2({ ...base, reply: 'Ask our PROS.' }, withPro)).toBeNull();
+    const bad = vendorJourneySchema.parse({
+      ...sample,
+      packs: [{ ...sample.packs[0], name: 'Pros 60' }],
+    });
+    expect(modelJourneyProjection(bad).pack_names).toEqual([]);
+    expect(validateAnishaReplyV2({ ...base, reply: 'Ask about Pros 60.' }, bad)).toBeNull();
+  });
   it('accepts exact current balance in three languages', () => {
     for (const [language, reply] of [
       ['EN', 'You have 3 available credits.'],

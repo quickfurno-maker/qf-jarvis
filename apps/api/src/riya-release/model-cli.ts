@@ -18,6 +18,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { basename, isAbsolute, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 import {
@@ -528,7 +529,7 @@ const credentialPathIdentity = (path: string): string => {
 function refuseComparisonCredential(): never {
   throw new TypeError('comparison-requires-evaluation-only-credential');
 }
-function assertEvaluationCredentialRequest(path: string, reference: string): void {
+export function assertEvaluationCredentialRequest(path: string, reference: string): void {
   if (
     reference === PRODUCTION_CREDENTIAL_REFERENCE ||
     reference !== EVALUATION_CREDENTIAL_REFERENCE ||
@@ -542,7 +543,7 @@ function assertEvaluationCredentialRequest(path: string, reference: string): voi
 }
 /** Metadata only: never read or resolve a production secret's contents. Reject path aliases and
  * shared file identities, including a hard link or a second visible mount of a production file. */
-function verifyEvaluationCredentialPath(path: string, acceptedPath: string): string {
+export function verifyEvaluationCredentialPath(path: string, acceptedPath: string): string {
   try {
     if (!isAbsolute(acceptedPath)) return refuseComparisonCredential();
     const actual = realpathSync.native(path);
@@ -595,7 +596,25 @@ async function runComparisonCli(
   );
   const acceptance = readJson(args.acceptanceFile);
   const corpus = readJson(args.corpusFile);
-  const common = { sourceHeadSha: args.headSha, acceptance, corpus, now, includeAnishaV2 };
+  const common = {
+    sourceHeadSha: args.headSha,
+    acceptance,
+    corpus,
+    now,
+    includeAnishaV2,
+    ...(includeAnishaV2
+      ? {
+          anishaV2Corpus: readJson(
+            fileURLToPath(
+              new URL(
+                '../../../../docs/evaluation/fixtures/anisha-v2-20261213.REVIEW_REQUIRED.json',
+                import.meta.url,
+              ),
+            ),
+          ),
+        }
+      : {}),
+  };
   modelComparisonCases(common);
   const name = 'model-comparison.REVIEW_REQUIRED.json';
   prepareOutput(args.outputDir, [name]);
