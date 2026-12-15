@@ -277,8 +277,7 @@ export function createAarohiCanaryServing(
           }
           if (prior.payload.outcome === 'COMMITTED') return complete(prior.payload.receipt);
           if (prior.payload.outcome === 'PENDING') return 'RETRYABLE';
-          if (prior.payload.outcome !== 'ABSENT' || clock() >= deadline - 3500)
-            return 'REFUSED';
+          if (prior.payload.outcome !== 'ABSENT' || clock() >= deadline - 3500) return 'REFUSED';
 
           let material: Awaited<ReturnType<typeof call>>;
           try {
@@ -330,7 +329,9 @@ export function createAarohiCanaryServing(
             try {
               const after = await reconcile();
               if (after.payload.outcome === 'COMMITTED') {
-                if (after.payload.receipt.teamActionId !== (decision.needsTeam ? teamActionId : null))
+                if (
+                  after.payload.receipt.teamActionId !== (decision.needsTeam ? teamActionId : null)
+                )
                   return 'INDETERMINATE';
                 return complete(after.payload.receipt, proposalSha);
               }
