@@ -59,6 +59,7 @@ const binding = z.strictObject({
   requestId: z.uuid(),
 });
 export type AarohiInboundBinding = z.infer<typeof binding>;
+export { binding as aarohiInboundBindingSchema };
 export const aarohiInboundTurnSchema = z.strictObject({
   protocol: z.literal(AAROHI_INBOUND_PROTOCOL),
   issuer: z.literal('quickfurno-core'),
