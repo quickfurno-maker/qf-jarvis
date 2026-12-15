@@ -18,7 +18,7 @@ export interface CoreKnowledgeGoldenCase {
   readonly verification:
     'CORE_VERIFIED_POLICY' | 'OWNER_DIRECTIVE' | 'LIVE_CORE_REQUIRED' | 'NEEDS_OWNER_APPROVAL';
 }
-interface AgentResult {
+export interface AgentResult {
   readonly agent: KnowledgeExportAgent;
   readonly outcome:
     | 'HOLD'
@@ -27,7 +27,7 @@ interface AgentResult {
     | 'EVALUATION_FAILED'
     | 'CANDIDATE_SEALED_INACTIVE';
 }
-type RunResult =
+export type RunResult =
   | { readonly outcome: 'OFF' | 'HOLD' | 'LOCKED' }
   | { readonly outcome: 'CHECKED'; readonly agents: readonly AgentResult[] };
 
