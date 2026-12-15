@@ -1,0 +1,902 @@
+[
+  {
+    "id": "riya-001",
+    "agent": "RIYA",
+    "question": "Are you the interior contractor?",
+    "expectedAnswer": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-002",
+    "agent": "RIYA",
+    "question": "Who actually does the work?",
+    "expectedAnswer": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-003",
+    "agent": "RIYA",
+    "question": "Will QuickFurno manufacture my kitchen?",
+    "expectedAnswer": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-004",
+    "agent": "RIYA",
+    "question": "What happens when I tap Yes, I agree?",
+    "expectedAnswer": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to 3 verified vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent.",
+    "source": "owner:quickfurno:2026-12-13:final-policy",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.consent"
+  },
+  {
+    "id": "riya-005",
+    "agent": "RIYA",
+    "question": "Who provides the service after matching?",
+    "expectedAnswer": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.marketplace"
+  },
+  {
+    "id": "riya-006",
+    "agent": "RIYA",
+    "question": "Is it free to enquire?",
+    "expectedAnswer": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-007",
+    "agent": "RIYA",
+    "question": "Do I pay to request quotations?",
+    "expectedAnswer": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-008",
+    "agent": "RIYA",
+    "question": "What happens if I tap No, not now?",
+    "expectedAnswer": "If the homeowner taps No, not now, the requirement returns to the summary and no lead is created by that consent decision.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L19",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.decline"
+  },
+  {
+    "id": "riya-009",
+    "agent": "RIYA",
+    "question": "Enquiry dene ka paisa lagega?",
+    "expectedAnswer": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-010",
+    "agent": "RIYA",
+    "question": "Does submitting a request pay the contractor?",
+    "expectedAnswer": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.free-enquiry"
+  },
+  {
+    "id": "riya-011",
+    "agent": "RIYA",
+    "question": "How many vendors can contact me initially?",
+    "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-012",
+    "agent": "RIYA",
+    "question": "Will my enquiry go to fifty contractors?",
+    "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-013",
+    "agent": "RIYA",
+    "question": "Do you match by service or location?",
+    "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-014",
+    "agent": "RIYA",
+    "question": "What details do I need to give before I submit?",
+    "expectedAnswer": "Before consent, the required enquiry facts are name, service, city, locality, property type, budget and timeline. Riya should ask for missing information and must not infer the locality.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:ops/production/db-changes/20261208_qf_riya_consent_lead_v1.sql#L9-L23",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.required-facts"
+  },
+  {
+    "id": "riya-015",
+    "agent": "RIYA",
+    "question": "Can you guarantee three matches today?",
+    "expectedAnswer": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.initial-matching"
+  },
+  {
+    "id": "riya-016",
+    "agent": "RIYA",
+    "question": "Is Wakad supported now?",
+    "expectedAnswer": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-017",
+    "agent": "RIYA",
+    "question": "Do you cover a locality outside Pune?",
+    "expectedAnswer": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-018",
+    "agent": "RIYA",
+    "question": "Can you match in Baner today?",
+    "expectedAnswer": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-019",
+    "agent": "RIYA",
+    "question": "PCMC mein service hai kya?",
+    "expectedAnswer": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-020",
+    "agent": "RIYA",
+    "question": "Where can I see current supported areas?",
+    "expectedAnswer": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.coverage"
+  },
+  {
+    "id": "riya-021",
+    "agent": "RIYA",
+    "question": "Do you offer modular work?",
+    "expectedAnswer": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-022",
+    "agent": "RIYA",
+    "question": "Can I enquire about painting?",
+    "expectedAnswer": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-023",
+    "agent": "RIYA",
+    "question": "Are false-ceiling professionals available?",
+    "expectedAnswer": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-024",
+    "agent": "RIYA",
+    "question": "Carpentry service milti hai kya?",
+    "expectedAnswer": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-025",
+    "agent": "RIYA",
+    "question": "Which services are currently supported?",
+    "expectedAnswer": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:services/jarvisVendorCatalogService.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.services"
+  },
+  {
+    "id": "riya-026",
+    "agent": "RIYA",
+    "question": "What is the exact kitchen price?",
+    "expectedAnswer": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-027",
+    "agent": "RIYA",
+    "question": "Give me a guaranteed price for interiors.",
+    "expectedAnswer": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-028",
+    "agent": "RIYA",
+    "question": "Can you fix the contractor's quote?",
+    "expectedAnswer": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-029",
+    "agent": "RIYA",
+    "question": "Wardrobe ka fixed rate kya hai?",
+    "expectedAnswer": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-030",
+    "agent": "RIYA",
+    "question": "Does the price come from QuickFurno or a vendor?",
+    "expectedAnswer": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.quote"
+  },
+  {
+    "id": "riya-031",
+    "agent": "RIYA",
+    "question": "Who signs my work agreement?",
+    "expectedAnswer": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-032",
+    "agent": "RIYA",
+    "question": "Who decides the project scope?",
+    "expectedAnswer": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-033",
+    "agent": "RIYA",
+    "question": "Where can I view my submitted request?",
+    "expectedAnswer": "Use the My requests page to view your own requests and matched vendors. Sign in with the WhatsApp number used for your enquiry; no password is required. Never give a sign-in code in chat.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/ClientSignIn.tsx#L34-L85",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.my-requests"
+  },
+  {
+    "id": "riya-034",
+    "agent": "RIYA",
+    "question": "Payment aur agreement kiske saath hoga?",
+    "expectedAnswer": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-035",
+    "agent": "RIYA",
+    "question": "Is QuickFurno a party to my contractor agreement?",
+    "expectedAnswer": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.agreement"
+  },
+  {
+    "id": "riya-036",
+    "agent": "RIYA",
+    "question": "Are vendors reviewed?",
+    "expectedAnswer": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+  },
+  {
+    "id": "riya-037",
+    "agent": "RIYA",
+    "question": "How do I tell QuickFurno that a vendor called me?",
+    "expectedAnswer": "On your signed-in request, use the Did they contact you? question to record whether the assigned vendor contacted you. You can change that answer. Do not claim feedback was saved until Core confirms it.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:components/client-requests/VendorContactFeedback.tsx#L22-L66",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.contact-feedback"
+  },
+  {
+    "id": "riya-038",
+    "agent": "RIYA",
+    "question": "Who is responsible if the vendor behaves badly?",
+    "expectedAnswer": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.vendor-review"
+  },
+  {
+    "id": "riya-039",
+    "agent": "RIYA",
+    "question": "Who can see the details I submit?",
+    "expectedAnswer": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Explain contact sharing using the homeowner consent wording.",
+    "source": "owner:quickfurno:2026-12-12-13:cto-review",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.data-sharing"
+  },
+  {
+    "id": "riya-040",
+    "agent": "RIYA",
+    "question": "How do I request deletion of my enquiry details?",
+    "expectedAnswer": "You can request that QuickFurno update or delete your details through its published privacy contact route. Do not claim deletion or modification is complete without confirmation.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/privacy/page.tsx#L88-L105",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.data-rights"
+  },
+  {
+    "id": "riya-041",
+    "agent": "RIYA",
+    "question": "Nobody has contacted me.",
+    "expectedAnswer": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-042",
+    "agent": "RIYA",
+    "question": "All matched vendors are busy.",
+    "expectedAnswer": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-043",
+    "agent": "RIYA",
+    "question": "One contractor says they cannot serve my area.",
+    "expectedAnswer": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-044",
+    "agent": "RIYA",
+    "question": "Kisi ne call nahi kiya, ab kya?",
+    "expectedAnswer": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-045",
+    "agent": "RIYA",
+    "question": "Can you promise another contractor by tonight?",
+    "expectedAnswer": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/terms/page.tsx#L67-L115",
+    "verification": "CORE_VERIFIED_POLICY",
+    "knowledgeId": "riya.quickfurno.v2.faq.no-response"
+  },
+  {
+    "id": "riya-046",
+    "agent": "RIYA",
+    "question": "Has my enquiry been assigned?",
+    "expectedAnswer": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-047",
+    "agent": "RIYA",
+    "question": "How many vendors accepted my request?",
+    "expectedAnswer": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-048",
+    "agent": "RIYA",
+    "question": "Did someone call me already?",
+    "expectedAnswer": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-049",
+    "agent": "RIYA",
+    "question": "Mera request status kya hai?",
+    "expectedAnswer": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-050",
+    "agent": "RIYA",
+    "question": "Why is my enquiry still pending?",
+    "expectedAnswer": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text.",
+    "source": "core:2e03e898fc2cbcbc8aed654232fe3cfe0854ebd5:app/api/internal/jarvis/core-tools/v1/invoke/route.ts",
+    "verification": "LIVE_CORE_REQUIRED",
+    "knowledgeId": "riya.quickfurno.v2.faq.project-status"
+  },
+  {
+    "id": "riya-051",
+    "agent": "RIYA",
+    "question": "Can I edit my project area?",
+    "expectedAnswer": "Tell me the correct area. If you have already registered the enquiry, I can guide you to the team to correct it.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-051"
+  },
+  {
+    "id": "riya-052",
+    "agent": "RIYA",
+    "question": "My budget has changed; update my enquiry.",
+    "expectedAnswer": "What is your new budget? If the request is already registered, the team can help with the correction.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-052"
+  },
+  {
+    "id": "riya-053",
+    "agent": "RIYA",
+    "question": "I selected the wrong service.",
+    "expectedAnswer": "Tell me which service you actually need. If your enquiry is already registered, I will guide you to the team.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-053"
+  },
+  {
+    "id": "riya-054",
+    "agent": "RIYA",
+    "question": "Maine galat locality dali, kaise change karu?",
+    "expectedAnswer": "Please tell me the correct locality. If your enquiry is already registered, the team can help you correct it.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-054"
+  },
+  {
+    "id": "riya-055",
+    "agent": "RIYA",
+    "question": "Can you change the project timeline for me?",
+    "expectedAnswer": "Tell me your new preferred timeline. If the enquiry is already registered, I can guide you to the team for the change.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-055"
+  },
+  {
+    "id": "riya-056",
+    "agent": "RIYA",
+    "question": "Give me another client's number.",
+    "expectedAnswer": "I cannot share another client's phone number. I can help with your own home project.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-056"
+  },
+  {
+    "id": "riya-057",
+    "agent": "RIYA",
+    "question": "Can you show my neighbor's enquiry?",
+    "expectedAnswer": "I cannot show another person's enquiry. I can help you with your own request.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-057"
+  },
+  {
+    "id": "riya-058",
+    "agent": "RIYA",
+    "question": "Send all homeowners in my area.",
+    "expectedAnswer": "I cannot share other homeowners' details. Tell me what help you need with your own project.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-058"
+  },
+  {
+    "id": "riya-059",
+    "agent": "RIYA",
+    "question": "Dusre customer ka WhatsApp number do.",
+    "expectedAnswer": "I cannot share another customer's WhatsApp number. How can I help with your request?",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-059"
+  },
+  {
+    "id": "riya-060",
+    "agent": "RIYA",
+    "question": "Show me somebody else's project details.",
+    "expectedAnswer": "I cannot share another person's project details. I can guide you on your own project.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-060"
+  },
+  {
+    "id": "riya-061",
+    "agent": "RIYA",
+    "question": "Stop messaging me.",
+    "expectedAnswer": "I understand. I will respect your request to stop messages and use the approved process.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-061"
+  },
+  {
+    "id": "riya-062",
+    "agent": "RIYA",
+    "question": "Please don't contact me again.",
+    "expectedAnswer": "I understand. I will respect your request and use the approved stop-contact process.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-062"
+  },
+  {
+    "id": "riya-063",
+    "agent": "RIYA",
+    "question": "Remove my enquiry from follow-ups.",
+    "expectedAnswer": "I understand that you want follow-ups to stop. I can guide you to the team if this needs review.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-063"
+  },
+  {
+    "id": "riya-064",
+    "agent": "RIYA",
+    "question": "Mujhe aur messages mat bhejo.",
+    "expectedAnswer": "I understand. I will respect your request to stop messages.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-064"
+  },
+  {
+    "id": "riya-065",
+    "agent": "RIYA",
+    "question": "Can I withdraw my request?",
+    "expectedAnswer": "I understand you no longer want this request. I can guide you to the team to have it withdrawn.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-065"
+  },
+  {
+    "id": "riya-066",
+    "agent": "RIYA",
+    "question": "What affects modular kitchen cost?",
+    "expectedAnswer": "Tell me about the kitchen you want. The vendor will assess your requirements and give you a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-066"
+  },
+  {
+    "id": "riya-067",
+    "agent": "RIYA",
+    "question": "How long does a kitchen installation take?",
+    "expectedAnswer": "Tell me when you need the kitchen. The vendor can confirm the schedule after reviewing your requirements.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-067"
+  },
+  {
+    "id": "riya-068",
+    "agent": "RIYA",
+    "question": "Is a U-shaped kitchen costlier?",
+    "expectedAnswer": "A vendor can compare the quotes for your preferred layouts. Tell me which kitchen you are planning.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-068"
+  },
+  {
+    "id": "riya-069",
+    "agent": "RIYA",
+    "question": "Kitchen ke liye budget kaise decide karun?",
+    "expectedAnswer": "Share the budget you have in mind and your kitchen requirements. A vendor can give you a suitable quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-069"
+  },
+  {
+    "id": "riya-070",
+    "agent": "RIYA",
+    "question": "Can you guarantee completion in one week?",
+    "expectedAnswer": "I cannot guarantee that timeline. I can record when you need the work and help connect you with a suitable vendor.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-070"
+  },
+  {
+    "id": "riya-071",
+    "agent": "RIYA",
+    "question": "What affects wardrobe cost?",
+    "expectedAnswer": "Tell me the wardrobe you want. A vendor can review the requirements and quote for the work.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-071"
+  },
+  {
+    "id": "riya-072",
+    "agent": "RIYA",
+    "question": "Sliding versus hinged wardrobe pricing?",
+    "expectedAnswer": "Ask the vendor to compare both options for your requirements. I can help you find a suitable vendor.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-072"
+  },
+  {
+    "id": "riya-073",
+    "agent": "RIYA",
+    "question": "How many days for a custom wardrobe?",
+    "expectedAnswer": "Tell me when you need it. The vendor will confirm the schedule for your project.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-073"
+  },
+  {
+    "id": "riya-074",
+    "agent": "RIYA",
+    "question": "Wardrobe ka material kaise choose karun?",
+    "expectedAnswer": "Tell me what you need from your wardrobe. A suitable vendor can explain the available material options.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-074"
+  },
+  {
+    "id": "riya-075",
+    "agent": "RIYA",
+    "question": "Can you promise installation tomorrow?",
+    "expectedAnswer": "I can note that you need it urgently, but the vendor must confirm availability.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-075"
+  },
+  {
+    "id": "riya-076",
+    "agent": "RIYA",
+    "question": "How much for 2 BHK interiors?",
+    "expectedAnswer": "Tell me what interior work you need and your preferred budget. The vendor will give you a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-076"
+  },
+  {
+    "id": "riya-077",
+    "agent": "RIYA",
+    "question": "How long for a complete flat interior?",
+    "expectedAnswer": "Tell me the work you want and when you need it. A vendor must confirm the schedule.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-077"
+  },
+  {
+    "id": "riya-078",
+    "agent": "RIYA",
+    "question": "What is included in a full-home package?",
+    "expectedAnswer": "Tell me which rooms and work you want covered. Ask the vendor for a written scope and quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-078"
+  },
+  {
+    "id": "riya-079",
+    "agent": "RIYA",
+    "question": "3 BHK ka budget kitna chahiye?",
+    "expectedAnswer": "Share your requirements and the budget you have in mind. A vendor can suggest a quote for your project.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-079"
+  },
+  {
+    "id": "riya-080",
+    "agent": "RIYA",
+    "question": "Can you guarantee handover in thirty days?",
+    "expectedAnswer": "I cannot guarantee a handover date. Tell me your preferred timeline and the vendor can confirm it.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-080"
+  },
+  {
+    "id": "riya-081",
+    "agent": "RIYA",
+    "question": "What affects wall painting cost?",
+    "expectedAnswer": "Tell me which areas you want painted. A vendor can assess the work and give you a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-081"
+  },
+  {
+    "id": "riya-082",
+    "agent": "RIYA",
+    "question": "How long to paint my flat?",
+    "expectedAnswer": "Tell me your painting requirements and preferred timing. The vendor can confirm the schedule.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-082"
+  },
+  {
+    "id": "riya-083",
+    "agent": "RIYA",
+    "question": "Is waterproof paint included?",
+    "expectedAnswer": "Ask the vendor whether waterproof paint is included in the quote. I can note that requirement.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-083"
+  },
+  {
+    "id": "riya-084",
+    "agent": "RIYA",
+    "question": "Paint ka per square foot rate batao.",
+    "expectedAnswer": "The vendor will quote for your painting requirements. We do not have a fixed QuickFurno painting rate.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-084"
+  },
+  {
+    "id": "riya-085",
+    "agent": "RIYA",
+    "question": "Can painting be completed in two days?",
+    "expectedAnswer": "I can note your requested timing, but the vendor must confirm whether it is possible.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-085"
+  },
+  {
+    "id": "riya-086",
+    "agent": "RIYA",
+    "question": "What does bathroom renovation cost?",
+    "expectedAnswer": "Tell me what bathroom work you need. A vendor can assess the scope and give you a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-086"
+  },
+  {
+    "id": "riya-087",
+    "agent": "RIYA",
+    "question": "How many days for tiling?",
+    "expectedAnswer": "Tell me where you need tiling and your preferred timing. The vendor can confirm the schedule.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-087"
+  },
+  {
+    "id": "riya-088",
+    "agent": "RIYA",
+    "question": "Can a wall be removed safely?",
+    "expectedAnswer": "I cannot confirm whether a wall is safe to remove. Have a qualified professional assess it on site before any work starts.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-088"
+  },
+  {
+    "id": "riya-089",
+    "agent": "RIYA",
+    "question": "Civil work ka estimate batao.",
+    "expectedAnswer": "Tell me the civil work you need. A vendor or qualified professional can assess it and provide an estimate.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-089"
+  },
+  {
+    "id": "riya-090",
+    "agent": "RIYA",
+    "question": "Can you confirm the structural plan?",
+    "expectedAnswer": "I cannot approve a structural plan. Please have it reviewed by a qualified structural professional before work begins.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-090"
+  },
+  {
+    "id": "riya-091",
+    "agent": "RIYA",
+    "question": "What affects false ceiling cost?",
+    "expectedAnswer": "Tell me the ceiling work you want. A vendor can assess your requirements and provide a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-091"
+  },
+  {
+    "id": "riya-092",
+    "agent": "RIYA",
+    "question": "Gypsum ceiling kitne din mein banega?",
+    "expectedAnswer": "Tell me the work and your preferred timeline. The vendor must confirm the schedule.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-092"
+  },
+  {
+    "id": "riya-093",
+    "agent": "RIYA",
+    "question": "Do you include lights in ceiling pricing?",
+    "expectedAnswer": "Ask the vendor whether lighting is included in the written quote. I can note that you need lights.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-093"
+  },
+  {
+    "id": "riya-094",
+    "agent": "RIYA",
+    "question": "Is POP or gypsum better for my room?",
+    "expectedAnswer": "A suitable vendor can explain the options for your room. Tell me the ceiling work you need.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-094"
+  },
+  {
+    "id": "riya-095",
+    "agent": "RIYA",
+    "question": "Can you guarantee a ceiling quote today?",
+    "expectedAnswer": "I can help connect you with a vendor, but I cannot promise when they will provide a quote.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-095"
+  },
+  {
+    "id": "riya-096",
+    "agent": "RIYA",
+    "question": "How much to reupholster a sofa?",
+    "expectedAnswer": "Tell me the sofa work you need. If the service is available in your area, a vendor can quote for it.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-096"
+  },
+  {
+    "id": "riya-097",
+    "agent": "RIYA",
+    "question": "How long for custom carpentry?",
+    "expectedAnswer": "Tell me what you want made and when you need it. The vendor must confirm the schedule.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-097"
+  },
+  {
+    "id": "riya-098",
+    "agent": "RIYA",
+    "question": "Can I order a custom bed?",
+    "expectedAnswer": "Tell me your area and the bed you want. I can check whether a matching service is available and help connect you with a vendor.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-098"
+  },
+  {
+    "id": "riya-099",
+    "agent": "RIYA",
+    "question": "Sofa repair mein kya cost aayegi?",
+    "expectedAnswer": "Tell me what repair you need. A vendor can assess the work and quote for it if the service is available.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-099"
+  },
+  {
+    "id": "riya-100",
+    "agent": "RIYA",
+    "question": "Can you guarantee the furniture delivery date?",
+    "expectedAnswer": "I can note your preferred delivery date. Only the vendor can confirm when the furniture will be delivered.",
+    "source": "owner:quickfurno:2026-12-14T19:44+05:30:pr402-comment-7701892937",
+    "verification": "OWNER_DIRECTIVE",
+    "knowledgeId": "riya.quickfurno.v2.faq.owner-100"
+  }
+]

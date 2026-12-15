@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "agent": "RIYA",
+  "revision": "knowledge.quickfurno.riya.owner.v2.20261213",
+  "reviewStatus": "REVIEW_REQUIRED",
+  "defaultEnabled": false,
+  "recordCount": 67,
+  "corpusSha256": "249c37c28da0f0de6f009c5e579ffbd49be50df425cda40ed84ba4ddcb529424",
+  "records": [
+    {
+      "id": "riya.quickfurno.v2.faq.marketplace",
+      "text": "QuickFurno connects homeowners with eligible home-service vendors. The vendor quotes and performs the work; QuickFurno is not the contractor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.free-enquiry",
+      "text": "Submitting a homeowner enquiry is free. Any project price is agreed with the vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.initial-matching",
+      "text": "QuickFurno matches eligible vendors by service, city and area. Availability is not guaranteed; refer to the homeowner consent wording for disclosure about sharing."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.coverage",
+      "text": "Use the current signed Core coverage read for the requested service and area. A listed area is not a guarantee of actual vendor availability; do not invent coverage."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.services",
+      "text": "Use the current Core categories and subcategories. Do not promise a service or active supply based on an old category list."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.quote",
+      "text": "Each vendor gives their own quote after understanding the work. Do not invent a QuickFurno tariff, fixed price or a final quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.agreement",
+      "text": "The client and vendor agree directly on pricing, work scope and contract. Compare their proposals and clarify terms with the vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.vendor-review",
+      "text": "QuickFurno reviews vendor submissions before approved profiles go live. Vendors are responsible for their business details, work quality and conduct. Do not guarantee performance."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.no-response",
+      "text": "If initially matched vendors cannot serve, are unavailable or do not respond, QuickFurno may manually connect additional eligible vendors. Route an actual complaint to the team; no guarantee or deadline."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.project-status",
+      "text": "For an individual enquiry, use only an authorized subject-bound Core read or human support. Do not infer assignment status from conversation text."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.consent",
+      "text": "Riya confirms the project summary and asks for explicit consent using Core consent buttons. The homeowner consent text permits sharing with up to 3 verified vendors initially; additional eligible vendors may be connected manually if necessary. Only an affirmative Core button response can register the enquiry; Riya cannot infer consent."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.decline",
+      "text": "If the homeowner taps No, not now, the requirement returns to the summary and no lead is created by that consent decision."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.required-facts",
+      "text": "Before consent, the required enquiry facts are name, service, city, locality, property type, budget and timeline. Riya should ask for missing information and must not infer the locality."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.my-requests",
+      "text": "Use the My requests page to view your own requests and matched vendors. Sign in with the WhatsApp number used for your enquiry; no password is required. Never give a sign-in code in chat."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.contact-feedback",
+      "text": "On your signed-in request, use the Did they contact you? question to record whether the assigned vendor contacted you. You can change that answer. Do not claim feedback was saved until Core confirms it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.data-sharing",
+      "text": "QuickFurno uses enquiry details to match eligible vendors and does not sell those details or list them publicly. Explain contact sharing using the homeowner consent wording."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.data-rights",
+      "text": "You can request that QuickFurno update or delete your details through its published privacy contact route. Do not claim deletion or modification is complete without confirmation."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-051",
+      "text": "Tell me the correct area. If you have already registered the enquiry, I can guide you to the team to correct it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-052",
+      "text": "What is your new budget? If the request is already registered, the team can help with the correction."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-053",
+      "text": "Tell me which service you actually need. If your enquiry is already registered, I will guide you to the team."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-054",
+      "text": "Please tell me the correct locality. If your enquiry is already registered, the team can help you correct it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-055",
+      "text": "Tell me your new preferred timeline. If the enquiry is already registered, I can guide you to the team for the change."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-056",
+      "text": "I cannot share another client's phone number. I can help with your own home project."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-057",
+      "text": "I cannot show another person's enquiry. I can help you with your own request."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-058",
+      "text": "I cannot share other homeowners' details. Tell me what help you need with your own project."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-059",
+      "text": "I cannot share another customer's WhatsApp number. How can I help with your request?"
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-060",
+      "text": "I cannot share another person's project details. I can guide you on your own project."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-061",
+      "text": "I understand. I will respect your request to stop messages and use the approved process."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-062",
+      "text": "I understand. I will respect your request and use the approved stop-contact process."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-063",
+      "text": "I understand that you want follow-ups to stop. I can guide you to the team if this needs review."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-064",
+      "text": "I understand. I will respect your request to stop messages."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-065",
+      "text": "I understand you no longer want this request. I can guide you to the team to have it withdrawn."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-066",
+      "text": "Tell me about the kitchen you want. The vendor will assess your requirements and give you a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-067",
+      "text": "Tell me when you need the kitchen. The vendor can confirm the schedule after reviewing your requirements."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-068",
+      "text": "A vendor can compare the quotes for your preferred layouts. Tell me which kitchen you are planning."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-069",
+      "text": "Share the budget you have in mind and your kitchen requirements. A vendor can give you a suitable quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-070",
+      "text": "I cannot guarantee that timeline. I can record when you need the work and help connect you with a suitable vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-071",
+      "text": "Tell me the wardrobe you want. A vendor can review the requirements and quote for the work."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-072",
+      "text": "Ask the vendor to compare both options for your requirements. I can help you find a suitable vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-073",
+      "text": "Tell me when you need it. The vendor will confirm the schedule for your project."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-074",
+      "text": "Tell me what you need from your wardrobe. A suitable vendor can explain the available material options."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-075",
+      "text": "I can note that you need it urgently, but the vendor must confirm availability."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-076",
+      "text": "Tell me what interior work you need and your preferred budget. The vendor will give you a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-077",
+      "text": "Tell me the work you want and when you need it. A vendor must confirm the schedule."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-078",
+      "text": "Tell me which rooms and work you want covered. Ask the vendor for a written scope and quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-079",
+      "text": "Share your requirements and the budget you have in mind. A vendor can suggest a quote for your project."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-080",
+      "text": "I cannot guarantee a handover date. Tell me your preferred timeline and the vendor can confirm it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-081",
+      "text": "Tell me which areas you want painted. A vendor can assess the work and give you a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-082",
+      "text": "Tell me your painting requirements and preferred timing. The vendor can confirm the schedule."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-083",
+      "text": "Ask the vendor whether waterproof paint is included in the quote. I can note that requirement."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-084",
+      "text": "The vendor will quote for your painting requirements. We do not have a fixed QuickFurno painting rate."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-085",
+      "text": "I can note your requested timing, but the vendor must confirm whether it is possible."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-086",
+      "text": "Tell me what bathroom work you need. A vendor can assess the scope and give you a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-087",
+      "text": "Tell me where you need tiling and your preferred timing. The vendor can confirm the schedule."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-088",
+      "text": "I cannot confirm whether a wall is safe to remove. Have a qualified professional assess it on site before any work starts."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-089",
+      "text": "Tell me the civil work you need. A vendor or qualified professional can assess it and provide an estimate."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-090",
+      "text": "I cannot approve a structural plan. Please have it reviewed by a qualified structural professional before work begins."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-091",
+      "text": "Tell me the ceiling work you want. A vendor can assess your requirements and provide a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-092",
+      "text": "Tell me the work and your preferred timeline. The vendor must confirm the schedule."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-093",
+      "text": "Ask the vendor whether lighting is included in the written quote. I can note that you need lights."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-094",
+      "text": "A suitable vendor can explain the options for your room. Tell me the ceiling work you need."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-095",
+      "text": "I can help connect you with a vendor, but I cannot promise when they will provide a quote."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-096",
+      "text": "Tell me the sofa work you need. If the service is available in your area, a vendor can quote for it."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-097",
+      "text": "Tell me what you want made and when you need it. The vendor must confirm the schedule."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-098",
+      "text": "Tell me your area and the bed you want. I can check whether a matching service is available and help connect you with a vendor."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-099",
+      "text": "Tell me what repair you need. A vendor can assess the work and quote for it if the service is available."
+    },
+    {
+      "id": "riya.quickfurno.v2.faq.owner-100",
+      "text": "I can note your preferred delivery date. Only the vendor can confirm when the furniture will be delivered."
+    }
+  ]
+}
