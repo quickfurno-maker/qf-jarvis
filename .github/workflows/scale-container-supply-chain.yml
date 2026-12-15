@@ -17,8 +17,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: scale-container-supply-chain-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   certify:
@@ -185,6 +185,26 @@ jobs:
           name: jarvis-release-${{ steps.source.outputs.sha }}
           path: |
             jarvis-images.tar.gz
+            jarvis-os-sbom.spdx.json
+            jarvis-gateway-sbom.spdx.json
+            jarvis-worker-sbom.spdx.json
+            trivy-os.json
+            trivy-gateway.json
+            trivy-worker.json
+            os-image-id.txt
+            gateway-image-id.txt
+            worker-image-id.txt
+            riya-worker.patch.json
+            candidate.sha256
+          if-no-files-found: error
+          retention-days: ${{ github.event_name == 'pull_request' && 2 || 14 }}
+
+      - name: Retain compact PR review evidence (not a publish candidate)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: jarvis-release-${{ steps.source.outputs.sha }}-pr-evidence
+          path: |
             jarvis-os-sbom.spdx.json
             jarvis-gateway-sbom.spdx.json
             jarvis-worker-sbom.spdx.json
