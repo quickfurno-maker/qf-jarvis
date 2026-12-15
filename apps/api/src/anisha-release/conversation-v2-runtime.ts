@@ -434,6 +434,7 @@ export function prepareAnishaV2ComparisonProjection(
   turn: AnishaV2VerifiedTurn,
   records: readonly AnishaV2KnowledgeRecord[],
   now: number,
+  selectedPolicyIds?: ReadonlySet<string>,
 ) {
   const language = languageForAnisha(turn.message);
   const message = turn.message.normalize('NFKC').trim();
@@ -449,7 +450,7 @@ export function prepareAnishaV2ComparisonProjection(
     turn.deadlineMs <= now
   )
     return null;
-  const facts = factsFor(card, records, language);
+  const facts = factsFor(card, records, language, selectedPolicyIds);
   return Object.freeze({
     system: ANISHA_V2_SYSTEM_PROMPT,
     user: JSON.stringify({

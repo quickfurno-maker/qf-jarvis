@@ -97,7 +97,7 @@ function report(config: SupportProcessorConfig, binding: TurnBinding, reason: No
     /* powerless */
   }
 }
-function authorityRefusal(material: SupportMaterial): NoReplyCode | null {
+export function authorityRefusal(material: SupportMaterial): NoReplyCode | null {
   const a = material.authority;
   if (a.humanTakeover || a.conversationState === 'HUMAN') return 'HUMAN_TAKEOVER';
   if (a.aiPaused || a.conversationState === 'PAUSED') return 'AI_PAUSED';
