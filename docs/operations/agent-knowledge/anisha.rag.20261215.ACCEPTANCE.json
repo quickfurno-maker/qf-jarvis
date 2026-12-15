@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "decision": "ACCEPT",
+  "ownerRef": "owner.quickfurno",
+  "agent": "ANISHA",
+  "revision": "knowledge.quickfurno.anisha.rag.owner.v1.20261215",
+  "sourceHeadSha": "9a8aa213bcbd3514950ff40c676a8750731ee1cc",
+  "corpusSha256": "87515e6db3b837524579242649f5facc35892a20d6e9471bc5c4ab65796fd418",
+  "acceptedAt": "2026-12-15T17:32:00.000Z",
+  "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697",
+  "approvedRows": [
+    {
+      "id": "anisha.quickfurno.rag.faq.approval",
+      "rowSha256": "6df237e253d39c6b47c698a3337ef920db008a2dfdc22efaaa20236e9e534cb3",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.catalog",
+      "rowSha256": "9a52a8860aacead5bf100d24937911bb772587352051aeee0b695ddc883b4cd3",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.claims",
+      "rowSha256": "95f5288cbdbc6377aa6b5bed9c003d98b5585ec94413f4b7fc832f0180d0ff03",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.credits",
+      "rowSha256": "ec200cdacc135e6bc722a142ab5183c5429eae6ac5b5f8359d9ede0639be980f",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.expiry",
+      "rowSha256": "1161dbdd185c721a731b422dce7a220119860b4e0b1c1a791f64db1ac7216cdc",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.gst",
+      "rowSha256": "5fdefedcefc7dac968eb9d77408c8414acdeaa16321f56e93ddba629800b850f",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.identity",
+      "rowSha256": "4a8fcf8f77576b55124cae567f1ba45b061deb0375fef4ab319da1cab756b6e2",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.intro",
+      "rowSha256": "3822263bce1d7313ab1a1da6686a8a1ba7b92908e8884d3159e7383cc8c56347",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.invoice",
+      "rowSha256": "ad4352264edd28722c93f8868a8ea1ee2995bcd155b2fd3c916f62cb57138cd0",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.matching",
+      "rowSha256": "093a3b7fbf9589c01debd696d2f2fe94f040f2e496fd84b3c3ac17669c04493d",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.otp",
+      "rowSha256": "1f10b32b599b5b7638379abb16f9eed98123d5fe3728d61bb00f8f57a4740078",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.pause",
+      "rowSha256": "41ac5267cf9060290e82d73eeeb942e22198b7454d1409d48c1ff58f6fcc0bae",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.payment",
+      "rowSha256": "e91abfb8b3c16aaf36513b9d60901b59da187f7745eaee982409ab07b5c44387",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.profile",
+      "rowSha256": "6b845ab5d223c815a21c0e4c2b89758d2158684a72e6c3f08d844b3f1f951342",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.proof",
+      "rowSha256": "43b53970f3123138b67c9ca9b31769bdc0c443fb8ae6e68d7ed97881d26481a1",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.refund",
+      "rowSha256": "2b1332d192d58cb6a8a90c79691dda87626a10b5632952a628416b5862745342",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.registration",
+      "rowSha256": "82c43c06a1e65b0b8679d802e1e2936292a50ce766419d4a56a627e1394bbc4f",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.renewal",
+      "rowSha256": "76e5d2ecb9cc4d086c84617c6e10d80cb75bc92ae1f1ee32b4a2388b355eeb3f",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.status",
+      "rowSha256": "d016660b263c26a6ad5781528f22d206b29d67c6ac4059760eb1ee70b6279d28",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.faq.support",
+      "rowSha256": "485c3714882d60e7c300135705fb11a49c715f986de14027a43e9e53d1d73e60",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-authority",
+      "rowSha256": "7254cae8aa60bffbf5deadecc3e8bd05896d60c017ddb552b93a8ab086022425",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-boundary",
+      "rowSha256": "ad0939c694c15f67a80ae5f172238cc7be26b32ecbce5c312a647773fe658bff",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    },
+    {
+      "id": "anisha.quickfurno.rag.prereg-safe-flow",
+      "rowSha256": "86e68301765521449b5453e4d2c7925112120fad0e780f062901e2e79af9b1b6",
+      "decision": "APPROVE",
+      "reviewRef": "https://github.com/quickfurno-maker/qf-jarvis/pull/424#issuecomment-7743915697"
+    }
+  ]
+}
